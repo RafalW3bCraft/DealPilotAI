@@ -81,3 +81,7 @@ for this recovered commit; it does not reconstruct the missing historical ledger
 The current source checkouts and their recovered Git history were copied into a
 verified private local Git bundle, with the existing SQLite catalog database backed
 up separately. The inaccessible host-share checkout still needs owner-side recovery.
+Critical-logic line coverage is not uniformly at the requested 85%: checkout service
+was 71.51%, while storage was 92.48%, merchant accounts 96.47%, Telegraph ledger
+92.09%, purchase flow 86.89%, and settlement parsing 97.37%. These figures do not
+establish genuine provider verification or pilot readiness.
