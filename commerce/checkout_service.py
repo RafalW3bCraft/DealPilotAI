@@ -315,10 +315,9 @@ class CheckoutService:
         attempt = self.storage.get_attempt(attempt_id=attempt_id)
         if attempt is None:
             raise CheckoutError(f"unknown attempt {attempt_id}")
-        if attempt.buyer_id != buyer_id:
-            raise ForbiddenBuyer(
-                f"buyer {buyer_id!r} does not own attempt {attempt_id}"
-            )
+        quote_row = self.storage.get_quote_by_pk(attempt.cart_quote_id)
+        if attempt.buyer_id != buyer_id or quote_row is None or quote_row.actor_id != actor_id:
+            raise ForbiddenBuyer("actor or buyer does not own this checkout")
         if attempt.status == PAID:
             return {"attempt_id": attempt_id, "status": PAID}
         if attempt.status in TERMINAL:

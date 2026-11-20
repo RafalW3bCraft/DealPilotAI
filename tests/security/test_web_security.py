@@ -56,7 +56,7 @@ def _make_app(monkeypatch, tmp_path, **overrides):
 # -- 1. /api/users auth + minimization -------------------------------------
 
 def test_api_users_requires_token_and_minimizes_payload(monkeypatch, tmp_path):
-    app = _make_app(monkeypatch, tmp_path, DASHBOARD_TOKEN='tok-123')
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='true', DASHBOARD_TOKEN='tok-123')
     client = app.test_client()
     assert client.get('/api/users').status_code in (401, 404)
     resp = client.get('/api/users', headers={'Authorization': 'Bearer tok-123'})
@@ -70,7 +70,7 @@ def test_api_users_requires_token_and_minimizes_payload(monkeypatch, tmp_path):
 
 def test_api_users_fail_closed_without_token_configured(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)  # no DASHBOARD_TOKEN, non-demo
-    assert app.test_client().get('/api/users').status_code in (401, 404)
+    assert app.test_client().get('/api/users').status_code in (401, 403, 404)
 
 
 # -- 2. /api/config leakage ---------------------------------------------------
@@ -356,7 +356,7 @@ def test_checkout_never_built_on_inmemory_storage(monkeypatch, tmp_path):
 
 def test_merchant_fail_closed_non_demo(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)  # non-demo, no DASHBOARD_TOKEN
-    assert app.test_client().get('/merchant').status_code in (401, 404)
+    assert app.test_client().get('/merchant').status_code in (401, 403, 404)
 
     app2 = _make_app(monkeypatch, tmp_path / 'b', DASHBOARD_TOKEN='tok-9')
-    assert app2.test_client().get('/merchant').status_code == 401
+    assert app2.test_client().get('/merchant').status_code == 403

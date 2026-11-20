@@ -244,19 +244,19 @@ def test_order_ownership_between_sessions(monkeypatch, tmp_path):
 
 
 def test_merchant_auth_matrix(monkeypatch, tmp_path):
-    # Non-demo with token configured: 401 without, 200 with.
+    # Non-demo: the legacy global portal remains disabled even with a shared token.
     app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false',
                     FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='sekrit-token')
     client = app.test_client()
-    assert client.get('/merchant').status_code == 401
-    assert client.get('/merchant?token=sekrit-token').status_code == 401
+    assert client.get('/merchant').status_code == 403
+    assert client.get('/merchant?token=sekrit-token').status_code == 403
     resp = client.get('/merchant', headers={'Authorization': 'Bearer sekrit-token'})
-    assert resp.status_code == 200
+    assert resp.status_code == 403
 
-    # Non-demo without token: fail closed (404).
+    # Non-demo without token: fail closed.
     app2 = _make_app(monkeypatch, tmp_path / 'b', DEMO_MODE='false',
                      FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='')
-    assert app2.test_client().get('/merchant').status_code == 404
+    assert app2.test_client().get('/merchant').status_code == 403
 
     # Demo mode: open but clearly labeled.
     app3 = _make_app(monkeypatch, tmp_path / 'c', DEMO_MODE='true')
@@ -270,7 +270,7 @@ def test_merchant_browser_login_csrf_expiry_and_logout(monkeypatch, tmp_path):
     from web.auth import MERCHANT_SESSION_KEY
 
     app = _make_app(
-        monkeypatch, tmp_path, DEMO_MODE='false',
+        monkeypatch, tmp_path, DEMO_MODE='true',
         FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='sekrit-token',
     )
     client = app.test_client()

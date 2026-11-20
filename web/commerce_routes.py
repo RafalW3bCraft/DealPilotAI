@@ -1118,6 +1118,8 @@ def create_commerce_blueprint(config):
 
     @bp.route('/merchant/login', methods=['GET', 'POST'])
     def merchant_login():
+        if not getattr(config, 'DEMO_MODE', False):
+            return jsonify({'error': 'legacy merchant login unavailable'}), 403
         if (getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')) or is_merchant(config):
             return redirect(url_for('commerce.merchant'))
 

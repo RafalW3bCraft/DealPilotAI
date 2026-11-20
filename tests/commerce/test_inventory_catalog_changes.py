@@ -59,13 +59,15 @@ def test_stock_reduction_does_not_allow_sales_beyond_current_on_hand(services):
 
 
 def test_restock_makes_new_units_available_without_releasing_existing_hold(services):
-    _, catalog, cart, gateway, checkout = services
+    storage, catalog, cart, gateway, checkout = services
     catalog.set_stock(1)
     first = _quote(cart, "buyer-one")
     checkout.start_checkout("buyer-one", first.quote_id, "buyer-one")
 
     # The original unit remains held; one additional unit is now on hand.
     catalog.set_stock(2)
+    # A caller must reconcile the changed catalog through the internal audited boundary.
+    storage.reconcile_inventory(SKU, 1, 2, actor_id="system:test")
     second = _quote(cart, "buyer-two")
     checkout.start_checkout("buyer-two", second.quote_id, "buyer-two")
     assert len(gateway.create_calls) == 2
@@ -98,3 +100,15 @@ def test_last_unit_stays_held_during_ambiguous_payment(services):
     assert len(winners) == 1
     storage.set_attempt_status(winners[0].id, "REQUIRES_REVIEW", ("ORDER_CREATED",))
     assert reserve(1 if results[0] else 0) is None
+
+
+def test_inventory_reconciliation_rejects_stale_or_underallocated_baseline(services):
+    storage, catalog, cart, _, checkout = services
+    catalog.set_stock(1)
+    first = _quote(cart, 'buyer-one')
+    checkout.start_checkout('buyer-one', first.quote_id, 'buyer-one')
+    with pytest.raises(CartError):
+        storage.reconcile_inventory(SKU, 0, 4, actor_id='system:test')
+    with pytest.raises(CartError):
+        storage.reconcile_inventory(SKU, 1, 0, actor_id='system:test')
+    assert storage.get_attempt(request_id=checkout._request_id(first.quote_id, 'buyer-one')).status == 'AWAITING_BUYER_APPROVAL'

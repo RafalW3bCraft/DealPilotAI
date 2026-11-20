@@ -25,6 +25,8 @@ def require_dashboard_auth(config: Config):
         def wrapper(*args, **kwargs):
             token = getattr(config, 'DASHBOARD_TOKEN', '')
             demo = getattr(config, 'DEMO_MODE', False)
+            if not demo:
+                return jsonify({'error': 'legacy dashboard unavailable'}), 403
             if not token:
                 if demo:
                     return view(*args, **kwargs)  # demo mode: open, clearly labeled in UI

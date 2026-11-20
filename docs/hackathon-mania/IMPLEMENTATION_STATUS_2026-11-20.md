@@ -96,3 +96,21 @@ CMC API keys are not forwarded across redirects. The standalone Telegraph chain
 adapter is not connected to spending because chain verification does not authenticate
 provider consumption receipts. Invitation provenance and owner revocation are added;
 existing pending invitations without issuer provenance fail closed.
+
+## Reconstructed Git history and inventory guard
+
+The previous writable clone was replaced, losing local branch refs and commit
+objects. Surviving implementation files were copied to a new `hackathon-mania`
+worktree and committed from baseline `787666b`; original unpushed commit IDs and
+exact-tree evidence cannot be reconstructed. The original files remain preserved.
+One surviving local SQLite commerce database was copied with the SQLite backup API.
+Its observed contents were catalog records, with no quote, order, capture or event
+rows. The older evidence ledger could not be found.
+
+A fail-closed inventory drift check and audited internal reconciliation were added
+for the legacy checkout. This is not tenant-scoped inventory: catalog file changes
+and database reconciliation are not one atomic operation, so a stale in-flight
+snapshot can race a catalog update. Keep the invited-merchant pilot disabled until
+one tenant-scoped authoritative stock ledger and atomic updates are implemented.
+Legacy shared-token authority is limited to the explicitly labeled demo; individual
+accounts are not granted access to the global merchant dashboard.

@@ -371,6 +371,16 @@ class CommerceStorage:
                 raise CartError("Invalid inventory snapshot")
             s.execute(insert(InventoryBalance).values(sku=sku,available=available)
                       .on_conflict_do_nothing(index_elements=['sku']))
+            # Hold the balance row while checking the last known catalog stock.
+            # A changed source requires explicit inventory reconciliation: silently
+            # resetting available stock can erase holds or duplicate consumed units.
+            balance = s.scalar(select(InventoryBalance).where(
+                InventoryBalance.sku == sku).with_for_update())
+            allocated = s.scalar(select(func.coalesce(func.sum(InventoryReservation.quantity), 0)).where(
+                InventoryReservation.sku == sku,
+                InventoryReservation.state.in_(['held', 'consumed'])))
+            if balance is None or balance.available + allocated != available:
+                raise CartError("Catalog stock changed; inventory reconciliation required")
             changed=s.execute(update(InventoryBalance).where(
                 InventoryBalance.sku==sku,InventoryBalance.available>=quantity
             ).values(available=InventoryBalance.available-quantity))
@@ -396,6 +406,39 @@ class CommerceStorage:
             if changed.rowcount==1 and status != 'PAID':
                 s.execute(update(InventoryBalance).where(InventoryBalance.sku==reservation.sku)
                     .values(available=InventoryBalance.available+reservation.quantity))
+
+    def reconcile_inventory(self, sku: str, expected_catalog_stock: int,
+                            new_catalog_stock: int, actor_id: str) -> None:
+        """Internal reconciliation; caller must authorize and update the catalog.
+
+        Catalog stock is a cumulative baseline, including consumed reservations.
+        Compare-and-swap prevents stale operators overwriting a newer baseline.
+        """
+        from sqlalchemy import update
+        from .exceptions import CartError
+        if (not isinstance(sku, str) or not sku or not isinstance(actor_id, str)
+                or not actor_id.strip() or type(expected_catalog_stock) is not int
+                or type(new_catalog_stock) is not int or expected_catalog_stock < 0
+                or new_catalog_stock < 0):
+            raise CartError('Invalid inventory reconciliation')
+        with self._session_factory.begin() as session:
+            if self.engine.dialect.name == 'sqlite':
+                session.connection().exec_driver_sql('BEGIN IMMEDIATE')
+            balance = session.scalar(select(InventoryBalance).where(
+                InventoryBalance.sku == sku).with_for_update())
+            if balance is None:
+                raise CartError('Unknown inventory balance')
+            allocated = session.scalar(select(func.coalesce(func.sum(InventoryReservation.quantity), 0)).where(
+                InventoryReservation.sku == sku,
+                InventoryReservation.state.in_(['held', 'consumed'])))
+            if balance.available + allocated != expected_catalog_stock:
+                raise CartError('Inventory baseline changed; reload before reconciliation')
+            if new_catalog_stock < allocated:
+                raise CartError('Stock is less than held or consumed units')
+            session.execute(update(InventoryBalance).where(InventoryBalance.sku == sku)
+                            .values(available=new_catalog_stock - allocated))
+            session.add(AuditAction(actor_id=actor_id, operation='INVENTORY_RECONCILIATION',
+                subject_id=sku, status='COMPLETED', correlation_id=str(new_catalog_stock)))
 
     def attach_paypal_order(self, attempt_id: int, paypal_order_id: str) -> None:
         with self._session_factory.begin() as s:

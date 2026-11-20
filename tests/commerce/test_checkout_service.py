@@ -525,3 +525,12 @@ def test_confirmed_voided_paypal_order_releases_inventory(env):
     with env.storage.session() as session:
         assert session.scalar(select(InventoryReservation).where(
             InventoryReservation.attempt_id == started['attempt_id'])).state == 'released'
+
+
+def test_capture_requires_quote_actor_even_if_buyer_id_is_known(env):
+    quote = make_quote(env)
+    started = env.checkout.start_checkout('actor-1', quote.quote_id, BUYER)
+    with pytest.raises(ForbiddenBuyer):
+        env.checkout.capture_after_approval('other-actor', started['attempt_id'], BUYER)
+    assert env.gateway.capture_calls == []
+    assert env.storage.get_attempt(attempt_id=started['attempt_id']).status == AWAITING_BUYER_APPROVAL

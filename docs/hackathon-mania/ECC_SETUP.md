@@ -24,3 +24,9 @@ Chrome DevTools MCP server was not invoked, and no Codex-native ECC hooks ran.
 Compilation, Ruff, pytest, browser, database, dependency and secret checks are
 manual commands recorded separately. An installed adapter is not proof that a
 hook or independent review ran.
+
+After Git metadata loss, the project was reconstructed in the `recovered` worktree.
+The old install-state target referred to the original checkout. Its state was saved
+outside the repository and the pinned managed installer was rerun for the recovered
+worktree. The regenerated state points at this worktree; automatic hooks remain
+disabled. No hook or bundled MCP server was executed.

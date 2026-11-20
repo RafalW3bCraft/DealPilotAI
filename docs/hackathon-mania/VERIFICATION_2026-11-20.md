@@ -1,3 +1,13 @@
+> **Git recovery notice:** The repository metadata was replaced after the earlier
+> checks below. The referenced historical commit objects are unavailable in the
+> current clone, and their trees cannot be compared with this recovered snapshot.
+> The surviving and recovered source files matched in a recursive comparison that
+> excluded Git metadata, secrets, caches, logs, coverage files and SQLite databases.
+> Treat the old test results as historical until checks are rerun at a new commit.
+> The old local evidence ledger was not found; one separate commerce database was
+> recovered using SQLite's backup API and contained catalog data but no orders or
+> captures. No provider settlement was recovered or inferred.
+
 # Verification checkpoint
 
 Baseline at `787666b`: 287 passed, 8 skipped, 80.89% coverage, excluding browser tests.
