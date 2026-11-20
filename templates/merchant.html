@@ -3,7 +3,7 @@
 {% block content %}
 <main class="dp-page dp-merchant-page" id="main-content">
   <div class="dp-page-heading dp-merchant-heading">
-    <div><p class="dp-eyebrow">MERCHANT PORTAL</p><h1>Merchant dashboard</h1><p class="dp-muted">A clear view of your catalog activity and sandbox orders.</p></div>
+    <div><p class="dp-eyebrow">MERCHANT PORTAL</p><h1>Merchant dashboard</h1><a href="{{ url_for('market_references.panel') }}">Market references</a><p class="dp-muted">A clear view of your catalog activity and sandbox orders.</p></div>
     {% if not merchant_demo_open %}
     <form method="post" action="{{ url_for('commerce.merchant_logout') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

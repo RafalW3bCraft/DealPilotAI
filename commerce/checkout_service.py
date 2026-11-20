@@ -244,6 +244,7 @@ class CheckoutService:
                 buyer_id=buyer_id,
                 request_id=request_id,
                 status=ORDER_CREATED,
+                stock_snapshot={line.sku:self.cart_service.catalog.get_product(line.sku).stock for line in quote.items},
             )
         except DuplicateRequest:
             # Another worker won the unique idempotency-key race.
@@ -501,17 +502,13 @@ class CheckoutService:
         try:
             order = self.gateway.get_order(paypal_order_id)
         except Exception:
-            return False
-        if (
-            order.get("id") != paypal_order_id
-            or order.get("status") not in {"CREATED", "APPROVED", "PAYER_ACTION_REQUIRED"}
-            or self._captures_from_order(order)
-        ):
-            return False
-
-        return self.storage.set_attempt_status(
-            attempt_id, CANCELED, eligible
-        )
+            # Leaving the buyer's checkout is not proof of remote cancellation.
+            return self.storage.set_attempt_status(attempt_id, REQUIRES_REVIEW, eligible)
+        if order.get("id") != paypal_order_id:
+            return self.storage.set_attempt_status(attempt_id, REQUIRES_REVIEW, eligible)
+        if order.get("status") == "VOIDED" and not self._captures_from_order(order):
+            return self.storage.set_attempt_status(attempt_id, CANCELED, eligible)
+        return self.storage.set_attempt_status(attempt_id, REQUIRES_REVIEW, eligible)
 
     # -- reconcile ----------------------------------------------------------
 

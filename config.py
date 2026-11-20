@@ -134,6 +134,10 @@ class Config:
         else:
             self.AI_PROVIDER = ''
 
+        self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
+        self.ENABLE_CMC = os.getenv("ENABLE_CMC", "false").lower() == "true"
+        self.ENABLE_TELEGRAPH = os.getenv("ENABLE_TELEGRAPH", "false").lower() == "true"
+
         # Commerce guardrails
         self.MAX_CART_TOTAL = os.getenv('MAX_CART_TOTAL', '500.00').strip()
         self.CART_QUOTE_TTL_MINUTES = int(os.getenv('CART_QUOTE_TTL_MINUTES', '30'))

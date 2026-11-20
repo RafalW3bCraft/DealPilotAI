@@ -179,6 +179,8 @@ def sanitize_string(value, max_length=100, allowed_chars=None):
 
 def create_app(config: Config):
     app = Flask(__name__)
+    from web.observability import register_observability
+    register_observability(app)
     # Config validates FLASK_SECRET_KEY at construction (fail-closed); no insecure
     # fallback is permitted here.
     app.config['SECRET_KEY'] = config.FLASK_SECRET_KEY
@@ -190,6 +192,11 @@ def create_app(config: Config):
         apply_security(app)
     except Exception as e:
         logger.warning(f"apply_security failed: {e}")
+
+    from web.merchant_identity import register_identity
+    register_identity(app,config)
+    from web.market_references import register_market
+    register_market(app,config)
 
     data_manager = AsyncDataManager(config)
     data_manager.start()

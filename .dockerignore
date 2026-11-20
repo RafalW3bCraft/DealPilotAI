@@ -1,0 +1,12 @@
+.git
+.cursor
+.venv
+.env*
+*.db
+*.sqlite*
+*.log
+.coverage
+.pytest_cache
+__pycache__
+htmlcov
+test-results

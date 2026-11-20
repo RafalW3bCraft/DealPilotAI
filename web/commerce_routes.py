@@ -725,7 +725,13 @@ def create_commerce_blueprint(config):
 
     @bp.route('/api/intelligence/telegraph', methods=['POST'])
     def telegraph_intelligence():
-        """Buyer-authorized Telegraph reference price. Catalog prices stay authoritative."""
+        """Persisted merchant authorization required; experimental spending defaults off."""
+        if not getattr(config, 'ENABLE_TELEGRAPH', False):
+            return jsonify({'error':'Telegraph spending is disabled'}), 503
+        from web.merchant_identity import current_identity
+        identity = current_identity()
+        if not identity or identity['role'] not in ('owner','operator'):
+            return jsonify({'error':'individual merchant authorization required'}), 403
         if not verify_csrf():
             return jsonify({'error': 'invalid or missing CSRF token'}), 403
         data = request.get_json(silent=True)
@@ -734,8 +740,8 @@ def create_commerce_blueprint(config):
         query = data.get('query')
         if not isinstance(query, str) or not query.strip() or len(query) > 500:
             return jsonify({'error': 'query must be a non-empty string of at most 500 characters'}), 400
-        if data.get('buyer_authorized') is not True:
-            return jsonify({'error': 'explicit buyer authorization is required'}), 403
+        if not all(isinstance(data.get(k),str) and data[k] for k in ('authorization_id','workflow_id','idempotency_key')):
+            return jsonify({'error':'persisted authorization and request identifiers required'}), 403
         budget = data.get('budget_usdc')
         if not isinstance(budget, str) or not budget.strip():
             return jsonify({'error': 'budget_usdc must be a decimal string'}), 400
@@ -748,6 +754,7 @@ def create_commerce_blueprint(config):
             return _lane_unavailable('catalog')
         from integrations.telegraph.errors import (
             AuthorizationDenied,
+            AttemptRequiresReview,
             BudgetExceeded,
             InvalidQuote,
             InvalidResponse,
@@ -761,11 +768,18 @@ def create_commerce_blueprint(config):
             workflow = build_workflow(config, catalog)
             result = workflow.advise(
                 query.strip(),
-                actor_id=ensure_actor(),
+                actor_id=identity["user_id"],
+                merchant_id=identity["organization_id"],
+                authorization_id=data["authorization_id"],
+                workflow_id=data["workflow_id"],
+                idempotency_key=data["idempotency_key"],
+                asset_budget=data.get("asset_budget"),
                 budget_usdc=budget.strip(),
-                buyer_authorized=True,
                 symbol=symbol,
             )
+        except AttemptRequiresReview as exc:
+            return jsonify({'error': str(exc), 'attempt_id': exc.attempt_id,
+                            'payment_status': exc.payment_status}), 202
         except AuthorizationDenied as exc:
             return jsonify({'error': str(exc)}), 403
         except BudgetExceeded as exc:
@@ -787,7 +801,7 @@ def create_commerce_blueprint(config):
             return jsonify({'error': str(exc), 'paid': False}), 502
         except Exception as exc:
             logger.error('Telegraph intelligence failed: %s', type(exc).__name__)
-            return jsonify({'error': 'intelligence unavailable', 'paid': False}), 503
+            return jsonify({'error': 'intelligence unavailable; check attempt status before retrying'}), 503
         return jsonify(result)
 
     # -- cart / quote -------------------------------------------------------
@@ -1022,7 +1036,7 @@ def create_commerce_blueprint(config):
                     checkout.cancel_before_capture(actor, attempt['attempt_id'], token)
             except Exception:
                 logger.warning('/paypal/cancel could not verify checkout state')
-        return redirect(url_for('commerce.cart', message='Checkout canceled.'))
+        return redirect(url_for('commerce.cart', message='You left checkout. Payment status may require review.'))
 
     # -- orders ----------------------------------------------------------------
 

@@ -1,0 +1,54 @@
+# Verification checkpoint
+
+Baseline at `787666b`: 287 passed, 8 skipped, 80.89% coverage, excluding browser tests.
+A later working-tree run produced 530 passed, 5 skipped and 83.50% coverage, including
+16 browser tests and PostgreSQL contention checks. Further changes were made after
+that run; it is a checkpoint, not final acceptance. A final full run is in progress.
+
+The live CMC BTC response is documented in the submission package. Telegraph and
+Aevum tests use simulated provider or RPC evidence; no sponsor settlement occurred.
+The worker reviews were design/source reviews without access to independent tool
+execution. Full tenant isolation, an independent real-settlement verifier, invoice
+binding, sponsor SDK execution and submission gates remain open.
+
+The first dependency audit reported CVE-2026-126190 in Soup Sieve 3.0.4. The lockfile
+was updated to 4.0.0 and a repeat audit is running. A broad offline secret scan
+returned findings in fixture values, hashes and caches; findings need manual triage.
+No claim of a clean scan or remote CI is made here.
+
+The complete rerun against commit `f3147b58682f6c686bca8cf487db97e94ac40669`
+passed: **541 passed, 5 skipped, 83.83% coverage**. It included Playwright browser
+scenarios and a disposable PostgreSQL 17 instance, including last-unit inventory
+contention. The 80% overall gate passed. Critical paths vary: Telegraph ledger 94%,
+Telegraph settlement 83%, merchant identity routes 82%, and checkout service 71%
+in the earlier coverage run; the requested 85% critical-logic target is not met
+uniformly and must not be represented as passed.
+
+The repeated `pip_audit -r requirements.lock` found no known vulnerabilities after
+upgrading Soup Sieve to 4.0.0. Ruff, compilation, pip check, strict mypy for the new
+interface module, and git diff checks passed. The offline tracked-file secret scan
+excluded fixtures, old evidence, the managed ECC bundle and lockfile; its remaining
+flags were the explicitly synthetic CI database credentials and demo secret fallback.
+The newly supplied CMC key was checked absent from the staged commit. This is not a
+complete historical-secret audit. Remote GitHub CI was not executed.
+
+A local SQLite evidence ledger (`evidence-ledger.sqlite3`, ignored by Git) records the
+commit, environment, commands, timestamps, observed results and limitations; it is
+local evidence, not a transaction receipt. Since this paragraph is a later docs-only
+commit, the exact tested code revision remains the commit named above.
+
+## Recovery follow-up
+
+On the post-review implementation commit `09ae5d172e530d91aaa4a02df0ebd50912de20b4`,
+`pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations
+--cov-fail-under=80 -q` passed with **582 passed, 5 skipped, 84.53% coverage**.
+The run used the local Chromium runtime and disposable PostgreSQL 17 instance.
+Ruff, Python compilation, pip check, strict mypy for `commerce/interfaces.py`, and
+`git diff --check` passed. No remote CI, genuine Telegraph transaction, or
+independent provider-consumption authentication was performed. The approval to
+run a pilot and the complete submission gates remain outstanding.
+
+The fresh worker reviews covered actual implementation source and generated isolated
+patches; their own focused tests were executed and the coordinator ran the combined
+suite. The read-only chain verifier deliberately cannot assert consumption was
+verified, and the sponsor spending feature remains disabled.

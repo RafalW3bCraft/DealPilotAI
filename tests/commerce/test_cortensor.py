@@ -66,7 +66,7 @@ def test_echo_provider_cannot_choose_a_product():
 
 def test_model_choice_must_be_a_catalog_sku_and_keeps_catalog_price():
     def choose(_query, _rows):
-        return "Use HP-1 at $1.00 because it is better."
+        return {"text":'{"sku":"HP-1","reason":"Meets the request"}',"tool_calls":[{"name":"lookup_catalog","status":"success","result":{"items":_rows}}]}
 
     advice = ProcurementAdvisor(_catalog(), runner=choose, provider="openai").advise("headphones")
     assert advice["model_backed"] is True

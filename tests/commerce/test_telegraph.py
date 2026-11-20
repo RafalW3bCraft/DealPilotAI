@@ -1,6 +1,8 @@
 """Telegraph purchase policy, with a scripted HTTP transport and no network."""
 
 import json
+import base64
+import time
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -9,6 +11,7 @@ import pytest
 from integrations.telegraph.client import HttpResponse, TelegraphClient
 from integrations.telegraph.errors import (
     AuthorizationDenied,
+    AttemptRequiresReview,
     BudgetExceeded,
     InvalidQuote,
     InvalidResponse,
@@ -53,7 +56,20 @@ class ScriptedTransport:
 
 
 def _json_response(status, payload, headers=None):
+    if headers is None and status == 200 and isinstance(payload,dict):
+        headers = verified_headers()
     return HttpResponse(status, headers or {}, json.dumps(payload).encode())
+
+
+def verified_headers():
+    def encode(value): return base64.b64encode(json.dumps(value).encode()).decode()
+    return {"payment-response":encode({"success":True,"network":"eip155:11155111",
+        "payer":"0x"+"33"*20,"transaction":"0x"+"44"*32}),
+        "x-telegraph-receipt":encode({"receipt_hash":"receipt-1","rail":"x402",
+        "payer":"0x"+"33"*20,"miner":"chain-miner-7","intent":"CRYPTO_PRICE_USD",
+        "amount_uusdc":10000,"settlement":"onchain","chain":"eip155:11155111",
+        "tx_hash":"0x"+"44"*32,"timestamp":int(time.time())})}
+
 
 
 def _miner(intent="CRYPTO_PRICE_USD", price=10000):
@@ -76,14 +92,24 @@ def _paid_body():
 
 def _purchaser(transport, store, signer=None, ceiling="0.05"):
     client = TelegraphClient("https://devnode.telegraphprotocol.com", transport, timeout=5)
-    return IntelligencePurchaser(
+    if signer is not None:
+        signer.payer_address="0x"+"33"*20
+    purchaser = IntelligencePurchaser(
         client,
         store,
         preferred_network="eip155:11155111",
         allowed_networks=("eip155:11155111", "eip155:84532"),
         max_spend_usdc=ceiling,
         signer=signer,
+        chain_verifier=lambda *args: {"verified":True,"source":"test-double"},
     )
+    option=CHALLENGE['accepts'][0]
+    purchaser.test_grant=purchaser.ledger.authorize(actor='buyer-1',merchant='shop-1',
+        workflow='workflow-1',intent='CRYPTO_PRICE_USD',network=option['network'],
+        asset=option['asset'],recipient=option['payTo'],payer='0x'+'33'*20,
+        expires=int(time.time())+3600,limit=50000)
+    return purchaser
+
 
 
 def _buy(purchaser, **overrides):
@@ -93,6 +119,8 @@ def _buy(purchaser, **overrides):
         "params": {"symbol": "BTC"},
         "budget_usdc": "0.02",
         "buyer_authorized": True,
+        "authorization_id": purchaser.test_grant, "workflow_id":"workflow-1",
+        "idempotency_key":"request-1", "merchant_id":"shop-1",
     }
     payload.update(overrides)
     return purchaser.purchase(**payload)
@@ -186,7 +214,7 @@ def test_invalid_response_is_not_stored(tmp_path):
         _json_response(200, {"price_usd": "1", "input": {"symbol": "ETH"}}),
     ])
     store = ReceiptStore(tmp_path / "r.sqlite")
-    with pytest.raises(InvalidResponse):
+    with pytest.raises(AttemptRequiresReview):
         _buy(_purchaser(transport, store, signer=lambda _c: "sig"))
     assert store.get("missing") is None
 
@@ -227,7 +255,7 @@ def test_conflicting_prices_fail_verification(tmp_path):
         _json_response(402, CHALLENGE),
         _json_response(200, body),
     ])
-    with pytest.raises(InvalidResponse):
+    with pytest.raises(AttemptRequiresReview):
         _buy(_purchaser(transport, ReceiptStore(tmp_path / "r.sqlite"), signer=lambda _c: "sig"))
 
 
@@ -252,6 +280,8 @@ def test_downstream_reference_does_not_change_catalog_price(tmp_path):
         actor_id="buyer-1",
         budget_usdc="0.02",
         buyer_authorized=True,
+        authorization_id=workflow.purchaser.test_grant,workflow_id="workflow-1",
+        idempotency_key="request-1",merchant_id="shop-1",
     )
     assert advice["products"][0]["price"] == "24.99"
     assert advice["catalog_prices_unchanged"] is True
@@ -260,7 +290,7 @@ def test_downstream_reference_does_not_change_catalog_price(tmp_path):
     assert requested_symbol("bitcoin cash checkout") == "BCH"
 
 
-def test_route_requires_authorization_and_can_return_paid_evidence(monkeypatch, tmp_path):
+def test_route_disabled_even_when_client_claims_authorization(monkeypatch, tmp_path):
     monkeypatch.setenv("DEMO_MODE", "true")
     monkeypatch.setenv("FLASK_SECRET_KEY", "test-private-session-key-0123456789")
     monkeypatch.setenv("ENABLE_MERCHANT_CHECKOUT", "true")
@@ -285,8 +315,8 @@ def test_route_requires_authorization_and_can_return_paid_evidence(monkeypatch, 
         "/api/intelligence/telegraph",
         json={"query": "lamp", "buyer_authorized": False, "budget_usdc": "0.02", "csrf_token": token},
     )
-    assert denied.status_code == 403
-    assert "authorization" in denied.get_json()["error"]
+    assert denied.status_code == 503
+    assert "disabled" in denied.get_json()["error"]
 
     class FakeWorkflow:
         def advise(self, query, **kwargs):
@@ -303,10 +333,8 @@ def test_route_requires_authorization_and_can_return_paid_evidence(monkeypatch, 
         "/api/intelligence/telegraph",
         json={"query": "desk lamp bitcoin", "buyer_authorized": True, "budget_usdc": "0.02", "csrf_token": token},
     )
-    assert accepted.status_code == 200
-    body = accepted.get_json()
-    assert body["intelligence"]["paid"] is True
-    assert body["products"][0]["price"] == "24.99"
+    assert accepted.status_code == 503
+    assert "disabled" in accepted.get_json()["error"]
 
 
 def test_signer_refuses_to_mark_paid_when_x402_is_missing(monkeypatch):

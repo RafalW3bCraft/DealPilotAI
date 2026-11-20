@@ -1,31 +1,29 @@
-# Eligibility matrix
+# Eligibility, access and readiness — 2026-11-20
 
-Research date: 2026-11-16. Scores are engineering judgments from 1 (poor fit) to 5 (strong fit), not sponsor scores. ELIGIBLE means the published entry conditions were checked. It does not mean a submission is ready.
+Registration is user-confirmed for every row. This does not establish rule compliance,
+SDK access or completion. Dates below are targets, not authorization to publish.
 
-| Competition | Eligibility | Compatibility | Reuse | Mandatory sponsor tech | Minimum scope | Hours (estimate) | Risk | External dependencies | Deadline | Demo readiness | Commercial value | Recommendation |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Telegraph verified intelligence | Not a named prize. Dev node is reachable. | 5 | Catalog search, Decimal money, CSRF route | Engine `POST /engine/v1/ask` paid with x402 USDC | One authorized `CRYPTO_PRICE_USD` purchase that changes a recommendation | 16, of which the client and tests exist | Medium until a testnet payment settles | Dev node, x402 2.28.0, funded Sepolia or Base Sepolia test USDC | None found | Unpaid 402 is demonstrated. Paid demo is not | High: paid evidence for procurement | Continue. Do not mark complete |
-| QDay / Aevum Builder Challenge | ELIGIBLE on published rules. Build window opened 2026-11-16 06:00 UTC. Registration page says it is open | 4 | New invoice verifier only. Prior code cannot be submitted as the payment | Aevum testnet chain `44005`, tUSD8 `0x456569838f1d43009A91ebA4263147Afd7233483` | One new testnet stablecoin payment flow | 24–40, verifier already written | High until a tUSD8 transfer is observed | RPC confirmed `0xabe5`. Faucet requires a small existing mainnet balance | Submissions close 2026-12-11 08:00 UTC | Chain probe only. Not a payment demo | High if testnet checkout is real | Keep the verifier. Do not call it submitted |
-| Cortensor Hackathon #5 | ELIGIBLE | 3 | Catalog search and quote math. The agent must still use OpenMinion | `openminion==0.1.20` and a real model run | One repeatable model-backed workflow plus feedback notes | 20–30, SDK wiring exists | Medium. Echo is done; a model provider is not | Local SDK 0.1.20. Router default is `127.0.0.1:8080`. No model key | 2026-12-18 Pacific | Echo turn only. Not a model demo | Medium | Keep the advisor. Do not submit the echo run |
-| CoinMarketCap API Hackathon, Round 2 | CONDITIONAL | 4 | Price display must stay server-side | Campaign Startup-tier key. Do not use an older round | Live quotes for named assets with attribution and rate-limit handling | 12–20, client already written | Medium | Basic signup at pro.coinmarketcap.com asks for email, name, and password. No mailbox was available, so no account was created. `CMC_API_KEY` is unset. Submissions open 2026-11-18 00:00 UTC | Close 2026-12-09 23:59 UTC | Scripted client only. No live quote | Medium. Market quotes are not settlement rates | Keep the client. Do not invent a key or use the keyless path as the campaign key |
-| Reactive Omni Buildathon | CONDITIONAL | 3 | Origin event, reactive request, and destination callback are new | Reactive contract, origin event, destination callback, correlated hashes | Full loop with correlated transaction hashes | 40+, source and an in-memory loop exist | High | Lasna chain id `0x512577` was read. lREACT requires Sepolia or Base Sepolia ETH. The test wallet balance is still zero on both | 2026-12-05 20:00 UTC | Simulated loop only. `observed_testnet_hash` is null | Medium | Do not claim a cross-chain success. Deploy only after test gas exists |
-| Terminal 3 Build+Scale grant | CONDITIONAL | 3 | Local delegation policy sits beside the product. The ADK does not | ADK identity or delegated authorization, real DID usage | A blocked unauthorized action and an audited allowed action from a real session | 30+ plus adoption time. Local policy exists | High. Score is 80% traction | Claim dialog requires Google sign-in or an email. Neither was submitted. No DID and no credits | 2026-12-24 15:59 UTC | Local allow/deny only. `sdk_called` is false | High only with real users | Do not call the local policy an ADK integration. Do not invent traction |
-| AlgoBharat / Algorand x402 | UNKNOWN | 3 | None until one named regional event is identified | A working x402 endpoint on Algorand TestNet for the Algorand track | Official protocol payment, not a custom header | Not estimated | High | DoraHacks `algobharat-regional-hack` is a host sponsorship program through 2026-12-31. No city, host, and date for one open regional event was found | No exact regional deadline verified | Not started. No code | High only if the right event is still open | Stopped. Do not implement a lookalike header |
-| BCH BLAZE 2026 | CONDITIONAL | 2 | Isolated observer only. PayPal checkout is unchanged | A real BCH transaction verified from the chain. The resources page names CashScript, Mainnet.cash, Libauth, BCH Connect, and the XO stack | One observed payment, not a hash supplied by the caller | 30+, observer already written | High | Chipnet faucet asks for a cashaddr. No seed was created. No payment was requested. Secondary pages also name WizardConnect, a stream, and Telegram | Build window through 2026-11-22 14:00 UTC. Official registration close was 2026-11-13 | Chain tip only. `checkout_complete` is false | Medium | Do not mark a payment complete. Do not store a seed |
-| Anna Founding Builder | CONDITIONAL | 2 | None until `anna-app` can run | `anna-app` publish workflow and qualified runs | A native app, approved and published | 40+ and distribution | High | Register page requires an email verification code. `@anna-ai/cli` 0.1.64 requires Node 22; this machine has Node v20.19.2 | Qualification discussed through 2026-11-30 in forum replies; this is a grant, not a prize | Not started. No app was scaffolded | Low without an audience | Do not package a landing page as an integration |
-| Gensyn Agent Arena | INELIGIBLE for this product | 1 | None | Delphi evidence submissions on prediction markets | At least 10 judged submissions across 3 markets | Not estimated | Product mismatch | Delphi account, API key from 2026-11-23 | Mining 2026-11-23 17:00 UTC to 2026-12-11 17:00 UTC | Excluded | Low for DealPilotAI | Exclude |
+| Workstream | Deadline UTC | Current gate | Submission readiness |
+|---|---|---|---|
+| Telegraph | Dec 1, 23:59 | Disclose reused baseline; autonomous paid intelligence must materially change a useful result. Production verifier, test funds and receipt evidence missing. | Blocked |
+| CMC | Dec 9, 23:59 | A live authenticated BTC reference succeeded. Campaign-specific eligibility, browser demo, social post (draft only), and new-work disclosure remain. | Blocked |
+| Cortensor | Unresolved | Model access and real SDK tool trace; echo is diagnostic only. Reverify official deadline. | Blocked |
+| AlgoBharat | Dec 31, 18:29 (user-supplied event page) | Agentic Commerce track identified. Official AVM x402 stack required; entry/reuse restrictions and TestNet settlement unresolved. | Blocked |
+| BCH BLAZE | Nov 22, 14:00 | Resolve mandatory wallet, network/tooling, track/reuse and attendance rules before implementation. No guessed rules. No completed payment workflow. | Not an active submission package |
+| QDay/Aevum | Dec 11, 08:00 | Distinct new invoice core, invoice-specific binding, wallet authorization and genuine testnet flow required. Adding a token is insufficient. Faucet page no longer requires existing ETH holdings. | Blocked |
+| Reactive | Reverify exact deadline | Supported Omni contract integration, compilation, deployment and correlated execution missing. Automation track unless runtime AI is meaningful. | Blocked |
+| Terminal 3 | Reverify official deadline | Actual ADK/T3N session, protected operation and truthful usage evidence missing. | Blocked |
+| Anna | Mar 31, 2027 qualification target | Native app, platform approval and independently measured qualified usage. Node 22 available. | Adoption grant, not hackathon completion |
+| Gensyn | Unresolved | Current evidence-mining eligibility and meaningful commerce fit unproven. Avoid unrelated forecasting work. | Excluded from implementation |
 
-## Reordered work
+Sources: [Telegraph rules](https://hackathon.telegraphprotocol.com/rules),
+[receipt protocol](https://anjoman.ai/docs/using/x402-inference),
+[CMC round](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/),
+[Algorand tutorial](https://dev.algorand.co/resources/x402-on-algorand/),
+[BCH schedule](https://bchblaze.com/),
+[QDay rules](https://qday.io/builder-challenge),
+[Anna update](https://forum.anna.partners/t/turn-your-ai-agents-apps-into-recurring-monthly-grants-join-the-anna-ai-os-founding-builder-program-up-to-80k-month-pool/205).
 
-1. Finish the Telegraph payment once the test wallet holds Sepolia test USDC. The address is `0x8f262935A5Bc86e831Be3bf9055D8c99CC9b944D`; the key is not in git.
-2. QDay payment, after an address that already meets the faucet's mainnet-balance rule receives tQDAY and tUSD8. The chain id is already confirmed. The verifier is not a submission.
-3. Cortensor, after a tool-capable provider replaces the echo runtime check.
-4. CoinMarketCap Round 2, after a real campaign key exists. The signup form was left unsubmitted because it requires an email.
-5. Reactive only after the test wallet holds Sepolia or Base Sepolia ETH and a deployment is observed. The in-memory loop is not that deployment.
-6. Terminal 3 only after an ADK session returns a DID. The local policy is not that session.
-7. AlgoBharat only after the operator names the open regional event.
-8. BCH only after a chain document matches a payment. The observer does not create one.
-9. Anna only if Node 22, a verified account, and `anna-app` can run the shopping workflow.
-10. Gensyn stays off the roadmap.
-
-Three finished submissions are the goal. The current finished count is zero. The 2026-11-16 storefront pass did not change any row above. Offline checkout was rejected in the browser, and no sponsor payment, identity check, or cross-chain flow was marked complete.
+No releases are scheduled from unresolved dates. Recheck the controlling rules before
+submission. The AlgoBharat deadline is converted from the supplied UTC-5 display,
+not inferred from an unrelated host-sponsorship page.
