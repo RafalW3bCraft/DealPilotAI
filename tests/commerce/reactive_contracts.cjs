@@ -2,9 +2,17 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const solc = require('solc');
 const ganache = require('ganache');
 const { ethers } = require('ethers');
+
+const revision = '3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8';
+if (!process.env.REACTIVE_LIB) throw Error('Set REACTIVE_LIB to the pinned Omni library checkout');
+const git = (...args) => execFileSync('git', ['-C', process.env.REACTIVE_LIB, ...args], {encoding:'utf8'}).trim();
+if (git('rev-parse', 'HEAD') !== revision || git('status', '--porcelain', '--', 'src')) {
+  throw Error('Omni library checkout must have the pinned revision and a clean src directory');
+}
 
 const sourceDir = 'integrations/reactive/contracts';
 const files = ['PriceGuardReactive.sol', 'PriceGuardCallback.sol', 'PriceGuardOrigin.sol'];

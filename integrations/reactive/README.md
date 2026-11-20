@@ -23,12 +23,13 @@ network transaction):
 ```sh
 git clone https://github.com/Reactive-Network/reactive-lib-omni.git /tmp/dealpilot-reactive-lib-omni
 git -C /tmp/dealpilot-reactive-lib-omni checkout 3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8
-npm install --prefix /tmp/dealpilot-reactive-tools --no-audit --no-fund solc@0.8.29 ethers@6.15.0 ganache@7.9.2
-NODE_PATH=/tmp/dealpilot-reactive-tools/node_modules REACTIVE_LIB=/tmp/dealpilot-reactive-lib-omni node tests/commerce/reactive_contracts.cjs
+npm ci --prefix integrations/reactive --ignore-scripts --no-audit --no-fund
+REACTIVE_LIB=/tmp/dealpilot-reactive-lib-omni npm test --prefix integrations/reactive
 ```
 
 The local EVM test injects a simulated system contract; it does not prove real
 subscription delivery, proxy behavior, funding, chain finality, or deployment.
-
-The commands above pin direct package versions, but do not lock their transitive
-dependencies. Capture and audit a lockfile before treating the setup as reproducible.
+The npm lockfile pins the complete resolved test dependency tree; install scripts
+are disabled, so Ganache may use its slower JavaScript fallback. Verify the
+checked-out SDK revision when using an existing clone. Neither the package nor
+the test contacts a chain or deploys outside the local in-memory EVM.
