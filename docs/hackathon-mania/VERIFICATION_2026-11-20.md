@@ -42,9 +42,7 @@ flags were the explicitly synthetic CI database credentials and demo secret fall
 The newly supplied CMC key was checked absent from the staged commit. This is not a
 complete historical-secret audit. Remote GitHub CI was not executed.
 
-A local SQLite evidence ledger (`evidence-ledger.sqlite3`, ignored by Git) records the
-commit, environment, commands, timestamps, observed results and limitations; it is
-local evidence, not a transaction receipt. Since this paragraph is a later docs-only
+A local SQLite evidence ledger (`evidence-ledger.sqlite3`, ignored by Git) was previously reported to contain the commit, environment, commands, timestamps and results. The file was not found during recovery, so those records are unavailable. Since this paragraph is a later docs-only
 commit, the exact tested code revision remains the commit named above.
 
 ## Recovery follow-up
