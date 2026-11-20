@@ -109,8 +109,8 @@ def main():
     if _get('PAYPAL_WEBHOOK_ID') == '':
         _warn('PAYPAL_WEBHOOK_ID unset: webhook verification will refuse inbound messages until configured')
 
-    if _get('DASHBOARD_TOKEN') == '' and not demo_mode:
-        _warn('DASHBOARD_TOKEN unset: merchant dashboard/API routes will remain fail-closed in non-demo mode')
+    if not demo_mode:
+        _warn('Legacy merchant dashboard and checkout remain disabled outside demo mode pending tenant isolation')
 
     status = 'PASS'
     if PROBLEMS:

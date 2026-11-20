@@ -239,6 +239,7 @@ def create_app(config: Config):
         return render_template('users.html')
     
     @app.route('/api/stats')
+    @auth
     def api_stats():
         try:
             data_manager = getattr(app, 'data_manager', None)
@@ -332,6 +333,7 @@ def create_app(config: Config):
             return jsonify({'error': 'Statistics temporarily unavailable'}), 503
     
     @app.route('/api/deals')
+    @auth
     def api_deals():
         try:
             hours = safe_int(request.args.get('hours', 24), 24)

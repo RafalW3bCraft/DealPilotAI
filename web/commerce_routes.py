@@ -917,6 +917,8 @@ def create_commerce_blueprint(config):
 
     @bp.route('/checkout/start', methods=['POST'])
     def checkout_start():
+        if not getattr(config, 'DEMO_MODE', False):
+            return jsonify({'error': 'checkout unavailable until merchant inventory is isolated'}), 503
         if not getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True):
             return jsonify({'error': 'merchant checkout is disabled'}), 503
         if not verify_csrf():

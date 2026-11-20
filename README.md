@@ -31,7 +31,7 @@ python scripts/ai_release_smoke.py
 python scripts/run_web.py
 ```
 
-Set `DEMO_MODE=false`, a private random `FLASK_SECRET_KEY` of at least 16 characters, `DASHBOARD_TOKEN`, and durable `COMMERCE_DATABASE_URL`. SQLite is sufficient for the local demonstration; PostgreSQL is exercised by separate integration tests. Set `APP_BASE_URL=http://127.0.0.1:5000` for local browser returns. Remote origins must use HTTPS. The application derives `/paypal/return` and `/paypal/cancel` from this configured origin, never from an untrusted Host header.
+Legacy merchant dashboards and shared-token access are available only in the labeled demo. Non-demo checkout and global metrics are disabled until tenant-scoped inventory and authorization are complete. Use a private random `FLASK_SECRET_KEY` of at least 16 characters and a durable `COMMERCE_DATABASE_URL` for a configured environment. SQLite is sufficient for the local demonstration; PostgreSQL is exercised by separate integration tests. Set `APP_BASE_URL=http://127.0.0.1:5000` for local browser returns. Remote origins must use HTTPS. The application derives `/paypal/return` and `/paypal/cancel` from this configured origin, never from an untrusted Host header.
 
 For AI, set `AI_PROVIDER=featherless` or `openai`, the corresponding private key, and a model accessible to that account. The verified model was `Qwen/Qwen3.8-27B` on Featherless. `AI_RESPONSE_FORMAT=auto` uses prompt-requested JSON on Featherless and JSON-object mode on OpenAI. The verified Featherless model returned empty content with JSON-object mode; prompt JSON succeeded. Both transports require strict server parsing and catalog validation. Timeouts default to 20 seconds and retries to one.
 

@@ -74,3 +74,22 @@ def test_demo_shared_token_still_allows_dashboard(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path, DASHBOARD_TOKEN='demo-token')
     client = app.test_client()
     assert client.get('/merchant', headers={'Authorization': 'Bearer demo-token'}).status_code == 200
+
+
+def test_nondemo_checkout_fails_closed_until_inventory_is_authoritative(legacy_app):
+    class Checkout:
+        calls = []
+        def start_checkout(self, *args, **kwargs):
+            self.calls.append((args, kwargs))
+            return {'attempt_id': 1}
+    checkout=Checkout()
+    legacy_app.extensions['dealpilot']['checkout_service']=checkout
+    client=legacy_app.test_client()
+    response=client.post('/checkout/start',json={'quote_id':'q','csrf_token':_csrf(client)})
+    assert response.status_code==503
+    assert checkout.calls==[]
+
+
+@pytest.mark.parametrize('path',['/api/stats','/api/deals'])
+def test_nondemo_global_commerce_metrics_are_not_public(legacy_app,path):
+    assert legacy_app.test_client().get(path).status_code in (401,403,404)

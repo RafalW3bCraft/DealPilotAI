@@ -114,3 +114,12 @@ snapshot can race a catalog update. Keep the invited-merchant pilot disabled unt
 one tenant-scoped authoritative stock ledger and atomic updates are implemented.
 Legacy shared-token authority is limited to the explicitly labeled demo; individual
 accounts are not granted access to the global merchant dashboard.
+
+A later independent test reproduced a stale in-process catalog reader accepting two
+reservations for one current unit. The drift check alone cannot serialize a JSON
+catalog change with a database reservation. Accordingly, `/checkout/start` is
+blocked outside demo mode until an authoritative tenant-scoped inventory service
+exists. The internal legacy reconciliation also refuses balances that have consumed
+stock; it is not a general restock mechanism. Global `/api/stats` and `/api/deals`
+are blocked outside the demo until tenant-scoped views exist. Existing PayPal return,
+webhook and reconciliation paths remain available for prior sandbox orders.

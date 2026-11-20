@@ -411,8 +411,8 @@ class CommerceStorage:
                             new_catalog_stock: int, actor_id: str) -> None:
         """Internal reconciliation; caller must authorize and update the catalog.
 
-        Catalog stock is a cumulative baseline, including consumed reservations.
-        Compare-and-swap prevents stale operators overwriting a newer baseline.
+        Only balances without consumed stock can be reconciled here. Once units
+        are consumed, the legacy data cannot represent current on-hand stock safely.
         """
         from sqlalchemy import update
         from .exceptions import CartError
@@ -428,6 +428,10 @@ class CommerceStorage:
                 InventoryBalance.sku == sku).with_for_update())
             if balance is None:
                 raise CartError('Unknown inventory balance')
+            consumed = session.scalar(select(func.count()).select_from(InventoryReservation).where(
+                InventoryReservation.sku == sku, InventoryReservation.state == 'consumed'))
+            if consumed:
+                raise CartError('Consumed stock requires authoritative inventory migration')
             allocated = session.scalar(select(func.coalesce(func.sum(InventoryReservation.quantity), 0)).where(
                 InventoryReservation.sku == sku,
                 InventoryReservation.state.in_(['held', 'consumed'])))
