@@ -85,3 +85,15 @@ Critical-logic line coverage is not uniformly at the requested 85%: checkout ser
 was 71.51%, while storage was 92.48%, merchant accounts 96.47%, Telegraph ledger
 92.09%, purchase flow 86.89%, and settlement parsing 97.37%. These figures do not
 establish genuine provider verification or pilot readiness.
+
+## Reactive local contract verification
+
+On commit `fc667c2`, a separate local Ganache run compiled the three prototype
+contracts with Solidity 0.8.29 against official Omni library revision
+`3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8` and passed owner/callback authorization
+and duplicate-event checks. `pytest tests/commerce/test_reactive.py -q` passed
+three tests. Ganache fell back to its JavaScript implementation because its native
+µWS binary was unavailable. Direct test package versions were pinned; transitive
+npm dependencies were not locked. No live subscription, transaction, callback, or
+deployment was executed. The full 600-test result above applies to `d7be974`;
+the Reactive contract commit has targeted tests, not a new full-suite result.

@@ -29,3 +29,6 @@ NODE_PATH=/tmp/dealpilot-reactive-tools/node_modules REACTIVE_LIB=/tmp/dealpilot
 
 The local EVM test injects a simulated system contract; it does not prove real
 subscription delivery, proxy behavior, funding, chain finality, or deployment.
+
+The commands above pin direct package versions, but do not lock their transitive
+dependencies. Capture and audit a lockfile before treating the setup as reproducible.
