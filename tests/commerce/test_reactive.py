@@ -78,10 +78,11 @@ def test_contract_source_names_the_documented_reactive_pattern():
     reactive = (root / "PriceGuardReactive.sol").read_text()
     callback = (root / "PriceGuardCallback.sol").read_text()
     assert "event PriceGuardTripped" in origin
-    assert SYSTEM in reactive
-    assert f"{REACTIVE_IGNORE:x}" in reactive
+    assert "AbstractReactive" in reactive
+    assert "LogRecord calldata" in reactive
     assert "requestCallbackV_1_0" in reactive
     assert "address(0)" in reactive
     assert "onlyServiceProvider" in callback
     assert "onlyCallbackSender" in callback
+    assert "OnlyOwner" in reactive
     assert "Not deployed" in origin or "not deployed" in reactive.lower()
