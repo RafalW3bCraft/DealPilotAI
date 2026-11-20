@@ -4,9 +4,9 @@ import time
 import threading
 from collections import deque
 
-from flask import Blueprint, current_app, jsonify, request, session
+from flask import Blueprint, current_app, jsonify, render_template, request, session
 from commerce.merchant_accounts import MerchantAccounts
-from web.auth import verify_csrf
+from web.auth import csrf_token, verify_csrf
 
 
 def current_identity():
@@ -58,6 +58,18 @@ def register_identity(app, config):
     @bp.errorhandler(PermissionError)
     def denied(_exc):
         return jsonify(error='Access denied'),403
+
+    @bp.get('/merchant/account/sign-in')
+    def sign_in_page():
+        response = current_app.make_response(render_template('merchant_account_login.html'))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    @bp.get('/api/merchant/accounts/csrf')
+    def account_csrf():
+        response = jsonify(csrf_token=csrf_token())
+        response.headers['Cache-Control'] = 'no-store'
+        return response
 
     @bp.post('/api/merchant/accounts/login')
     def login():

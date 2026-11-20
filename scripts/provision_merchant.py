@@ -4,11 +4,15 @@ import os
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from dotenv import load_dotenv
 from commerce.merchant_accounts import MerchantAccounts
 
 
 def main():
-    service=MerchantAccounts(os.environ['COMMERCE_DATABASE_URL'])
+    root = Path(__file__).resolve().parents[1]
+    load_dotenv(root / '.env')
+    database_url = os.getenv('COMMERCE_DATABASE_URL') or f'sqlite:///{root / "commerce.db"}'
+    service=MerchantAccounts(database_url)
     try:
         email=input('Owner email: ').strip()
         name=input('Organization name: ').strip()

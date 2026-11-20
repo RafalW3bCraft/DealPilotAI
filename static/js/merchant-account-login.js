@@ -9,7 +9,7 @@
     message.hidden = true;
     button.disabled = true;
     try {
-      const csrfResponse = await fetch('/api/csrf', {credentials: 'same-origin', cache: 'no-store'});
+      const csrfResponse = await fetch('/api/merchant/accounts/csrf', {credentials: 'same-origin', cache: 'no-store'});
       if (!csrfResponse.ok) throw new Error('csrf unavailable');
       const csrf = await csrfResponse.json();
       if (typeof csrf.csrf_token !== 'string' || !csrf.csrf_token) throw new Error('csrf unavailable');

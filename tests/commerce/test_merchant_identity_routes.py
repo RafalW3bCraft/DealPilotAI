@@ -94,3 +94,30 @@ def test_owner_can_revoke_pending_invitation(app):
     visitor=app.test_client(); other_csrf=visitor.get('/csrf').json['csrf_token']
     assert visitor.post('/api/merchant/invitations/accept',json={'token':token,
         'password':'a-strong-test-password','csrf_token':other_csrf}).status_code==400
+
+
+def test_individual_merchant_can_view_market_reference_outside_demo(app):
+    from jinja2 import ChoiceLoader,DictLoader
+    from pathlib import Path
+    from web.market_references import register_market
+    config=SimpleNamespace(ENABLE_CMC=True, DEMO_MODE=False, DASHBOARD_TOKEN='old-shared-token')
+    app.extensions['dealpilot']={'config':config}
+    app.template_folder=str(Path(__file__).resolve().parents[2]/'templates')
+    app.jinja_loader=ChoiceLoader([DictLoader({'commerce_base.html':'{% block content %}{% endblock %}'}), app.jinja_loader])
+    app.add_url_rule('/merchant',endpoint='commerce.merchant',view_func=lambda:'legacy')
+    app.add_url_rule('/shop',endpoint='commerce.shop',view_func=lambda:'shop')
+    register_market(app,config)
+    class FakeMarket:
+        def latest_usd_quote(self,symbol):
+            return dict(id=1,symbol=symbol,price='70000.00',last_updated='2026-11-20T00:00:00Z')
+    app.extensions['cmc_market']=FakeMarket()
+    assert app.test_client().get('/merchant/market-references').status_code in (401,403,404)
+    assert app.test_client().get('/merchant/market-references',headers={'Authorization':'Bearer old-shared-token'}).status_code in (401,403,404)
+    client,_=login(app)
+    result=client.get('/merchant/market-references?symbol=BTC')
+    assert result.status_code==200
+    assert b'70000.00' in result.data and b'CoinMarketCap' in result.data
+    assert b'not a checkout exchange rate' in result.data
+    with client.session_transaction() as session: token=session['merchant_account_token']
+    app.extensions['merchant_accounts'].revoke_session(token)
+    assert client.get('/merchant/market-references').status_code in (401,403,404)

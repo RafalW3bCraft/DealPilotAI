@@ -3,6 +3,7 @@ import os
 import threading
 from flask import Blueprint, current_app, jsonify, render_template, request
 from web.auth import require_merchant
+from web.merchant_identity import current_identity
 from integrations.coinmarketcap.market import MarketService
 from integrations.coinmarketcap.client import UrllibTransport
 from integrations.coinmarketcap.errors import MissingApiKey, QuoteUnavailable, RateLimited
@@ -23,8 +24,13 @@ def register_market(app,config):
     service_lock = threading.Lock()
     bp=Blueprint('market_references',__name__)
     @bp.get('/merchant/market-references')
-    @require_merchant
     def panel():
+        identity = current_identity()
+        if identity is None:
+            return require_merchant(_render_panel)()
+        return _render_panel()
+
+    def _render_panel():
         symbol=request.args.get('symbol','BTC')
         quote=None
         error=None
@@ -38,7 +44,7 @@ def register_market(app,config):
                 error='CoinMarketCap is temporarily rate limited. Try again later.'
             except (QuoteUnavailable,MissingApiKey):
                 error='A current market reference is unavailable.'
-        response=current_app.make_response(render_template('market_references.html',quote=quote,error=error,symbol=symbol))
+        response=current_app.make_response(render_template('market_references.html',quote=quote,error=error,symbol=symbol, account_identity=current_identity()))
         response.headers['Cache-Control']='no-store'
         return response
     app.register_blueprint(bp)
