@@ -60,3 +60,24 @@ The fresh worker reviews covered actual implementation source and generated isol
 patches; their own focused tests were executed and the coordinator ran the combined
 suite. The read-only chain verifier deliberately cannot assert consumption was
 verified, and the sponsor spending feature remains disabled.
+
+## Recovered branch validation
+
+Against recovered commit `d7be9749ba4125d4ad719c89e7d0f1ef7e44f7e0`, the full
+suite passed: **600 passed, 5 skipped, 84.59% overall coverage**. This run included
+Playwright desktop/mobile scenarios and local PostgreSQL payment contention tests.
+The 80% overall gate passed. A previous trial run produced two browser failures after
+the non-demo legacy portal was disabled; the mocked browser checkout fixture was
+corrected to use the labeled demo, and separate non-demo denial tests remain.
+
+Compilation, Ruff, strict mypy for `commerce/interfaces.py`, pip check and Git fsck
+passed. `pip_audit -r requirements.lock` reported no known vulnerabilities. An offline
+tracked-file secret scan excluded managed ECC files, historical evidence, fixtures
+and the lockfile; remaining alerts were the CI's synthetic credentials and demo
+secret fallback. This is not a historical-secret audit. No remote CI, sponsor
+settlement, publication or deployment ran. A fresh local evidence ledger was created
+for this recovered commit; it does not reconstruct the missing historical ledger.
+
+The current source checkouts and their recovered Git history were copied into a
+verified private local Git bundle, with the existing SQLite catalog database backed
+up separately. The inaccessible host-share checkout still needs owner-side recovery.
