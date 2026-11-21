@@ -230,3 +230,11 @@ because the method was absent. After implementation, `PYTHON_DOTENV_DISABLED=1
 tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum.py`
 returned **80 passed** using simulated RPC results. Full Ruff and focused
 compilation passed. No genuine Aevum payment or independent review was performed.
+
+## Telegraph dispatch payload binding, 2026-11-21
+
+Working tree based on `44d30da`: the payload-binding regression initially failed
+because dispatch did not accept or check the payload. After implementation,
+the escrow, request builder, job lookup, Telegraph ledger and QDay bound invoice
+test files returned **133 passed**. Whole-repository Ruff passed. Tests use no
+live payment or settlement. Independent review is still required.

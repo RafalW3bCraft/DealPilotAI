@@ -41,16 +41,16 @@ def test_replay_is_bound_and_survives_restart(ledger):
 def test_ambiguous_dispatch_stays_held_and_cannot_be_retried(ledger):
     grant_id = grant(ledger)
     attempt, _ = reserve(ledger, grant_id)
-    ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+    ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
     restarted = EscrowLedger(ledger.path, clock=lambda: 1001)
     with pytest.raises(PaymentRejected):
-        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
     with pytest.raises(BudgetExceeded):
         reserve(restarted, grant_id, key='request-2')
     restarted.require_review(attempt['id'], actor='buyer', merchant='shop')
     assert restarted.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'review'
     with pytest.raises(PaymentRejected):
-        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
 
 
 def test_revocation_and_expiry_checked_at_dispatch(ledger):
@@ -58,12 +58,12 @@ def test_revocation_and_expiry_checked_at_dispatch(ledger):
     attempt, _ = reserve(ledger, grant_id)
     ledger.revoke(grant_id, actor='buyer', merchant='shop')
     with pytest.raises(AuthorizationDenied):
-        ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+        ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
     other = grant(ledger)
     other_attempt, _ = reserve(ledger, other, key='other')
     ledger.clock = lambda: 1100
     with pytest.raises(AuthorizationDenied):
-        ledger.begin_dispatch(other_attempt['id'], actor='buyer', merchant='shop')
+        ledger.begin_dispatch(other_attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
 
 
 def test_account_and_workflow_are_bound(ledger):
@@ -94,3 +94,18 @@ def test_rejects_memory_and_uri_databases():
     for path in (':memory:', 'file::memory:?cache=shared'):
         with pytest.raises(ValueError):
             EscrowLedger(path)
+
+
+def test_dispatch_is_bound_to_reserved_payload(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    for changes in ({'symbol': 'ETH'}, {'amount': 50000}):
+        args = dict(actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+        args.update(changes)
+        with pytest.raises(AuthorizationDenied):
+            ledger.begin_dispatch(attempt['id'], **args)
+    assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'reserved'
+    payload = ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop',
+                                    symbol='BTC', amount=30000)
+    assert payload['params'] == {'symbol': 'BTC'}
+    assert payload['maxSpendUsd'] == 0.03

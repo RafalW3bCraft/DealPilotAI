@@ -195,3 +195,17 @@ reconciliation, independent review and submission requirements remain open.
 
 Focused QDay tests: 80 passed. Full repository Ruff and compilation passed.
 No live RPC or payment was used by these tests.
+
+## Telegraph reserved-payload dispatch boundary, 2026-11-21
+
+Based on `44d30da`, the Anjoman escrow ledger rebuilds the canonical capped
+request when dispatch begins and checks its digest and amount against the
+durable reservation before moving the attempt to dispatching. It returns the
+checked payload to a future transport. Mismatched symbols or spending caps fail
+without changing state. This component is not itself a transport and no caller
+is currently enabled to spend. Trusted identity/consent, account network and
+token binding, recovery, independent consumption verification, and independent
+security review remain outstanding.
+
+Focused Telegraph/QDay regression: 133 passed; whole-repository Ruff passed.
+No external payment was attempted.

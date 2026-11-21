@@ -15,6 +15,14 @@ from .anjoman_chat import prepare_price_request
 from .errors import AuthorizationDenied, BudgetExceeded, PaymentRejected
 
 
+def _request(symbol, amount):
+    if type(amount) is not int or not 0 < amount <= 50000:
+        raise BudgetExceeded('Per-request ceiling is 0.05 USDC')
+    payload = prepare_price_request(symbol, f'{amount // 1000000}.{amount % 1000000:06d}')
+    digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return payload, digest
+
+
 class EscrowLedger:
     def __init__(self, path, *, clock=time.time):
         self.path = str(path)
@@ -90,11 +98,8 @@ class EscrowLedger:
 
     def reserve(self, grant_id, *, actor, merchant, workflow, account_ref, key, symbol, amount):
         self._binding(key)
-        if type(amount) is not int or not 0 < amount <= 50000:
-            raise BudgetExceeded('Per-request ceiling is 0.05 USDC')
         # Build from integer units so the digest binds the exact outgoing payload.
-        payload = prepare_price_request(symbol, f'{amount // 1000000}.{amount % 1000000:06d}')
-        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        _, digest = _request(symbol, amount)
         with self.connect(True) as db:
             grant = self._owned(db.execute('SELECT * FROM anjoman_grants WHERE id=?',
                                           (grant_id,)).fetchone(), actor, merchant)
@@ -116,18 +121,22 @@ class EscrowLedger:
             db.execute('UPDATE anjoman_grants SET held=held+? WHERE id=?', (amount, grant_id))
             return dict(db.execute('SELECT * FROM anjoman_attempts WHERE id=?', (identifier,)).fetchone()), True
 
-    def begin_dispatch(self, attempt_id, *, actor, merchant):
+    def begin_dispatch(self, attempt_id, *, actor, merchant, symbol, amount):
         """Record the boundary before I/O; never take over an interrupted attempt."""
+        payload, digest = _request(symbol, amount)
         with self.connect(True) as db:
             attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
                                             (attempt_id,)).fetchone(), actor, merchant)
             if attempt['state'] != 'reserved':
                 raise PaymentRejected('Attempt already dispatched; reconciliation required')
+            if attempt['digest'] != digest or attempt['amount'] != amount:
+                raise AuthorizationDenied('Dispatch payload differs from reserved request')
             grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?', (attempt['grant_id'],)).fetchone()
             if grant['revoked'] or grant['expires'] <= self.clock():
                 raise AuthorizationDenied('Grant expired or revoked before dispatch')
             db.execute("UPDATE anjoman_attempts SET state='dispatching',updated_at=? WHERE id=?",
                        (int(self.clock()), attempt_id))
+        return payload
 
     def require_review(self, attempt_id, *, actor, merchant):
         with self.connect(True) as db:
