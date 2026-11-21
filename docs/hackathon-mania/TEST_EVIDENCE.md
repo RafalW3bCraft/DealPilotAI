@@ -146,3 +146,16 @@ Full candidate working-tree run after the Telegraph source and test changes: `PY
 ## Anjoman read-only balance preparation — 2026-11-21
 
 On a working tree based on `85122b9`, `python -m pytest tests/commerce/test_anjoman_balance.py tests/commerce/test_telegraph.py tests/commerce/test_telegraph_security.py tests/commerce/test_telegraph_ledger.py tests/commerce/test_telegraph_chain_evidence.py -q` reported **105 passed**. These are mocked tests. Compilation, Ruff and `git diff --check` passed. Running `python scripts/check_anjoman_balance.py` with no configured Anjoman key failed closed with the generic missing-key message; no authenticated external call, paid request or transaction was performed. Independent reviewer reported no filesystem tools and did not review the change.
+
+## Anjoman authenticated read-only check — 2026-11-21
+
+At approximately 03:22 UTC, using the user-configured `TELEGRAPH_API_KEY` from
+the ignored `.env` in the main checkout, `AnjomanBalanceClient.get_balance()`
+returned effective balance 1 USDC, escrow balance 1 USDC and agent debt 0 USDC.
+The client and executable code were from `09e5bce2b5cf85631b8a931c136a67eebfeb8823`
+on `hackathon-mania`. This was a read-only request to the documented account balance
+endpoint: no paid ask, signature, purchase or transaction occurred. The key was
+not copied into the worktree or printed. The displayed account network and token
+are user-reported; the balance endpoint response does not independently establish
+network, token contract, or ownership. API-key access does not imply competition
+eligibility or authenticated receipt verification.

@@ -88,3 +88,11 @@ place a short-lived `TELEGRAPH_API_KEY` in the recovered worktree's ignored `.en
 The Anjoman key itself can spend the account balance; no paid method is implemented
 or enabled here. The current x402 path remains separately fail-closed. Independent
 review was requested but unavailable because the reviewer could not access files.
+
+The user configured an Anjoman API key in the separate main checkout's ignored
+`.env`. A single authenticated read-only balance request using the client at
+`09e5bce` succeeded: effective and escrow balance 1 USDC, debt 0, on 2026-11-21
+at approximately 03:22 UTC. No payment was made. The account API response did not
+independently identify network or token; the user's dashboard reports Sepolia.
+The paid adapter, spending controls, independent review and receipt verification
+remain incomplete. The key stays in the user-configured file and is not copied.

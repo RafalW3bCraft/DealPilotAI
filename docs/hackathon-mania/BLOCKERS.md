@@ -38,3 +38,9 @@ replace this application's 0.05-USDC maximum. A payment adapter needs verified
 bounded-spend semantics, durable idempotency/reconciliation, user authorization,
 actual receipt verification, and independent review. This checkpoint enables no
 paid call.
+
+The Anjoman API key configured by the user was verified via a read-only balance
+request on 2026-11-21; missing-key access is resolved for that local check. The
+key is in the main checkout's ignored `.env`, not the recovered worktree. This
+access check does not resolve the paid-adapter, spending-cap, receipt-verification,
+independent-review or network-confirmation gates above.
