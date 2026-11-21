@@ -1,0 +1,96 @@
+"""Escrow reservation checks use no provider and never send payments."""
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from integrations.telegraph.errors import AuthorizationDenied, BudgetExceeded, PaymentRejected
+from integrations.telegraph.escrow_ledger import EscrowLedger
+
+
+@pytest.fixture
+def ledger(tmp_path):
+    return EscrowLedger(tmp_path / 'escrow.sqlite', clock=lambda: 1000)
+
+
+def grant(ledger, budget=50000):
+    return ledger.authorize(actor='buyer', merchant='shop', workflow='advisor',
+                            account_ref='account-1', expires=1100, budget=budget)
+
+
+def reserve(ledger, grant_id, **changes):
+    args = dict(actor='buyer', merchant='shop', workflow='advisor', account_ref='account-1',
+                key='request-1', symbol='BTC', amount=30000)
+    args.update(changes)
+    return ledger.reserve(grant_id, **args)
+
+
+def test_replay_is_bound_and_survives_restart(ledger):
+    grant_id = grant(ledger)
+    attempt, created = reserve(ledger, grant_id)
+    assert created
+    restarted = EscrowLedger(ledger.path, clock=lambda: 1001)
+    assert reserve(restarted, grant_id) == (attempt, False)
+    with pytest.raises(PaymentRejected):
+        reserve(restarted, grant_id, symbol='ETH')
+    with pytest.raises(PaymentRejected):
+        reserve(restarted, grant_id, amount=10000)
+    with pytest.raises(AuthorizationDenied):
+        restarted.status(attempt['id'], actor='other', merchant='shop')
+
+
+def test_ambiguous_dispatch_stays_held_and_cannot_be_retried(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+    restarted = EscrowLedger(ledger.path, clock=lambda: 1001)
+    with pytest.raises(PaymentRejected):
+        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+    with pytest.raises(BudgetExceeded):
+        reserve(restarted, grant_id, key='request-2')
+    restarted.require_review(attempt['id'], actor='buyer', merchant='shop')
+    assert restarted.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'review'
+    with pytest.raises(PaymentRejected):
+        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+
+
+def test_revocation_and_expiry_checked_at_dispatch(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    ledger.revoke(grant_id, actor='buyer', merchant='shop')
+    with pytest.raises(AuthorizationDenied):
+        ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop')
+    other = grant(ledger)
+    other_attempt, _ = reserve(ledger, other, key='other')
+    ledger.clock = lambda: 1100
+    with pytest.raises(AuthorizationDenied):
+        ledger.begin_dispatch(other_attempt['id'], actor='buyer', merchant='shop')
+
+
+def test_account_and_workflow_are_bound(ledger):
+    grant_id = grant(ledger)
+    for changes in ({'account_ref': 'other'}, {'workflow': 'other'}, {'actor': 'other'}):
+        with pytest.raises(AuthorizationDenied):
+            reserve(ledger, grant_id, **changes)
+
+
+def test_parallel_reservations_cannot_exceed_grant(ledger):
+    grant_id = grant(ledger)
+    def attempt(key):
+        try:
+            return reserve(ledger, grant_id, key=key)[1]
+        except BudgetExceeded:
+            return False
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(attempt, ('one', 'two'))) == [False, True]
+
+
+@pytest.mark.parametrize('budget', [0, -1, True, 50001, 0.05])
+def test_rejects_invalid_grant_budget(ledger, budget):
+    with pytest.raises(BudgetExceeded):
+        grant(ledger, budget)
+
+
+def test_rejects_memory_and_uri_databases():
+    for path in (':memory:', 'file::memory:?cache=shared'):
+        with pytest.raises(ValueError):
+            EscrowLedger(path)

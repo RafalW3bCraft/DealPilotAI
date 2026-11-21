@@ -196,3 +196,9 @@ recorded. No network or token contract was included in the observed fields. This
 is account-access evidence only, not a purchase, settlement, or account-to-chain
 attestation. The user separately confirms the supplied public address is the smart
 wallet and reports a zero wallet balance with 1 USDC in account escrow.
+
+## Anjoman escrow reservation, 2026-11-21
+
+Working tree based on `5e0234e`: system Python focused suite across escrow, request builder and Telegraph tests: **144 passed**, one pytest configuration warning. Focused Ruff using `/home/watcher/work/DealPilotAI/.venv/bin/python -m ruff check integrations/telegraph/escrow_ledger.py tests/commerce/test_anjoman_escrow_ledger.py` passed; compileall passed. All escrow reservation tests are deterministic and make no external requests. This does not establish actual authorization, provider payment, account network, receipt authenticity, or production readiness. An independent review has not been completed.
+
+Full current working-tree run with `PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true AI_PROVIDER='' OPENAI_API_KEY='' FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q`: **675 passed, 10 skipped, 6 warnings**, including configured browser tests, in 131.91 seconds. Full repository Ruff passed. Skipped tests and live provider payments are not verified by this run. This is local evidence, not CI or an independent security review.

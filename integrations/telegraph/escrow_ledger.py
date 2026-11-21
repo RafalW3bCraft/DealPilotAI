@@ -1,0 +1,144 @@
+"""Durable Anjoman escrow reservations. This module cannot make payments.
+
+Account references are application identifiers, not API keys. No provider
+response is treated as settlement and unresolved reservations remain held.
+"""
+import hashlib
+import json
+import sqlite3
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from uuid import uuid4
+
+from .anjoman_chat import prepare_price_request
+from .errors import AuthorizationDenied, BudgetExceeded, PaymentRejected
+
+
+class EscrowLedger:
+    def __init__(self, path, *, clock=time.time):
+        self.path = str(path)
+        if self.path == ':memory:' or self.path.startswith('file:'):
+            raise ValueError('A durable database path is required')
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self.clock = clock
+        with self.connect() as db:
+            db.executescript('''
+                CREATE TABLE IF NOT EXISTS anjoman_grants (
+                    id TEXT PRIMARY KEY, actor TEXT NOT NULL, merchant TEXT NOT NULL,
+                    workflow TEXT NOT NULL, account_ref TEXT NOT NULL,
+                    expires INTEGER NOT NULL, budget INTEGER NOT NULL CHECK(budget>0),
+                    held INTEGER NOT NULL DEFAULT 0 CHECK(held>=0 AND held<=budget),
+                    revoked INTEGER NOT NULL DEFAULT 0);
+                CREATE TABLE IF NOT EXISTS anjoman_attempts (
+                    id TEXT PRIMARY KEY, grant_id TEXT NOT NULL REFERENCES anjoman_grants(id),
+                    actor TEXT NOT NULL, merchant TEXT NOT NULL, request_key TEXT NOT NULL,
+                    digest TEXT NOT NULL, amount INTEGER NOT NULL CHECK(amount>0 AND amount<=50000),
+                    state TEXT NOT NULL CHECK(state IN ('reserved','dispatching','review')),
+                    created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
+                    UNIQUE(actor, merchant, request_key));
+            ''')
+
+    @contextmanager
+    def connect(self, write=False):
+        db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
+        db.row_factory = sqlite3.Row
+        db.execute('PRAGMA foreign_keys=ON')
+        try:
+            if write:
+                db.execute('BEGIN IMMEDIATE')
+            yield db
+            if write:
+                db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
+
+    @staticmethod
+    def _binding(value):
+        if not isinstance(value, str) or not value.strip() or len(value) > 200:
+            raise ValueError('A bounded nonempty identifier is required')
+        return value
+
+    @staticmethod
+    def _owned(row, actor, merchant):
+        if row is None or row['actor'] != actor or row['merchant'] != merchant:
+            raise AuthorizationDenied('Grant or attempt not found')
+        return row
+
+    def authorize(self, *, actor, merchant, workflow, account_ref, expires, budget):
+        for value in (actor, merchant, workflow, account_ref):
+            self._binding(value)
+        if type(expires) is not int or not self.clock() < expires <= self.clock() + 86400:
+            raise ValueError('Grant must expire within 24 hours')
+        if type(budget) is not int or not 0 < budget <= 50000:
+            raise BudgetExceeded('Aggregate grant ceiling is 0.05 USDC')
+        identifier = uuid4().hex
+        with self.connect(True) as db:
+            db.execute('INSERT INTO anjoman_grants '
+                       '(id,actor,merchant,workflow,account_ref,expires,budget) VALUES (?,?,?,?,?,?,?)',
+                       (identifier, actor, merchant, workflow, account_ref, expires, budget))
+        return identifier
+
+    def revoke(self, grant_id, *, actor, merchant):
+        with self.connect(True) as db:
+            self._owned(db.execute('SELECT * FROM anjoman_grants WHERE id=?',
+                                   (grant_id,)).fetchone(), actor, merchant)
+            db.execute('UPDATE anjoman_grants SET revoked=1 WHERE id=?', (grant_id,))
+
+    def reserve(self, grant_id, *, actor, merchant, workflow, account_ref, key, symbol, amount):
+        self._binding(key)
+        if type(amount) is not int or not 0 < amount <= 50000:
+            raise BudgetExceeded('Per-request ceiling is 0.05 USDC')
+        # Build from integer units so the digest binds the exact outgoing payload.
+        payload = prepare_price_request(symbol, f'{amount // 1000000}.{amount % 1000000:06d}')
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        with self.connect(True) as db:
+            grant = self._owned(db.execute('SELECT * FROM anjoman_grants WHERE id=?',
+                                          (grant_id,)).fetchone(), actor, merchant)
+            if grant['workflow'] != workflow or grant['account_ref'] != account_ref:
+                raise AuthorizationDenied('Workflow or account does not match grant')
+            existing = db.execute('SELECT * FROM anjoman_attempts WHERE actor=? AND merchant=? AND request_key=?',
+                                  (actor, merchant, key)).fetchone()
+            if existing:
+                if existing['grant_id'] != grant_id or existing['digest'] != digest:
+                    raise PaymentRejected('Idempotency key is bound to another request')
+                return dict(existing), False
+            if grant['revoked'] or grant['expires'] <= self.clock():
+                raise AuthorizationDenied('Grant expired or revoked')
+            if grant['held'] + amount > grant['budget']:
+                raise BudgetExceeded('Aggregate grant exhausted')
+            identifier, now = uuid4().hex, int(self.clock())
+            db.execute('INSERT INTO anjoman_attempts VALUES (?,?,?,?,?,?,?,?,?,?)',
+                       (identifier, grant_id, actor, merchant, key, digest, amount, 'reserved', now, now))
+            db.execute('UPDATE anjoman_grants SET held=held+? WHERE id=?', (amount, grant_id))
+            return dict(db.execute('SELECT * FROM anjoman_attempts WHERE id=?', (identifier,)).fetchone()), True
+
+    def begin_dispatch(self, attempt_id, *, actor, merchant):
+        """Record the boundary before I/O; never take over an interrupted attempt."""
+        with self.connect(True) as db:
+            attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                            (attempt_id,)).fetchone(), actor, merchant)
+            if attempt['state'] != 'reserved':
+                raise PaymentRejected('Attempt already dispatched; reconciliation required')
+            grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?', (attempt['grant_id'],)).fetchone()
+            if grant['revoked'] or grant['expires'] <= self.clock():
+                raise AuthorizationDenied('Grant expired or revoked before dispatch')
+            db.execute("UPDATE anjoman_attempts SET state='dispatching',updated_at=? WHERE id=?",
+                       (int(self.clock()), attempt_id))
+
+    def require_review(self, attempt_id, *, actor, merchant):
+        with self.connect(True) as db:
+            attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                            (attempt_id,)).fetchone(), actor, merchant)
+            if attempt['state'] != 'dispatching':
+                raise PaymentRejected('Attempt has not started dispatch')
+            db.execute("UPDATE anjoman_attempts SET state='review',updated_at=? WHERE id=?",
+                       (int(self.clock()), attempt_id))
+
+    def status(self, attempt_id, *, actor, merchant):
+        with self.connect() as db:
+            return dict(self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                               (attempt_id,)).fetchone(), actor, merchant))

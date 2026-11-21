@@ -124,3 +124,20 @@ include chain, token contract or account-to-dev-node ledger linkage. This does
 not explain the previously observed zero dev-node ledger balance; no payment
 was made. Continue to require a verified account/network binding and independent
 receipt evidence before enabling the paid adapter.
+
+## Anjoman escrow reservation checkpoint, 2026-11-21
+
+Based on `5e0234e`, a separate SQLite escrow ledger now binds grants to an
+actor, merchant, workflow and opaque account reference, limits each grant and
+request to 0.05 USDC, and atomically reserves the maximum before dispatch.
+A dispatch boundary cannot be retried after restart; uncertain amounts remain
+held for review. This is a local building block, not a user authentication
+system, provider adapter, settlement verifier or enabled paid workflow. No
+network request or spending is performed by this component. Account references
+must not contain credentials. The network/account mapping and independently
+verifiable consumption receipt remain unresolved, as does independent review.
+Next: obtain provider documentation or confirmation for account-to-network
+binding and authenticated receipt verification; implement and review a guarded
+transport and reconciliation without releasing held funds on ambiguous outcomes.
+
+Full working-tree verification with project virtual environment: 675 passed, 10 skipped, 6 warnings, including configured browser tests; full Ruff passed. Local tests do not establish live payment or receipt verification.
