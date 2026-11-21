@@ -208,3 +208,16 @@ Full current working-tree run with `PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true AI_P
 Working tree based on `e627b0d`: focused Anjoman job, escrow ledger, balance and request-builder tests: **67 passed** with mocked provider responses; focused Ruff passed. No live job lookup, paid call, receipt verification or independent review was performed.
 
 Expanded deterministic Telegraph regression including the new job client: **164 passed**; repository-wide Ruff and Telegraph compilation passed. No genuine job or paid response was tested.
+
+## BCH CashAddr validation, 2026-11-21
+
+On a working tree based on `393a119`, four new negative cases failed against
+the original prefix/alphabet-only validation. After implementation, `python -m
+pytest -q tests/commerce/test_bch.py tests/commerce/test_aevum.py
+tests/commerce/test_anjoman_escrow_ledger.py tests/commerce/test_anjoman_jobs.py`
+using the project virtual environment returned **50 passed**. Whole-repository
+Ruff, focused compilation and `git diff --check` passed. Test vectors include
+the [CashAddr specification](https://github.com/bitcoincashorg/bitcoincash.org/blob/master/spec/cashaddr.md)
+and [BCH encoding documentation](https://documentation.cash/protocol/blockchain/encoding/cashaddr.html).
+No live payment, independent security review or trusted-chain verification
+was performed.

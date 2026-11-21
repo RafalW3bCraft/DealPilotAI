@@ -163,3 +163,19 @@ also describe a direct `/engine/ask` with a 0.26 USDC budget, exceeding our
 remains disabled pending the transport, authorized consent, recovery, receipt
 verification and independent review. No support inquiry is a prerequisite merely
 to establish that the API key uses account escrow.
+
+## BCH observer address validation, 2026-11-21
+
+Based on `393a119`, the BCH observer now validates the CashAddr network-bound
+checksum, canonical case, padding and supported version/length before accepting
+a merchant destination. It accepts conventional P2PKH, P2SH20 and P2SH32;
+token-aware address types are not supported. The former Chipnet test reused a
+mainnet checksum and was replaced with a published testnet vector. The observer
+still trusts caller-supplied chain documents and cannot verify settlement, sign,
+broadcast, fulfill orders or establish BCH BLAZE submission readiness.
+
+The targeted BCH, QDay and Telegraph tests passed 50 tests; whole-repository
+Ruff and compilation passed. Independent review remains outstanding. Next:
+a trusted BCH chain data source and wallet integration require a separately
+reviewed design and eligibility confirmation; paid Telegraph transport still
+requires consent, recovery, verified receipt binding and independent review.

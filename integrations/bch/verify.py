@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from .errors import PaymentUnverified
 
-CASHADDR_CHARSET = set("qpzry9x8gf2tvdw0s3jn54khce6mua7l")
+CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l"
 PREFIXES = {"mainnet": "bitcoincash:", "chipnet": "bchtest:"}
 
 
@@ -88,12 +88,42 @@ def from_blockchair(payload: dict, txid: str) -> dict:
 
 
 def _cashaddr(address: str, prefix: str) -> str:
-    text = address.strip().lower()
+    if not isinstance(address, str) or address != address.strip():
+        raise ValueError("merchant must be a valid cashaddr")
+    if address != address.lower() and address != address.upper():
+        raise ValueError("mixed-case cashaddr is invalid")
+    text = address.lower()
     if not text.startswith(prefix):
         raise ValueError("merchant must be a cashaddr for the selected network")
     body = text[len(prefix):]
-    if not body or any(char not in CASHADDR_CHARSET for char in body):
+    if not 9 <= len(body) <= 112 or any(char not in CASHADDR_CHARSET for char in body):
         raise ValueError("merchant must be a cashaddr for the selected network")
+    values = [ord(c) & 31 for c in prefix[:-1]] + [0] + [CASHADDR_CHARSET.index(c) for c in body]
+    checksum = 1
+    generators = (0x98f2bc8e61, 0x79b76d99e2, 0xf33e5fb3c4, 0xae2eabe2a8, 0x1e4f43e470)
+    for value in values:
+        top = checksum >> 35
+        checksum = ((checksum & 0x07ffffffff) << 5) ^ value
+        for i, generator in enumerate(generators):
+            if top & (1 << i):
+                checksum ^= generator
+    if checksum != 1:
+        raise ValueError("invalid cashaddr checksum")
+    # Decode the 5-bit payload, rejecting non-canonical trailing padding.
+    accumulator = bits = 0
+    decoded = []
+    for char in body[:-8]:
+        accumulator = (accumulator << 5) | CASHADDR_CHARSET.index(char)
+        bits += 5
+        if bits >= 8:
+            bits -= 8
+            decoded.append((accumulator >> bits) & 255)
+            accumulator &= (1 << bits) - 1
+    if bits >= 5 or accumulator or not decoded:
+        raise ValueError("invalid cashaddr padding")
+    # Only the documented conventional BCH destination types are supported.
+    if decoded[0] not in (0, 8, 11) or len(decoded) != {0: 21, 8: 21, 11: 33}[decoded[0]]:
+        raise ValueError("unsupported cashaddr type or payload length")
     return text
 
 
