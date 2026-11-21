@@ -209,3 +209,24 @@ security review remain outstanding.
 
 Focused Telegraph/QDay regression: 133 passed; whole-repository Ruff passed.
 No external payment was attempted.
+
+## Experimental Anjoman transport, 2026-11-21
+
+Based on `d935b77`, the experimental `AnjomanTransport` submits the exact
+ledger-bound capped request to the documented `/agent/chat` endpoint only
+when a caller injects a POST transport. There is no default network transport
+and it is not wired to an application route. Before I/O the ledger persists
+the dispatch boundary. A 200/202 with a valid job UUID is retained against the
+attempt for read-only reconciliation; an error, timeout, malformed response or
+persistence failure leaves funds held and prevents replay. The response is not
+classified as paid or as verified consumption. A database migration adds a
+unique job ID reference. Tests use mocks, not a provider.
+
+This is not safe to activate yet: actor/merchant identity and buyer consent are
+not connected to trusted authentication; the account reference is not bound to
+the API key or a confirmed testnet asset; the injected transport must have no
+hidden retries; there is no independently verified delivery/settlement receipt
+or durable recovery for an HTTP response lost before its job ID is recorded.
+Independent financial review is outstanding. No API key was used or funds spent.
+Focused Telegraph, QDay and BCH regression: 214 passed; Ruff and compilation
+passed. Next: resolve the listed activation gates and review before a real test.

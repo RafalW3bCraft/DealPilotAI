@@ -9,7 +9,7 @@ import sqlite3
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from .anjoman_chat import prepare_price_request
 from .errors import AuthorizationDenied, BudgetExceeded, PaymentRejected
@@ -46,6 +46,10 @@ class EscrowLedger:
                     created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
                     UNIQUE(actor, merchant, request_key));
             ''')
+            columns = {row[1] for row in db.execute('PRAGMA table_info(anjoman_attempts)')}
+            if 'job_id' not in columns:
+                db.execute('ALTER TABLE anjoman_attempts ADD COLUMN job_id TEXT')
+            db.execute('CREATE UNIQUE INDEX IF NOT EXISTS anjoman_job_id ON anjoman_attempts(job_id)')
 
     @contextmanager
     def connect(self, write=False):
@@ -116,7 +120,9 @@ class EscrowLedger:
             if grant['held'] + amount > grant['budget']:
                 raise BudgetExceeded('Aggregate grant exhausted')
             identifier, now = uuid4().hex, int(self.clock())
-            db.execute('INSERT INTO anjoman_attempts VALUES (?,?,?,?,?,?,?,?,?,?)',
+            db.execute('''INSERT INTO anjoman_attempts
+                       (id,grant_id,actor,merchant,request_key,digest,amount,state,created_at,updated_at)
+                       VALUES (?,?,?,?,?,?,?,?,?,?)''',
                        (identifier, grant_id, actor, merchant, key, digest, amount, 'reserved', now, now))
             db.execute('UPDATE anjoman_grants SET held=held+? WHERE id=?', (amount, grant_id))
             return dict(db.execute('SELECT * FROM anjoman_attempts WHERE id=?', (identifier,)).fetchone()), True
@@ -138,14 +144,20 @@ class EscrowLedger:
                        (int(self.clock()), attempt_id))
         return payload
 
-    def require_review(self, attempt_id, *, actor, merchant):
+    def require_review(self, attempt_id, *, actor, merchant, job_id=None):
+        if job_id is not None:
+            try:
+                if not isinstance(job_id, str) or str(UUID(job_id)) != job_id:
+                    raise ValueError('invalid job ID')
+            except (ValueError, AttributeError):
+                raise ValueError('Job ID must be a canonical UUID') from None
         with self.connect(True) as db:
             attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
                                             (attempt_id,)).fetchone(), actor, merchant)
             if attempt['state'] != 'dispatching':
                 raise PaymentRejected('Attempt has not started dispatch')
-            db.execute("UPDATE anjoman_attempts SET state='review',updated_at=? WHERE id=?",
-                       (int(self.clock()), attempt_id))
+            db.execute("UPDATE anjoman_attempts SET state='review',updated_at=?,job_id=? WHERE id=?",
+                       (int(self.clock()), job_id, attempt_id))
 
     def status(self, attempt_id, *, actor, merchant):
         with self.connect() as db:

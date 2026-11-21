@@ -238,3 +238,10 @@ because dispatch did not accept or check the payload. After implementation,
 the escrow, request builder, job lookup, Telegraph ledger and QDay bound invoice
 test files returned **133 passed**. Whole-repository Ruff passed. Tests use no
 live payment or settlement. Independent review is still required.
+
+## Experimental Anjoman transport, 2026-11-21
+
+Working tree based on `d935b77`: focused Telegraph, QDay and BCH tests returned
+**214 passed**. Responses and POST transport were mocked; no provider request or
+wallet transaction occurred. Repository-wide Ruff, Telegraph compilation and
+`git diff --check` passed. Not an independent review or evidence of settlement.
