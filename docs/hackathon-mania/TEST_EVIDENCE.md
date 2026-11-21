@@ -202,3 +202,9 @@ wallet and reports a zero wallet balance with 1 USDC in account escrow.
 Working tree based on `5e0234e`: system Python focused suite across escrow, request builder and Telegraph tests: **144 passed**, one pytest configuration warning. Focused Ruff using `/home/watcher/work/DealPilotAI/.venv/bin/python -m ruff check integrations/telegraph/escrow_ledger.py tests/commerce/test_anjoman_escrow_ledger.py` passed; compileall passed. All escrow reservation tests are deterministic and make no external requests. This does not establish actual authorization, provider payment, account network, receipt authenticity, or production readiness. An independent review has not been completed.
 
 Full current working-tree run with `PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true AI_PROVIDER='' OPENAI_API_KEY='' FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q`: **675 passed, 10 skipped, 6 warnings**, including configured browser tests, in 131.91 seconds. Full repository Ruff passed. Skipped tests and live provider payments are not verified by this run. This is local evidence, not CI or an independent security review.
+
+## Account job lookup, 2026-11-21
+
+Working tree based on `e627b0d`: focused Anjoman job, escrow ledger, balance and request-builder tests: **67 passed** with mocked provider responses; focused Ruff passed. No live job lookup, paid call, receipt verification or independent review was performed.
+
+Expanded deterministic Telegraph regression including the new job client: **164 passed**; repository-wide Ruff and Telegraph compilation passed. No genuine job or paid response was tested.

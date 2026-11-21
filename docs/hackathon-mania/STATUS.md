@@ -141,3 +141,25 @@ binding and authenticated receipt verification; implement and review a guarded
 transport and reconciliation without releasing held funds on ambiguous outcomes.
 
 Full working-tree verification with project virtual environment: 675 passed, 10 skipped, 6 warnings, including configured browser tests; full Ruff passed. Local tests do not establish live payment or receipt verification.
+
+## Anjoman API-key and wallet escrow distinction, 2026-11-21
+
+The [official API-key guide](https://anjoman.ai/docs/using/api-keys) states
+that API-key calls are paid from the account balance and require no client
+wallet signature. Its `GET /agent/jobs/{id}` returns job state and reported
+cost; `GET /agent/spend` reports account-wide costs. The separate
+[wallet escrow guide](https://anjoman.ai/docs/using/escrow-inference) describes
+`/v1/ledger/account/{wallet}` for a wallet-signed node payment. Therefore the
+previous zero wallet-ledger response does not prove the API-key account is
+unfunded; the assumption that the two readings must match was unjustified.
+The exact account-to-contract mapping is still not independently established.
+
+A read-only `AnjomanJobClient` can retrieve a known UUID job's status and cost
+from the fixed account endpoint. It does not issue paid requests, verify a
+transaction, authenticate a delivery independently, or automatically settle a
+reservation. No actual job was available to test this endpoint live. The docs
+also describe a direct `/engine/ask` with a 0.26 USDC budget, exceeding our
+0.05 USDC ceiling; it must not be substituted for capped chat. Paid execution
+remains disabled pending the transport, authorized consent, recovery, receipt
+verification and independent review. No support inquiry is a prerequisite merely
+to establish that the API key uses account escrow.

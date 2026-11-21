@@ -67,3 +67,7 @@ zero wallet balance separately from 1 USDC in account escrow. A read-only
 `GET /agent/payment-methods` succeeded on November 21 and listed escrow, but did
 not identify the chain, token contract, or relationship to the dev-node ledger.
 The zero dev-node ledger versus account balance mismatch remains unresolved.
+
+## Clarification: Anjoman API-key account and node ledger
+
+The zero result for the supplied wallet on the node ledger is not proof that the authenticated API-key escrow balance is unavailable. The [API-key guide](https://anjoman.ai/docs/using/api-keys) describes payment from account escrow; the [wallet guide](https://anjoman.ai/docs/using/escrow-inference) describes the address-based node ledger for the wallet-signed rail. Their precise account-to-contract mapping remains unverified, but a support reply is not required to understand the documented account payment flow. An authenticated job lookup is a provider report, not independently verified settlement. Paid transport, consent, reconciliation, independent consumption evidence and review remain open.
