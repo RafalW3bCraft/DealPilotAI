@@ -6,6 +6,7 @@ no network), session cookie flags, and merchant fail-closed behavior.
 """
 import sys
 from pathlib import Path
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -108,6 +109,25 @@ def test_webhook_missing_signature_headers_400(monkeypatch, tmp_path):
                     PAYPAL_WEBHOOK_ID='wh-1')
     resp = _post_webhook(app.test_client(), {'id': 'e1', 'event_type': 'X'})
     assert resp.status_code == 400
+
+
+@pytest.mark.parametrize('event', [
+    [], None, 'text', 42,
+    {'id': None, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': {'unexpected': 'object'}, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': 'x' * 129, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': 'evt-1', 'event_type': 'x' * 65},
+])
+def test_webhook_rejects_invalid_event_identity_before_verification(monkeypatch, tmp_path, event):
+    import web.commerce_routes as cr
+    app = _make_app(monkeypatch, tmp_path,
+                    PAYPAL_CLIENT_ID='cid', PAYPAL_CLIENT_SECRET='sec',
+                    PAYPAL_WEBHOOK_ID='wh-1')
+    def unexpected_verification(*_args):
+        raise AssertionError('invalid payload must not reach verification')
+    monkeypatch.setattr(cr, '_verify_webhook_signature', unexpected_verification)
+    response = _post_webhook(app.test_client(), event, WEBHOOK_HEADERS)
+    assert response.status_code == 400
 
 
 def _stub_verification(monkeypatch, app, status='SUCCESS'):

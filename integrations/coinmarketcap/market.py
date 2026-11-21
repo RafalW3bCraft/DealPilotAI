@@ -66,10 +66,16 @@ class MarketService:
             raise QuoteUnavailable("Reference quote has expired")
         return dict(quote)
 
-    def _throttled(self):
+    def _throttled(self, code=None):
         with self._lock:
             self._rate_failures = min(self._rate_failures + 1, 7)
             delay = min(self._backoff * 2 ** (self._rate_failures - 1), 3600)
+            if code in (1009, 1010):
+                # Reset timing is account-specific. Require operator intervention
+                # rather than repeatedly probing an exhausted daily/monthly plan.
+                delay = float("inf")
+            elif code == 1008:
+                delay = max(delay, 60)
             self._blocked_until = max(
                 self._blocked_until, self._clock() + delay)
         raise RateLimited("rate_limited", "Reference service is throttled")
@@ -82,19 +88,19 @@ class MarketService:
                 url, {"X-CMC_PRO_API_KEY": self._key, "Accept": "application/json"})
         except Exception:
             raise QuoteUnavailable("Reference transport failed") from None
-        if status == 429:
-            self._throttled()
-        if status != 200 or not isinstance(body, dict):
-            raise QuoteUnavailable("Reference service unavailable")
-        metadata = body.get("status")
-        if not isinstance(metadata, dict):
-            raise QuoteUnavailable("Invalid reference response")
-        code = metadata.get("error_code")
+        metadata = body.get("status") if isinstance(body, dict) else None
+        code = metadata.get("error_code") if isinstance(metadata, dict) else None
         # The live v3 API may serialize its status code as a decimal string.
         if isinstance(code,str) and code.isascii() and code.isdigit() and len(code) <= 4:
             code = int(code)
+        if status == 429:
+            self._throttled(code if type(code) is int else None)
+        if status != 200 or not isinstance(body, dict):
+            raise QuoteUnavailable("Reference service unavailable")
+        if not isinstance(metadata, dict):
+            raise QuoteUnavailable("Invalid reference response")
         if type(code) is int and code in RATE_CODES:
-            self._throttled()
+            self._throttled(code)
         if type(code) is not int or code != 0:
             raise QuoteUnavailable("Reference service rejected the request")
         try:

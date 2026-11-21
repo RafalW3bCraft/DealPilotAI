@@ -105,6 +105,8 @@ class UrllibTransport:
         try:
             body = json.loads(raw.decode(), parse_float=Decimal, parse_int=int, object_pairs_hook=_unique_pairs)
         except (UnicodeDecodeError, ValueError) as exc:
+            if status == 429:
+                return status, {}
             raise QuoteUnavailable("CoinMarketCap did not return a quote") from exc
         return status, body
 

@@ -145,6 +145,31 @@ def test_cmc_rate_error_also_throttles():
     assert len(transport.calls) == 1
 
 
+@pytest.mark.parametrize("code", [1009, "1009", 1010, "1010"])
+def test_exhausted_plan_does_not_retry_on_short_backoff(code):
+    clock, transport, service = setup_service(backoff=10)
+    transport.status = 429
+    transport.body = {"status": {"error_code": code}}
+    with pytest.raises(RateLimited):
+        service.latest_usd_quote("BTC")
+    clock.now += 86400
+    with pytest.raises(RateLimited):
+        service.latest_usd_quote("ETH")
+    assert len(transport.calls) == 1
+
+
+def test_minute_rate_limit_waits_at_least_one_minute():
+    clock, transport, service = setup_service(backoff=10)
+    transport.status = 429
+    transport.body = {"status": {"error_code": 1008}}
+    with pytest.raises(RateLimited):
+        service.latest_usd_quote("BTC")
+    clock.now += 59
+    with pytest.raises(RateLimited):
+        service.latest_usd_quote("BTC")
+    assert len(transport.calls) == 1
+
+
 def test_transport_error_redacts_secret():
     _, transport, service = setup_service()
     transport.error = RuntimeError("private-key leaked by provider")

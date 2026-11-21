@@ -1248,9 +1248,12 @@ def create_commerce_blueprint(config):
             event = json.loads(raw_body.decode('utf-8'))
         except Exception:
             return jsonify({'error': 'invalid JSON body'}), 400
-        event_id = str(event.get('id', ''))[:128]
-        event_type = str(event.get('event_type', ''))[:64]
-        if not event_id or not event_type:
+        if not isinstance(event, dict):
+            return jsonify({'error': 'JSON object required'}), 400
+        event_id = event.get('id')
+        event_type = event.get('event_type')
+        if (not isinstance(event_id, str) or not event_id.strip() or len(event_id) > 128
+                or not isinstance(event_type, str) or not event_type.strip() or len(event_type) > 64):
             return jsonify({'error': 'event id and type are required'}), 400
         # SSRF guard runs before any outbound call.
         try:

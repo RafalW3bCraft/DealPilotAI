@@ -2,6 +2,27 @@
 
 Status: **not complete**. A real purchase has not settled.
 
+## Current paid-path clarification — 2026-11-21
+
+The application behavior below is historical and does not describe the current
+production builder: `build_workflow` does not configure an independent verifier,
+so `IntelligencePurchaser.purchase` rejects the request before signing. No paid
+receipt or settlement is evidenced. Keep this gate closed.
+
+Current official docs describe two distinct checks: a signal lookup with a
+recomputed hash of the request and response, and an epoch delivery Merkle proof
+against the protocol's accepted state root. See [x402 signal verification](https://anjoman.ai/docs/using/x402-inference),
+[delivery proof](https://anjoman.ai/docs/using/escrow-inference), and
+[protocol settlement](https://anjoman.ai/docs/protocol/how-it-works). A signal
+hash alone does not establish an independently authenticated consumption receipt,
+and an RPC transfer alone does not allocate a batched transaction to a particular
+receipt. Implementing an independent verifier requires authoritative proof format,
+trusted contract/root and chain configuration, canonicalization test vectors,
+request/response binding, finality policy, and replay-safe receipt allocation.
+These are not yet verified. The documentation's example signal lookup returned an
+HTTP error on 2026-11-21; no current public paid example was verified. Never infer
+an authoritative receipt from that failed lookup.
+
 ## What was verified
 
 On 2026-11-16 the public dev node answered:

@@ -30,3 +30,12 @@ The old install-state target referred to the original checkout. Its state was sa
 outside the repository and the pinned managed installer was rerun for the recovered
 worktree. The regenerated state points at this worktree; automatic hooks remain
 disabled. No hook or bundled MCP server was executed.
+
+## Codex check — 2026-11-21
+
+The recovered worktree has the existing managed Cursor adapter described above;
+no project-local Codex ECC installation was found. The [current upstream README](https://github.com/affaan-m/ECC)
+describes native plugin and project-local approaches as distinct paths. No Codex
+plugin, global sync, hooks, or additional adapter was installed or invoked in this
+checkpoint. Existing local ECC guidance was read manually; this is not a claim of
+native Codex skill or hook execution.

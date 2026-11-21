@@ -75,3 +75,7 @@ The browser opened the public forms and did not submit any of them. CoinMarketCa
 ## 2026-11-16 — A 402 is not a completed purchase
 
 Receipts are written only after a signed retry returns HTTP 200 and the body has one positive USD price plus a provenance identifier. Missing signer, timeout, invalid body, and a rejected signature leave no paid receipt.
+
+## 2026-11-20: CMC exhausted-credit response
+
+The official CMC guidance distinguishes minute and IP throttles from daily and monthly allowance exhaustion. The reference service holds 1009/1010 in memory until an operator verifies the account reset and restarts the instance, rather than probing repeatedly. A 1008 response waits at least one minute. Unknown 429s use bounded exponential backoff. This deliberately conservative single-process control does not coordinate workers or survive restarts; distributed quota policy is required before pilot. See [CMC's guide](https://coinmarketcap.com/api/resources/how-to-handle-coinmarketcap-api-errors-and-rate-limit--responses/).

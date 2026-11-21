@@ -28,3 +28,17 @@ demo pending authoritative tenant inventory and payment isolation.
 The host-share checkout has tracked deletions and cannot be written by the
 current account. The working implementation lives in the recovered worktree;
 its lost previous Git objects and old evidence ledger have not been restored.
+
+## 2026-11-20 delivery checkpoint
+
+See [delivery audit](DELIVERY_AUDIT_2026-11-20.md) and [baseline](BASELINE.md). The recovered branch was 16 commits ahead of its fetched remote and required no merge. A bounded read-only BTC reference succeeded against CMC; it does not verify competition eligibility. CMC quota handling now distinguishes minute limits and exhausted daily/monthly plans; the protection is per process and resets at restart. Focused tests passed; the complete candidate run and independent review are tracked in test evidence. Pilot, production and all submission gates remain open. Next: verify BCH participation and rules, then pursue the highest-value eligible workstream without enabling unsafe checkout.
+
+Candidate validation: 603 passed, 10 skipped, 84% overall coverage; an additional isolated PostgreSQL run passed 29 tests including the five PostgreSQL cases skipped in the main run. Checkout service coverage remains about 72%. The candidate is still uncommitted and remote CI has not run it. A requested independent reviewer lacked tool access and did not review the code. The original CMC client predates the round opening; organizer confirmation is required on eligibility.
+
+## 2026-11-21 checkpoint
+
+Fetched remote unchanged at `5038843`; local `76c0b1d` remains 16 commits ahead. Previous working-tree changes were preserved. Added `ACCEPTANCE_MATRIX.json` and `BLOCKERS.md` as an initial non-exhaustive registry; they do not claim overall completion. BCH registration is reported, but participation and qualifying rules remain unverified; build ends November 22 at 14:00 UTC. Telegraph's production builder still fails closed before signing without independent verification. QDay's current organizer page no longer states the historic mainnet-balance prerequisite.
+
+Fixed PayPal webhook validation so non-object JSON, non-string/blank/oversized event identifiers and types are rejected before signature verification, without truncating IDs. The prior implementation produced 500s and coerced/truncated values. `pytest tests/security/test_web_security.py tests/commerce/test_checkout_service.py tests/commerce/test_market_references.py tests/commerce/test_cmc_transport_security.py -q`: 93 passed, one warning; Ruff and `git diff --check` passed. This is mock/local evidence; a genuine signed webhook remains unverified. Independent reviewer could not access source. Next: investigate real Telegraph consumption verification and preserve the no-signing gate until trustworthy evidence can be checked.
+
+The November 21 full working-tree suite passed 611 tests, with 10 skipped, 16 warnings and 85% rounded total coverage. Checkout-service coverage remains 72%. The test run does not establish external provider settlement or merchant-pilot readiness. Telegraph documentation research identified a signal-hash check and an epoch delivery proof, but neither has been implemented as a trusted complete verifier; see `TELEGRAPH_INTEGRATION.md`. Exact candidate CI and independent review are still outstanding.

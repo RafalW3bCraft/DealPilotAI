@@ -4,6 +4,8 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.error import HTTPError
+from io import BytesIO
 
 import pytest
 from flask import Flask
@@ -35,6 +37,14 @@ def test_transport_decodes_live_json_as_exact_decimal(monkeypatch):
     status, body = UrllibTransport().send("https://pro-api.coinmarketcap.com/", {})
     assert status == 200
     assert body["data"][0]["quote"][0]["price"] == Decimal("98765.123456789")
+
+
+def test_transport_preserves_rate_limit_for_non_json_429(monkeypatch):
+    def open_request(*_args, **_kwargs):
+        raise HTTPError("https://pro-api.coinmarketcap.com/", 429, "limited", {}, BytesIO(b"slow down"))
+
+    monkeypatch.setattr("integrations.coinmarketcap.client.build_opener", lambda *_: type("Opener", (), {"open": open_request})())
+    assert UrllibTransport().send("https://pro-api.coinmarketcap.com/", {}) == (429, {})
 
 
 @pytest.mark.parametrize("raw", [

@@ -1,0 +1,16 @@
+# Active blockers — 2026-11-21 UTC
+
+- **BCH:** Registration was user-reported, but project-specific participation and controlling track/bounty rules remain unverified. [Organizer schedule](https://bchblaze.com/) says hacking ends November 22 at 14:00 UTC. Confirm those gates before starting BCH work.
+- **Telegraph:** The application deliberately supplies no production independent verification adapter, so signing remains disabled. Genuine signed purchase, authenticated provider-consumption evidence, funded permitted test assets, and restart-safe delivery recovery are missing. A chain receipt alone does not authenticate provider consumption.
+- **QDay:** Invoice-specific binding and buyer-authorized testnet payment remain incomplete. The old claim that the faucet requires a mainnet balance is historical and superseded: [QDay's current challenge page](https://qday.io/builder-challenge) describes testnet faucet assets without that stated requirement; the faucet itself was inaccessible to the research tool on November 21. Do not infer that a claim succeeded.
+- **CMC:** Live read-only API connectivity was observed, but the original client predates the round opening. Organizer confirmation of the new-integration requirement is needed; no social post, video or submission exists. Quota control is per-process and non-durable.
+- **Cortensor:** No real model-backed OpenMinion run or trace is evidenced; echo is diagnostic only.
+- **Reactive:** No correlated real event, reactive transaction and callback; no submission-ready demo.
+- **Terminal 3 and AlgoBharat:** SDK/account and event-specific eligibility respectively remain unverified.
+- **Merchant pilot / live money:** Non-demo checkout remains blocked pending tenant-scoped inventory and payment isolation. Real PayPal buyer-approved capture, signed webhook and recovery, historical credential rotation confirmation, production operations and exact-candidate CI are still unverified.
+- **Review:** Independent agents reported no filesystem tools; their reports contain no source review. Review financial changes independently before calling them complete.
+
+See [acceptance registry](ACCEPTANCE_MATRIX.json) for criterion-level status. The registry is deliberately incomplete and is not a denominator for an overall completion percentage.
+
+Telegraph research on November 21 identified an official [signal-hash verification path](https://anjoman.ai/docs/using/x402-inference) and [epoch delivery proof description](https://anjoman.ai/docs/using/escrow-inference). Neither by itself establishes the full trusted-root, request binding and transfer-allocation policy required by the existing fail-closed verifier. One documented public example lookup returned HTTP error; no paid call was made.
+- **PayPal event field length:** the webhook now rejects IDs over 128 characters and event types over 64 characters rather than truncating them. These are existing application/storage limits, not verified PayPal maximums: [PayPal's event schema](https://developer.paypal.com/api/webhooks/v1/definitions/event/) describes strings without specifying these limits. Validate against real provider events and expand storage safely if needed.
