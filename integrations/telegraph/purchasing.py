@@ -185,7 +185,6 @@ class IntelligencePurchaser:
                 paid_response.json(),
                 intent=intent,
                 params=params,
-                miner_id=offering.miner_id,
             )
             receipt = Receipt(
                 idempotency_key=key,
@@ -196,7 +195,7 @@ class IntelligencePurchaser:
                 network=option.network,
                 asset=option.asset,
                 pay_to=option.pay_to,
-                miner_id=offering.miner_id,
+                miner_id=intelligence.miner_id,
                 signal_hash=intelligence.signal_hash,
                 price_usd=str(intelligence.price_usd),
                 paid=True,

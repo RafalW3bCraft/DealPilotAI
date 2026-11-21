@@ -42,3 +42,26 @@ Fetched remote unchanged at `5038843`; local `76c0b1d` remains 16 commits ahead.
 Fixed PayPal webhook validation so non-object JSON, non-string/blank/oversized event identifiers and types are rejected before signature verification, without truncating IDs. The prior implementation produced 500s and coerced/truncated values. `pytest tests/security/test_web_security.py tests/commerce/test_checkout_service.py tests/commerce/test_market_references.py tests/commerce/test_cmc_transport_security.py -q`: 93 passed, one warning; Ruff and `git diff --check` passed. This is mock/local evidence; a genuine signed webhook remains unverified. Independent reviewer could not access source. Next: investigate real Telegraph consumption verification and preserve the no-signing gate until trustworthy evidence can be checked.
 
 The November 21 full working-tree suite passed 611 tests, with 10 skipped, 16 warnings and 85% rounded total coverage. Checkout-service coverage remains 72%. The test run does not establish external provider settlement or merchant-pilot readiness. Telegraph documentation research identified a signal-hash check and an epoch delivery proof, but neither has been implemented as a trusted complete verifier; see `TELEGRAPH_INTEGRATION.md`. Exact candidate CI and independent review are still outstanding.
+
+## Telegraph work, 2026-11-21
+
+User confirms registration for BCH BLAZE and intends the mainnet track; specific
+organizer track rules and bounty remain to be verified, and mainnet actions are
+not authorized without a separate explicit instruction. A fresh Telegraph unpaid
+live probe passed on the dev node: discovery and an unsigned HTTP 402 only, with
+no payment. The obsolete probe was updated to work with current authorization
+boundaries. The paid-response parser now retains the actual routed provider ID,
+requires the matching intent and symbol, rejects an invalid price-field status,
+and accepts only a syntactically valid signal hash. These checks do not verify
+signal authenticity or receipt settlement. The payment signer remains blocked
+without an independent verifier. 89 focused mocked tests passed; full candidate
+verification and independent source review remain open.
+
+User reports a successful Sepolia test-USDC faucet claim and supplies BCH Mainnet
+Track rules; the funded public address/signer relationship and BCH attendance and
+check-in are not yet verified. No live signing or mainnet operation has occurred.
+
+Full working-tree regression after the Telegraph changes: 620 passed, 10 skipped,
+16 warnings, 85% rounded total coverage. Five PostgreSQL and five opt-in live
+sponsor cases skipped; the unsigned Telegraph dev-node probe passed separately.
+No paid transaction or independently authenticated provider receipt was observed.

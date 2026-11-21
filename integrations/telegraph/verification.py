@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
+import re
 
 from .errors import InvalidResponse
 from .schemas import Intelligence
@@ -43,31 +44,42 @@ def _price_candidates(body: dict) -> list[Decimal]:
 
 
 def _provenance(body: dict) -> str:
-    for key in ("signal_hash", "request_id", "job_id"):
-        value = body.get(key)
-        if isinstance(value, str) and value.strip():
-            return value.strip()
+    value = body.get("signal_hash")
+    if isinstance(value, str) and re.fullmatch(r"0x[0-9a-fA-F]{64}", value):
+        return value.lower()
     return ""
 
 
-def verify_price_intelligence(body: object, *, intent: str, params: dict, miner_id: str) -> Intelligence:
-    """Accept one positive USD price and a provider provenance identifier."""
+def verify_price_intelligence(body: object, *, intent: str, params: dict) -> Intelligence:
+    """Validate the routed provider, request echo, price and signal-hash shape.
+
+    This is syntactic validation, not authentication of the signal or receipt.
+    """
     if not isinstance(body, dict):
         raise InvalidResponse("provider response is not a JSON object")
+    miner_id = body.get("miner_id")
+    if not isinstance(miner_id, str) or not miner_id.strip() or len(miner_id) > 200:
+        raise InvalidResponse("provider response has no routed miner identifier")
+    if body.get("intent") != intent:
+        raise InvalidResponse("provider response intent does not match the request")
+    echoed = body.get("input")
+    if not isinstance(echoed, dict) or echoed.get("symbol") != params.get("symbol"):
+        raise InvalidResponse("provider response symbol does not match the request")
+    field_status = body.get("field_status")
+    if field_status is not None and (not isinstance(field_status, dict)
+                                     or field_status.get("price_usd") != "ok"):
+        raise InvalidResponse("provider did not report a valid price field")
     prices = _price_candidates(body)
     if len(prices) != 1:
         raise InvalidResponse("provider response does not contain one positive USD price")
     provenance = _provenance(body)
     if not provenance:
         raise InvalidResponse("provider response has no provenance identifier")
-    echoed = body.get("input")
-    if isinstance(echoed, dict) and echoed.get("symbol") not in (None, params.get("symbol")):
-        raise InvalidResponse("provider response symbol does not match the request")
     return Intelligence(
         intent=intent,
         params=dict(params),
         price_usd=prices[0],
         signal_hash=provenance,
-        miner_id=miner_id,
+        miner_id=miner_id.strip(),
         raw=body,
     )

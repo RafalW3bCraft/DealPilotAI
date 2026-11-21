@@ -85,9 +85,46 @@ def _miner(intent="CRYPTO_PRICE_USD", price=10000):
 def _paid_body():
     return {
         "input": {"symbol": "BTC"},
+        "intent": "CRYPTO_PRICE_USD",
+        "miner_id": "9002",
         "price_usd": "100000.00",
-        "signal_hash": "0xabc",
+        "signal_hash": "0x" + "ab" * 32,
     }
+
+
+def test_auto_routed_provider_is_taken_from_actual_response(tmp_path):
+    body = _paid_body()
+    body['miner_id'] = 'actual-routed-provider'
+    transport = ScriptedTransport([
+        _json_response(200, [_miner()]),
+        _json_response(402, CHALLENGE),
+        _json_response(200, body),
+    ])
+    receipt = _buy(_purchaser(transport, ReceiptStore(tmp_path / 'r.sqlite'), signer=lambda _c: 'sig'))
+    assert receipt.miner_id == 'actual-routed-provider'
+
+
+@pytest.mark.parametrize('mutation', [
+    lambda body: body.pop('miner_id'),
+    lambda body: body.update(miner_id=''),
+    lambda body: body.pop('input'),
+    lambda body: body.update(input={}),
+    lambda body: body.update(intent='WEATHER_CHECK_TEMPERATURE'),
+    lambda body: body.update(field_status={'price_usd': 'error'}),
+    lambda body: body.update(signal_hash='not-a-signal-hash'),
+    lambda body: (body.pop('signal_hash'), body.update(request_id='request-1')),
+])
+def test_paid_response_requires_bound_provider_and_request(tmp_path, mutation):
+    body = _paid_body()
+    mutation(body)
+    transport = ScriptedTransport([
+        _json_response(200, [_miner()]),
+        _json_response(402, CHALLENGE),
+        _json_response(200, body),
+    ])
+    with pytest.raises(AttemptRequiresReview) as caught:
+        _buy(_purchaser(transport, ReceiptStore(tmp_path / 'r.sqlite'), signer=lambda _c: 'sig'))
+    assert caught.value.payment_status == 'settled'
 
 
 def _purchaser(transport, store, signer=None, ceiling="0.05"):
@@ -245,7 +282,7 @@ def test_receipt_survives_a_new_store(tmp_path):
     reopened = ReceiptStore(path).get(first.idempotency_key)
     assert reopened is not None
     assert reopened.paid is True
-    assert reopened.signal_hash == "0xabc"
+    assert reopened.signal_hash == "0x" + "ab" * 32
 
 
 def test_conflicting_prices_fail_verification(tmp_path):
