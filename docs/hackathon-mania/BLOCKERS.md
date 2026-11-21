@@ -20,3 +20,21 @@ Telegraph research on November 21 identified an official [signal-hash verificati
 The user reports BCH BLAZE registration and Mainnet Track participation, and supplied the following requirements: useful BCH mainnet transaction capability, public demo, WizardConnect or XO template, a top-of-page presentation/repository/CashTokens donation banner, disclosure of pre-existing code and demo, and stream roll call plus Telegram check-in unless waived. These are user-supplied requirements; the DoraHacks details page remains inaccessible to our research tool and the attendance/check-in status is pending. Do not sign or broadcast mainnet transactions without explicit authorization. Official [BLAZE bounty guidance](https://bchblaze.com/bounties/) recommends testing on Chipnet and exercising care with minimal mainnet funds; it does not independently establish every Mainnet Track rule above.
 
 The user reports a successful claim of Telegraph Sepolia test USDC. The funded public wallet address, on-chain asset/balance and association with the configured signer have not been verified. The independent settlement/consumption gate remains open; possession of test funds does not authorize signing or establish a paid call.
+
+Correction: the user's $1 Sepolia balance is shown as Anjoman account escrow, not
+an independently verified faucet transfer to the configured x402 wallet. A local
+address comparison found that the configured signer differs from the supplied
+smart wallet. Anjoman's [API key documentation](https://anjoman.ai/docs/using/api-keys)
+describes a separate account-escrow route; it is not implemented here. The user
+reports missing BCH roll call; the available waiver is discretionary and has not
+been confirmed by the organizer.
+
+A fixed-endpoint read-only Anjoman balance check is now implemented. Until the
+user places a key in the ignored worktree `.env`, authentication remains
+unverified. Per [Anjoman's API guide](https://anjoman.ai/docs/using/api-keys),
+the key can spend account funds and cannot be given a per-key spending cap. The
+documented auto-routed `/engine/ask` may reserve 0.26 USDC; it must not silently
+replace this application's 0.05-USDC maximum. A payment adapter needs verified
+bounded-spend semantics, durable idempotency/reconciliation, user authorization,
+actual receipt verification, and independent review. This checkpoint enables no
+paid call.

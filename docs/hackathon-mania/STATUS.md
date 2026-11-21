@@ -65,3 +65,26 @@ Full working-tree regression after the Telegraph changes: 620 passed, 10 skipped
 16 warnings, 85% rounded total coverage. Five PostgreSQL and five opt-in live
 sponsor cases skipped; the unsigned Telegraph dev-node probe passed separately.
 No paid transaction or independently authenticated provider receipt was observed.
+
+## Telegraph funding clarification
+
+The user clarified that the reported claim appears as a $1.00 Sepolia **escrow
+balance** in their Anjoman account, associated with a smart-wallet public address.
+This is not proof of a liquid USDC balance controlled by the locally configured
+x402 signer. A local comparison found that signer does not match the supplied
+smart-wallet address; the private key was not displayed. Anjoman documents a
+separate API-key account escrow route, which the application does not yet support.
+No account credentials or signed payments were used. BCH roll-call attendance was
+not completed; a waiver or alternative eligibility path remains unconfirmed.
+
+## Anjoman escrow readiness, 2026-11-21
+
+A read-only balance client and local command now use Anjoman's documented fixed
+`GET /engine/escrow/balance` endpoint. They do not submit a paid request. The
+client rejects redirects, bounds responses, avoids logging the key, and validates
+balance fields. The initial run returned a missing-key error; no authenticated
+Anjoman balance has been independently verified. A user action was requested to
+place a short-lived `TELEGRAPH_API_KEY` in the recovered worktree's ignored `.env`.
+The Anjoman key itself can spend the account balance; no paid method is implemented
+or enabled here. The current x402 path remains separately fail-closed. Independent
+review was requested but unavailable because the reviewer could not access files.
