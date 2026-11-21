@@ -96,3 +96,22 @@ at approximately 03:22 UTC. No payment was made. The account API response did no
 independently identify network or token; the user's dashboard reports Sepolia.
 The paid adapter, spending controls, independent review and receipt verification
 remain incomplete. The key stays in the user-configured file and is not copied.
+
+## Sepolia diagnostic, 2026-11-21
+
+The official documented Sepolia Diamond and its test-USDC token were checked
+read-only against an official-listed public RPC: chain ID 11155111, nonempty
+Diamond code, and expected token address were observed. This is not verification
+that the authenticated Anjoman account uses that network or contract. The dev-node
+ledger for the public address supplied by the user reports zero available while
+the authenticated Anjoman API reports 1 USDC available; the discrepancy is not
+explained. No signing or spending was performed. `scripts/check_telegraph_testnet.py`
+reproduces the contract check. Paid account activation remains blocked pending
+provider clarification, explicit bounded authorization, a safe adapter and
+independent review. Focused tests: 113 passed.
+
+A no-network Anjoman chat request builder now validates supported symbols and
+amounts up to 0.05 USDC and prepares the documented `maxSpendUsd` request. It
+is not wired into a route, does not submit requests and does not grant spending
+authority. The account-to-network mismatch, durable accounting, provider receipt
+verification and independent review remain open. 133 focused tests passed.

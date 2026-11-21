@@ -44,3 +44,20 @@ request on 2026-11-21; missing-key access is resolved for that local check. The
 key is in the main checkout's ignored `.env`, not the recovered worktree. This
 access check does not resolve the paid-adapter, spending-cap, receipt-verification,
 independent-review or network-confirmation gates above.
+
+On November 21, read-only RPC checks independently confirmed the documented
+Sepolia chain, Diamond code and its test token (subject to trust in the selected
+RPC). They did not establish which network or contract backs the Anjoman API
+account. The dev-node ledger for the user-supplied smart wallet showed zero
+available while the authenticated account API showed 1 USDC available. Do not
+assume the API account is safe to spend against a testnet policy until the
+provider explains and authoritative evidence binds the account to its network.
+The documented November 17 Diamond replacement is a possible diagnostic lead,
+not an established cause. No payment was attempted.
+
+A capped Anjoman chat request builder exists, but it performs no HTTP or payment.
+The official provider says `maxSpendUsd` caps a single chat request, while the
+API key itself has no per-key cap. Verify that a concrete API account is bound to
+the testnet environment and complete authorization, durable reservation,
+ambiguous-result reconciliation and authenticated receipt verification before
+wiring or enabling paid calls. The builder alone does not enforce these controls.

@@ -159,3 +159,31 @@ not copied into the worktree or printed. The displayed account network and token
 are user-reported; the balance endpoint response does not independently establish
 network, token contract, or ownership. API-key access does not imply competition
 eligibility or authenticated receipt verification.
+
+## Telegraph Sepolia read-only diagnostics — 2026-11-21
+
+On the working tree based on `d953ac1`, an operator-approved read-only check
+queried the [documented public Sepolia RPC](https://anjoman.ai/docs/protocol/addresses-and-params).
+The RPC returned chain ID 11155111, nonempty code for the documented Diamond,
+and the Diamond's `usdcToken()` returned the documented Sepolia test token. The
+new `python scripts/check_telegraph_testnet.py` reproduced those checks without
+credentials or signing. This relies on the selected RPC and does not prove the
+API-key account, escrow balance or any payment belongs to this chain.
+
+A separate unauthenticated read of the development node's documented account
+ledger endpoint, using the public smart-wallet address supplied by the user,
+returned `available=0`, `balance=0`, and `credited=0`. A fresh authenticated
+read-only Anjoman API balance check returned effective and escrow balance 1 USDC,
+debt 0. These observations are not reconciled; no transfer, withdrawal, signed
+message or paid request occurred. The endpoint returned other fields not retained
+here. The user was asked to obtain the provider's clarification on the discrepancy.
+The official docs say that the prior Diamond is retired and that balances do not
+carry over; do not assume that this explains the observed discrepancy.
+
+`pytest tests/commerce/test_telegraph_network.py tests/commerce/test_anjoman_balance.py tests/commerce/test_telegraph.py tests/commerce/test_telegraph_security.py tests/commerce/test_telegraph_ledger.py tests/commerce/test_telegraph_chain_evidence.py -q` returned **113 passed**. Those tests use doubles. Compilation, Ruff and `git diff --check` passed. An attempted independent reviewer had no filesystem or web access and did not review code.
+
+Anjoman `/agent/chat` request preparation was added separately: it accepts only
+supported reference assets and decimal limits up to 0.05 USDC and produces the
+[documented request fields](https://anjoman.ai/docs/using/api-keys), including
+`maxSpendUsd`. The function performs no HTTP, authorization, settlement or receipt
+verification. `pytest tests/commerce/test_anjoman_chat_request.py tests/commerce/test_telegraph_network.py tests/commerce/test_anjoman_balance.py tests/commerce/test_telegraph.py tests/commerce/test_telegraph_security.py tests/commerce/test_telegraph_ledger.py tests/commerce/test_telegraph_chain_evidence.py -q` returned **133 passed** with mock/deterministic data; compilation, Ruff and diff checks passed. Independent reviewer reported no filesystem access and did not review it.
