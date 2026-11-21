@@ -389,6 +389,46 @@ def test_verification_evidence_survives_restart(store):
     assert retained["rpc_results"] == expected
 
 
+def test_recheck_confirms_original_block_after_restart(store):
+    invoice = create(store)
+    store.settle(invoice.id, "buyer", TX, FakeRPC())
+    restarted = BoundInvoiceStore(store.path, clock=lambda: 9000)
+    result = restarted.recheck(invoice.id, "buyer", FakeRPC())
+    assert result["transaction_hash"] == TX
+    assert result["original_block_hash"] == BLOCK
+    assert result["observed_confirmations"] == 12
+    assert restarted.get(invoice.id, "buyer").status == "paid"
+
+
+def test_recheck_rejects_reorganized_transaction_without_rewriting_history(store):
+    invoice = create(store)
+    store.settle(invoice.id, "buyer", TX, FakeRPC())
+    original = store.evidence(invoice.id, "buyer")
+    reorganized = evidence()
+    reorganized["eth_getTransactionReceipt"]["blockHash"] = OTHER_BLOCK
+    reorganized["eth_getTransactionReceipt"]["logs"][0]["blockHash"] = OTHER_BLOCK
+    reorganized["eth_getTransactionByHash"]["blockHash"] = OTHER_BLOCK
+    reorganized["eth_getBlockByNumber"]["hash"] = OTHER_BLOCK
+    with pytest.raises(PaymentUnverified, match="block changed"):
+        store.recheck(invoice.id, "buyer", FakeRPC(reorganized))
+    assert store.evidence(invoice.id, "buyer") == original
+    assert store.get(invoice.id, "buyer").status == "paid"
+
+
+def test_recheck_fails_closed_for_pending_wrong_actor_and_unavailable_rpc(store):
+    invoice = create(store)
+    rpc = FakeRPC({})
+    with pytest.raises(PaymentUnverified):
+        store.recheck(invoice.id, "buyer", rpc)
+    assert rpc.calls == []
+    store.settle(invoice.id, "buyer", TX, FakeRPC())
+    with pytest.raises(PaymentUnverified):
+        store.recheck(invoice.id, "other", rpc)
+    assert rpc.calls == []
+    with pytest.raises(PaymentUnverified):
+        store.recheck(invoice.id, "buyer", rpc)
+
+
 def test_evidence_requires_invoice_actor(store):
     invoice = create(store)
     store.settle(invoice.id, "buyer", TX, FakeRPC())

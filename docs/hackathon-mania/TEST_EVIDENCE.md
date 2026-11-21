@@ -221,3 +221,12 @@ the [CashAddr specification](https://github.com/bitcoincashorg/bitcoincash.org/b
 and [BCH encoding documentation](https://documentation.cash/protocol/blockchain/encoding/cashaddr.html).
 No live payment, independent security review or trusted-chain verification
 was performed.
+
+## QDay invoice canonical recheck, 2026-11-21
+
+Working tree based on `70ba161`: three new recheck tests initially failed
+because the method was absent. After implementation, `PYTHON_DOTENV_DISABLED=1
+/home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q
+tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum.py`
+returned **80 passed** using simulated RPC results. Full Ruff and focused
+compilation passed. No genuine Aevum payment or independent review was performed.

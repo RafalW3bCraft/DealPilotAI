@@ -179,3 +179,19 @@ Ruff and compilation passed. Independent review remains outstanding. Next:
 a trusted BCH chain data source and wallet integration require a separately
 reviewed design and eligibility confirmation; paid Telegraph transport still
 requires consent, recovery, verified receipt binding and independent review.
+
+## QDay invoice recheck, 2026-11-21
+
+Based on `70ba161`, `BoundInvoiceStore.recheck` performs an explicit fresh
+RPC verification against the original transaction block and amount, with actor
+authorization and current confirmation policy. A changed block, insufficient
+confirmations, or unavailable/malformed evidence fails closed. The historical
+invoice status and immutable evidence remain unchanged: callers must treat a
+failed recheck as requiring review and must not infer that payment did not
+occur. This method is not wired to a dashboard, automated fulfillment or an
+alerting worker; it trusts the configured RPC and is not finality proof.
+QDay genuine invoice payment, invoice-specific on-chain binding, operational
+reconciliation, independent review and submission requirements remain open.
+
+Focused QDay tests: 80 passed. Full repository Ruff and compilation passed.
+No live RPC or payment was used by these tests.

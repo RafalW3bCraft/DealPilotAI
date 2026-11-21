@@ -168,6 +168,40 @@ class BoundInvoiceStore:
         with closing(self._connect()) as db:
             return self._retained_evidence(db, invoice)
 
+    def recheck(self, invoice_id: str, actor_id: str, rpc: RPC) -> dict:
+        """Recheck a terminal observation against the current RPC chain view.
+
+        This leaves the historical invoice and evidence unchanged on failure.
+        Callers must treat failure as requiring review, not proof of nonpayment.
+        """
+        invoice = self.get(invoice_id, actor_id)
+        if invoice.status == "pending" or invoice.tx_hash is None:
+            raise PaymentUnverified("No terminal payment is available to recheck")
+        retained = self.evidence(invoice.id, actor_id)
+        try:
+            original_receipt = retained["rpc_results"]["eth_getTransactionReceipt"]
+            original_block = _bytes(original_receipt["blockHash"], 32)
+            original_number = _quantity(original_receipt["blockNumber"])
+            original_amount = int(retained["matched_amount"])
+            amount, current = self._verify(invoice, invoice.tx_hash, rpc)
+            receipt = current["rpc_results"]["eth_getTransactionReceipt"]
+            if (_bytes(receipt["blockHash"], 32) != original_block
+                    or _quantity(receipt["blockNumber"]) != original_number):
+                raise PaymentUnverified("Original transaction block changed; review required")
+            if amount != original_amount:
+                raise PaymentUnverified("Observed transfer amount changed; review required")
+            return {
+                "invoice_id": invoice.id,
+                "transaction_hash": invoice.tx_hash,
+                "original_block_hash": original_block,
+                "observed_confirmations": current["observed_confirmations"],
+                "checked_at": int(self.clock()),
+            }
+        except (PaymentUnverified, ChainMismatch):
+            raise
+        except Exception as exc:
+            raise PaymentUnverified("Payment recheck is unavailable or malformed") from exc
+
     @staticmethod
     def _invoice(row) -> Invoice:
         if row is None:
