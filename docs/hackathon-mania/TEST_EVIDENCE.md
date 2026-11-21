@@ -187,3 +187,12 @@ supported reference assets and decimal limits up to 0.05 USDC and produces the
 [documented request fields](https://anjoman.ai/docs/using/api-keys), including
 `maxSpendUsd`. The function performs no HTTP, authorization, settlement or receipt
 verification. `pytest tests/commerce/test_anjoman_chat_request.py tests/commerce/test_telegraph_network.py tests/commerce/test_anjoman_balance.py tests/commerce/test_telegraph.py tests/commerce/test_telegraph_security.py tests/commerce/test_telegraph_ledger.py tests/commerce/test_telegraph_chain_evidence.py -q` returned **133 passed** with mock/deterministic data; compilation, Ruff and diff checks passed. Independent reviewer reported no filesystem access and did not review it.
+
+## Anjoman payment method — 2026-11-21
+
+An authenticated read-only `GET https://backend.telegraphprotocol.com/agent/payment-methods`
+returned HTTP 200 with one listed method, `escrow`. No key or full response was
+recorded. No network or token contract was included in the observed fields. This
+is account-access evidence only, not a purchase, settlement, or account-to-chain
+attestation. The user separately confirms the supplied public address is the smart
+wallet and reports a zero wallet balance with 1 USDC in account escrow.

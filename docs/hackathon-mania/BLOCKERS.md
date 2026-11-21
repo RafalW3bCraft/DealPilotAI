@@ -61,3 +61,9 @@ API key itself has no per-key cap. Verify that a concrete API account is bound t
 the testnet environment and complete authorization, durable reservation,
 ambiguous-result reconciliation and authenticated receipt verification before
 wiring or enabling paid calls. The builder alone does not enforce these controls.
+
+The user confirms the supplied address is the Anjoman smart wallet and reports
+zero wallet balance separately from 1 USDC in account escrow. A read-only
+`GET /agent/payment-methods` succeeded on November 21 and listed escrow, but did
+not identify the chain, token contract, or relationship to the dev-node ledger.
+The zero dev-node ledger versus account balance mismatch remains unresolved.

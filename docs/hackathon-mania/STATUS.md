@@ -115,3 +115,12 @@ amounts up to 0.05 USDC and prepares the documented `maxSpendUsd` request. It
 is not wired into a route, does not submit requests and does not grant spending
 authority. The account-to-network mismatch, durable accounting, provider receipt
 verification and independent review remain open. 133 focused tests passed.
+
+The user confirms the previously supplied public address is the Anjoman smart
+wallet, with zero wallet balance and 1 USDC shown separately as account escrow.
+On 2026-11-21 an authenticated read-only `GET /agent/payment-methods` returned
+HTTP 200 and listed `escrow` as a payment method. Its returned fields did not
+include chain, token contract or account-to-dev-node ledger linkage. This does
+not explain the previously observed zero dev-node ledger balance; no payment
+was made. Continue to require a verified account/network binding and independent
+receipt evidence before enabling the paid adapter.
