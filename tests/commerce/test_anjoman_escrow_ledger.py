@@ -120,6 +120,92 @@ def test_existing_over_cap_holds_prevent_dispatch(ledger):
     assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'reserved'
 
 
+def test_cancel_undispatched_releases_hold_and_preserves_idempotency(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    assert ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop') is True
+    assert ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop') is False
+    assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'cancelled'
+    with pytest.raises(PaymentRejected):
+        reserve(ledger, grant_id)
+    with pytest.raises(PaymentRejected):
+        ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    assert reserve(ledger, grant_id, key='new')[1] is True
+
+
+def test_dispatching_attempt_cannot_be_cancelled_or_release_hold(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    with pytest.raises(PaymentRejected):
+        ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop')
+    with pytest.raises(BudgetExceeded):
+        reserve(ledger, grant_id, key='new')
+
+
+def test_cancel_and_dispatch_race_has_one_winner(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    def cancel():
+        try:
+            ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop')
+            return 'cancelled'
+        except PaymentRejected:
+            return 'lost'
+    def dispatch():
+        try:
+            ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+            return 'dispatching'
+        except PaymentRejected:
+            return 'lost'
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        a, b = pool.submit(cancel), pool.submit(dispatch)
+        outcomes = {a.result(), b.result()}
+    assert outcomes in ({'cancelled', 'lost'}, {'dispatching', 'lost'})
+    assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] in outcomes
+    with ledger.connect() as db:
+        held = db.execute('SELECT held FROM anjoman_grants WHERE id=?', (grant_id,)).fetchone()['held']
+    assert held == (0 if 'cancelled' in outcomes else 30000)
+
+
+def test_cancel_requires_owner_and_survives_restart(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    for actor, merchant in [('other', 'shop'), ('buyer', 'other')]:
+        with pytest.raises(AuthorizationDenied):
+            ledger.cancel_reserved(attempt['id'], actor=actor, merchant=merchant)
+    ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop')
+    restarted = EscrowLedger(ledger.path, clock=lambda: 1001)
+    assert restarted.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'cancelled'
+    with pytest.raises(PaymentRejected):
+        reserve(restarted, grant_id)
+
+
+def test_cancel_after_review_does_not_release_hold(ledger):
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    ledger.require_review(attempt['id'], actor='buyer', merchant='shop')
+    with pytest.raises(PaymentRejected):
+        ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop')
+    with pytest.raises(BudgetExceeded):
+        reserve(ledger, grant_id, key='new')
+
+
+def test_failed_cancellation_insert_rolls_back_hold_release(ledger):
+    import sqlite3
+    grant_id = grant(ledger)
+    attempt, _ = reserve(ledger, grant_id)
+    with ledger.connect(True) as db:
+        db.execute("CREATE TRIGGER reject_cancel BEFORE INSERT ON anjoman_cancellations "
+                   "BEGIN SELECT RAISE(ABORT, 'injected failure'); END")
+    with pytest.raises(sqlite3.IntegrityError):
+        ledger.cancel_reserved(attempt['id'], actor='buyer', merchant='shop')
+    assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'reserved'
+    with pytest.raises(BudgetExceeded):
+        reserve(ledger, grant_id, key='new')
+
+
 @pytest.mark.parametrize('budget', [0, -1, True, 50001, 0.05])
 def test_rejects_invalid_grant_budget(ledger, budget):
     with pytest.raises(BudgetExceeded):

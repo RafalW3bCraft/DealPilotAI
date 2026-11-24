@@ -290,3 +290,28 @@ concurrency gaps; dispatch now rechecks and tests cover separate ledger objects.
 No actual provider request or payment occurred. Next: authenticated canonical
 account/key identity, a single authoritative ledger, explicit consent, safe
 reconciliation and independently authenticated consumption evidence.
+
+## Escrow cancellation and Reactive replay checkpoints
+
+Based on `e321b32`, the Anjoman ledger atomically cancels an attempt only
+while still reserved and releases that hold, preserving an immutable cancellation
+record and the idempotency key. Dispatched or uncertain attempts cannot be
+cancelled this way. Cancellation and dispatch serialize in the same SQLite
+database. Buyer and merchant values must still be authenticated by the caller;
+account-to-key binding, authoritative shared storage, receipt reconciliation and
+transport review remain activation blockers. No real money or provider API was used.
+
+A separate Reactive callback journal records one claim per configured chain,
+contract and event before model processing, across restarts and concurrent
+workers sharing one SQLite database. Changed event evidence or ownership is
+rejected; uncertain runs stay held for review. It is not wired to a worker
+and neither CallbackEvidence nor caller-supplied addresses establish provenance
+or authorization. Different reorg identities may still replay an origin event;
+trusted deployment, finality policy, tenant binding and full origin-to-callback
+verification remain required. No chain or model was contacted.
+
+Independent source review covered both primitives; review findings led to
+additional cancellation rollback/ownership tests and Reactive bounds/conflict
+tests. Focused deterministic regression: 158 passed. Full Ruff and compilation
+passed. Next: establish authenticated caller and account/provider binding and
+reliable correlation before enabling either workflow.

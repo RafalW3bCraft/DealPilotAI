@@ -45,6 +45,15 @@ class EscrowLedger:
                     state TEXT NOT NULL CHECK(state IN ('reserved','dispatching','review')),
                     created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
                     UNIQUE(actor, merchant, request_key));
+                CREATE TABLE IF NOT EXISTS anjoman_cancellations (
+                    attempt_id TEXT PRIMARY KEY REFERENCES anjoman_attempts(id),
+                    cancelled_at INTEGER NOT NULL);
+                CREATE TRIGGER IF NOT EXISTS anjoman_cancellations_no_update
+                BEFORE UPDATE ON anjoman_cancellations
+                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END;
+                CREATE TRIGGER IF NOT EXISTS anjoman_cancellations_no_delete
+                BEFORE DELETE ON anjoman_cancellations
+                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END;
             ''')
             columns = {row[1] for row in db.execute('PRAGMA table_info(anjoman_attempts)')}
             if 'job_id' not in columns:
@@ -114,6 +123,9 @@ class EscrowLedger:
             if existing:
                 if existing['grant_id'] != grant_id or existing['digest'] != digest:
                     raise PaymentRejected('Idempotency key is bound to another request')
+                if db.execute('SELECT 1 FROM anjoman_cancellations WHERE attempt_id=?',
+                              (existing['id'],)).fetchone():
+                    raise PaymentRejected('Cancelled request cannot be retried')
                 return dict(existing), False
             if grant['revoked'] or grant['expires'] <= self.clock():
                 raise AuthorizationDenied('Grant expired or revoked')
@@ -139,6 +151,8 @@ class EscrowLedger:
                                             (attempt_id,)).fetchone(), actor, merchant)
             if attempt['state'] != 'reserved':
                 raise PaymentRejected('Attempt already dispatched; reconciliation required')
+            if db.execute('SELECT 1 FROM anjoman_cancellations WHERE attempt_id=?', (attempt_id,)).fetchone():
+                raise PaymentRejected('Cancelled request cannot be dispatched')
             if attempt['digest'] != digest or attempt['amount'] != amount:
                 raise AuthorizationDenied('Dispatch payload differs from reserved request')
             grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?', (attempt['grant_id'],)).fetchone()
@@ -151,6 +165,22 @@ class EscrowLedger:
             db.execute("UPDATE anjoman_attempts SET state='dispatching',updated_at=? WHERE id=?",
                        (int(self.clock()), attempt_id))
         return payload
+
+    def cancel_reserved(self, attempt_id, *, actor, merchant):
+        """Release only a reservation that has never crossed the dispatch boundary."""
+        with self.connect(True) as db:
+            attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                             (attempt_id,)).fetchone(), actor, merchant)
+            if db.execute('SELECT 1 FROM anjoman_cancellations WHERE attempt_id=?', (attempt_id,)).fetchone():
+                return False
+            if attempt['state'] != 'reserved':
+                raise PaymentRejected('Dispatched attempt requires reconciliation')
+            changed = db.execute('UPDATE anjoman_grants SET held=held-? WHERE id=? AND held>=?',
+                                 (attempt['amount'], attempt['grant_id'], attempt['amount'])).rowcount
+            if changed != 1:
+                raise PaymentRejected('Reservation ledger is inconsistent')
+            db.execute('INSERT INTO anjoman_cancellations VALUES (?,?)', (attempt_id, int(self.clock())))
+            return True
 
     def require_review(self, attempt_id, *, actor, merchant, job_id=None):
         if job_id is not None:
@@ -169,5 +199,8 @@ class EscrowLedger:
 
     def status(self, attempt_id, *, actor, merchant):
         with self.connect() as db:
-            return dict(self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
-                                               (attempt_id,)).fetchone(), actor, merchant))
+            result = dict(self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                                (attempt_id,)).fetchone(), actor, merchant))
+            if db.execute('SELECT 1 FROM anjoman_cancellations WHERE attempt_id=?', (attempt_id,)).fetchone():
+                result['state'] = 'cancelled'
+            return result

@@ -292,3 +292,13 @@ added. The focused Telegraph, Reactive and QDay suite returned **131 passed**;
 full Ruff and Telegraph compilation passed. Tests use no provider transport.
 Exact identifier and single SQLite database only; no authenticated account/key
 binding, renewable spend allowance or settlement evidence is established.
+
+## Escrow cancellation and Reactive replay journal
+
+Working tree based on `e321b32`: focused Reactive, Telegraph and QDay
+regression: **158 passed** using mock or deterministic data. Full repository
+Ruff, targeted compilation and diff checks passed. Independent source review
+found no additional material defect within the local primitive scope after
+negative tests and numeric bounds were added. Neither workflow is wired to an
+authenticated worker or verified provider, and no testnet transaction or model
+call was performed. The earlier full suite was run before these changes.
