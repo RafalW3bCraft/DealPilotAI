@@ -78,6 +78,16 @@ def create(store):
     )
 
 
+def test_matching_transfer_does_not_prove_which_invoice_was_paid(store):
+    first, second = create(store), create(store)
+    result = store.settle(first.id, 'buyer', TX, FakeRPC())
+    assert result.status == 'requires_review'
+    assert store.evidence(first.id, 'buyer')['matched_amount'] == '100'
+    with pytest.raises(DuplicatePayment):
+        store.settle(second.id, 'buyer', TX, FakeRPC())
+    assert store.get(second.id, 'buyer').status == 'pending'
+
+
 def attempt(store, invoice, rpc, tx_hash=TX):
     try:
         return store.settle(invoice.id, "buyer", tx_hash, rpc)
@@ -88,7 +98,7 @@ def attempt(store, invoice, rpc, tx_hash=TX):
 def test_payment_persists_and_retries_without_rpc(store):
     invoice = create(store)
     paid = store.settle(invoice.id, "buyer", TX, FakeRPC())
-    assert paid.status == "paid"
+    assert paid.status == "requires_review"
     restarted = BoundInvoiceStore(store.path, clock=lambda: 5000)
     rpc = FakeRPC({})
     assert restarted.settle(invoice.id, "buyer", TX, rpc) == paid
@@ -160,7 +170,7 @@ def test_window_boundaries_are_inclusive(store, timestamp):
     invoice = create(store)
     values = evidence()
     values["eth_getBlockByNumber"]["timestamp"] = hex(timestamp)
-    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "paid"
+    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "requires_review"
 
 
 @pytest.mark.parametrize(
@@ -234,7 +244,7 @@ def test_distinct_matching_logs_are_summed(store):
     second = deepcopy(logs[0])
     second["logIndex"] = "0x1"
     logs.append(second)
-    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "paid"
+    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "requires_review"
 
 
 @pytest.mark.parametrize("amount", [0, 99])
@@ -266,7 +276,7 @@ def test_chain_and_confirmation_requirements(store):
     with pytest.raises(PaymentUnverified):
         store.settle(invoice.id, "buyer", TX, FakeRPC(values))
     assert store.get(invoice.id, "buyer").status == "pending"
-    assert store.settle(invoice.id, "buyer", TX, FakeRPC()).status == "paid"
+    assert store.settle(invoice.id, "buyer", TX, FakeRPC()).status == "requires_review"
 
 
 def test_explicit_confirmation_policy(tmp_path):
@@ -276,7 +286,7 @@ def test_explicit_confirmation_policy(tmp_path):
     invoice = create(store)
     values = evidence()
     values["eth_blockNumber"] = "0x7"
-    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "paid"
+    assert store.settle(invoice.id, "buyer", TX, FakeRPC(values)).status == "requires_review"
 
 
 @pytest.mark.parametrize("missing", [
@@ -308,7 +318,7 @@ def test_concurrent_same_invoice_same_transaction_is_idempotent(store):
         ]
         results = [future.result(timeout=15) for future in futures]
     assert results[0] == results[1]
-    assert results[0].status == "paid"
+    assert results[0].status == "requires_review"
 
 
 def test_concurrent_replay_across_invoices_has_one_winner(store):
@@ -322,7 +332,7 @@ def test_concurrent_replay_across_invoices_has_one_winner(store):
         results = [future.result(timeout=15) for future in futures]
     assert sum(isinstance(result, DuplicatePayment) for result in results) == 1
     assert sorted(store.get(i.id, "buyer").status for i in invoices) == [
-        "paid", "pending",
+        "pending", "requires_review",
     ]
 
 
@@ -370,7 +380,7 @@ def test_large_exact_integer_amount_round_trips(store):
     assert store.get(invoice.id, "buyer").amount == amount
     assert store.settle(
         invoice.id, "buyer", TX, FakeRPC(evidence(amount=amount)),
-    ).status == "paid"
+    ).status == "requires_review"
 
 
 def test_verification_evidence_survives_restart(store):
@@ -397,7 +407,7 @@ def test_recheck_confirms_original_block_after_restart(store):
     assert result["transaction_hash"] == TX
     assert result["original_block_hash"] == BLOCK
     assert result["observed_confirmations"] == 12
-    assert restarted.get(invoice.id, "buyer").status == "paid"
+    assert restarted.get(invoice.id, "buyer").status == "requires_review"
 
 
 def test_recheck_rejects_reorganized_transaction_without_rewriting_history(store):
@@ -412,7 +422,7 @@ def test_recheck_rejects_reorganized_transaction_without_rewriting_history(store
     with pytest.raises(PaymentUnverified, match="block changed"):
         store.recheck(invoice.id, "buyer", FakeRPC(reorganized))
     assert store.evidence(invoice.id, "buyer") == original
-    assert store.get(invoice.id, "buyer").status == "paid"
+    assert store.get(invoice.id, "buyer").status == "requires_review"
 
 
 def test_recheck_fails_closed_for_pending_wrong_actor_and_unavailable_rpc(store):
@@ -467,7 +477,7 @@ def test_evidence_write_failure_rolls_back_payment_claim(store):
             "SELECT count(*) FROM bound_invoice_evidence"
         ).fetchone()[0] == 0
         db.execute("DROP TRIGGER reject_test_evidence")
-    assert store.settle(invoice.id, "buyer", TX, FakeRPC()).status == "paid"
+    assert store.settle(invoice.id, "buyer", TX, FakeRPC()).status == "requires_review"
 
 
 def test_evidence_is_immutable_and_retry_preserves_original_observation(store):
@@ -501,10 +511,31 @@ def test_preexisting_terminal_without_evidence_is_not_silently_backfilled(store)
             (TX, invoice.id),
         )
     rpc = FakeRPC()
-    with pytest.raises(PaymentUnverified, match="no retained"):
+    with pytest.raises(PaymentUnverified, match="Historical"):
         store.settle(invoice.id, "buyer", TX, rpc)
+    with pytest.raises(PaymentUnverified, match="Historical"):
+        store.recheck(invoice.id, "buyer", rpc)
     assert rpc.calls == []
-    assert store.get(invoice.id, "buyer").status == "paid"
+    historical = store.get(invoice.id, "buyer")
+    assert historical.status == "requires_review"
+    assert historical.historical_status == "paid"
+    with sqlite3.connect(store.path) as db:
+        assert db.execute('SELECT status FROM bound_invoices WHERE id=?', (invoice.id,)).fetchone()[0] == 'paid'
+
+
+def test_historical_paid_with_retained_evidence_still_requires_review(store):
+    import hashlib
+    import json
+    invoice = create(store)
+    raw = json.dumps({'schema_version': 1, 'invoice_id': invoice.id, 'transaction_hash': TX})
+    digest = hashlib.sha256(raw.encode()).hexdigest()
+    with sqlite3.connect(store.path) as db:
+        db.execute("UPDATE bound_invoices SET status='paid',tx_hash=? WHERE id=?", (TX, invoice.id))
+        db.execute('INSERT INTO bound_invoice_evidence VALUES (?,?,?,?)', (invoice.id, TX, raw, digest))
+    assert store.evidence(invoice.id, 'buyer')['transaction_hash'] == TX
+    assert store.get(invoice.id, 'buyer').status == 'requires_review'
+    with pytest.raises(PaymentUnverified, match='Historical'):
+        store.settle(invoice.id, 'buyer', TX, FakeRPC({}))
 
 
 def test_concurrent_claim_retains_only_winner_evidence(store):

@@ -29,6 +29,7 @@ class Invoice:
     expires_at: int
     status: str
     tx_hash: str | None
+    historical_status: str | None = None
 
 
 def _bytes(value: object, size: int) -> str:
@@ -177,6 +178,8 @@ class BoundInvoiceStore:
         invoice = self.get(invoice_id, actor_id)
         if invoice.status == "pending" or invoice.tx_hash is None:
             raise PaymentUnverified("No terminal payment is available to recheck")
+        if invoice.historical_status == "paid":
+            raise PaymentUnverified("Historical paid claim lacks invoice-specific binding; review required")
         retained = self.evidence(invoice.id, actor_id)
         try:
             original_receipt = retained["rpc_results"]["eth_getTransactionReceipt"]
@@ -208,6 +211,9 @@ class BoundInvoiceStore:
             raise InvoiceNotFound("Bound invoice not found")
         values = dict(row)
         values["amount"] = int(values["amount"])
+        if values['status'] == 'paid':
+            values['status'] = 'requires_review'
+            values['historical_status'] = 'paid'
         return Invoice(**values)
 
     def get(self, invoice_id: str, actor_id: str) -> Invoice:
@@ -270,11 +276,13 @@ class BoundInvoiceStore:
             tx_hash = _bytes(tx_hash, 32)
         except ValueError as exc:
             raise PaymentUnverified("Invalid transaction hash") from exc
+        if invoice.historical_status == "paid":
+            raise PaymentUnverified("Historical paid claim lacks invoice-specific binding; review required")
         if self._terminal(invoice, tx_hash):
             self.evidence(invoice.id, actor_id)
             return invoice
         try:
-            amount, evidence = self._verify(invoice, tx_hash, rpc)
+            _amount, evidence = self._verify(invoice, tx_hash, rpc)
             evidence_json = json.dumps(
                 evidence, sort_keys=True, separators=(",", ":"), allow_nan=False,
             )
@@ -285,7 +293,9 @@ class BoundInvoiceStore:
             raise
         except Exception as exc:
             raise PaymentUnverified("Payment evidence is unavailable or malformed") from exc
-        status = "paid" if amount == invoice.amount else "requires_review"
+        # A direct ERC-20 transfer does not carry an invoice identifier. Even an
+        # exact match can belong to another invoice with the same payment terms.
+        status = "requires_review"
         with closing(self._connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             try:
@@ -295,6 +305,8 @@ class BoundInvoiceStore:
                     ).fetchone()
                 )
                 self._authorize(current, actor_id)
+                if current.historical_status == "paid":
+                    raise PaymentUnverified("Historical paid claim lacks invoice-specific binding; review required")
                 if self._terminal(current, tx_hash):
                     self._retained_evidence(db, current)
                     db.commit()

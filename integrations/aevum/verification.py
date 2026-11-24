@@ -1,4 +1,4 @@
-"""Settle an invoice only from an observed tUSD8 Transfer on Aevum."""
+"""Legacy transfer observation; direct transfers never prove invoice payment."""
 
 from __future__ import annotations
 
@@ -16,8 +16,10 @@ class InvoiceSettler:
     def settle(self, invoice_id: str, tx_hash: str) -> Invoice:
         invoice = self.store.get(invoice_id)
         normalized = _tx_hash(tx_hash)
+        if invoice.historical_status == "paid":
+            raise PaymentUnverified("Historical paid claim lacks invoice-specific binding; review required")
         if invoice.tx_hash:
-            if invoice.tx_hash == normalized and invoice.status in {"paid", "requires_review"}:
+            if invoice.tx_hash == normalized and invoice.status == "requires_review":
                 return invoice
             raise DuplicatePayment("invoice is already bound to a transaction")
         existing = self.store.find_by_tx(normalized)
@@ -30,9 +32,7 @@ class InvoiceSettler:
         if str(receipt.get("status", "")).lower() != "0x1":
             return self.store.mark(invoice.invoice_id, "failed", None)
         transfer = _matching_transfer(receipt, invoice.merchant, invoice.amount_atomic)
-        if transfer == "exact":
-            return self.store.mark(invoice.invoice_id, "paid", normalized)
-        if transfer == "over":
+        if transfer in {"exact", "over"}:
             return self.store.mark(invoice.invoice_id, "requires_review", normalized)
         return self.store.mark(invoice.invoice_id, "failed", None)
 

@@ -61,20 +61,74 @@ def test_atomic_units_reject_floats_and_extra_precision():
         atomic_from_units("0")
 
 
-def test_exact_transfer_marks_paid_and_restart_is_idempotent(tmp_path):
+def test_exact_transfer_requires_review_and_restart_is_idempotent(tmp_path):
     settler, store, rpc = _settler(
         tmp_path,
         [AEVUM_CHAIN_HEX, _receipt(MERCHANT, 1_500_000)],
     )
     invoice = store.create(MERCHANT, 1_500_000)
     paid = settler.settle(invoice.invoice_id, TX)
-    assert paid.status == "paid"
+    assert paid.status == "requires_review"
     assert paid.tx_hash == TX
     again = settler.settle(invoice.invoice_id, TX)
-    assert again.status == "paid"
+    assert again.status == "requires_review"
     assert rpc.calls[0][0] == "eth_chainId"
     reopened = InvoiceSettler(ScriptedRpc([]), InvoiceStore(tmp_path / "invoices.sqlite"))
-    assert reopened.settle(invoice.invoice_id, TX).status == "paid"
+    assert reopened.settle(invoice.invoice_id, TX).status == "requires_review"
+
+
+def test_legacy_store_cannot_mark_unbound_invoice_paid(tmp_path):
+    store = InvoiceStore(tmp_path / 'invoices.sqlite')
+    invoice = store.create(MERCHANT, 1)
+    with pytest.raises(PaymentUnverified):
+        store.mark(invoice.invoice_id, 'paid', TX)
+    assert store.get(invoice.invoice_id).status == 'awaiting_payment'
+
+
+def test_legacy_review_binding_cannot_be_cleared_or_reused(tmp_path):
+    settler, store, _rpc = _settler(tmp_path, [AEVUM_CHAIN_HEX, _receipt(MERCHANT, 1)])
+    invoice = store.create(MERCHANT, 1)
+    assert settler.settle(invoice.invoice_id, TX).status == 'requires_review'
+    with pytest.raises(PaymentUnverified):
+        store.mark(invoice.invoice_id, 'awaiting_payment', None)
+    second = store.create(MERCHANT, 1)
+    with pytest.raises(DuplicatePayment):
+        settler.settle(second.invoice_id, TX)
+    assert store.get(invoice.invoice_id).tx_hash == TX
+
+
+def test_legacy_historical_paid_is_preserved_but_never_reverified(tmp_path):
+    import sqlite3
+    settler, store, _rpc = _settler(tmp_path, [])
+    invoice = store.create(MERCHANT, 1)
+    with sqlite3.connect(store.path) as db:
+        db.execute("UPDATE aevum_invoices SET status='paid',tx_hash=? WHERE invoice_id=?",
+                   (TX, invoice.invoice_id))
+    with pytest.raises(PaymentUnverified):
+        settler.settle(invoice.invoice_id, TX)
+    with pytest.raises(PaymentUnverified):
+        store.mark(invoice.invoice_id, 'failed', None)
+    historical = store.get(invoice.invoice_id)
+    assert historical.status == 'requires_review'
+    assert historical.historical_status == 'paid'
+    with sqlite3.connect(store.path) as db:
+        assert db.execute('SELECT status FROM aevum_invoices WHERE invoice_id=?',
+                          (invoice.invoice_id,)).fetchone()[0] == 'paid'
+
+
+def test_legacy_concurrent_claim_cannot_bind_one_transaction_twice(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    store = InvoiceStore(tmp_path / 'invoices.sqlite')
+    first, second = store.create(MERCHANT, 1), store.create(MERCHANT, 1)
+
+    def claim(invoice):
+        try:
+            return store.mark(invoice.invoice_id, 'requires_review', TX).status
+        except DuplicatePayment:
+            return 'duplicate'
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(claim, [first, second])) == ['duplicate', 'requires_review']
 
 
 def test_wrong_chain_does_not_mark_paid(tmp_path):
@@ -126,13 +180,13 @@ def test_missing_receipt_is_not_success(tmp_path):
     assert store.get(invoice.invoice_id).status == "awaiting_payment"
 
 
-def test_paid_invoice_rejects_a_second_transaction(tmp_path):
+def test_review_invoice_rejects_a_second_transaction(tmp_path):
     settler, store, rpc = _settler(
         tmp_path,
         [AEVUM_CHAIN_HEX, _receipt(MERCHANT, 1)],
     )
     invoice = store.create(MERCHANT, 1)
-    assert settler.settle(invoice.invoice_id, TX).status == "paid"
+    assert settler.settle(invoice.invoice_id, TX).status == "requires_review"
     other = "0x" + "11" * 32
     with pytest.raises(DuplicatePayment):
         settler.settle(invoice.invoice_id, other)

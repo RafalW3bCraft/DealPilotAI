@@ -302,3 +302,22 @@ found no additional material defect within the local primitive scope after
 negative tests and numeric bounds were added. Neither workflow is wired to an
 authenticated worker or verified provider, and no testnet transaction or model
 call was performed. The earlier full suite was run before these changes.
+
+## QDay transfer association safeguards, 2026-11-24
+
+Working tree based on `7c0d83a`: a new overlapping-invoice regression first
+failed because an ordinary matching ERC-20 transfer was called paid. Following
+the fix, the focused Aevum, Telegraph and Reactive suite returned **140 passed**
+using deterministic fixtures and RPC doubles. Full Ruff, Aevum compilation and
+`git diff --check` passed. Independent source review identified and verified
+repairs for legacy transaction-binding reset and historical paid-state exposure.
+Raw historical database records are preserved; old binaries and direct database
+access do not apply the projection. The legacy and bound stores do not share a
+replay namespace. No real Aevum transfer, wallet approval, or invoice-specific
+on-chain verification was performed.
+
+Full regression on the same code changes, before the checkpoint commit:
+`PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true AI_PROVIDER='' OPENAI_API_KEY=''
+FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q`
+returned **753 passed, 10 skipped, 6 warnings in 93.01 seconds**. This is local
+working-tree evidence, not exact-commit CI or a real payment.

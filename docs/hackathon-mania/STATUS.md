@@ -315,3 +315,17 @@ additional cancellation rollback/ownership tests and Reactive bounds/conflict
 tests. Focused deterministic regression: 158 passed. Full Ruff and compilation
 passed. Next: establish authenticated caller and account/provider binding and
 reliable correlation before enabling either workflow.
+
+## QDay invoice association safety checkpoint, 2026-11-24
+
+Working tree based on `7c0d83a`: matching ERC-20 transfers now remain in
+`requires_review`, since a matching amount and recipient do not prove which
+invoice a buyer intended to pay. Historical `paid` records are presented as
+requiring review while retaining their original database state and evidence.
+Legacy transaction bindings can no longer be cleared and reused. Focused tests
+pass; independent source review found no further material issue within this
+limited scope. The two invoice stores still have separate replay namespaces;
+older binaries or direct SQL bypass the read projection. Neither store is a
+fulfillment authority. An invoice-bound contract or equivalent, unified replay
+control, buyer-approved wallet flow and genuine Aevum payment remain open.
+No live provider or blockchain transaction was performed.
