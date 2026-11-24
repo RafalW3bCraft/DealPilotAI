@@ -42,3 +42,19 @@ not inferred from an unrelated host-sponsorship page.
 DoraHacks detail pages for BCH, CMC, Terminal 3, Cortensor, Reactive and Gensyn were inaccessible to the research tool. Organizer pages do not prove registration, satisfy every controlling rule, or establish individual eligibility. All entries remain conditional or unknown pending those checks.
 
 CMC history requires particular care: the original CMC client is present in commit `5038843` dated November 16, before the November 18 round opening. Subsequent stable-ID and merchant-panel work exists, but recovered history does not independently establish the original creation time of every component. The organizer requires a new CMC integration for pre-existing projects. Obtain an organizer ruling based on a truthful timeline before treating this entry as eligible; later refinements alone are not proof that the original integration was new.
+
+## User-supplied DoraHacks deadline refresh — 2026-11-24
+
+The user supplied pages showing a UTC−5 display. Converted deadlines: Reactive
+2026-12-05 20:00 UTC; Cortensor 2026-12-19 07:59 UTC; Terminal 3 2026-12-24
+15:59 UTC; AlgoBharat 2026-12-31 18:29 UTC. These exact times are based on
+the supplied text because the DoraHacks pages were inaccessible to the research
+tool. The [Reactive organizer](https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/)
+independently reports an end date of December 5 and requires an actual callback
+loop and runtime AI for Reactive Meets AI. [Cortensor's official docs](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+still list the timeline and PR destination as TBD, conflicting with the supplied
+DoraHacks timeline; confirm the controlling submission destination and cutoff.
+The supplied Terminal 3 rules weight actual adoption at 80% and visibility at
+20%; local policy alone is insufficient. The supplied AlgoBharat page lists the
+x402 agentic commerce track, but regional access and any password remain unverified.
+None of these facts establishes submission readiness or individual eligibility.

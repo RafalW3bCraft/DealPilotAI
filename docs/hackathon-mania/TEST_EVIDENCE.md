@@ -245,3 +245,20 @@ Working tree based on `d935b77`: focused Telegraph, QDay and BCH tests returned
 **214 passed**. Responses and POST transport were mocked; no provider request or
 wallet transaction occurred. Repository-wide Ruff, Telegraph compilation and
 `git diff --check` passed. Not an independent review or evidence of settlement.
+
+## Reactive callback receipt verification, 2026-11-24
+
+Working tree based on `1966ba5`: full local suite with `PYTHON_DOTENV_DISABLED=1
+DEMO_MODE=true AI_PROVIDER='' OPENAI_API_KEY='' FEATHERLESS_API_KEY=''` and the
+project virtualenv: **727 passed, 10 skipped, 6 warnings** in 137.03 seconds,
+including configured browser tests. Full Ruff, targeted compileall and diff
+checks passed. Tests of the callback use RPC doubles; no deployed contract,
+network callback or financial operation was observed.
+
+An independent source review identified the reorganization race and untrusted
+deployment configuration. The first was repaired and re-reviewed; deployment
+pinning, L1 finality and full-loop correlation remain open. The reviewer could
+not recompute the ABI topic; the coordinator independently compared local
+ethers `id()` with `eth_utils.keccak()` and observed matching topic
+`0xbf700e8aecbb18ffe62b520c3fb5a3f03e0b2e55131f8b0606c93974a0d957e7`.
+No actual sponsor execution or independent provider receipt was tested.

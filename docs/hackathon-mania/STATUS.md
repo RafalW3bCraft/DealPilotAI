@@ -230,3 +230,25 @@ or durable recovery for an HTTP response lost before its job ID is recorded.
 Independent financial review is outstanding. No API key was used or funds spent.
 Focused Telegraph, QDay and BCH regression: 214 passed; Ruff and compilation
 passed. Next: resolve the listed activation gates and review before a real test.
+
+## Reactive callback evidence checkpoint, 2026-11-24
+
+Based on `1966ba5`, `integrations/reactive/callback_evidence.py` checks a
+caller-specified destination callback receipt, ABI event, sender, canonical
+block and confirmation count against an injected RPC. It re-reads the block
+after the head to detect a reorganization during observation. The configured
+contract and sender are not independently attested; an operator must verify
+deployment identity and RPC trust. L2 confirmations do not establish L1 finality.
+It does not establish origin-event correlation, actual Reactive execution, an
+AI result, settlement or submission readiness. No chain was contacted.
+
+Independent source review identified unpinned deployment identity and a
+reorganization race; the block re-read was added and tests cover that race.
+The reviewer could not independently compute the topic; the coordinator later
+cross-checked the event signature with local ethers and eth_utils; both yielded
+`0xbf700e8aecbb18ffe62b520c3fb5a3f03e0b2e55131f8b0606c93974a0d957e7`. Telegraph review separately identified missing
+trusted consent/account-to-key binding, grant-level rather than account-level
+spend caps, possible hidden transport retries and missing independent receipt
+verification. Paid execution remains disabled. Next: pin independently verified
+deployments, verify the origin-to-callback chain, and implement an actual
+catalog-grounded model workflow; do not claim live execution without evidence.
