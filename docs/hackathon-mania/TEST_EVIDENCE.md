@@ -280,3 +280,15 @@ FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest
 browser tests. This is not final-candidate CI, a genuine model call or live chain
 evidence. The independent reviewer rechecked the model-context guard and noted
 that deterministic fallback may omit the target product and must remain labeled.
+
+## Telegraph shared identifier reservation cap, 2026-11-24
+
+Working tree based on `bb00fbd`: two new multiple-grant tests initially failed.
+After the shared cap was added, an existing expiry test exposed the intentional
+new cumulative hold behavior; its second reservation was reduced so it still
+tests expiry without exceeding the shared cap. An independent reviewer identified
+pre-existing over-cap reservations; a dispatch-time check and regression were
+added. The focused Telegraph, Reactive and QDay suite returned **131 passed**;
+full Ruff and Telegraph compilation passed. Tests use no provider transport.
+Exact identifier and single SQLite database only; no authenticated account/key
+binding, renewable spend allowance or settlement evidence is established.

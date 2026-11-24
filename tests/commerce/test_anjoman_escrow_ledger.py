@@ -60,10 +60,10 @@ def test_revocation_and_expiry_checked_at_dispatch(ledger):
     with pytest.raises(AuthorizationDenied):
         ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
     other = grant(ledger)
-    other_attempt, _ = reserve(ledger, other, key='other')
+    other_attempt, _ = reserve(ledger, other, key='other', amount=20000)
     ledger.clock = lambda: 1100
     with pytest.raises(AuthorizationDenied):
-        ledger.begin_dispatch(other_attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+        ledger.begin_dispatch(other_attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=20000)
 
 
 def test_account_and_workflow_are_bound(ledger):
@@ -82,6 +82,42 @@ def test_parallel_reservations_cannot_exceed_grant(ledger):
             return False
     with ThreadPoolExecutor(max_workers=2) as pool:
         assert sorted(pool.map(attempt, ('one', 'two'))) == [False, True]
+
+
+def test_multiple_grants_cannot_bypass_shared_account_cap(ledger):
+    first, second = grant(ledger), grant(ledger)
+    reserve(ledger, first, key='one')
+    with pytest.raises(BudgetExceeded, match='account'):
+        reserve(ledger, second, key='two')
+    # A replay does not reserve a second time.
+    assert reserve(ledger, first, key='one')[1] is False
+
+
+def test_parallel_grants_share_one_account_cap(ledger):
+    grants = [grant(ledger), grant(ledger)]
+    workers = [EscrowLedger(ledger.path, clock=lambda: 1000) for _ in grants]
+
+    def attempt(pair):
+        index, grant_id = pair
+        try:
+            return reserve(workers[index], grant_id, key=f'request-{index}')[1]
+        except BudgetExceeded:
+            return False
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(attempt, enumerate(grants))) == [False, True]
+
+
+def test_existing_over_cap_holds_prevent_dispatch(ledger):
+    first, second = grant(ledger), grant(ledger)
+    attempt, _ = reserve(ledger, first, key='one')
+    reserve(ledger, second, key='two', amount=20000)
+    # Represent legacy holds created before the shared cap was introduced.
+    with ledger.connect(True) as db:
+        db.execute('UPDATE anjoman_grants SET held=30000 WHERE id=?', (second,))
+    with pytest.raises(BudgetExceeded, match='account'):
+        ledger.begin_dispatch(attempt['id'], actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    assert ledger.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'reserved'
 
 
 @pytest.mark.parametrize('budget', [0, -1, True, 50001, 0.05])

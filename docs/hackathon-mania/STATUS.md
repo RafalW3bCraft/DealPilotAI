@@ -272,3 +272,21 @@ catalog snapshots remain needed for stronger consistency across the whole flow. 
 origin, trusted actor/tenant, model cost authorization and durable deduplication.
 Focused cross-integration tests: 162 passed. Full Ruff and targeted compilation
 passed. No genuine provider model or blockchain request was made.
+
+## Telegraph shared identifier cap, 2026-11-24
+
+Based on `bb00fbd`, escrow reservations now apply a conservative 0.05 USDC
+maximum to all held amounts sharing the exact `account_ref` in the same SQLite
+ledger, across grants. Reservation and the aggregate check use one immediate
+transaction; dispatch also refuses pre-existing over-cap holds. Revoked and
+expired reservations remain held, because reconciliation is not implemented.
+This is a cumulative lifetime hold, not a renewable budget or a verified
+provider-account limit. Caller-supplied aliases, unrelated API keys, separate
+databases, missing trusted consent and transport retries remain unresolved.
+The paid path is still disabled.
+
+Independent review identified legacy over-cap dispatch and cross-instance
+concurrency gaps; dispatch now rechecks and tests cover separate ledger objects.
+No actual provider request or payment occurred. Next: authenticated canonical
+account/key identity, a single authoritative ledger, explicit consent, safe
+reconciliation and independently authenticated consumption evidence.

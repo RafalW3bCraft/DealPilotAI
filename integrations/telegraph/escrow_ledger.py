@@ -119,6 +119,10 @@ class EscrowLedger:
                 raise AuthorizationDenied('Grant expired or revoked')
             if grant['held'] + amount > grant['budget']:
                 raise BudgetExceeded('Aggregate grant exhausted')
+            account_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants WHERE account_ref=?',
+                                      (account_ref,)).fetchone()[0]
+            if account_held + amount > 50000:
+                raise BudgetExceeded('Shared account reservation ceiling is 0.05 USDC')
             identifier, now = uuid4().hex, int(self.clock())
             db.execute('''INSERT INTO anjoman_attempts
                        (id,grant_id,actor,merchant,request_key,digest,amount,state,created_at,updated_at)
@@ -140,6 +144,10 @@ class EscrowLedger:
             grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?', (attempt['grant_id'],)).fetchone()
             if grant['revoked'] or grant['expires'] <= self.clock():
                 raise AuthorizationDenied('Grant expired or revoked before dispatch')
+            account_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants WHERE account_ref=?',
+                                      (grant['account_ref'],)).fetchone()[0]
+            if account_held > 50000:
+                raise BudgetExceeded('Shared account reservation ceiling exceeded; reconciliation required')
             db.execute("UPDATE anjoman_attempts SET state='dispatching',updated_at=? WHERE id=?",
                        (int(self.clock()), attempt_id))
         return payload
