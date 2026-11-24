@@ -252,3 +252,23 @@ spend caps, possible hidden transport retries and missing independent receipt
 verification. Paid execution remains disabled. Next: pin independently verified
 deployments, verify the origin-to-callback chain, and implement an actual
 catalog-grounded model workflow; do not claim live execution without evidence.
+
+## Reactive catalog-grounded advice checkpoint, 2026-11-24
+
+Based on `5f54de5`, `integrations/reactive/advisor.py` connects a supplied
+callback observation and trusted SKU mapping to the existing AIShoppingService.
+It reads product prices from the same merchant catalog, labels origin price
+signals unverified, and excludes cart proposals from the advice. It does not
+perform a purchase, execute automatically, authenticate a caller or prove chain
+provenance. A real model and on-chain loop have not been run.
+
+Independent review identified untrusted product-title instructions and a case
+where the event product may be missing from model context. The user prompt now
+uses one bounded search term, and a preflight refuses to call the model if the
+SKU is missing from the first eight candidates. The shopping service also checks the required SKU in the exact rows used to
+build the model prompt, and falls back without a provider call when it is
+missing. A race regression covers a changing catalog. Complete versioned
+catalog snapshots remain needed for stronger consistency across the whole flow. Other open gates: verified deployment and
+origin, trusted actor/tenant, model cost authorization and durable deduplication.
+Focused cross-integration tests: 162 passed. Full Ruff and targeted compilation
+passed. No genuine provider model or blockchain request was made.

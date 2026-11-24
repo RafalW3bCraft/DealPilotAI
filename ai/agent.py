@@ -132,10 +132,15 @@ class AIShoppingService:
         locale: str = "en",
         budget_hint: Decimal | str | int | float | None = None,
         actor_id: str = "anon",
+        required_context_sku: str | None = None,
     ) -> AIRecommendation:
         # Validate before provider calls, rate limits, or fallback. Explicit zero
         # is a real budget. When both inputs exist, use the tighter constraint.
         budget_hint = self._validated_budget(budget_hint)
+        if required_context_sku is not None and (
+            not isinstance(required_context_sku, str) or not required_context_sku.strip()
+        ):
+            raise ValueError("required_context_sku must be a nonempty string")
         parsed_budget = self._parse_budget(query)
         budgets = [b for b in (budget_hint, parsed_budget) if b is not None]
         budget = min(budgets) if budgets else None
@@ -151,7 +156,7 @@ class AIShoppingService:
             return self._deterministic_fallback(query, locale, budget)
 
         try:
-            messages = self._build_messages(query, locale, budget)
+            messages = self._build_messages(query, locale, budget, required_context_sku)
             raw = self._call_provider(messages)
             rec = self._parse_and_ground(raw, query, locale, budget)
             rec.provider = self.provider_name
@@ -171,7 +176,7 @@ class AIShoppingService:
     # -- provider plumbing ------------------------------------------------
 
     def _build_messages(
-        self, query: str, locale: str, budget: Decimal | None
+        self, query: str, locale: str, budget: Decimal | None, required_context_sku: str | None = None
     ) -> list[dict]:
         try:
             rows = self.tools.catalog_search(
@@ -181,6 +186,8 @@ class AIShoppingService:
             rows = []
         if not rows:  # Let the model consider semantic matches; never relax budget.
             rows = self.tools.catalog_search(query="", budget_max=budget, limit=8)
+        if required_context_sku is not None and not any(row['sku'] == required_context_sku for row in rows):
+            raise ToolError('Required product is not in the model catalog context')
         catalog_block = "\n".join(
             f"- sku={html.escape(str(r['sku']), quote=True)} "
             f"| title={html.escape(str(r['title']), quote=True)} "

@@ -262,3 +262,21 @@ not recompute the ABI topic; the coordinator independently compared local
 ethers `id()` with `eth_utils.keccak()` and observed matching topic
 `0xbf700e8aecbb18ffe62b520c3fb5a3f03e0b2e55131f8b0606c93974a0d957e7`.
 No actual sponsor execution or independent provider receipt was tested.
+
+## Reactive advice bridge, 2026-11-24
+
+Working tree based on `5f54de5`: focused Reactive, Cortensor, Telegraph and
+QDay regression returned **162 passed** with mock/injected RPC and model
+responses. Full repository Ruff and targeted compileall passed. Independent
+review identified a title prompt-injection concern and missing product context;
+regression tests cover title isolation and refusal when the event product is
+absent from the first eight candidates and from the actual model context after a changed second search. Versioned end-to-end catalog consistency remains open.
+No genuine model invocation, deployed contract or sponsor payment occurred.
+
+Full local working-tree run after the advisor and AI context changes, with
+`PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true AI_PROVIDER='' OPENAI_API_KEY=''
+FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q`:
+**733 passed, 10 skipped, 6 warnings** in 102.27 seconds, including configured
+browser tests. This is not final-candidate CI, a genuine model call or live chain
+evidence. The independent reviewer rechecked the model-context guard and noted
+that deterministic fallback may omit the target product and must remain labeled.
