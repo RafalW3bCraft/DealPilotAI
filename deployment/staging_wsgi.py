@@ -3,6 +3,8 @@ import os
 from config import Config
 from web_dashboard_clean import create_app
 
+if os.environ.get('DEMO_MODE', 'false').lower() in ('1', 'true', 'yes'):
+    raise RuntimeError('Staging forbids DEMO_MODE because it can open legacy dashboard routes')
 if os.environ.get('PAYPAL_ENV','sandbox') != 'sandbox':
     raise RuntimeError('Staging requires PayPal sandbox')
 for flag in ('ENABLE_TELEGRAPH','ENABLE_CMC'):

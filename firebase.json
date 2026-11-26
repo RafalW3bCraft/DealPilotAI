@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "site": "dealpilotai-hackathon-261126",
+    "public": "deployment/firebase-public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "dealpilotai-staging",
+          "region": "us-central1"
+        }
+      }
+    ]
+  }
+}

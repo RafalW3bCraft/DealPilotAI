@@ -321,3 +321,20 @@ Full regression on the same code changes, before the checkpoint commit:
 FEATHERLESS_API_KEY='' /home/watcher/work/DealPilotAI/.venv/bin/python -m pytest -q`
 returned **753 passed, 10 skipped, 6 warnings in 93.01 seconds**. This is local
 working-tree evidence, not exact-commit CI or a real payment.
+
+## Firebase staging preparation, 2026-11-26
+
+Working tree based on `c72a065`: four new staging guard cases initially failed;
+a guard was added, then `PYTHON_DOTENV_DISABLED=1 python -m pytest -q
+tests/security/test_staging_entrypoint.py tests/security/test_web_security.py
+tests/commerce/test_web_routes.py` returned **45 passed, 3 warnings**. Ruff on
+the changed Python files, JSON parsing, and `git diff --check` passed. Tests
+mock application construction for the guard; they do not establish a running
+cloud service. Firebase reports the newly created project's billing disabled.
+
+Local container build `podman build -f deployment/Dockerfile -t
+dealpilotai-staging-local .` succeeded with image ID beginning `595a70194638`.
+A container inspection reported no `/app/.env` or `/app/commerce.db` and UID
+10001. Importing the staging entrypoint with `DEMO_MODE=true` exited with the
+expected guard error. This is a local image from the working tree; it was not
+uploaded, is not an exhaustive secret scan, and was not tested with PostgreSQL.

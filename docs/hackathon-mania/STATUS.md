@@ -329,3 +329,13 @@ older binaries or direct SQL bypass the read projection. Neither store is a
 fulfillment authority. An invoice-bound contract or equivalent, unified replay
 control, buyer-approved wallet flow and genuine Aevum payment remain open.
 No live provider or blockchain transaction was performed.
+
+## Firebase staging preparation, 2026-11-26
+
+Created Firebase project `dealpilotai-hackathon-261126` on the signed-in account;
+billing was not enabled at inspection. Prepared a Hosting rewrite to a future
+Cloud Run staging service and a static 404 page. No backend, hosting release,
+new database, real payment or public application URL has been deployed. The
+staging entrypoint now refuses `DEMO_MODE`, which can open legacy dashboard
+routes. A dedicated database and explicit billing/paid-resource approval remain
+necessary. See [Firebase staging](FIREBASE_STAGING.md).
