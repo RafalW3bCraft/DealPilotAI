@@ -38,3 +38,20 @@ Before deployment:
 
 Do not represent an undeployed rewrite or mock response as a working sponsor
 integration. Do not deploy live payment operations without separate approval.
+
+## Deployment attempt — 2026-11-26
+
+The operator authorized a small billed Cloud Run staging deployment (maximum one
+instance), with database options and cost checked before creating a database.
+The Firebase CLI is authenticated as the project owner, but the Google Cloud CLI
+was authenticated as a different account and its attempt to inspect project
+billing returned a permission error. No billing link, database, Cloud Run service,
+or Hosting release was created in this attempt. An owner-account Cloud CLI login
+and database-specific approval are pending.
+
+One option is a single-zone Cloud SQL Enterprise PostgreSQL `db-f1-micro` in
+`us-central1` with 10 GiB HDD. Google lists $0.0105/hour for the instance and
+$0.000123288/GiB-hour for HDD storage: at 730 hours, approximately $8.57/month
+for those two components. Backups, network, Cloud Run, image/build and other
+usage are additional; actual pricing and free credits may differ. Shared-core
+instances have no Cloud SQL SLA. Source: [Cloud SQL pricing](https://cloud.google.com/sql/pricing).

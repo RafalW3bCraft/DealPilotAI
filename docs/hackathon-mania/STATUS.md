@@ -339,3 +339,13 @@ new database, real payment or public application URL has been deployed. The
 staging entrypoint now refuses `DEMO_MODE`, which can open legacy dashboard
 routes. A dedicated database and explicit billing/paid-resource approval remain
 necessary. See [Firebase staging](FIREBASE_STAGING.md).
+
+## Firebase deployment attempt, 2026-11-26
+
+The operator authorized a single-instance billed staging deployment, subject to
+checking database costs before creating a paid database. Firebase CLI is signed
+in as the project owner, but the active Google Cloud CLI account lacks access to
+the Firebase project. Owner-account Cloud CLI authentication is pending. A
+Cloud SQL staging option and cost estimate are recorded in `FIREBASE_STAGING.md`;
+no billing link, cloud service, database or hosted app was created in this
+attempt. Live payments remain disabled.
