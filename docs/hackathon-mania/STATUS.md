@@ -415,3 +415,15 @@ rate limiting and end-to-end storefront/checkout tenant integration remain open.
 Crypto payments, CMC and Telegraph remain disabled; no payment is claimed.
 Focused tests: 42 passed, two deprecation warnings; Ruff, JS syntax and diff
 checks passed. Deployment verification is recorded separately.
+
+## Custom-domain release — 2026-11-26
+
+Cloud Run revision `dealpilotai-staging-00003-jvz` serves app commit `fc13fb6`
+through Firebase at `https://ifdeal.tech`. HTTPS verification succeeded. Shop,
+platform and health returned 200; protected users returned 403 and readiness
+returned 503 because payment prerequisites are absent. A live mobile browser
+request returned `provider=featherless`, `fallback=false`, one grounded item,
+and no page errors. The dialog closed with Escape. The owner workspace is
+implemented and locally tested but remains disabled in staging pending its
+security and storefront/checkout integration gates. Crypto payments and sponsor
+integrations are not enabled. This staging release is not a production release.

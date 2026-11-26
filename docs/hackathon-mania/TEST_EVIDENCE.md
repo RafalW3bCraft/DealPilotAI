@@ -408,3 +408,17 @@ accounts; merchant accounts are disabled on staging. Ruff, JavaScript syntax and
 `https://ifdeal.tech/shop` returned HTTP 200, Featherless `fallback=false` and
 one grounded result; HTTPS certificate verification succeeded. This is model
 inference evidence only, not evidence of settlement.
+
+## Custom-domain deployed verification — 2026-11-26
+
+App commit `fc13fb6` deployed as Cloud Run revision
+`dealpilotai-staging-00003-jvz` with image digest
+`sha256:35d202255f1f47e14483717d7f7b23f07dec7fe55f3b5c5335e1fed4efa432df`.
+HTTPS returned certificate verification 0; `/shop`, `/platform`, and
+`/api/health` returned 200, `/api/users` 403 and `/api/ready` 503. A real
+mobile Playwright session showed the platform page and assistant popup; one
+user-authorized inference returned HTTP 200, Featherless, `fallback=false` and
+one item. Escape closed the dialog, with zero page errors. Cloud Run reports one
+maximum instance, merchant accounts, CMC and Telegraph disabled, and no PayPal
+client credentials. Evidence does not demonstrate payment settlement or
+production readiness.

@@ -118,3 +118,11 @@ A real request through the public popup returned a grounded model result. No
 PayPal credentials or live payments were enabled. `ifdeal.tech` ownership is
 active in Firebase but the certificate was still validating, so its HTTPS URL
 was not verified as working. Billing remains active.
+
+## 2026-11-26 custom-domain update
+
+`https://ifdeal.tech` serves Cloud Run revision `dealpilotai-staging-00003-jvz`
+(app commit `fc13fb6`); HTTPS certificate validation and a live mobile
+Featherless assistant request succeeded. Merchant accounts remain disabled
+pending ingress and tenant integration gates. CMC, Telegraph and live payments
+remain disabled. Readiness returns 503 while payment prerequisites are absent.
