@@ -22,5 +22,6 @@ htmlcov/
 playwright-report/
 test-results/
 .hmem/
+.firebase/
 
 .config/.semgrep/

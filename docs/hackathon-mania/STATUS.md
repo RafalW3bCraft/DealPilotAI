@@ -358,3 +358,16 @@ approved small PostgreSQL instance was requested. The temporary project billing
 role used to link accounts was removed. No Cloud Run service or Hosting release
 exists yet. Local staging startup exposed missing `libpq` and an incorrect smoke
 test health path; the Dockerfile is being repaired and tested before release.
+
+## Firebase staging deployed, 2026-11-26
+
+Hosting https://dealpilotai-hackathon-261126.web.app/ now routes to Cloud Run
+revision `dealpilotai-staging-00001-kbv`, built from application commit
+`4bd4496`, with max instances 1. Isolated Cloud SQL is running with backups;
+the application has no elevated database role. Public health and shop requests
+returned 200, the protected users API returned 403, and readiness returned 503
+with durable commerce storage available and PayPal credentials absent. Browser
+shop loads at desktop and mobile viewports returned 200. No live payment or
+sponsor integration was enabled. This is staging, not submission or production
+readiness; billing is active and the database incurs charges. Details:
+[FIREBASE_STAGING.md](FIREBASE_STAGING.md).

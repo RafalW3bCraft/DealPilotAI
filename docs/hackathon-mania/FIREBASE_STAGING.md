@@ -1,8 +1,9 @@
 # Firebase staging preparation — 2026-11-26
 
 Firebase project `dealpilotai-hackathon-261126` was created at the user's request.
-The project is on a plan without billing as of this check. No hosting release,
-Cloud Run service, external database, or public application URL has been deployed.
+At the initial preparation check, billing was disabled and no hosting release,
+Cloud Run service, external database, or public application URL had been deployed.
+The later deployment checkpoint below supersedes that historical observation.
 
 `firebase.json` prepares a Hosting rewrite to Cloud Run service
 `dealpilotai-staging` in `us-central1`. The public directory contains only a 404
@@ -79,3 +80,30 @@ The shop and health endpoint returned 200, protected users returned 403, and
 PostgreSQL schema creation was verified. Readiness returned 503 without PayPal
 credentials. Cloud SQL was still provisioning when recorded; no Hosting release
 or public URL had been verified at this checkpoint.
+
+## Deployed staging — 2026-11-26
+
+Firebase Hosting: https://dealpilotai-hackathon-261126.web.app/ . Cloud Run
+revision `dealpilotai-staging-00001-kbv`, region `us-central1`, maximum instance
+count 1, serves image digest
+`sha256:5faac2c764df4c2e54a8d3e98f6d7f97dcd2c0bbb7d7d7ea645befa5e714fc1e`
+built from tracked application source at commit `4bd4496`. Firebase Hosting
+version `7501b57b1e283662` directs traffic to the service. PostgreSQL instance
+`dealpilot-staging-pg` is RUNNABLE with automatic backups. The SQL user has
+schema create access but no CREATEDB, CREATEROLE, or cloudsqlsuperuser
+membership. Cloud SQL Data API was disabled after administrative setup.
+Application credentials are stored in Secret Manager; no local `.env` or
+production database was deployed.
+
+Public requests to `/`, `/shop`, and `/api/health` returned 200; `/api/users`
+returned 403. `/api/ready` returned 503 with `commerce_storage=true` and
+`paypal_credentials_present=false`. This is a sandbox-only staging environment: no
+PayPal credentials or live payments are enabled, and CMC/Telegraph integrations
+are disabled. A public storefront does not establish hackathon readiness or
+production readiness. Desktop and mobile viewport browser loads of `/shop`
+returned 200.
+
+Billing is linked and the database incurs charges while running, with additional
+storage, backup, and other usage charges possible. The one-instance limit is
+not a hard spending cap. See [Cloud SQL pricing](https://cloud.google.com/sql/pricing)
+and [Cloud Run pricing](https://cloud.google.com/run/pricing).

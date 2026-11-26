@@ -351,3 +351,17 @@ port command and wrong health path; another attempted to infer storage readiness
 from an INFO log that was not emitted. The corrected test checks the database
 schema directly. These observations are local, not external payment evidence.
 The tested image was uploaded to the project's private Artifact Registry.
+
+## Firebase staging deployment — 2026-11-26
+
+Application source `4bd4496`, Cloud Run revision
+`dealpilotai-staging-00001-kbv`, image digest
+`sha256:5faac2c764df4c2e54a8d3e98f6d7f97dcd2c0bbb7d7d7ea645befa5e714fc1e`;
+Hosting version `7501b57b1e283662`. Real HTTPS checks through Firebase Hosting:
+`/`, `/shop`, `/api/health` 200; `/api/users` 403; `/api/ready` 503 with
+`commerce_storage=true` and `paypal_credentials_present=false`. Playwright
+headless Chromium loaded `/shop` at 1280px and 390px with status 200 and the
+expected store title. The first browser attempt used system Python and failed
+with `ModuleNotFoundError: playwright`; rerunning in the repository's virtual
+environment passed. These checks do not prove payment, sponsor behavior,
+submission eligibility, full browser flows, or production security.
