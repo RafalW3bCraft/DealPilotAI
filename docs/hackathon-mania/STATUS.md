@@ -459,3 +459,15 @@ remain disabled in staging: trusted shared ingress controls, independent securit
 review and end-to-end tenant checkout are outstanding. Shopper email accounts,
 verification, recovery and durable order ownership are not implemented; the
 next steps are in [ACCOUNT_AUTH_PLAN_2026-11-26.md](ACCOUNT_AUTH_PLAN_2026-11-26.md).
+
+## Shopper identity groundwork — 2026-11-26
+
+Added a durable Firebase-project/subject to opaque shopper actor mapping and a
+separate Firebase Admin session boundary. Focused deterministic tests reject
+unverified email, stale authentication, wrong project and revoked/invalid
+sessions, and verify SQLite persistence and concurrent mapping. These modules
+are not connected to app routes or checkout; Firebase Admin is not installed or
+configured and no provider call was made. Merchant and shopper registration
+remain disabled publicly. Guest-order ownership, shared ingress controls,
+PostgreSQL migration and a real end-to-end verification remain open. Details:
+[ACCOUNT_AUTH_PLAN_2026-11-26.md](ACCOUNT_AUTH_PLAN_2026-11-26.md).

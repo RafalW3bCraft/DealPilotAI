@@ -453,3 +453,15 @@ one-use replay, in-process throttling, protected sessions and a separate
 browser's registration and login. No email delivery, independent security review,
 public account rollout or shopper account was verified. Ruff, JS syntax,
 compileall and diff checks passed.
+
+## Shopper identity and session boundary — 2026-11-26
+
+ECC TDD checkpoints: `4ee635d` and `6b8d656` recorded tests that failed on the
+missing modules; `c1dd8bd` and `96dd20f` added the implementations. Running
+`python -m pytest -q tests/commerce/test_shopper_identity.py
+ tests/commerce/test_firebase_shopper_session.py --cov=commerce.shopper_identity
+ --cov=commerce.firebase_shopper_session --cov-report=term-missing` returned
+20 passed, 95% combined statement coverage (98% mapping, 92% session adapter).
+Firebase SDK calls were test doubles, not real provider verification. Ruff and
+compileall passed. SQLite was used; PostgreSQL, browser, real email and
+revocation at Firebase remain untested.

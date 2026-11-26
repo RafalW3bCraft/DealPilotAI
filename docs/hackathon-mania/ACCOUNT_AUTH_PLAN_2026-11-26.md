@@ -36,3 +36,29 @@ another's orders.
 
 No shopper identity provider or public self-service registration is enabled by
 this checkpoint. Payment authority remains separate from identity.
+
+## Shopper identity checkpoint — 2026-11-26
+
+`commerce/shopper_identity.py` now maps a Firebase project and a subject already
+verified by a trusted caller to a stable random actor ID. It neither validates
+provider tokens nor attaches existing guest orders. It is not wired to the web
+application. SQLite concurrency and restart were tested; PostgreSQL has not been
+verified for this table and production migration/rollback procedures are open.
+
+`commerce/firebase_shopper_session.py` provides a fail-closed adapter for the
+Firebase Admin SDK methods: it requires verified email, the expected project,
+recent sign-in when creating a one-hour cookie and revocation checks on token and
+session verification. Tests inject SDK doubles; the Admin SDK is not installed or
+pinned, and no real Firebase project authentication has been exercised. The
+adapter has no public routes, UI, provider initialization or cookie-setting
+policy yet. See [Firebase ID token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens),
+[session cookies](https://firebase.google.com/docs/auth/admin/manage-cookies)
+and the [Admin Python API](https://firebase.google.com/docs/reference/admin/python/firebase_admin.auth).
+
+Remaining steps include SDK dependency pinning and a real isolated provider
+configuration; CSRF-protected session routes with secure, HttpOnly cookies;
+registration, email verification, recovery, logout and inaccessible-provider
+states; explicit atomic guest-order claims with concurrency and cross-account
+coverage; PostgreSQL migrations; shared trusted-ingress controls; independent
+security review and genuine end-to-end verification. The adapter alone is not a
+working registration or authorization system.
