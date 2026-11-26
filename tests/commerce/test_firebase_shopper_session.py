@@ -22,7 +22,7 @@ class FakeAuth:
 
     def create_session_cookie(self, token, *, expires_in, app):
         self.calls.append(('create', token, expires_in, app))
-        return 'cookie'
+        return b'cookie'
 
     def verify_session_cookie(self, cookie, *, app, check_revoked):
         self.calls.append(('verify_session', cookie, app, check_revoked))
