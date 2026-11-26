@@ -55,3 +55,20 @@ $0.000123288/GiB-hour for HDD storage: at 730 hours, approximately $8.57/month
 for those two components. Backups, network, Cloud Run, image/build and other
 usage are additional; actual pricing and free credits may differ. Shared-core
 instances have no Cloud SQL SLA. Source: [Cloud SQL pricing](https://cloud.google.com/sql/pricing).
+
+## Provisioning checkpoint
+
+The operator approved billed staging and the described database. Billing was
+linked using a temporary `roles/billing.projectManager` grant to the billing
+administrator; that grant was removed immediately afterward. The isolated
+Cloud SQL `dealpilot-staging-pg` was requested in `us-central1` as PostgreSQL 17,
+Enterprise `db-f1-micro`, 10 GiB HDD, zonal, with daily backups and auto-increase
+disabled. Artifact Registry repository `dealpilot-staging-images` and a dedicated
+Cloud Run service account were created. These resources can incur charges. This
+checkpoint does not establish a working app or a completed deployment.
+
+A disposable local database exposed a missing `libpq` runtime dependency in the
+container, which was added to the Dockerfile. The initial smoke test also used an
+incorrect health path (`/health` rather than `/api/health`); a corrected test
+must pass before deployment. Do not treat this pre-fix attempt as a successful
+integration test.

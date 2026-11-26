@@ -349,3 +349,12 @@ the Firebase project. Owner-account Cloud CLI authentication is pending. A
 Cloud SQL staging option and cost estimate are recorded in `FIREBASE_STAGING.md`;
 no billing link, cloud service, database or hosted app was created in this
 attempt. Live payments remain disabled.
+
+## Firebase billing and database provisioning, 2026-11-26
+
+The operator approved the disclosed staging costs. Billing is linked, a private
+image repository and staging service identity were created, and creation of the
+approved small PostgreSQL instance was requested. The temporary project billing
+role used to link accounts was removed. No Cloud Run service or Hosting release
+exists yet. Local staging startup exposed missing `libpq` and an incorrect smoke
+test health path; the Dockerfile is being repaired and tested before release.
