@@ -396,3 +396,15 @@ settlement. Configuration inspection showed one max instance, no retries, no
 PayPal credentials, and both CMC and Telegraph disabled. On the domain, Google
 reported ownership active and certificate validating; an HTTPS client still
 reported a certificate verification failure at the time of this check.
+
+## Merchant workspace and domain checkpoint — 2026-11-26
+
+On working tree based on `cb84e13`, isolated focused pytest across merchant
+catalog, identity routes, browser account flows and web routes returned 42 passed
+and two datetime deprecation warnings. Browser tests exercise product creation,
+escaped product names, stock changes and logout. These are local tests with test
+accounts; merchant accounts are disabled on staging. Ruff, JavaScript syntax and
+`git diff --check` passed. A separate real mobile browser request against
+`https://ifdeal.tech/shop` returned HTTP 200, Featherless `fallback=false` and
+one grounded result; HTTPS certificate verification succeeded. This is model
+inference evidence only, not evidence of settlement.

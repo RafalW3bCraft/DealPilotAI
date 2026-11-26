@@ -1,0 +1,18 @@
+{% extends "commerce_base.html" %}
+{% block title %}How it works · DealPilot{% endblock %}
+{% block content %}
+<main class="dp-page" id="main-content">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">THE DEALPILOT DEMO</p><h1>How it works</h1><p>Clear recommendations, merchant-owned prices, and buyer control.</p></div></section>
+  <section class="dp-value-grid" aria-label="Shopping process">
+    <article><span>01</span><h2>Ask the assistant</h2><p>Describe what you need and your budget. Suggestions are checked against catalog products.</p></article>
+    <article><span>02</span><h2>Review your cart</h2><p>Prices and availability come from the merchant catalog; the assistant cannot change them.</p></article>
+    <article><span>03</span><h2>Stay in control</h2><p>Any payment requires your approval. This staging demo does not process live payments.</p></article>
+  </section>
+  <section class="dp-panel" aria-labelledby="capabilities-title"><h2 id="capabilities-title">Availability and setup</h2>
+    <h3>Assistant</h3><p>{% if ai_provider_configured %}A model provider is configured. If it is unavailable, the assistant labels its catalog-only fallback.{% else %}The model provider is not configured; catalog-only suggestions are available.{% endif %}</p>
+    <h3>Merchant accounts</h3><p>{% if merchant_accounts_enabled %}Invited merchants can sign in. Their account catalog is separate from the public storefront.{% else %}Merchant self-service is not enabled in this staging environment.{% endif %}</p>
+    <h3>Crypto and payments</h3><p>Crypto payments and autonomous purchases are not enabled. Market references, where available, are informational and are not checkout exchange rates. PayPal is sandbox-only and requires configuration.</p>
+    <a class="dp-btn dp-btn-primary" href="{{ url_for('commerce.shop') }}#assistant">Try the shopping assistant</a>
+  </section>
+</main>
+{% endblock %}

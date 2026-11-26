@@ -403,3 +403,15 @@ No PayPal credentials are configured; CMC and Telegraph remain disabled.
 Firebase reports `ifdeal.tech` ownership active and certificate validating; HTTPS
 was not yet valid when checked. Merchant self-service settings and crypto payment
 workflows are not implemented or enabled; no submission readiness is claimed.
+
+## Custom domain and owner workspace checkpoint — 2026-11-26
+
+HTTPS on `https://ifdeal.tech/shop` returned 200 with certificate validation
+successful. A real mobile browser assistant request returned Featherless,
+`fallback=false`, and a catalog-grounded item. Added a public platform overview
+and a tenant-scoped merchant workspace with catalog creation and audited stock
+adjustments. Merchant accounts remain disabled in public staging: trusted ingress
+rate limiting and end-to-end storefront/checkout tenant integration remain open.
+Crypto payments, CMC and Telegraph remain disabled; no payment is claimed.
+Focused tests: 42 passed, two deprecation warnings; Ruff, JS syntax and diff
+checks passed. Deployment verification is recorded separately.

@@ -117,6 +117,27 @@ class MerchantCatalog:
             for product in self.products(token, include_inactive=True)
         ]
 
+    def create(self, token, data):
+        """Create one product atomically; an existing SKU is never overwritten."""
+        identity = self._identity(token, write=True)
+        product = self._validate_products([data])[0]
+        if product.version != 1:
+            raise ValueError('A new product must start at version 1')
+        content = product.model_dump(mode='json')
+        content.pop('stock')
+        content.pop('version')
+        try:
+            with self.engine.begin() as connection:
+                connection.execute(insert(tenant_products).values(
+                    organization_id=identity['organization_id'], sku=product.sku,
+                    content=content, stock=product.stock, version=1,
+                ))
+                self._audit(connection, identity, product.sku, 0, product.stock,
+                            1, 'Initial catalog stock', 'initial')
+        except IntegrityError:
+            raise CatalogConflict('Product SKU already exists') from None
+        return product
+
     def upsert(self, token, products):
         """Existing version is an optimistic-lock token; existing stock is preserved."""
         identity = self._identity(token, write=True)

@@ -19,6 +19,7 @@
       </a>
       <nav class="dp-nav" aria-label="Main navigation">
         <a href="{{ url_for('commerce.shop') }}">Shop</a>
+        <a href="{{ url_for('commerce.platform_info') }}">How it works</a>
         {% if affiliate_enabled %}<a href="{{ url_for('deals_page') }}">Community deals</a>{% endif %}
         {% if merchant_accounts_enabled %}
         <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>

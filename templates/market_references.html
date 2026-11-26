@@ -13,6 +13,7 @@
 <p>Asset ID {{ quote.id }} · Updated <time>{{ quote.last_updated }}</time></p>
 <p>Data provided by <a href="https://coinmarketcap.com/" rel="noopener noreferrer">CoinMarketCap</a>. Reference only; this is not a checkout exchange rate.</p>
 </section>{% endif %}
-{% if not account_identity %}<p><a href="{{ url_for('commerce.merchant') }}">Merchant dashboard</a></p>{% endif %}
+{% if account_identity %}<p><a href="{{ url_for('merchant_identity.workspace') }}">Merchant workspace</a></p>
+{% else %}<p><a href="{{ url_for('commerce.merchant') }}">Merchant dashboard</a></p>{% endif %}
 </main>
 {% endblock %}

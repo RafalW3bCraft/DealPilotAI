@@ -4,7 +4,7 @@ import time
 import threading
 from collections import deque
 
-from flask import Blueprint, current_app, jsonify, render_template, request, session
+from flask import Blueprint, current_app, jsonify, redirect, render_template, request, session, url_for
 from commerce.merchant_accounts import MerchantAccounts
 from web.auth import csrf_token, verify_csrf
 
@@ -62,6 +62,18 @@ def register_identity(app, config):
     @bp.get('/merchant/account/sign-in')
     def sign_in_page():
         response = current_app.make_response(render_template('merchant_account_login.html'))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    @bp.get('/merchant/account')
+    def workspace():
+        identity = current_identity()
+        if identity is None:
+            response = redirect(url_for('merchant_identity.sign_in_page'))
+        else:
+            products = catalog.export(session['merchant_account_token'])
+            response = current_app.make_response(render_template(
+                'merchant_workspace.html', identity=identity, products=products))
         response.headers['Cache-Control'] = 'no-store'
         return response
 
@@ -133,6 +145,12 @@ def register_identity(app, config):
     @protected({'owner','operator','viewer'})
     def export_catalog(identity):
         return jsonify(products=catalog.export(session['merchant_account_token']))
+
+    @bp.post('/api/merchant/catalog')
+    @protected({'owner','operator'})
+    def create_product(identity):
+        product = catalog.create(session['merchant_account_token'], request.get_json().get('product'))
+        return jsonify(product=product.model_dump(mode='json')), 201
 
     @bp.post('/api/merchant/catalog/import')
     @protected({'owner','operator'})

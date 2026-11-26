@@ -30,7 +30,7 @@
         message.textContent = 'Sign in failed. Check your account details and try again.';
       } else {
         form.elements.password.value = '';
-        window.location.assign('/merchant/market-references');
+        window.location.assign('/merchant/account');
         return;
       }
     } catch (_) {

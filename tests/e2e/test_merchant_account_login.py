@@ -39,8 +39,62 @@ def test_account_form_failure_and_success(login_server):
         assert page.url.endswith('/merchant/account/sign-in')
         page.get_by_label('Password').fill('sufficiently-long-password')
         page.get_by_role('button', name='Sign in', exact=True).click()
+        page.wait_for_url(base + '/merchant/account')
+        page.get_by_role('link', name='Market references').click()
         page.wait_for_url(base + '/merchant/market-references')
         assert page.get_by_role('heading', name='Market references').is_visible()
         assert page.get_by_text('Reference only; this is not a checkout exchange rate.', exact=False).is_visible()
         assert page.request.get(base + '/api/merchant/accounts/me').json()['user_id'] == identity['user_id']
+        browser.close()
+
+
+def test_owner_workspace_requires_login_and_shows_catalog(login_server):
+    base, identity = login_server
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        page.goto(base + '/merchant/account')
+        assert page.url.endswith('/merchant/account/sign-in')
+        page.get_by_label('Organization ID').fill(identity['organization_id'])
+        page.get_by_label('Email').fill('owner@example.org')
+        page.get_by_label('Password').fill('sufficiently-long-password')
+        page.get_by_role('button', name='Sign in', exact=True).click()
+        page.wait_for_url(base + '/merchant/account')
+        assert page.get_by_role('heading', name='Merchant workspace').is_visible()
+        assert page.get_by_text('not connected to the public storefront', exact=False).is_visible()
+        assert page.get_by_role('link', name='Market references').is_visible()
+        page.get_by_role('button', name='Sign out').click()
+        page.wait_for_url(base + '/merchant/account/sign-in')
+        assert page.request.get(base + '/api/merchant/accounts/me').status == 403
+        browser.close()
+
+
+def test_owner_can_adjust_only_organization_catalog_stock(login_server):
+    base, identity = login_server
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page()
+        page.goto(base + '/merchant/account/sign-in')
+        page.get_by_label('Organization ID').fill(identity['organization_id'])
+        page.get_by_label('Email').fill('owner@example.org')
+        page.get_by_label('Password').fill('sufficiently-long-password')
+        page.get_by_role('button', name='Sign in', exact=True).click()
+        page.wait_for_url(base + '/merchant/account')
+        page.get_by_text('Add a product').click()
+        page.get_by_label('SKU').fill('TEST-1')
+        page.get_by_label('Product name').fill('Desk <lamp>')
+        page.get_by_label('Description').fill('Test lamp')
+        page.get_by_label('Category').fill('Desk')
+        page.get_by_label('Price (USD)').fill('12.00')
+        page.get_by_label('Initial stock').fill('4')
+        page.get_by_label('Inventory rights or ownership evidence').fill('owned')
+        with page.expect_navigation(wait_until='domcontentloaded'):
+            page.get_by_role('button', name='Create product').click()
+        assert page.get_by_role('cell', name='Desk <lamp>').is_visible()
+        assert page.locator('img').count() == 0
+        page.get_by_label('Change in units').fill('2')
+        page.get_by_label('Reason').fill('Received stock')
+        with page.expect_navigation(wait_until='domcontentloaded'):
+            page.get_by_role('button', name='Save stock adjustment').click()
+        assert page.request.get(base + '/api/merchant/catalog').json()['products'][0]['stock'] == 6
         browser.close()

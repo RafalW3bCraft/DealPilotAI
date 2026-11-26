@@ -408,3 +408,13 @@ def test_individual_owner_link_points_to_individual_sign_in(monkeypatch, tmp_pat
     body = client.get('/shop').get_data(as_text=True)
     assert 'href="/merchant/account/sign-in"' in body
     assert client.get('/merchant/account/sign-in').status_code == 200
+
+
+def test_platform_page_discloses_unavailable_staging_features(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='false')
+    response = app.test_client().get('/platform')
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'Merchant self-service is not enabled' in body
+    assert 'Crypto payments and autonomous purchases are not enabled' in body
+    assert 'catalog-only suggestions are available' in body

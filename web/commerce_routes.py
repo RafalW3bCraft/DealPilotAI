@@ -611,6 +611,10 @@ def create_commerce_blueprint(config):
 
     # -- public pages ------------------------------------------------------
 
+    @bp.route('/platform')
+    def platform_info():
+        return render_template('platform.html')
+
     @bp.route('/shop')
     def shop():
         svc = _services()

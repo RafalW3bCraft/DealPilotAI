@@ -121,3 +121,14 @@ def test_individual_merchant_can_view_market_reference_outside_demo(app):
     with client.session_transaction() as session: token=session['merchant_account_token']
     app.extensions['merchant_accounts'].revoke_session(token)
     assert client.get('/merchant/market-references').status_code in (401,403,404)
+
+
+def test_create_catalog_product_rejects_replay_and_requires_csrf(app):
+    from tests.commerce.test_merchant_catalog import product
+    client, _ = login(app)
+    data = {'product': product().model_dump(mode='json')}
+    assert client.post('/api/merchant/catalog', json=data).status_code == 403
+    csrf = client.get('/csrf').json['csrf_token']
+    assert client.post('/api/merchant/catalog', json=data, headers={'X-CSRF-Token': csrf}).status_code == 201
+    assert client.post('/api/merchant/catalog', json=data, headers={'X-CSRF-Token': csrf}).status_code == 400
+    assert len(client.get('/api/merchant/catalog').json['products']) == 1

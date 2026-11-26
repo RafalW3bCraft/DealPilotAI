@@ -208,3 +208,15 @@ def test_inactive_products_and_adjustment_validation(setup):
     with pytest.raises(KeyError):
         catalog.adjust_stock(token, "UNKNOWN", 1, "Restock")
     assert len(catalog.stock_events(token)) == 1
+
+
+def test_create_never_overwrites_existing_product_and_requires_writer(setup):
+    accounts, catalog, owner, token = setup
+    viewer = member_token(accounts, owner, token, 'viewer')
+    saved = catalog.create(token, product())
+    assert saved.stock == 3 and saved.version == 1
+    with pytest.raises(CatalogConflict):
+        catalog.create(token, product(title='Replacement', stock=8))
+    assert catalog.products(token)[0].title == 'Merchant product'
+    with pytest.raises(PermissionError):
+        catalog.create(viewer, product(sku='VIEWER-1'))
