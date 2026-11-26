@@ -438,3 +438,11 @@ root changelog moved into `docs/` with links updated. This is a targeted audit,
 not a claim of a completed function-by-function review. Owner accounts and
 crypto payments stay disabled in staging; merchant-pilot, live-money and
 hackathon submission gates remain open.
+
+Application commit `5af4f56` is deployed on `ifdeal.tech` as Cloud Run
+revision `dealpilotai-staging-00004-699`. Live mobile assistant inference
+returned Featherless with no fallback; local selection synchronization tests
+passed. Non-browser tests: 748 passed, 10 skipped; selected browser tests: 19
+passed. Lockfile audit found no known vulnerabilities. This targeted pass did
+not complete a function-by-function audit or resolve the documented owner,
+crypto, sponsor settlement and production gates.

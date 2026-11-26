@@ -431,3 +431,14 @@ suite returned 19 passed. The non-browser suite returned 748 passed, 10 skipped
 and six datetime deprecation warnings. Compilation, Ruff, `pip check`, JS
 syntax and diff checks passed. Tests used isolated test fixtures; no payment or
 sponsor settlement occurred. Dependency audit results are recorded separately.
+
+The locked dependency audit `python -m pip_audit -r requirements.lock` returned
+no known vulnerabilities. Application commit `5af4f56` was deployed as Cloud
+Run revision `dealpilotai-staging-00004-699`, image digest
+`sha256:7d91de8b001a48938482e65de9a681c79c774ae9cb690a1d74fa9f6f242a725b`.
+A mobile Playwright request on `https://ifdeal.tech/shop` returned HTTP 200 with
+`provider=featherless`, `fallback=false` and one item; Escape closed the popup
+and no browser page errors were observed. `/platform` returned 200 with valid
+TLS, and `/api/users` returned 403. This is a model-inference test, not payment
+or sponsor evidence. Selection synchronization was tested with local fake
+recommendations because public staging checkout remains disabled.

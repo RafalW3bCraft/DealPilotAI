@@ -126,3 +126,10 @@ was not verified as working. Billing remains active.
 Featherless assistant request succeeded. Merchant accounts remain disabled
 pending ingress and tenant integration gates. CMC, Telegraph and live payments
 remain disabled. Readiness returns 503 while payment prerequisites are absent.
+
+## 2026-11-26 assistant-selection update
+
+Revision `dealpilotai-staging-00004-699` serves app commit `5af4f56`; a
+mobile live assistant request returned a Featherless catalog result with no
+fallback. Checkout, individual merchant accounts, CMC and Telegraph remain
+disabled; this does not establish payment or production readiness.
