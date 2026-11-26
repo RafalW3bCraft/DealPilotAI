@@ -338,3 +338,16 @@ A container inspection reported no `/app/.env` or `/app/commerce.db` and UID
 10001. Importing the staging entrypoint with `DEMO_MODE=true` exited with the
 expected guard error. This is a local image from the working tree; it was not
 uploaded, is not an exhaustive secret scan, and was not tested with PostgreSQL.
+
+## Isolated PostgreSQL staging smoke test — 2026-11-26
+
+Image built from an allowlisted Git-tracked snapshot at `4bd4496` (no local
+`.env`, database, documentation, or test artifacts) was run against a disposable
+local PostgreSQL 17 container. Observed `/api/health` 200, `/shop` 200,
+`/api/users` 403, `/api/ready` 503, and independently queried the database to
+confirm the `merchant_products` migration table existed. Readiness is expected
+to fail without PayPal credentials. The first attempts used an incorrect Podman
+port command and wrong health path; another attempted to infer storage readiness
+from an INFO log that was not emitted. The corrected test checks the database
+schema directly. These observations are local, not external payment evidence.
+The tested image was uploaded to the project's private Artifact Registry.

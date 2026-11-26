@@ -72,3 +72,10 @@ container, which was added to the Dockerfile. The initial smoke test also used a
 incorrect health path (`/health` rather than `/api/health`); a corrected test
 must pass before deployment. Do not treat this pre-fix attempt as a successful
 integration test.
+
+The allowlisted application image from commit `4bd4496` was built, exercised
+against disposable local PostgreSQL, and uploaded to private Artifact Registry.
+The shop and health endpoint returned 200, protected users returned 403, and
+PostgreSQL schema creation was verified. Readiness returned 503 without PayPal
+credentials. Cloud SQL was still provisioning when recorded; no Hosting release
+or public URL had been verified at this checkpoint.
