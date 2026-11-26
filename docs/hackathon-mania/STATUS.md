@@ -446,3 +446,16 @@ passed. Non-browser tests: 748 passed, 10 skipped; selected browser tests: 19
 passed. Lockfile audit found no known vulnerabilities. This targeted pass did
 not complete a function-by-function audit or resolve the documented owner,
 crypto, sponsor settlement and production gates.
+
+## Merchant invitation UI — 2026-11-26
+
+Added an owner-only invitation form and invited merchant registration page to
+the existing disabled-by-default account feature. The code does not send email;
+owners must share one-use invitation codes privately. A browser flow covers
+invitation, registration and separate sign-in; the acceptance endpoint requires
+CSRF, rate-limits locally and rejects replay. Account responses use `no-store`.
+Focused tests: 58 passed, one datetime deprecation warning. Merchant accounts
+remain disabled in staging: trusted shared ingress controls, independent security
+review and end-to-end tenant checkout are outstanding. Shopper email accounts,
+verification, recovery and durable order ownership are not implemented; the
+next steps are in [ACCOUNT_AUTH_PLAN_2026-11-26.md](ACCOUNT_AUTH_PLAN_2026-11-26.md).

@@ -132,3 +132,26 @@ def test_create_catalog_product_rejects_replay_and_requires_csrf(app):
     assert client.post('/api/merchant/catalog', json=data, headers={'X-CSRF-Token': csrf}).status_code == 201
     assert client.post('/api/merchant/catalog', json=data, headers={'X-CSRF-Token': csrf}).status_code == 400
     assert len(client.get('/api/merchant/catalog').json['products']) == 1
+
+
+def test_registration_security_headers_csrf_single_use_and_throttle(app):
+    client, _ = login(app)
+    csrf = client.get('/csrf').json['csrf_token']
+    invitation = client.post('/api/merchant/invitations', json={
+        'email': 'staff@example.com', 'csrf_token': csrf,
+    })
+    assert invitation.status_code == 201
+    assert invitation.headers['Cache-Control'] == 'no-store'
+    token = invitation.json['invitation_token']
+    visitor = app.test_client()
+    assert visitor.get('/merchant/account/register').headers['Referrer-Policy'] == 'no-referrer'
+    assert visitor.post('/api/merchant/invitations/accept', json={
+        'token': token, 'password': 'a-strong-test-password',
+    }).status_code == 403
+    visitor_csrf = visitor.get('/csrf').json['csrf_token']
+    data = {'token': token, 'password': 'a-strong-test-password', 'csrf_token': visitor_csrf}
+    assert visitor.post('/api/merchant/invitations/accept', json=data).status_code == 201
+    assert visitor.get('/api/merchant/accounts/me').status_code == 403
+    for _ in range(9):
+        assert visitor.post('/api/merchant/invitations/accept', json=data).status_code == 400
+    assert visitor.post('/api/merchant/invitations/accept', json=data).status_code == 429

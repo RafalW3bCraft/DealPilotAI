@@ -9,6 +9,19 @@
     <article><h2>Crypto market data</h2><p>View reference prices where the market integration is configured. References are not payment rates.</p><a href="{{ url_for('market_references.panel') }}">Market references</a></article>
     <article><h2>Payments</h2><p>Crypto payments and live payment configuration are not available in this workspace.</p></article>
   </div>
+  {% if identity.role == 'owner' %}
+  <section class="dp-panel" aria-labelledby="invite-title">
+    <h2 id="invite-title">Invite a team member</h2>
+    <p>Invite someone with the same email domain. Share the one-use code privately; it expires in 24 hours. DealPilot does not send email.</p>
+    <form id="invitation-form" class="dp-form-stack">
+      <label for="invite-email">Invite email</label><input id="invite-email" type="email" maxlength="254" required>
+      <label for="invite-role">Account role</label><select id="invite-role"><option value="viewer">Viewer</option><option value="operator">Operator</option><option value="owner">Owner</option></select>
+      <button class="dp-btn dp-btn-primary" type="submit">Create invitation</button>
+    </form>
+    <p id="invitation-message" role="status" aria-live="polite"></p>
+    <div id="invitation-result" hidden><label for="invitation-token">One-use invitation code</label><input id="invitation-token" readonly autocomplete="off"><p>Copy this code now and share it privately. It cannot be recovered after leaving this page.</p></div>
+  </section>
+  {% endif %}
   <section class="dp-panel" aria-labelledby="account-catalog-title">
     <h2 id="account-catalog-title">Organization catalog</h2>
     {% if identity.role in ['owner', 'operator'] %}

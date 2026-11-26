@@ -442,3 +442,14 @@ and no browser page errors were observed. `/platform` returned 200 with valid
 TLS, and `/api/users` returned 403. This is a model-inference test, not payment
 or sponsor evidence. Selection synchronization was tested with local fake
 recommendations because public staging checkout remains disabled.
+
+## Invitation registration — 2026-11-26
+
+The invitation-to-sign-in browser test failed first because the owner invitation
+form did not exist (test checkpoint `43b0270`). After implementation, the
+merchant accounts, identity routes, account browser and web-security tests
+returned 58 passed and one datetime deprecation warning. Checks cover CSRF,
+one-use replay, in-process throttling, protected sessions and a separate
+browser's registration and login. No email delivery, independent security review,
+public account rollout or shopper account was verified. Ruff, JS syntax,
+compileall and diff checks passed.

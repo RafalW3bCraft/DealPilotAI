@@ -33,6 +33,22 @@ def register_identity(app, config):
     failures = {}
     lock = threading.Lock()
 
+    def allow_attempt(operation):
+        # Process-local protection only; trusted shared ingress limits are still required.
+        key = (operation, request.remote_addr or 'unknown')
+        now = time.monotonic()
+        with lock:
+            for old in list(failures):
+                if not failures[old] or failures[old][-1] < now - 300:
+                    del failures[old]
+            if len(failures) >= 10000 and key not in failures:
+                return False
+            attempts = failures.setdefault(key, deque(maxlen=10))
+            if len(attempts) == 10 and attempts[0] > now - 300:
+                return False
+            attempts.append(now)
+            return True
+
     def protected(roles):
         def decorator(fn):
             @wraps(fn)
@@ -51,6 +67,12 @@ def register_identity(app, config):
         if request.method != 'GET' and not isinstance(request.get_json(silent=True),dict):
             return jsonify(error='JSON object required'),400
 
+    @bp.after_request
+    def prevent_account_caching(response):
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['Referrer-Policy'] = 'no-referrer'
+        return response
+
     @bp.errorhandler(ValueError)
     def invalid(_exc):
         return jsonify(error='Invalid request or expired invitation'),400
@@ -63,6 +85,13 @@ def register_identity(app, config):
     def sign_in_page():
         response = current_app.make_response(render_template('merchant_account_login.html'))
         response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    @bp.get('/merchant/account/register')
+    def register_page():
+        response = current_app.make_response(render_template('merchant_account_register.html'))
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['Referrer-Policy'] = 'no-referrer'
         return response
 
     @bp.get('/merchant/account')
@@ -86,19 +115,8 @@ def register_identity(app, config):
     @bp.post('/api/merchant/accounts/login')
     def login():
         data=request.get_json()
-        # Bounded in-process guard. Staging also requires a trusted ingress rate limit.
-        address=request.remote_addr or 'unknown'
-        now=time.monotonic()
-        with lock:
-            for key in list(failures):
-                if not failures[key] or failures[key][-1] < now-300:
-                    del failures[key]
-            if len(failures)>=10000 and address not in failures:
-                return jsonify(error='Try later'),429
-            attempts=failures.setdefault(address,deque(maxlen=10))
-            if len(attempts)==10 and attempts[0]>now-300:
-                return jsonify(error='Try later'),429
-            attempts.append(now)
+        if not allow_attempt('login'):
+            return jsonify(error='Try later'),429
         token=accounts.login(data.get('email'),data.get('password'),data.get('organization_id'))
         old=session.get('merchant_account_token')
         if old:
@@ -138,6 +156,8 @@ def register_identity(app, config):
 
     @bp.post('/api/merchant/invitations/accept')
     def accept():
+        if not allow_attempt('accept'):
+            return jsonify(error='Try later'),429
         data=request.get_json()
         return jsonify(accounts.accept_invitation(data.get('token'),data.get('password'))),201
 

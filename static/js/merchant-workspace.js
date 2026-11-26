@@ -20,6 +20,31 @@
       logout.disabled = false;
     }
   });
+  const inviteForm = document.getElementById('invitation-form');
+  if (inviteForm) inviteForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = inviteForm.querySelector('button[type="submit"]');
+    const message = document.getElementById('invitation-message');
+    const result = document.getElementById('invitation-result');
+    const token = document.getElementById('invitation-token');
+    button.disabled = true;
+    result.hidden = true;
+    token.value = '';
+    message.textContent = '';
+    try {
+      const response = await post('/api/merchant/invitations', {
+        email: document.getElementById('invite-email').value.trim(),
+        role: document.getElementById('invite-role').value
+      });
+      if (!response.ok) throw new Error('Invitation failed');
+      const data = await response.json();
+      if (typeof data.invitation_token !== 'string' || !data.invitation_token) throw new Error('Invitation failed');
+      token.value = data.invitation_token;
+      result.hidden = false;
+      message.textContent = 'Invitation created. Share the code privately.';
+    } catch (_) { message.textContent = 'Could not create invitation. Check the email domain and try again.'; }
+    finally { button.disabled = false; }
+  });
   const createForm = document.getElementById('product-create-form');
   if (createForm) createForm.addEventListener('submit', async (event) => {
     event.preventDefault();
