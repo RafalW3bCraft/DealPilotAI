@@ -98,3 +98,40 @@ def test_owner_can_adjust_only_organization_catalog_stock(login_server):
             page.get_by_role('button', name='Save stock adjustment').click()
         assert page.request.get(base + '/api/merchant/catalog').json()['products'][0]['stock'] == 6
         browser.close()
+
+
+def test_owner_invites_and_merchant_registers_then_signs_in(login_server):
+    base, identity = login_server
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        owner = browser.new_page()
+        owner.goto(base + '/merchant/account/sign-in')
+        owner.get_by_label('Organization ID').fill(identity['organization_id'])
+        owner.get_by_label('Email').fill('owner@example.org')
+        owner.get_by_label('Password').fill('sufficiently-long-password')
+        owner.get_by_role('button', name='Sign in', exact=True).click()
+        owner.wait_for_url(base + '/merchant/account')
+        owner.get_by_label('Invite email').fill('staff@example.org')
+        owner.get_by_label('Account role').select_option('operator')
+        owner.get_by_role('button', name='Create invitation').click()
+        invitation = owner.locator('#invitation-token')
+        invitation.wait_for(state='visible')
+        token = invitation.input_value()
+        assert len(token) >= 32
+        visitor = browser.new_page()
+        visitor.goto(base + '/merchant/account/register')
+        visitor.get_by_label('Invitation code').fill(token)
+        visitor.get_by_label('Password', exact=True).fill('new-merchant-password')
+        visitor.get_by_label('Confirm password').fill('new-merchant-password')
+        visitor.get_by_role('button', name='Create account').click()
+        visitor.get_by_text('Account created').wait_for()
+        assert identity['organization_id'] in visitor.locator('main').inner_text()
+        assert visitor.request.get(base + '/api/merchant/accounts/me').status == 403
+        visitor.get_by_role('link', name='Sign in').click()
+        visitor.get_by_label('Organization ID').fill(identity['organization_id'])
+        visitor.get_by_label('Email').fill('staff@example.org')
+        visitor.get_by_label('Password').fill('new-merchant-password')
+        visitor.get_by_role('button', name='Sign in', exact=True).click()
+        visitor.wait_for_url(base + '/merchant/account')
+        assert visitor.request.get(base + '/api/merchant/accounts/me').json()['role'] == 'operator'
+        browser.close()
