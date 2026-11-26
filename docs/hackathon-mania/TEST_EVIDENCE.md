@@ -422,3 +422,12 @@ one item. Escape closed the dialog, with zero page errors. Cloud Run reports one
 maximum instance, merchant accounts, CMC and Telegraph disabled, and no PayPal
 client credentials. Evidence does not demonstrate payment settlement or
 production readiness.
+
+## Frontend synchronization audit — 2026-11-26
+
+The new Playwright regression first failed because popup selection left the
+inline control stale. After the fix, the selected storefront and owner browser
+suite returned 19 passed. The non-browser suite returned 748 passed, 10 skipped
+and six datetime deprecation warnings. Compilation, Ruff, `pip check`, JS
+syntax and diff checks passed. Tests used isolated test fixtures; no payment or
+sponsor settlement occurred. Dependency audit results are recorded separately.

@@ -99,6 +99,14 @@
     } catch (_) { return null; }
   }
 
+  function syncRecommendationSelection(checkbox) {
+    document.querySelectorAll('.dp-recommend-add').forEach(function (button) {
+      if (button.dataset.sku !== checkbox.value) { return; }
+      button.setAttribute('aria-pressed', String(checkbox.checked));
+      button.textContent = checkbox.checked ? 'Selected in your cart' : 'Add to your cart';
+    });
+  }
+
   function renderRecommendations(container, response) {
     container.replaceChildren();
     if (response.ai_disclaimer) {
@@ -118,11 +126,11 @@
         card.querySelector('h3').textContent = title.textContent;
         var choose = appendText(card, 'button', 'dp-btn dp-btn-secondary dp-recommend-add', checkbox.checked ? 'Selected in your cart' : 'Add to your cart');
         choose.type = 'button';
+        choose.dataset.sku = checkbox.value;
         choose.setAttribute('aria-pressed', String(checkbox.checked));
         choose.addEventListener('click', function () {
           checkbox.checked = !checkbox.checked;
-          choose.setAttribute('aria-pressed', String(checkbox.checked));
-          choose.textContent = checkbox.checked ? 'Selected in your cart' : 'Add to your cart';
+          syncRecommendationSelection(checkbox);
           saveSelection();
           setMessage(document.getElementById('dp-quote-msg'), checkbox.checked ? 'Product selected. Review your cart below.' : 'Product removed from your selection.');
         });
@@ -204,6 +212,11 @@
 
   var quoteForm = document.getElementById('dp-quote-form');
   if (quoteForm) {
+    quoteForm.addEventListener('change', function (event) {
+      if (event.target.matches('input[type="checkbox"][name="sel"]')) {
+        syncRecommendationSelection(event.target);
+      }
+    });
     if (quoteForm.querySelector('input[type="checkbox"][name="sel"]')) {
       try {
         var saved = JSON.parse(sessionStorage.getItem(selectionKey) || '[]');

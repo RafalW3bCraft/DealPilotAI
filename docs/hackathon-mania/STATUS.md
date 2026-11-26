@@ -427,3 +427,14 @@ and no page errors. The dialog closed with Escape. The owner workspace is
 implemented and locally tested but remains disabled in staging pending its
 security and storefront/checkout integration gates. Crypto payments and sponsor
 integrations are not enabled. This staging release is not a production release.
+
+## Frontend audit and selection fix — 2026-11-26
+
+Targeted ECC security, verification and production audit continues in
+[FRONTEND_RELEASE_AUDIT_2026-11-26.md](FRONTEND_RELEASE_AUDIT_2026-11-26.md).
+The inline and popup assistants could show stale cart selections; a browser
+regression reproduced this and the selection controls were synchronized. The
+root changelog moved into `docs/` with links updated. This is a targeted audit,
+not a claim of a completed function-by-function review. Owner accounts and
+crypto payments stay disabled in staging; merchant-pilot, live-money and
+hackathon submission gates remain open.

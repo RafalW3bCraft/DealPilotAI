@@ -192,3 +192,32 @@ def test_assistant_popup_recommends_and_closes_with_escape(storefront_server, vi
         page.keyboard.press('Escape')
         expect(page.locator('#dp-assistant-dialog')).to_be_hidden()
         browser.close()
+
+
+def test_assistant_selections_follow_catalog_and_other_assistant(storefront_server):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.goto(storefront_server['url'] + '/shop', wait_until='networkidle')
+        page.route('**/api/ai/recommend', lambda route: route.fulfill(status=200, json={
+            'items': [{'sku': 'DP-LAMP-001', 'price': '24.99', 'currency': 'USD', 'reason': 'A lamp'}],
+            'fallback': False,
+        }))
+        page.locator('#dp-ai-query').fill('lamp')
+        page.locator('#dp-ai-form button[type=submit]').click()
+        inline = page.locator('#dp-ai-results .dp-recommend-add')
+        expect(inline).to_have_attribute('aria-pressed', 'false')
+        page.locator('#dp-assistant-open').click()
+        page.locator('#dp-popup-query').fill('lamp')
+        page.locator('#dp-popup-form button[type=submit]').click()
+        popup = page.locator('#dp-popup-results .dp-recommend-add')
+        expect(popup).to_have_attribute('aria-pressed', 'false')
+        popup.click()
+        expect(inline).to_have_attribute('aria-pressed', 'true')
+        expect(popup).to_have_text('Selected in your cart')
+        page.keyboard.press('Escape')
+        page.locator('input[name="sel"][data-sku="DP-LAMP-001"]').uncheck()
+        expect(inline).to_have_attribute('aria-pressed', 'false')
+        page.locator('#dp-assistant-open').click()
+        expect(popup).to_have_attribute('aria-pressed', 'false')
+        browser.close()
