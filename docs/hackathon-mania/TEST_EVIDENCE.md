@@ -365,3 +365,18 @@ expected store title. The first browser attempt used system Python and failed
 with `ModuleNotFoundError: playwright`; rerunning in the repository's virtual
 environment passed. These checks do not prove payment, sponsor behavior,
 submission eligibility, full browser flows, or production security.
+
+## Assistant and storefront repair — 2026-11-26
+
+Live staging before this change returned catalog suggestions with `fallback=true`
+and `provider=deterministic-fallback`. A new aggregate-provider-limit regression
+initially failed (21 calls across 21 actors); after the repair the provider is
+limited to 20 calls per process token bucket per minute. This limit resets on
+restart and is not a spending guarantee. A provider output limit regression
+verified `max_tokens=768`. Focused AI, web and popup checks returned 64 passed,
+14 deselected; the two new provider-limit tests separately returned 2 passed.
+Popup browser tests covered desktop and mobile; results use fake or deterministic
+providers. A separate user-authorized real Featherless request with model
+`Qwen/Qwen3-8B` produced one catalog-grounded result with `fallback=false`; the
+configured 27B model returned BadRequestError. These calls are not payment or
+hackathon submission evidence. Full Ruff, JS syntax and diff checks passed.

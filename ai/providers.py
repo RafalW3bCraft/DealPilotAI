@@ -75,6 +75,7 @@ def complete(client: Any, model: str, messages: list[dict], response_format='jso
         model=model,
         messages=messages,
         temperature=0.2,
+        max_tokens=768,
         **options,
     )
     return response.choices[0].message.content

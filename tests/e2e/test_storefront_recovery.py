@@ -174,3 +174,21 @@ def test_expired_cart_can_be_requoted_without_losing_items(storefront_server):
         assert "24.99 USD" in page.locator(".dp-summary-total").inner_text()
         assert storefront_server["gateway"].create_calls == 0
         browser.close()
+
+
+@pytest.mark.parametrize('viewport', [{'width': 1280, 'height': 900}, {'width': 390, 'height': 844}])
+def test_assistant_popup_recommends_and_closes_with_escape(storefront_server, viewport):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport=viewport)
+        page.set_default_timeout(3000)
+        page.goto(storefront_server['url'] + '/shop', wait_until='networkidle')
+        page.locator('#dp-assistant-open').click()
+        expect(page.locator('#dp-assistant-dialog')).to_be_visible()
+        page.locator('#dp-popup-query').fill('desk lamp under $30')
+        page.locator('#dp-popup-form button[type=submit]').click()
+        expect(page.locator('#dp-popup-results .dp-ai-card').first).to_be_visible()
+        expect(page.locator('#dp-popup-results')).to_contain_text('deterministic ranking, not AI')
+        page.keyboard.press('Escape')
+        expect(page.locator('#dp-assistant-dialog')).to_be_hidden()
+        browser.close()

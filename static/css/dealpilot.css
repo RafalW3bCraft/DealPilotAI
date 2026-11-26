@@ -580,3 +580,14 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   .dp-cart-items .dp-table td:first-child { max-width: 100px; overflow-wrap: anywhere; }
   .dp-cart-quantity { width: 3.4rem; }
 }
+
+/* Assistant stays available while browsing and uses native modal focus handling. */
+.dp-assistant-launch { position: fixed; z-index: 20; right: 1.25rem; bottom: 1.25rem; border: 0; border-radius: 999px; padding: .85rem 1.15rem; background: #4137a8; color: #fff; font: inherit; font-weight: 700; box-shadow: 0 8px 28px #1f225039; cursor: pointer; }
+.dp-assistant-launch:focus-visible, .dp-popup-close:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+.dp-assistant-dialog { width: min(640px, calc(100% - 2rem)); max-height: min(80vh, 760px); border: 0; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 20px 70px #1618304d; }
+.dp-assistant-dialog::backdrop { background: #171b32a8; }
+.dp-popup-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.dp-popup-heading h2 { margin: 0; font-size: 1.4rem; }
+.dp-popup-close { border: 0; background: transparent; color: #252746; font-size: 2rem; line-height: 1; cursor: pointer; }
+.dp-assistant-dialog > p { color: #5f6b7d; }
+@media (max-width: 620px) { .dp-assistant-launch { right: .75rem; bottom: .75rem; } .dp-assistant-dialog { padding: 1rem; } }

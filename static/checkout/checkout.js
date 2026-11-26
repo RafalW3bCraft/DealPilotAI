@@ -145,13 +145,14 @@
     }
   }
 
-  var aiForm = document.getElementById('dp-ai-form');
-  if (aiForm) {
+  function bindAssistant(formId, queryId, resultsId) {
+    var aiForm = document.getElementById(formId);
+    if (!aiForm) { return; }
     aiForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      var queryInput = document.getElementById('dp-ai-query');
+      var queryInput = document.getElementById(queryId);
       var button = aiForm.querySelector('button[type="submit"]');
-      var output = document.getElementById('dp-ai-results');
+      var output = document.getElementById(resultsId);
       var query = queryInput.value.trim();
       if (!query) {
         queryInput.focus();
@@ -183,6 +184,22 @@
           setBusy(button, false);
         });
     });
+  }
+  bindAssistant('dp-ai-form', 'dp-ai-query', 'dp-ai-results');
+  bindAssistant('dp-popup-form', 'dp-popup-query', 'dp-popup-results');
+
+  var dialog = document.getElementById('dp-assistant-dialog');
+  var openAssistant = document.getElementById('dp-assistant-open');
+  var closeAssistant = document.getElementById('dp-assistant-close');
+  if (dialog && openAssistant && closeAssistant && typeof dialog.showModal === 'function') {
+    openAssistant.addEventListener('click', function () {
+      dialog.showModal();
+      document.getElementById('dp-popup-query').focus();
+    });
+    closeAssistant.addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('close', function () { openAssistant.focus(); });
+  } else if (openAssistant) {
+    openAssistant.addEventListener('click', function () { window.location.hash = 'assistant'; });
   }
 
   var quoteForm = document.getElementById('dp-quote-form');

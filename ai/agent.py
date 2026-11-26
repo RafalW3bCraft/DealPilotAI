@@ -17,6 +17,7 @@ import html
 import logging
 import re
 import time
+import threading
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -68,16 +69,18 @@ class _TokenBucket:
         self.capacity = capacity
         self.window_s = window_s
         self._buckets: dict[str, tuple[float, float]] = {}
+        self._lock = threading.Lock()
 
     def allow(self, key: str) -> bool:
-        now = time.monotonic()
-        tokens, last = self._buckets.get(key, (float(self.capacity), now))
-        tokens = min(self.capacity, tokens + (now - last) * (self.capacity / self.window_s))
-        if tokens < 1.0:
-            self._buckets[key] = (tokens, now)
-            return False
-        self._buckets[key] = (tokens - 1.0, now)
-        return True
+        with self._lock:
+            now = time.monotonic()
+            tokens, last = self._buckets.get(key, (float(self.capacity), now))
+            tokens = min(self.capacity, tokens + (now - last) * (self.capacity / self.window_s))
+            if tokens < 1.0:
+                self._buckets[key] = (tokens, now)
+                return False
+            self._buckets[key] = (tokens - 1.0, now)
+            return True
 
 
 def _getattr(config: Any, name: str, default: Any = None) -> Any:
@@ -97,6 +100,9 @@ class AIShoppingService:
         self.catalog = catalog
         self.tools = CatalogTools(catalog)
         self._bucket = _TokenBucket(rate_limit_calls, rate_limit_window_s)
+        # A shared in-process ceiling limits provider calls across fresh sessions.
+        # It resets on restart and is not an account-wide spending cap.
+        self._provider_bucket = _TokenBucket(20, 60.0)
 
         self._provider_callable = provider
         self._client: Any = None
@@ -154,6 +160,12 @@ class AIShoppingService:
 
         if self._provider_callable is None and self._client is None:
             return self._deterministic_fallback(query, locale, budget)
+
+        if not self._provider_bucket.allow('all'):
+            rec = self._deterministic_fallback(query, locale, budget)
+            rec.provider = 'deterministic-fallback(rate-limited)'
+            rec.missing_info.append('rate limit exceeded')
+            return rec
 
         try:
             messages = self._build_messages(query, locale, budget, required_context_sku)

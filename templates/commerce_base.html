@@ -20,7 +20,13 @@
       <nav class="dp-nav" aria-label="Main navigation">
         <a href="{{ url_for('commerce.shop') }}">Shop</a>
         {% if affiliate_enabled %}<a href="{{ url_for('deals_page') }}">Community deals</a>{% endif %}
+        {% if merchant_accounts_enabled %}
+        <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>
+        {% elif demo_mode %}
         <a class="dp-nav-merchant" href="{{ url_for('commerce.merchant') }}">Merchant</a>
+        {% else %}
+        <span class="dp-nav-merchant">Owner access unavailable</span>
+        {% endif %}
       </nav>
       <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>Sandbox demo</span>
     </div>

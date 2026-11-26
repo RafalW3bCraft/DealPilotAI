@@ -54,6 +54,7 @@
       <button type="submit" class="dp-btn dp-btn-primary">{{ labels.ask_ai }} <span aria-hidden="true">→</span></button>
     </form>
     <p class="dp-assistant-hint">Recommendations are suggestions, not a purchase. Prices and availability are confirmed by the merchant catalog.</p>
+    {% if not ai_provider_configured %}<p class="dp-assistant-hint" role="status">AI is not configured yet. Catalog-only suggestions remain available.</p>{% endif %}
     <div id="dp-ai-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
   </section>
 
@@ -114,6 +115,20 @@
     </form>
   </section>
 </main>
+<button type="button" class="dp-assistant-launch" id="dp-assistant-open" aria-haspopup="dialog" aria-controls="dp-assistant-dialog">✦ Shopping assistant</button>
+<dialog class="dp-assistant-dialog" id="dp-assistant-dialog" aria-labelledby="dp-popup-title" aria-describedby="dp-popup-description">
+  <div class="dp-popup-heading">
+    <div><p class="dp-eyebrow">SHOPPING ASSISTANT</p><h2 id="dp-popup-title">What are you looking for?</h2></div>
+    <button type="button" class="dp-popup-close" id="dp-assistant-close" aria-label="Close shopping assistant">×</button>
+  </div>
+  <p id="dp-popup-description">Ask about products or a budget. You stay in control of your cart and any payment.</p>
+  <form id="dp-popup-form" class="dp-assistant-form">
+    <label class="dp-visually-hidden" for="dp-popup-query">Describe what you need</label>
+    <input type="text" id="dp-popup-query" name="query" maxlength="500" required placeholder="A desk lamp under $30" autocomplete="off">
+    <button type="submit" class="dp-btn dp-btn-primary">Find options</button>
+  </form>
+  <div id="dp-popup-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
+</dialog>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='checkout/checkout.js') }}" defer></script>

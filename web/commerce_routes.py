@@ -604,6 +604,8 @@ def create_commerce_blueprint(config):
             'demo_mode': bool(getattr(config, 'DEMO_MODE', False)),
             'merchant_name': MERCHANT_NAME,
             'merchant_demo_open': bool(getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')),
+            'merchant_accounts_enabled': bool(getattr(config, 'ENABLE_MERCHANT_ACCOUNTS', False)),
+            'ai_provider_configured': bool(getattr(config, 'AI_PROVIDER', '')),
             'affiliate_enabled': bool(getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)),
         }
 

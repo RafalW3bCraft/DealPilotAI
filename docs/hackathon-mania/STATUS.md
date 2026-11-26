@@ -371,3 +371,20 @@ shop loads at desktop and mobile viewports returned 200. No live payment or
 sponsor integration was enabled. This is staging, not submission or production
 readiness; billing is active and the database incurs charges. Details:
 [FIREBASE_STAGING.md](FIREBASE_STAGING.md).
+
+## Assistant and storefront repair, 2026-11-26
+
+Live audit found `/api/ai/recommend` returned deterministic catalog results,
+because the staging revision had no configured model provider. The legacy owner
+link led to an unavailable route, merchant self-service was disabled, and the
+crypto/payment integrations were not enabled. Added a keyboard-accessible
+assistant dialog using the existing grounded endpoint, clear fallback and demo
+status text, and navigation that respects the actual account configuration.
+Provider requests now have a per-process aggregate limit and output-token bound;
+this is not an account-wide or durable spending cap. The user authorized using
+an existing Featherless key. The configured 27B model returned BadRequestError;
+a bounded local run with the available `Qwen/Qwen3-8B` returned a real grounded
+recommendation. No secret was printed. Domain DNS records were added by the user;
+Firebase still reported ownership and certificate validation pending at the time
+of the check. Owner settings, crypto checkout and production readiness remain
+open. See TEST_EVIDENCE.md for tests and deployment verification.

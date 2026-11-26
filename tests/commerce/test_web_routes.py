@@ -393,3 +393,18 @@ def test_offline_cart_explains_that_paypal_approval_is_unavailable(monkeypatch, 
     shop = client.get('/shop').get_data(as_text=True)
     assert 'External affiliate checkout is off' in shop
     assert 'checkout on Amazon' not in shop
+
+
+def test_staging_shop_does_not_link_to_disabled_legacy_owner_route(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='false')
+    body = app.test_client().get('/shop').get_data(as_text=True)
+    assert 'Owner access unavailable' in body
+    assert 'href="/merchant"' not in body
+
+
+def test_individual_owner_link_points_to_individual_sign_in(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='true')
+    client = app.test_client()
+    body = client.get('/shop').get_data(as_text=True)
+    assert 'href="/merchant/account/sign-in"' in body
+    assert client.get('/merchant/account/sign-in').status_code == 200

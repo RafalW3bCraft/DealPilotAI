@@ -538,3 +538,27 @@ def test_provider_client_has_bounded_timeout_and_retries(monkeypatch, catalog):
     make_service(make_config(), catalog)
     assert captured['timeout'] == 20.0
     assert captured['max_retries'] == 1
+
+
+def test_provider_budget_is_shared_across_new_actors(config, catalog):
+    calls = []
+    def provider(messages):
+        calls.append(1)
+        return json.dumps(valid_payload())
+    service = AIShoppingService(config, catalog, provider=provider)
+    results = [service.recommend('mouse', actor_id=f'shopper-{i}') for i in range(21)]
+    assert len(calls) == 20
+    assert not results[19].fallback
+    assert results[20].fallback
+    assert 'rate-limited' in results[20].provider
+
+
+def test_provider_request_has_bounded_output():
+    from ai.providers import complete
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{}'))])
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    assert complete(client, 'test', [], response_format='prompt') == '{}'
+    assert calls[0]['max_tokens'] == 768
