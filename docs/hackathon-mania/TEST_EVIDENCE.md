@@ -380,3 +380,19 @@ providers. A separate user-authorized real Featherless request with model
 `Qwen/Qwen3-8B` produced one catalog-grounded result with `fallback=false`; the
 configured 27B model returned BadRequestError. These calls are not payment or
 hackathon submission evidence. Full Ruff, JS syntax and diff checks passed.
+
+## Live assistant deployment — 2026-11-26
+
+Application commit `bf34860`, Cloud Run revision `dealpilotai-staging-00002-86n`,
+image digest `sha256:107a1f56735f0c1c79bb4811dfc709959eeea1e3e1c136011578912d67db50e5`.
+After the final code change, focused pytest returned **65 passed, 14 deselected,
+2 warnings**. The committed image passed an isolated PostgreSQL smoke check:
+health and shop 200, protected users 403, readiness 503, schema present. In a
+real Playwright session against the Firebase URL, the popup opened on 1280px and
+390px viewports and closed with Escape. One user-authorized provider request
+returned HTTP 200, `provider=featherless`, `fallback=false`, one grounded item.
+This is model-inference evidence only, not evidence of a payment or sponsor
+settlement. Configuration inspection showed one max instance, no retries, no
+PayPal credentials, and both CMC and Telegraph disabled. On the domain, Google
+reported ownership active and certificate validating; an HTTPS client still
+reported a certificate verification failure at the time of this check.

@@ -388,3 +388,18 @@ recommendation. No secret was printed. Domain DNS records were added by the user
 Firebase still reported ownership and certificate validation pending at the time
 of the check. Owner settings, crypto checkout and production readiness remain
 open. See TEST_EVIDENCE.md for tests and deployment verification.
+
+## Assistant staging deployment — 2026-11-26
+
+Cloud Run revision `dealpilotai-staging-00002-86n` serves application commit
+`bf34860` through the Firebase Hosting site. With user authorization, an existing
+Featherless key was placed in Secret Manager and bound only to the staging
+service. Live browser tests opened and closed the assistant popup at desktop and
+mobile widths. One public staging popup request returned provider `featherless`,
+`fallback=false`, and one catalog-grounded item. The model is `Qwen/Qwen3-8B`;
+retries are disabled and the one-instance service has a per-process provider
+request limiter. The limiter is not durable or an account-level spending cap.
+No PayPal credentials are configured; CMC and Telegraph remain disabled.
+Firebase reports `ifdeal.tech` ownership active and certificate validating; HTTPS
+was not yet valid when checked. Merchant self-service settings and crypto payment
+workflows are not implemented or enabled; no submission readiness is claimed.

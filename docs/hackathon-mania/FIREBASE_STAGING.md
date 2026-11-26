@@ -107,3 +107,14 @@ Billing is linked and the database incurs charges while running, with additional
 storage, backup, and other usage charges possible. The one-instance limit is
 not a hard spending cap. See [Cloud SQL pricing](https://cloud.google.com/sql/pricing)
 and [Cloud Run pricing](https://cloud.google.com/run/pricing).
+
+## Assistant update
+
+Application revision `dealpilotai-staging-00002-86n` serves commit `bf34860`.
+An authorized Featherless key is bound from Secret Manager; the verified model
+is `Qwen/Qwen3-8B`, with zero automatic retries, output capped at 768 tokens,
+and a per-process aggregate rate limit. These are not a durable spending cap.
+A real request through the public popup returned a grounded model result. No
+PayPal credentials or live payments were enabled. `ifdeal.tech` ownership is
+active in Firebase but the certificate was still validating, so its HTTPS URL
+was not verified as working. Billing remains active.
