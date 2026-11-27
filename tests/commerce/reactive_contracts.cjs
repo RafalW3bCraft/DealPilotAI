@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const solc = require('solc');
-const ganache = require('ganache');
+const { createRequire } = require('node:module');
+const requireTools = createRequire(path.resolve('integrations/reactive/package.json'));
 const { ethers } = require('ethers');
 
 const revision = '3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8';
@@ -34,12 +35,12 @@ const errors = (out.errors || []).filter(x => x.severity === 'error');
 if (errors.length) throw Error(errors.map(x=>x.formattedMessage).join('\n'));
 function artifact(file, name) { return out.contracts[file][name]; }
 async function main() {
-  const chain = ganache.provider({logging:{quiet:true}, chain:{hardfork:'shanghai'}});
-  const provider = new ethers.BrowserProvider(chain);
+  const chain = await require('../support/local_evm.cjs')(requireTools, ethers, {chainId:84532n, accountCount:3});
+  const provider = new ethers.BrowserProvider(chain.provider, undefined, {cacheTimeout:-1});
   const owner = await provider.getSigner(0), stranger = await provider.getSigner(1), proxy = await provider.getSigner(2);
   const systemAddress = '0x8888888888888888888888888888888888888888';
   const mock = artifact('MockSystem.sol','MockSystem');
-  await provider.send('evm_setAccountCode', [systemAddress, '0x' + mock.evm.deployedBytecode.object]);
+  await provider.send('hardhat_setCode', [systemAddress, '0x' + mock.evm.deployedBytecode.object]);
   const system = new ethers.Contract(systemAddress, mock.abi, owner);
   async function deploy(file, name, args) { const a=artifact(file,name); const c=await new ethers.ContractFactory(a.abi,a.evm.bytecode.object,owner).deploy(...args); await c.waitForDeployment(); return c; }
   const origin = await stranger.getAddress();
@@ -68,6 +69,6 @@ async function main() {
   const three = await (await system.forward(await reactive.getAddress(),reactive.interface.encodeFunctionData('react',[distinct]))).wait();
   assert.equal(parse(three).length,1);
   console.log('Reactive contracts: owner, authenticated caller, event identity and callback deduplication passed on local EVM');
-  await chain.disconnect();
+  await chain.close();
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

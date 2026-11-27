@@ -10,6 +10,33 @@ permissions:
   contents: read
 
 jobs:
+  reactive-contract:
+    name: Reactive Omni contracts (local EVM only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the reviewed official Omni library
+        uses: actions/checkout@v4
+        with:
+          repository: Reactive-Network/reactive-lib-omni
+          ref: 3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8
+          path: .vendor/reactive-lib-omni
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/reactive/package-lock.json
+      - name: Install and audit pinned test tools
+        run: |
+          npm --prefix integrations/reactive ci --ignore-scripts
+          npm --prefix integrations/reactive audit --audit-level=low
+      - name: Exercise contract authorization and callback deduplication
+        env:
+          REACTIVE_LIB: ${{ github.workspace }}/.vendor/reactive-lib-omni
+        run: npm --prefix integrations/reactive test
+
   qday-contract:
     name: QDay invoice protocol (local EVM only)
     runs-on: ubuntu-latest

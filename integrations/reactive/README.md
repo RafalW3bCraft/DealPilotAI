@@ -29,7 +29,9 @@ REACTIVE_LIB=/tmp/dealpilot-reactive-lib-omni npm test --prefix integrations/rea
 
 The local EVM test injects a simulated system contract; it does not prove real
 subscription delivery, proxy behavior, funding, chain finality, or deployment.
-The npm lockfile pins the complete resolved test dependency tree; install scripts
-are disabled, so Ganache may use its slower JavaScript fallback. Verify the
-checked-out SDK revision when using an existing clone. Neither the package nor
-the test contacts a chain or deploys outside the local in-memory EVM.
+The npm lockfile pins EDR 0.26.0, ethers 6.17.0 and solc 0.8.39. Install scripts
+are disabled. The shared local EVM helper creates disposable accounts and a
+fixed genesis clock; it reads no operator wallet or RPC configuration. Verify the
+checked-out SDK revision when using an existing clone, and run
+`npm audit --prefix integrations/reactive --audit-level=low`. Neither the package
+nor the test contacts a chain or deploys outside the local in-memory EVM.

@@ -7,11 +7,14 @@
     "test": "cd ../.. && NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs"
   },
   "devDependencies": {
-    "ethers": "6.15.0",
-    "ganache": "7.9.2",
-    "solc": "0.8.29"
+    "@nomicfoundation/edr": "0.26.0",
+    "ethers": "6.17.0",
+    "solc": "0.8.39"
   },
   "engines": {
     "node": ">=22 <23"
+  },
+  "overrides": {
+    "tmp": "0.2.7"
   }
 }
