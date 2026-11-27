@@ -74,3 +74,33 @@ export async function signOut() {}
         expect(page.locator('#shopper-message')).to_contain_text('If an account exists')
         assert page.evaluate('window.__resetSent') is True
         browser.close()
+
+
+def test_shopper_registration_explains_weak_password_and_provider_failure(server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        headers = {'Access-Control-Allow-Origin': '*'}
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers,
+                       body='export function initializeApp(config) { return config; }'))
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers, body='''
+export function getAuth() { return {}; }
+export const inMemoryPersistence = {};
+export async function setPersistence() {}
+export async function createUserWithEmailAndPassword() { throw {code: 'auth/network-request-failed'}; }
+export async function signInWithEmailAndPassword() {}
+export async function sendEmailVerification() {}
+export async function sendPasswordResetEmail() {}
+export async function signOut() {}
+'''))
+        page.goto(server + '/shopper/account')
+        page.get_by_label('Email').fill('shopper@example.org')
+        page.get_by_label('Password').fill('short')
+        page.get_by_role('button', name='Create account').click()
+        expect(page.locator('#shopper-message')).to_contain_text('at least 12 characters')
+        page.get_by_label('Password').fill('a-long-test-password')
+        page.get_by_role('button', name='Create account').click()
+        expect(page.locator('#shopper-message')).to_contain_text('network')
+        browser.close()
