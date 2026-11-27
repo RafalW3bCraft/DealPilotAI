@@ -1,0 +1,54 @@
+"""Local route contract with fake provider, never a live authentication test."""
+import pytest
+from flask import Flask
+
+from commerce.firebase_shopper_session import ShopperAuthenticationError
+from web.auth import csrf_token
+from web.shopper_session import register_shopper_session
+
+
+class FakeSessions:
+    def create_session(self, token):
+        if token != 'valid':
+            raise ShopperAuthenticationError('invalid')
+        return 'signed-session'
+
+    def resolve_session(self, cookie):
+        if cookie != 'signed-session':
+            raise ShopperAuthenticationError('invalid')
+        return 'opaque-actor-id'
+
+
+@pytest.fixture
+def app():
+    app = Flask(__name__)
+    app.secret_key = 'isolated-session-test-secret'
+    register_shopper_session(app, FakeSessions())
+    app.add_url_rule('/csrf', view_func=lambda: {'csrf_token': csrf_token()})
+    return app
+
+
+def test_login_csrf_secure_cookie_me_and_logout(app):
+    client = app.test_client()
+    assert client.post('/api/shopper/session', json={'id_token': 'valid'}).status_code == 403
+    csrf = client.get('/csrf').json['csrf_token']
+    response = client.post('/api/shopper/session', json={'id_token': 'valid'}, headers={'X-CSRF-Token': csrf})
+    assert response.status_code == 200
+    assert response.headers['Cache-Control'] == 'no-store'
+    cookie = response.headers.getlist('Set-Cookie')[0]
+    assert 'Secure' in cookie and 'HttpOnly' in cookie and 'SameSite=Lax' in cookie
+    assert client.get('/api/shopper/session').json == {'authenticated': True}
+    assert app.test_client().get('/api/shopper/session').status_code == 401
+    assert client.post('/api/shopper/logout', json={}).status_code == 403
+    assert client.post('/api/shopper/logout', json={}, headers={'X-CSRF-Token': csrf}).status_code == 200
+    assert client.get('/api/shopper/session').status_code == 401
+
+
+def test_invalid_session_and_bad_requests_fail_closed(app):
+    client = app.test_client()
+    csrf = client.get('/csrf').json['csrf_token']
+    header = {'X-CSRF-Token': csrf}
+    assert client.post('/api/shopper/session', json={'id_token': 'wrong'}, headers=header).status_code == 401
+    assert client.post('/api/shopper/session', json={'id_token': 'valid', 'actor_id': 'forged'}, headers=header).status_code == 400
+    client.set_cookie('shopper_session', 'revoked', secure=True)
+    assert client.get('/api/shopper/session').status_code == 401
