@@ -192,6 +192,8 @@ def create_app(config: Config):
     # Session cookie hardening (DealPilot web layer).
     from web.auth import apply_security
     apply_security(app)
+    from web.security_headers import register_response_protection
+    register_response_protection(app)
 
     from web.merchant_identity import register_identity
     register_identity(app,config)
