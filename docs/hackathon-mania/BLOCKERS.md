@@ -32,7 +32,7 @@ See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACC
 
 - Tenant sandbox orders, ambiguous inventory retention, verified exactly-once stock
   consumption and manual fulfillment are now implemented and independently reviewed.
-  Full source `5347144` passes972 local tests. These provider results use doubles.
+  Full source `85fa789` passes 1,019 local tests. These provider results use doubles.
 - Refund/dispute workflows, shipping-address operations and safe authoritative
   post-dispatch negative-outcome release remain engineering. Do not release an
   unknown payment's inventory or call it failed to simplify a demonstration.
@@ -45,14 +45,14 @@ See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACC
   candidate may have upserted fixture records. No previous values were captured.
 - Hosted restore drill, cleanup scheduling, monitoring/alerts, privacy/support/
   moderation operations and storefront CSP migration remain production work.
-- Exact-source CI now passed (run 45996700235). It does not establish real
+- Exact-source CI now passed (run 46000463857). It does not establish real
   authenticated use, provider settlement or production readiness.
 
 ## Completed review/rollout scope
 
 The source and ingress independent reviews ran. Findings on unsent retention,
 reconciliation, prepare UI, SDK completion, cached404s and baseline headers were
-repaired/rechecked. Source `5347144` is deployed at ifdeal.tech as revision `00018-xel`;
+repaired/rechecked. Source `85fa789` is deployed at ifdeal.tech as revision `00021-lir`;
 HTTPS/mobile/popup/header checks pass. Old public review/session URLs are removed;
 previous revisions remain available for rollback. Accounts/platform/tenant-payment
 flags stay off; legacy checkout's flag is true but effective checkout is blocked.

@@ -100,3 +100,10 @@ Independent review repaired unknown-status feedback and loading accessibility;
 Provider doubles in those tests do not establish actual email delivery or the
 operator's password/session flow. Public activation remains gated. See
 [account recovery guide](../ACCOUNT_ACCESS.md).
+
+
+Current application source 85fa789 is deployed as 00021-lir with public gates still
+off. Exact-source CI passed; all 20 scoped account checks and 50 combined browser/
+affiliate review checks pass with doubles. Real user login remains unverified;
+read-only account lookup and public anonymous checks do not close that gate.
+See STATUS.md and evidence/account_affiliate_2026-11-27.json for current state.

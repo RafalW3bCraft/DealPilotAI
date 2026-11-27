@@ -15,5 +15,6 @@
   "financial_actions": 0,
   "live_catalog_verified": false,
   "verified_topic_selection": true,
-  "selected_topic": "desk lighting"
+  "selected_topic": "desk lighting",
+  "verified_source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c"
 }

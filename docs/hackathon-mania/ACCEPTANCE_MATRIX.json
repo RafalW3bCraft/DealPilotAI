@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T12:37:20.233272+00:00",
+  "updated_utc": "2026-11-27T12:46:20.436170+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -272,9 +272,10 @@
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json",
-        "docs/ACCOUNT_ACCESS.md"
+        "docs/ACCOUNT_ACCESS.md",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
-      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
       "blocker": "Real Firebase shared-session login/recovery and deployed verification pending.",
       "next_action": "Use improved same-origin account page to capture the exact private sign-in failure; complete actual Firebase password/session/revocation evidence before public activation."
     },
@@ -366,16 +367,17 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Source5347144 is deployed at ifdeal.tech, revision00018-xel; no-traffic and promoted HTTPS/mobile checks pass. Accounts/platform and tenant payments remain gated. Baseline headers and uncached disabled routes verified; old review tags removed.",
+      "observed_result": "Source85fa789 is deployed at ifdeal.tech, revision00021-lir,100%traffic; no-traffic and promoted HTTPS/mobile checks pass. Accounts/platform/tenant payments and Amazon feed remain gated. Read-only offers unavailable state, no-store and baseline headers verified; review tag removed. Exact-source CI passes; no actual private sign-in, catalog publication or worker deployment.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/account_security_2026-11-27.json",
         "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
-        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
-      "verified_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
-      "blocker": "Real user session exchange, independent review, hosted migrations/owner provisioning and authentic catalog remain.",
+      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+      "blocker": "Real user session exchange, hosted migrations/owner provisioning, authentic catalog and remaining operations gates.",
       "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
     },
     {
@@ -537,9 +539,10 @@
       "observed_result": "HTTP doubles plus real local PostgreSQL and browser expiry pass. One bounded actual Featherless topic selection succeeded on operator-owned topic strings. No Amazon API request/product data, merchant publication or deployed worker is evidenced.",
       "evidence_paths": [
         "docs/AFFILIATE_OFFERS.md",
-        "docs/hackathon-mania/evidence/affiliate_topic_2026-11-27.json"
+        "docs/hackathon-mania/evidence/affiliate_topic_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
       "blocker": "Creators API credential ID/secret/version and marketplace/site/use approval absent; hosted worker/scheduler and genuine API publication not verified.",
       "next_action": "Obtain approved API access locally, perform a bounded authenticated request, provision monitored scheduling and verify source/expiry through the deployed referral page. Never populate merchant stock from affiliate offers."
     }

@@ -23,11 +23,11 @@ movement. Synthetic merchant fixtures are confined to those test profiles.
 Set both `TEST_POSTGRES_URL` and `EVIDENCE_TEST_POSTGRES_URL` to an explicitly
 disposable PostgreSQL database named `dealpilot_test` when reproducing the full
 database evidence. These variables must never contain production connection data.
-The latest source `5347144` run with both variables and Chromium passed 972 tests,
-skipped five opt-in provider probes and reported 86.70% line coverage. Branch
+The latest source `85fa789` run with both variables and Chromium passed 1,019 tests,
+skipped five opt-in provider probes and reported 86.68% line coverage. Branch
 coverage and standalone type checks were not run.
-Exact-source [GitHub CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235)
-passed on Python 3.14: 970 passed / 7 skipped, with 73 passing optional SDK cases
+Exact-source [GitHub CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857)
+passed on Python 3.14: 1,017 passed / 7 skipped, with 73 passing optional SDK cases
 in a separate Python 3.13 job. The extra two core skips are absent optional SDK
 tests executed by that separate job.
 
@@ -48,7 +48,7 @@ configuration; the latest genuine attempt failed strict selection and remains
 failed evidence. Do not rerun unchanged attempts or relabel a valid-looking
 fallback SKU as a completed model response.
 
-[Current evidence](hackathon-mania/evidence/tenant_orders_2026-11-27.json) separates
+[Current evidence](hackathon-mania/evidence/account_affiliate_2026-11-27.json) separates
 local tests, actual infrastructure, provider doubles, failed real attempts and
 deployment. Full-history secret scanning uses the reviewed pinned Gitleaks binary
 and exact historical non-secret exceptions; it does not prove historical database

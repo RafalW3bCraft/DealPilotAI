@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-11-27T12:42:55.212851+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+  "tests": {
+    "python": "3.13.5",
+    "passed": 1019,
+    "skipped": 5,
+    "warnings": 36,
+    "seconds": 198.53,
+    "coverage_percent": 86.68363019508058,
+    "scope": "Real isolated PostgreSQL and Chromium; sponsor/identity/financial providers doubled except separately identified probes",
+    "compile": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "pip_audit_core_lock": "PASS: no known vulnerabilities",
+    "gitleaks_available_history": "PASS: zero unreviewed findings, existing exact historical non-secret exclusions retained",
+    "javascript_syntax": "PASS"
+  },
+  "review": {
+    "independent": true,
+    "focused_passed": 50,
+    "seconds": 20.81,
+    "limits": "Scoped code/protocol/security delta; no actual email delivery, password login, Amazon data or production certification"
+  },
+  "firebase_diagnostics": {
+    "read_only_account_lookup": "enabled and email_verified for previously requested account",
+    "default_credentials_refresh": "PASS",
+    "actual_sdk_browser_load": "PASS after coherent local helper restart",
+    "operator_password_entered": false,
+    "real_email_delivery_verified": false,
+    "real_session_flow_verified": false
+  },
+  "affiliate": {
+    "live_featherless_topic": "PASS: one bounded request; see affiliate_topic_2026-11-27.json",
+    "amazon_credentials": "MISSING ID/secret/version",
+    "amazon_api_called": false,
+    "published_products": 0,
+    "merchant_products_created": 0,
+    "worker_or_scheduler_deployed": false,
+    "public_feed_enabled": false
+  },
+  "local_container": {
+    "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/offers": 200,
+      "/api/affiliate-offers": 503,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "/goods-orders": 404
+    },
+    "catalog_count": 0,
+    "ai_status": 409,
+    "legacy_merchant_product_count": 8,
+    "legacy_merchant_stock_and_versions_unchanged": true,
+    "baseline_headers": true,
+    "error_api_cache_control": "no-store",
+    "affiliate_disabled": true,
+    "scope": "Local container with disposable PostgreSQL; accounts and providers disabled"
+  },
+  "candidate": {
+    "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "revision": "dealpilotai-staging-00021-lir",
+    "timestamp": "2026-11-27T12:41:40.247862+00:00",
+    "base_url": "https://review-85fa789---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/offers": 200,
+      "/api/affiliate-offers": 503,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404
+    },
+    "tls_verified": true,
+    "mobile_browser_errors": [],
+    "catalog_count": 0,
+    "affiliate_published": 0,
+    "account_enabled": false,
+    "scope": "No-traffic read-only candidate; no account, provider, payment, catalog or worker activation"
+  },
+  "image_digest": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:7da513ef622acad4296a313d5ce4f984a38effc426779244e27c3d196c85004a",
+  "image_id": "sha256:9cfee60077a792c2d805f1a586721f19976d746bf28fd24ac3760549c77351f1",
+  "ci": {
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857",
+    "status": "PASS",
+    "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "python_314_core": {
+      "passed": 1017,
+      "skipped": 7,
+      "failed": 0,
+      "coverage_percent": 86.68
+    },
+    "optional_sdk": {
+      "passed": 73,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "deployment": {
+    "candidate_revision": "dealpilotai-staging-00021-lir",
+    "promoted": true,
+    "rollback_revision": "dealpilotai-staging-00018-xel",
+    "traffic_percent": 100,
+    "hosting_job": "1795783404979",
+    "hosting_job_status": "success",
+    "hosting_version": "fbdeea0ac0047e0a",
+    "review_tag_removed": true,
+    "service_and_revision_max_instances": 1
+  },
+  "open_gates": [
+    "Operator-held password/session verification and email delivery",
+    "Approved Creators API credentials, marketplace/site/use access and genuine catalog response",
+    "Hosted worker scheduling/cleanup/monitoring",
+    "Authentic merchant data and explicit hosted platform migrations/owner approval",
+    "Real PayPal/sponsor settlement/runtime evidence",
+    "Historical credential revocation and remaining production operations"
+  ],
+  "domain": {
+    "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "revision": "dealpilotai-staging-00021-lir",
+    "timestamp": "2026-11-27T12:43:57.043223+00:00",
+    "domain": "https://ifdeal.tech",
+    "tls_verified": true,
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/offers": 200,
+      "/api/affiliate-offers": 503,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404
+    },
+    "mobile_page_errors": [],
+    "merchant_catalog_count": 0,
+    "ai_empty_catalog_status": 409,
+    "amazon_feed_enabled": false,
+    "public_accounts_enabled": false,
+    "financial_operations_performed": false,
+    "popup": {
+      "submit_status": 409,
+      "final_message": "No verified merchant catalog is published yet.",
+      "escape_closes": true,
+      "mobile_overflow": false
+    }
+  },
+  "service": {
+    "revision": "dealpilotai-staging-00021-lir",
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "dealpilotai-staging-00021-lir"
+      }
+    ],
+    "revision_max_instances": "1",
+    "service_max_instances": "1",
+    "container_image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:7da513ef622acad4296a313d5ce4f984a38effc426779244e27c3d196c85004a",
+    "concurrency": 4
+  },
+  "diagnostic_limits": [
+    "The cached-template/script mismatch was observed during this refresh, not established as the cause of every earlier reported login failure.",
+    "No real password-based Firebase/server-session exchange or new email request was executed.",
+    "A gcloud-token Hosting release read returned403; Firebase CLI channel listing succeeded and supplied the finalized live version. No permissions changed.",
+    "ResourceWarnings about SQLite test connections remain visible; no claim of warning-free production or complete lifecycle audit."
+  ]
+}

@@ -47,8 +47,8 @@ Google credentials refresh successfully. A real Chromium load of the local
 Firebase web SDK has no page errors or mobile overflow. No user password was
 entered and no new verification email was sent during those checks.
 
-The old local process had cached an older Jinja template while serving updated
-JavaScript; the mismatch blocked initialization. Restarting the isolated test
+During this refresh, the old local process had cached an older Jinja template while serving updated
+JavaScript; that mixed build blocked initialization. This diagnosis does not establish the cause of every previously reported login failure. Restarting the isolated test
 server loaded a coherent template/script and restored its ready state. After
 local template/JS changes, restart this non-reloading helper:
 

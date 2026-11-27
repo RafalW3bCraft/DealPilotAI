@@ -976,3 +976,15 @@ and email-verified. After correcting a cached-template/new-script local mismatch
 Chromium loaded the actual Firebase SDK and ready UI without errors or mobile
 overflow. No user password was entered; actual email delivery and password-to-
 website-session verification remain open.
+
+Final source is 85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c, coverage 86.68%.
+[CI46000463857](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857)
+passed at that exact SHA: Python 3.14 core 1,017 passed/7 skipped; separate pinned SDK
+job 73 passed. JUnit artifacts were read to confirm zero failures. Available-history
+Gitleaks passed at this source with no new exclusions. The registry image was
+pulled and matched to the tested local image config/source, then candidate and
+ordinary ifdeal.tech HTTPS/mobile checks passed. Popup submit independently
+observed 409 and the final message `No verified merchant catalog is published yet.`,
+not merely its intermediate searching state; Escape closes it. Hosting job and
+finalized version, image digest, revision and remaining gates are saved in
+[release evidence](evidence/account_affiliate_2026-11-27.json).

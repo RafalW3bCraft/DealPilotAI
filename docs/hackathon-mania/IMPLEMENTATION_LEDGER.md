@@ -143,3 +143,13 @@ Next: complete candidate regression/release checks and staged rollout; operator
 supplies approved Creators credentials or its access restriction, and signs in
 privately using improved error reporting. Merchant data, hosted account gates and
 all separate sponsor/settlement/operations blockers remain explicit.
+
+Verified release checkpoint: application 85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c,
+Cloud Run 00021-lir at 100% traffic; Hosting fbdeea0ac0047e0a. Final exact-source CI
+run 46000463857 passed (Python 3.14 core 1,017 passed/7 skipped, optional SDK 73 passed).
+Local full 1,019 passed/5 skipped, 86.68% coverage. Allowlisted clean image built,
+registry config/source matches local tested image, local legacy stock unchanged,
+Gitleaks zero unreviewed. Candidate then ordinary-domain HTTPS/mobile/offer and
+popup 409/final empty-catalog/Escape checks pass. Review tag removed; rollback
+00018-xel retained. No account/affiliate/payment activation or financial action.
+Sanitized lifecycle evidence: evidence/account_affiliate_2026-11-27.json.
