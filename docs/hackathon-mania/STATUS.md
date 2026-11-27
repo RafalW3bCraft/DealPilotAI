@@ -579,3 +579,9 @@ Firebase Admin independently confirms the test account is enabled and verified.
 Server-session behavior and order access still need independent confirmation;
 public account activation, ingress controls and independent security review
 remain open.
+
+The user reported `authenticated: false` after the local shopper sign-in.
+Root cause is not yet confirmed. The local server was launched before ADC's
+quota project was fixed and may have cached earlier credentials. Added redacted
+SDK error-category logging without tokens or provider messages; 21 focused tests
+passed. A local-server restart and user-led sign-in/session recheck are pending.

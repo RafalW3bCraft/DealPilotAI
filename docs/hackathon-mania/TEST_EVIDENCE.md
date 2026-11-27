@@ -574,3 +574,10 @@ is enabled and email verified. The user-reported browser result is not yet an
 independently observed server-session or order-claim test. No password, account
 identifier, recovery link or code was recorded. Public shopper accounts remain
 disabled pending release gates.
+
+On 2026-11-27 the user reported `authenticated: false` on the local shopper
+session endpoint. The root cause has not been established. The server process
+predated the ADC quota-project correction, so a restart was requested. A TDD
+regression confirmed that provider failures log only their exception category,
+not tokens or exception messages; shopper session, claim and browser checks
+returned 21 passed. No successful real server session is claimed yet.
