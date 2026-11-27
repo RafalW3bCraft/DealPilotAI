@@ -59,7 +59,8 @@ QDAY_TEST_PYTHON="$(command -v python)" npm --prefix integrations/aevum test
 PYTHON_DOTENV_DISABLED=1 python -m pytest \
   tests/commerce/test_aevum_invoice_protocol.py \
   tests/commerce/test_aevum_bound_invoices.py \
-  tests/commerce/test_aevum_shared_replay.py -q
+  tests/commerce/test_aevum_shared_replay.py \
+  tests/commerce/test_aevum_router_dispatch.py -q
 ```
 
 The test compiles Solidity 0.8.39 for Shanghai with optimizer enabled/runs 200,
@@ -112,7 +113,10 @@ reserve, including retries after restart. **This is not a shared policy epoch**:
 a stale process with older settings can still return its original permitted plan.
 Uniform authoritative configuration or a persistent policy-version mechanism is
 required before activation. Distinct invoice IDs/business orders and independent
-SQLite files are not coordinated. Raw `payment_plan` remains a pure helper, so a
+SQLite files are not coordinated. This prototype uses local SQLite, not the
+platform PostgreSQL schema. [Cloud Run local files do not persist when an instance stops](https://docs.cloud.google.com/run/docs/container-contract#file_system): migrate the
+authoritative journal to durable storage and verify recovery before any hosted
+payment activation. Raw `payment_plan` remains a pure helper, so a
 future public route must not expose it while bypassing reservation.
 
 ## Activation gates — still unfinished

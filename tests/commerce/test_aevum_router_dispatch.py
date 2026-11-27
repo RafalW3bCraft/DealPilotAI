@@ -228,7 +228,7 @@ def test_missing_guard_and_wrong_actor_cannot_read_or_repeat(context):
 
 def test_same_column_schema_without_identity_primary_key_is_rejected(tmp_path):
     path = tmp_path / 'bad.sqlite'
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.execute('''CREATE TABLE bound_invoices (
             id TEXT, merchant TEXT, payer TEXT, actor TEXT, amount TEXT,
             chain INTEGER, created_at INTEGER, expires_at INTEGER, status TEXT, tx_hash TEXT)''')
