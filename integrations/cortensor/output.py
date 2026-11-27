@@ -3,6 +3,30 @@ import json
 from decimal import Decimal, InvalidOperation
 
 
+def output_format(text):
+    """Describe format with fixed labels, never exporting model text/reasoning.
+
+    This is diagnostic only. Wrapped objects remain invalid selections.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return 'empty'
+    if len(text) > 8192:
+        return 'oversized'
+    try:
+        decoded = json.loads(text)
+        return 'json-object' if isinstance(decoded, dict) else 'other-json'
+    except ValueError:
+        if '<think>' in text:
+            return 'thinking-markup'
+        if text.lstrip().startswith('```'):
+            return 'fenced-json'
+        if '{' in text and '}' in text:
+            return 'contains-json'
+        return 'non-json'
+    except RecursionError:
+        return 'complex-json'
+
+
 def _object(pairs):
     result = {}
     for key, value in pairs:
@@ -73,5 +97,5 @@ def select_model_product(text, rows, tool_calls, provider, *, budget=None):
             "provider": provider, "selection_source": "model",
             "tool_trace": [{"name": "lookup_catalog", "status": "success", "sku": sku}],
         }
-    except (ValueError, TypeError, InvalidOperation, OverflowError):
+    except (ValueError, TypeError, InvalidOperation, OverflowError, RecursionError):
         return None

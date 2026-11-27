@@ -49,6 +49,7 @@ def test_returns_catalog_price_and_observed_tool_trace():
     '{"sku":"SKU-1","reason":42}',
     '["SKU-1"]',
     '{"sku":"SKU-1","reason":"Good"} trailing',
+    '[' * 1500 + '0' + ']' * 1500,
 ])
 def test_rejects_unstructured_or_nonexact_selection(text):
     assert select(text) is None
@@ -112,3 +113,10 @@ def test_missing_budget_keyword_fails_closed():
     assert select_model_product(
         '{"sku":"SKU-1","reason":"Good"}', ROWS, evidence(), "openminion",
     ) is None
+
+
+def test_provider_json_decoder_recursion_failure_is_rejected(monkeypatch):
+    def decoder(*args, **kwargs):
+        raise RecursionError('Synthetic decoder depth failure')
+    monkeypatch.setattr(json, 'loads', decoder)
+    assert select() is None
