@@ -556,3 +556,9 @@ session returned 401. A browser rendered the page with no page errors; no test
 account or email was created. Google Application Default Credentials were not
 available when checked, so real server-side session verification awaits operator
 Google sign-in. This is a development-only test and must not be publicly hosted.
+
+The user reported no signup email. Firebase Admin confirmed the requested test
+account does not exist. ADC's quota project was configured for the existing
+Firebase project, resolving the lookup permission problem. Signup UI error
+feedback and minimum password guidance were improved; real registration and
+email verification still need user-led confirmation. No secrets were saved.

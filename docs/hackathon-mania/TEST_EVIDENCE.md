@@ -536,3 +536,16 @@ and then passed. The focused account, commerce, browser and security suite
 returned 85 passed, three datetime deprecation warnings. Ruff, compileall and
 `git diff --check` passed. The browser account test uses provider doubles; no
 real signup, email delivery, recovery or revocation has been exercised.
+
+## Real shopper registration diagnostic — 2026-11-27
+
+The user reported a missing verification email. A read-only Firebase Admin lookup
+confirmed no account existed for the supplied email; no password or verification
+code was recorded. ADC initially lacked a quota project and the lookup failed
+with permission denied; after setting the existing Firebase project as the ADC
+quota project, the lookup succeeded. A browser diagnostic intercepted the
+provider request using test-only input; it confirmed the UI reached Firebase but
+could not determine the original signup failure. The signup page now reports
+network and policy failures more clearly, shows an SDK-loading state, and asks for
+at least 12 password characters. The focused browser and route suite passed 10
+tests. A user-led registration, verification and sign-in remain pending.
