@@ -107,3 +107,11 @@ off. Exact-source CI passed; all 20 scoped account checks and 50 combined browse
 affiliate review checks pass with doubles. Real user login remains unverified;
 read-only account lookup and public anonymous checks do not close that gate.
 See STATUS.md and evidence/account_affiliate_2026-11-27.json for current state.
+
+## Real local session checkpoint — 2026-11-27 15:07 UTC
+
+Following operator-led password recovery, the real Firebase ID-token exchange
+and authenticated local server-session read returned 200. No password, recovery
+link or browser cookie was accessed by the agent. This supersedes the earlier
+local sign-in blocker, but does not enable hosted accounts or verify their
+forwarding/logout/revocation gates. See evidence/account_local_session_2026-11-27.json.

@@ -2,7 +2,14 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Current status:** https://ifdeal.tech serves application `5347144` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, merchant-scoped goods quotes/holds, independently reviewed sandbox order recovery and manual fulfillment, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
+**Current status:** https://ifdeal.tech serves application `85fa789` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, merchant-scoped goods quotes/holds, independently reviewed sandbox order recovery and manual fulfillment, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/STATUS.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
+
+On November 27, operator-led real Firebase login established a local server session.
+Separately, the optional OpenMinion advisor completed two real model-backed runs
+against an isolated sample catalog on source `87dddde`. See the
+[Cortensor reproduction package](docs/hackathon-mania/submissions/cortensor/README.md).
+Neither result enables hosted accounts, publishes merchant inventory or completes
+a hackathon submission.
 
 ## Platform workflow
 
@@ -16,7 +23,7 @@ See [testing](docs/TESTING.md), [migrations](docs/DATABASE_MIGRATIONS.md) and
 [tenant payment recovery](docs/PAYMENT_RECONCILIATION.md) for exact verification
 commands and operational limits.
 
-CI targets Python 3.14. This platform checkpoint and a fresh container install were verified with Python 3.13.5; [exact-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235), with a separate pinned SDK contract job. The repository license is [MIT](LICENSE).
+CI targets Python 3.14. The deployed platform and a fresh container install were verified with Python 3.13.5; [deployed-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857), with a separate pinned SDK contract job. Newer source checks are recorded in the test evidence above. The repository license is [MIT](LICENSE).
 
 ```bash
 git clone https://github.com/RafalW3bCraft/DealPilotAI.git
@@ -92,4 +99,4 @@ The supported `/offers` referral feed uses Creators API and an independent five-
 
 The separate legacy Telegram/Amazon lane is optional. It requires `ENABLE_EXTERNAL_AFFILIATE=true`; scraping additionally requires `DISABLE_UNVERIFIED_AMAZON_SCRAPING=false` and authorization to use the source. It does not turn Amazon items into merchant PayPal products. Legacy bot commands remain available through `python main.py bot` when configured. Web-only startup uses `scripts/run_web.py` and does not initialize Telegram.
 
-The public staging site is available for browsing and assistant demonstrations; judges can also use the offline profile, then configure their own sandbox/AI test environment. Free complete integration access has not been established for judges. No public demonstration video or Devpost submission is claimed.
+The public staging site supports browsing and honest empty-catalog guidance. Catalog-grounded hosted recommendations await authentic merchant publication. Judges can run the disclosed sample OpenMinion example with their own authorized model access. Free complete integration access has not been established for judges. No public demonstration video or hackathon submission is claimed.

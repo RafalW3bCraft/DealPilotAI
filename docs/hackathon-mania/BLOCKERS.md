@@ -6,7 +6,8 @@ User asks for Amazon affiliate offers instead of inventing merchant products,
 and reports no verification email/auth:false. The previous Firebase account is
 already verified/enabled by read-only lookup. Cached local template/script
 mismatch was corrected; improved recovery/stage-specific feedback is tested.
-Actual password/session evidence remains private and unverified.
+Operator-led recovery subsequently succeeded: real local session POST/GET returned
+200 at 15:07 UTC. Hosted account activation remains unverified.
 
 The supported referral pipeline is locally tested and independently reviewed;
 Creators API credential ID, secret, version and site/marketplace/use access are
@@ -19,9 +20,10 @@ See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACC
 
 - Authentic merchant items, rights, prices, quantities and delivery/service terms
   have been requested. None have been invented or inserted. The live catalog is empty.
-- Real email/password-to-server-session verification is still required; the
-  newest report makes its diagnosis an immediate user-requested task. The isolated local page on port 5057 is available; a fresh anonymous
-  client correctly receives401/false. Operator-held credentials remain private.
+- Real local Firebase-to-server-session verification passed at 15:07 UTC; email
+  delivery was operator-reported. Hosted cookie forwarding, authenticated cache
+  behavior and real logout/revocation remain activation gates. Credentials stayed
+  private. See evidence/account_local_session_2026-11-27.json.
 - Managed hosted migrations 003–009, verified-UID owner provisioning and approved
   store publication remain gated. No hosted platform data was changed here.
 - Merchant sandbox app/recipient binding and genuine buyer-approved PayPal
@@ -36,9 +38,10 @@ See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACC
 - Refund/dispute workflows, shipping-address operations and safe authoritative
   post-dispatch negative-outcome release remain engineering. Do not release an
   unknown payment's inventory or call it failed to simplify a demonstration.
-- Strict OpenMinion final recommendation still fails. The new real attempt had
-  completed/final_answer metadata but a non-JSON body. Diagnose shape locally;
-  no unchanged provider retries. Evidence explicitly retains verified=false.
+- OpenMinion sample workflow now passed twice with actualSDK/model on87dddde.
+  Earlier failures remain recorded. Fresh optional install passed; genuine video and
+  official submission destination/eligibility remain; no hosted merchant workflow
+  or Portal/Gemma4 access is claimed.
 - Reactive deployed-loop, QDay invoice payment, Terminal3 actual SDK/protected-data
   runtime and Algorand x402 remain incomplete engineering plus access/authorization.
 - Hosted inventory audit/recovery remains necessary after the earlier rejected

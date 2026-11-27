@@ -1,0 +1,80 @@
+{
+  "recorded_utc": "2026-11-27T15:42:03.433105+00:00",
+  "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "branch": "hackathon-mania",
+  "python_version": "3.13.5",
+  "full_suite": {
+    "passed": 1040,
+    "skipped": 5,
+    "warnings": 39,
+    "seconds": 242.44,
+    "line_coverage_percent": 86.71261032523275,
+    "command": "TEST_POSTGRES_URL=<isolated local dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest -q --durations=10 --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+    "scope": "Actual disposable PostgreSQL and Chromium. Identity/financial/sponsor providers doubled except named separate live probes. Five opt-in live probes skipped."
+  },
+  "fresh_environment": {
+    "core_dev_and_optional_sdk_install": "PASS",
+    "pip_check": "PASS",
+    "focused_passed": 96,
+    "seconds": 18.01,
+    "scope": "New local Python3.13 virtualenv; actual SDK against local HTTP doubles. No live provider request or fresh browser install."
+  },
+  "static": {
+    "compile": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "optional_lock_audit": "PASS no known vulnerabilities",
+    "core_lock_audit": "PASS no known vulnerabilities",
+    "gitleaks": "PASS zero unreviewed findings; existing exact historical non-secret exclusions retained",
+    "diff_check": "PASS",
+    "branch_coverage": "NOT RUN",
+    "type_checks": "NOT RUN: no project-wide configured type-check gate"
+  },
+  "independent_review": {
+    "first_focused_passed": 89,
+    "final_depth_edge_passed": 13,
+    "final_sdk_encoding_passed": 4,
+    "limits": "Scoped review, no live provider calls, certification or hosted account activation"
+  },
+  "real_workflows": [
+    "account_local_session_2026-11-27.json",
+    "cortensor_hybrid_2026-11-27.json",
+    "cortensor_hybrid_repeat_2026-11-27.json"
+  ],
+  "deployment": {
+    "source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "revision": "dealpilotai-staging-00021-lir",
+    "domain": "https://ifdeal.tech",
+    "health": 200,
+    "ready": 503,
+    "merchant_catalog_count": 0,
+    "public_accounts_enabled": false,
+    "current_sdk_changes_deployed": false
+  },
+  "ci": {
+    "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46026625713",
+    "status": "PASS",
+    "optional_sdk": {
+      "passed": 94,
+      "skipped": 0,
+      "failed": 0
+    },
+    "python314_core": {
+      "passed": 1036,
+      "skipped": 9,
+      "failed": 0,
+      "line_coverage_percent": 86.71
+    }
+  },
+  "limits": [
+    "No live merchant inventory or Amazon product data",
+    "No financial operation or sponsor settlement",
+    "Cortensor actual video and controlling event destination unresolved",
+    "Remaining commerce/provider engineering is not all externally blocked"
+  ],
+  "lock_hashes": {
+    "requirements.lock": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+    "requirements-cortensor.txt": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71"
+  }
+}

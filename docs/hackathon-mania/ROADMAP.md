@@ -34,3 +34,11 @@ only the specific rule/API question when its dependency changes.
 Resume STATUS.md → ACCEPTANCE_MATRIX.json → BLOCKERS.md → TEST_EVIDENCE.md.
 Keep real, doubled, blocked and unimplemented states separate. Do not label all
 remaining work externally blocked: the financial/sponsor gaps above still require code.
+
+## Current next engineering task — 2026-11-27
+
+Real local sign-in and two real sample OpenMinion runs now pass. Fresh SDK install
+and 96 focused checks pass; the final local suite has 1,040 passes. Submission
+video/event destination and hosted platform/data gates remain separate. Next
+inspect QDay's cross-store transaction replay namespaces, write a failing local
+regression, and repair accounting without authorizing signing or transfers.

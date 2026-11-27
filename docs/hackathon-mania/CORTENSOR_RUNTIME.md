@@ -1,5 +1,38 @@
 # Cortensor / OpenMinion runtime checkpoint
 
+## Current verified workflow — 2026-11-27
+
+Source `87dddde`: two consecutive real OpenMinion 0.1.22 / Featherless
+Qwen/Qwen3.8-27B runs passed in new temporary SDK runtimes. Each used three
+upstream requests, executed the read-only catalog tool, produced strict SKU JSON
+and completed/final_answer, and returned the authoritative 12.50 USD quote.
+The catalog is an isolated sample; no production product, payment or adoption
+is implied. Native-only conditions failed earlier; their evidence is retained.
+
+The final verifier uses the SDK's supported hybrid tool protocol, explicit
+lookup/output instructions and documented Qwen non-thinking transport setting.
+Strict JSON, actual tool provenance and completion checks remain mandatory.
+Diagnostic output contains fixed labels/counts only, with depth/size bounds.
+The transport caps six calls, 1,024 output tokens per call and one completion;
+overriding token aliases cannot amplify that allowance. It is not a dollar cap.
+
+Local focused checks passed 94 before the final hybrid fixture expansion; all 4
+actual-SDK encoding/finalization cases then passed independently. Independent
+review also passed 13 depth/diagnostic edge checks. Final full checks are recorded
+in TEST_EVIDENCE.md. The public deployment is still `85fa789`, without an enabled
+OpenMinion hosted workflow.
+
+- [Real pass](evidence/cortensor_hybrid_2026-11-27.json) and
+  [new-runtime reproduction](evidence/cortensor_hybrid_repeat_2026-11-27.json).
+- [Failed transport-only attempt](evidence/cortensor_transport_2026-11-27.json) and
+  [failed explicit-task attempt](evidence/cortensor_explicit_task_2026-11-27.json).
+- [Submission preparation](submissions/cortensor/README.md), including building
+  blocks, findings, prior work and honest demo instructions. Fresh installation and 96 focused checks passed. Video and controlling event
+  destination/eligibility remain gates. The official technical page rechecked November 27 still lists timeline/destination as TBD.
+
+## Historical failed checkpoints (superseded by the scoped real passes above)
+
+
 Latest source `16a894f`: the adapter now requires completed SDK run state and typed
 final_answer status, emits only whitelisted diagnostics, and instructs the model
 to use the SDK finalization trailer. Strict SKU/price/tool provenance checks remain.

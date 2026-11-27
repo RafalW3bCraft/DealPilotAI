@@ -1,86 +1,58 @@
 # Hackathon Mania status
 
 Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
-branch `hackathon-mania`. Main and the operator's untracked task notes are untouched.
+branch `hackathon-mania`. Latest application code is `87dddde`; it is pushed.
+Main and the operator's untracked task notes remain untouched.
 
-Application source `85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c` is deployed at
-https://ifdeal.tech as Cloud Run revision `dealpilotai-staging-00021-lir`, 100%
-traffic, one service/revision instance maximum. Firebase Hosting finalized version
-`fbdeea0ac0047e0a`, successful job 1795783404979. Canonical registry digest is
-`sha256:7da513ef622acad4296a313d5ce4f984a38effc426779244e27c3d196c85004a`;
-pulled registry/local image IDs and committed source label match.
+Public staging at https://ifdeal.tech still runs source `85fa789`, Cloud Run
+`dealpilotai-staging-00021-lir`, with 100% traffic and one maximum instance.
+Hosting version is `fbdeea0ac0047e0a`; exact image/rollback details are in
+[release candidate](RELEASE_CANDIDATE.md). The optional SDK changes have not
+been deployed. HTTPS and health pass; readiness is 503 and merchant catalog is
+empty. Account/platform/tenant-payment and affiliate activation remain off.
+The assistant correctly explains the empty catalog instead of inventing products.
 
-HTTPS/mobile checks pass. Root/shop/offers/health return 200; readiness returns 503,
-merchant catalog is `[]`. `/offers` honestly states it is unavailable and its API
-returns 503/empty; no Amazon products are invented. Popup submission returns 409
-with final empty-catalog guidance and Escape closes it. Baseline headers and
-no-store private/API/error responses pass. Candidate review tag was removed;
-source 5347144/revision 00018-xel is the retained rollback while gates stay off.
+## Verified progress
 
-**Not complete:** accounts/platform and tenant payments remain disabled publicly.
-No hosted platform migrations 003–009 or affiliate migration 010, owner grant,
-merchant publication, capture or sponsor settlement was performed. Legacy
-ENABLE_MERCHANT_CHECKOUT remains true but effective online checkout fails closed.
+- Operator-led recovery established a real local Firebase/server session:
+  session POST and authenticated GET returned 200 at 15:07 UTC. Password,
+  email link and cookie stayed private. Email delivery was operator-reported.
+  Hosted forwarding/logout/revocation remain separate gates. See
+  [local session evidence](evidence/account_local_session_2026-11-27.json).
+- Two actual OpenMinion 0.1.22 / Featherless model runs passed on `87dddde`, each
+  using three requests in a new temporary runtime. Observed catalog lookup,
+  strict JSON, completed finalization and the server-owned quote were verified
+  against an isolated sample catalog. Earlier failed runs remain preserved.
+  See [runtime](CORTENSOR_RUNTIME.md) and [submission preparation](submissions/cortensor/README.md).
+- Final local suite: **1,040 passed, 5 skipped, 39 warnings in 242.44 seconds**,
+  Python 3.13.5, **86.71% line coverage**, actual disposable PostgreSQL and Chromium.
+  Named real probes are separate from provider doubles. A fresh pinned environment
+  passed dependency installation, pipcheck and all 96 focused SDK checks.
+- Compile, Ruff, core/optional dependency audits and available-history Gitleaks
+  pass. Scoped independent review passed 89 checks, 13 repaired depth edges and
+  4 actual-SDK/local-HTTP encoding contracts. ResourceWarnings remain; branch
+  coverage and project-wide type checks are not claimed. Current source CI is
+  [46026625713](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46026625713);
+  both jobs passed: Python 3.14 core 1,036 passed / 9 skipped, optional SDK 94 passed.
 
-Latest user steering prioritizes account recovery and automated Amazon offers.
-Account UX now handles SDK load failure, email/recovery guidance, identity versus
-website-session failure, cookie confirmation, unknown server status, and existing
-session restore/logout without a browser SDK. During this refresh the old local
-helper served a cached template with new JavaScript; restarting it restored a
-coherent ready page. This is not proof of the original user failure's cause.
-Read-only Firebase lookup confirms the previously requested account is enabled
-and already email-verified; default credentials refresh and actual browser SDK
-load pass. No private password was entered. Actual password login/email delivery
-remain unverified. Local page: http://127.0.0.1:5057/shopper/account . See
-[account guide](../ACCOUNT_ACCESS.md).
+## Remaining gates and next task
 
-The new separate Amazon feed uses documented Creators OAuth/search, validated
-price/marketplace/tag/ASIN, public non-subscription price conditions, five-hour
-freshness/provider-end expiry, durable fenced refresh and bounded AI topic
-selection. No HTML scraping bypass or merchant-stock substitution. One real
-Featherless topic call succeeded using only operator-owned strings. Creator API
-credential ID/secret/version and approved marketplace/site/mobile/use access are
-missing; no actual Amazon response or hosted scheduled worker exists. See
-[affiliate setup](../AFFILIATE_OFFERS.md).
+Amazon Creators ID/secret/version are still absent; approved site/marketplace/use
+access, a real API result and monitored hosted worker are unverified. The reviewed
+five-hour referral lane never substitutes for merchant-owned stock. See
+[setup](../AFFILIATE_OFFERS.md). No genuine merchant products were supplied.
 
-Full source verification: **1,019 passed, 5 skipped, 36 warnings in 198.53 seconds**,
-Python 3.13.5, **86.68% overall line coverage**. Real disposable PostgreSQL and
-Chromium ran; identity/financial providers use doubles. Compile, Ruff, pipcheck,
-JavaScript syntax, core dependency audit and full available-history Gitleaks pass
-with existing exact non-secret historical exclusions. ResourceWarnings remain;
-branch coverage/type checks and historical credential revocation are unresolved.
-[Exact-source CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857):
-Python 3.14 core 1,017 passed/7 skipped, optional SDK 73 passed. The source is pushed.
+Hosted migrations, owner provisioning, authenticated ingress/cache checks,
+merchant/recipient approval, genuine provider transactions/webhooks, refund/dispute
+and shipping operations, monitoring/restore and historical credential revocation
+remain open. No live payment, public post or submission was performed. The
+Cortensor package still needs a genuine video and controlling event eligibility,
+cutoff and PR destination. No entry or production release is ready.
 
-Independent review reran 50 account/affiliate checks successfully. Repaired findings
-include unknown session state/loading, SQLite migration syntax, restricted price
-eligibility, worker gates, Agent identification/disclosures and Qwen settings.
-Previous tenant-order/ingress review, local dump/restore/reconciliation and image
-stock-preservation evidence remain valid within their recorded scopes. This is
-not production certification, genuine payment or the operator's real sign-in.
-
-Real merchant data, hosted account activation, provider settlement, refund/dispute
-and shipping operations, monitoring/restore, historical credential rotation and
-each sponsor's required runtime/submission evidence remain open. The failed real
-OpenMinion recommendation remains failed evidence; successful topic selection
-does not qualify that sponsor. No production, merchant-pilot or submission
-readiness is claimed. No public posts or submission forms were sent.
-
-Latest operator reply reports Firebase credential rejection (`auth/invalid-credential`
-in the current UI mapping), before website-session exchange. Recovery instructions
-were provided; no real password/session success is claimed. The operator intends
-to add Creators credentials, but a presence-only local check still finds all three
-API fields absent. Planned configuration is not saved access.
-
-Next: operator privately uses Forgot password, resets, then signs in; saves
-approved Creators credentials or reports its access restriction. Then perform a
-bounded actual catalog fetch and approved monitored worker rollout; continue the
-separate commerce and sponsor engineering backlog. Do not retry unchanged paid
-failures or release ambiguous-payment inventory.
-
-Current evidence: [account/affiliate checkpoint](evidence/account_affiliate_2026-11-27.json),
-[earlier orders/recovery checkpoint](evidence/tenant_orders_2026-11-27.json),
-[acceptance registry](ACCEPTANCE_MATRIX.json), [blockers](BLOCKERS.md).
+Next: finish recording the current CI checkpoint, then inspect QDay's cross-store
+transaction replay namespace. This remains engineering work; not all remaining
+tasks are externally blocked. Financial authorization and ambiguous-payment holds
+must remain intact. Resume [acceptance](ACCEPTANCE_MATRIX.json) and [blockers](BLOCKERS.md).
 
 ## Historical checkpoints below (superseded where stated)
 

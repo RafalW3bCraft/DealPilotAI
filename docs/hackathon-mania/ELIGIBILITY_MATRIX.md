@@ -7,7 +7,7 @@ SDK access or completion. Dates below are targets, not authorization to publish.
 |---|---|---|---|
 | Telegraph | Dec 1, 23:59 | Disclose reused baseline; autonomous paid intelligence must materially change a useful result. Production verifier, test funds and receipt evidence missing. | Blocked |
 | CMC | Dec 9, 23:59 | A live authenticated BTC reference succeeded. Campaign-specific eligibility, browser demo, social post (draft only), and new-work disclosure remain. | Blocked |
-| Cortensor | Unresolved | Model access and real SDK tool trace; echo is diagnostic only. Reverify official deadline. | Blocked |
+| Cortensor | Unresolved | Two real SDK/model sample runs passed on87dddde. Fresh install/video and controlling deadline/PR destination remain; eligibility is not inferred. | Blocked |
 | AlgoBharat | Dec 31, 18:29 (user-supplied event page) | Agentic Commerce track identified. Official AVM x402 stack required; entry/reuse restrictions and TestNet settlement unresolved. | Blocked |
 | BCH BLAZE | Nov 22, 14:00 | Resolve mandatory wallet, network/tooling, track/reuse and attendance rules before implementation. No guessed rules. No completed payment workflow. | Not an active submission package |
 | QDay/Aevum | Dec 11, 08:00 | Distinct new invoice core, invoice-specific binding, wallet authorization and genuine testnet flow required. Adding a token is insufficient. Faucet page no longer requires existing ETH holdings. | Blocked |

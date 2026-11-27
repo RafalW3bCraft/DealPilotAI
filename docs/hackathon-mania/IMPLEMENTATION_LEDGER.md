@@ -165,3 +165,39 @@ password/email/session completion inferred. The operator intends to add Amazon
 credentials, but presence-only inspection still finds ID/secret/version absent.
 Updated current status, account guide, acceptance gates, roadmap and evidence.
 Application code/deployment remains 85fa789/00021-lir; documentation-only update.
+
+### 2026-11-27 — real local session and bounded OpenMinion workflow
+
+Branch hackathon-mania; code47bb512 then87dddde, independently reviewed/pushed.
+Known local helper recorded real Firebase session POST200 at15:07:13 and
+authenticated GET200 at15:07:14 following operator-led recovery. No password,
+link or browser cookie was accessed; public accounts remain disabled.
+
+Implemented explicit catalog-task/strict-output request, documented Qwen transport
+setting, SDK hybrid protocol, fixed-label/depth-bounded diagnostics and token-alias/
+completion-count controls. Tests first exposed the missing transport setting and
+output-diagnostic helper (8fail), then allowance bypasses (5fail); repaired. Review
+found recursive JSON diagnostics; portable edge tests repaired after Python3.13
+decoder behavior differed from the initial test assumption. Strict catalog/tool/
+budget/completion authority remains unchanged. Focused94pass; final hybrid actual
+SDK/localHTTP fixtures4pass, independently4pass; edge review13pass.
+
+Two changed real conditions still failed (transport-only and explicit-task); both
+are preserved as failed evidence. On87dddde, hybrid configuration passed twice
+in separate temporary runtimes,3modelrequests each, actualcatalogtool, strictJSON,
+completed/final_answer and server-owned12.50USD quote. Isolated sample catalog
+only; no production writes, payments, Portal/Gemma4 or adoption claim.
+
+Cortensor submission preparation now contains setup, architecture, prior-work
+disclosure, building-block findings, honest video outline and gated checklist.
+Official docs still leave deadline/PR destination TBD; video and fresh optional
+install remain pending. Hosted source remains85fa789/00021-lir; current changes
+do not enable accounts, affiliate worker or financial operations. Full final
+verification and CI are recorded separately when complete.
+
+Final verification for source `87dddde`: 1,040 passed / 5 skipped / 39 warnings in
+242.44 seconds; 86.71% line coverage. Fresh pinned environment: installation and
+pipcheck passed, 96 focused checks passed in 18.01 seconds. Exact-source CI
+46026625713 passed: Python 3.14 core 1,036 passed / 9 skipped, optional SDK 94
+passed. Core/optional audits and available-history secret scan passed. No new
+deployment or account/financial activation. Next: QDay cross-store replay binding.

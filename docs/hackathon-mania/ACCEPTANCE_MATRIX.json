@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T14:59:49.244182+00:00",
+  "updated_utc": "2026-11-27",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -121,7 +121,7 @@
       "integration": "cortensor",
       "requirement": "Demonstrate meaningful real model-backed OpenMinion runtime",
       "source_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
-      "status": "IMPLEMENTING",
+      "status": "TESTED_LIVE",
       "implementation_files": [
         "integrations/cortensor/advisor.py",
         "scripts/cortensor_model_smoke.py",
@@ -134,15 +134,20 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "75 local pinned SDK/output/guard checks pass. One changed, bounded real Featherless run made4requests; SDK completed/final_answer, but144-character non-JSON final response failed strict selection. model_backed=false, verified=false.",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
         "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
-        "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json"
+        "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json"
       ],
-      "verified_commit": "16a894faecfa625b485d6d2e74e82edea77923e7",
-      "blocker": "Strict real model final recommendation remains invalid; no qualifying model-backed result or demo.",
-      "next_action": "Diagnose sanitized final response shape and select a supported structured-output workflow; no unchanged paid retries."
+      "verified_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+      "blocker": "Technical sample workflow and fresh local install passed. Genuine video, controlling event cutoff/PR destination/eligibility and submission actions remain open. No hosted merchant workflow is claimed.",
+      "next_action": "Complete the genuine 1\u20135 minute video and confirm controlling event destination/eligibility; attach final CI evidence. Do not claim Portal/Gemma4 or live merchant data."
     },
     {
       "id": "TERMINAL3-ADK-001",
@@ -233,21 +238,29 @@
       "integration": "core",
       "requirement": "Prevent cross-tenant inventory, order and payment access before pilot checkout",
       "source_url": "",
-      "status": "BLOCKED",
+      "status": "TESTED_MOCK",
       "implementation_files": [
-        "web/commerce_routes.py",
-        "commerce/storage.py",
+        "commerce/tenant_reservations.py",
+        "commerce/tenant_orders.py",
+        "web/platform.py",
         "commerce/merchant_catalog.py"
       ],
-      "test_files": [],
+      "test_files": [
+        "tests/commerce/test_tenant_reservations.py",
+        "tests/commerce/test_tenant_orders.py",
+        "tests/commerce/test_tenant_order_routes.py",
+        "tests/integration/test_tenant_reservations_postgres.py",
+        "tests/integration/test_tenant_orders_postgres.py"
+      ],
       "test_command": "",
-      "observed_result": "Non-demo fixture loading/upsert is prohibited; current public catalog is empty. Approved platform uses tenant catalog records, but physical quote/inventory/payment lifecycle remains non-tenant legacy engineering and disabled.",
+      "observed_result": "Tenant-scoped quotes, stock holds, sandbox order authorization and recovery now have local regression tests plus real disposable PostgreSQL contention/restart coverage. Independent scoped review is recorded in tenant_orders_2026-11-27.json. Identity/financial providers are doubles; public activation stays off.",
       "evidence_paths": [
-        "docs/hackathon-mania/DELIVERY_AUDIT_2026-11-20.md"
+        "docs/hackathon-mania/DELIVERY_AUDIT_2026-11-20.md",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
       ],
       "verified_commit": "",
-      "blocker": "Authoritative transactional tenant-scoped inventory and complete lifecycle authorization remain unfinished.",
-      "next_action": "Specify and implement a safe tenant-scoped lifecycle with migration and concurrency tests before enabling checkout."
+      "blocker": "Hosted migration/identity/merchant-data gates and genuine provider transactions remain; refund/dispute/shipping and post-dispatch negative-outcome release are unfinished.",
+      "next_action": "Complete remaining operations and explicit hosted activation gates; verify genuine authorized sandbox payment before enabling financial features."
     },
     {
       "id": "PLATFORM-SESSIONS-001",
@@ -267,17 +280,18 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests. Account recovery UI now distinguishes unknown state, SDK/network, email verification, exchange and cookie confirmation. Existing requested Firebase account is enabled/verified by read-only lookup; actual SDK mobile load succeeds. Password-based operator login remains unverified.",
+      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests. Account recovery UI now distinguishes unknown state, SDK/network, email verification, exchange and cookie confirmation. Existing requested Firebase account is enabled/verified by read-only lookup; actual SDK mobile load succeeds. Subsequent real operator-led local Firebase session POST/GET returned 200 at 2026-11-27 15:07 UTC; hosted forwarding/logout/revocation remains unverified.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json",
         "docs/ACCOUNT_ACCESS.md",
-        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_local_session_2026-11-27.json"
       ],
       "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Operator reports Firebase auth/invalid-credential before website exchange; private password recovery/sign-in and hosted verification remain pending.",
-      "next_action": "Operator requests password recovery using the registered email, resets privately, then signs in on the same hostname; record actual session rotation/logout after success."
+      "blocker": "Real local session succeeded; hosted migration/ingress, authenticated forwarding and real logout/revocation remain pending. Public accounts are disabled.",
+      "next_action": "Verify hosted account migration/ingress and real logout/revocation; do not infer merchant or financial authority from local shopper login."
     },
     {
       "id": "PLATFORM-CATALOG-001",
@@ -377,7 +391,7 @@
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
       "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Real user session exchange, hosted migrations/owner provisioning, authentic catalog and remaining operations gates.",
+      "blocker": "Hosted migrations/owner provisioning, enabled-profile account/ingress/logout verification, authentic catalog and remaining operations gates. Local real session exchange succeeded separately.",
       "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
     },
     {

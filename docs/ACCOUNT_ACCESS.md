@@ -63,21 +63,21 @@ Do not hot-replace templates/static files behind a cached non-reloading process.
 
 Registration/recovery/session browser contracts pass with provider doubles;
 scoped independent review found and repaired unknown-state and loading feedback.
-Actual email delivery, operator password sign-in, hosted cookie forwarding and
-revocation remain separate live activation evidence. See
+Email delivery was subsequently operator-reported and local server sign-in
+succeeded, as recorded below. Hosted cookie forwarding and real logout/revocation
+remain separate live activation evidence. See
 [account activation plan](hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md).
 
 
-## Latest operator report
+## Latest operator-led recovery result
 
-The operator reports `Sign-in could not be completed. Check your email and
-password, or use Forgot password.` In the current client this maps to Firebase
-`auth/invalid-credential`, before the website-session exchange. It does not prove
-which input is incorrect or a website-cookie defect. The local helper log has
-no successful session exchange for this attempt.
+The earlier invalid-credential failure was followed by operator-reported recovery
+email delivery and completion. On 2026-11-27 at 15:07 UTC, the known local helper
+recorded both POST `/api/shopper/session` and GET `/api/shopper/session` returning
+200. The GET route returns 401 for anonymous clients, so this establishes a real
+local Firebase-to-website session. The agent did not read or enter the password,
+recovery link, or session cookie. This supersedes the earlier failed local attempt.
 
-Next use **Forgot password** with the registered email and no password, open the
-newest recovery email privately, choose a unique password, and sign in again.
-If mail does not arrive, record the recovery page message and check inbox/spam;
-do not repeatedly guess passwords or change account verification to bypass it.
-No recovery email was sent by the agent and no password was requested in chat.
+See [sanitized evidence](hackathon-mania/evidence/account_local_session_2026-11-27.json).
+Public accounts remain disabled; the local result does not verify Firebase Hosting
+cookie forwarding, hosted migrations, real logout/revocation or merchant roles.

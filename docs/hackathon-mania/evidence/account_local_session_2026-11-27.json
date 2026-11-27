@@ -1,0 +1,36 @@
+{
+  "recorded_date_utc": "2026-11-27",
+  "branch": "hackathon-mania",
+  "application_source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+  "environment": "Loopback shopper helper, real Firebase project, temporary SQLite session database; no production writes",
+  "operator_report": "Recovery email arrived; operator subsequently reported done. Password and link stayed private.",
+  "observed_requests": [
+    {
+      "utc": "2026-11-27T15:07:13Z",
+      "method": "POST",
+      "path": "/api/shopper/session",
+      "status": 200
+    },
+    {
+      "utc": "2026-11-27T15:07:14Z",
+      "method": "GET",
+      "path": "/api/shopper/session",
+      "status": 200
+    }
+  ],
+  "interpretation": "The real Firebase ID-token exchange and subsequent verified server-session read succeeded. The route returns 401 for an unauthenticated client.",
+  "local_session_verified": true,
+  "password_entered_by_agent": false,
+  "email_delivery_evidence": "Operator report only; mailbox and recovery link not accessed by agent",
+  "hosted_accounts_enabled": false,
+  "limits": [
+    "Not hosted Firebase Hosting cookie-forwarding evidence",
+    "Logout, revocation, restart and expiry remain separately tested with doubles, not this real-user check",
+    "No merchant role, owner grant or financial authority inferred"
+  ],
+  "source_files": [
+    "web/shopper_session.py",
+    "scripts/run_shopper_auth_demo.py"
+  ],
+  "log_source": "Known running helper /tmp/dealpilot-account-current.log; only request method/path/status/time retained"
+}

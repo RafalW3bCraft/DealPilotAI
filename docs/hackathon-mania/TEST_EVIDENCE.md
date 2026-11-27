@@ -1,5 +1,38 @@
 # Test evidence
 
+## Latest local source — 87dddde, 2026-11-27
+
+Full final suite: **1,040 passed, 5 skipped, 39 warnings in 242.44 seconds**,
+Python 3.13.5, **86.71% line coverage**. Actual disposable PostgreSQL and Chromium
+ran; provider/identity/financial boundaries use doubles except named separate
+live probes. Five opt-in provider tests skipped. ResourceWarnings remain; branch
+coverage and a project-wide type-check gate were not run.
+
+A fresh core-development plus optional-SDK environment installed successfully,
+pipcheck passed, and all 96 focused advisor/output/diagnostic/actual-SDK local-HTTP
+checks passed in 18.01 seconds. Scoped independent review passed 89 checks, then
+13 depth edges and 4 encoding/finalization contracts. Compile, Ruff, pipcheck,
+core/optional lock audits and available-history secret scan pass. Current CI is
+[run 46026625713](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46026625713);
+both jobs passed: Python 3.14 core 1,036 passed / 9 skipped, optional SDK 94 passed.
+Dependency audits and secret checks also passed on that source.
+
+Two real OpenMinion/Featherless sample runs passed, each with three upstream
+requests, observed catalog tool, strict SKU JSON and completed finalization.
+Earlier failed runs are preserved. Operator-led local Firebase session creation
+and its authenticated read also succeeded; email delivery was operator-reported.
+No user password or cookie was accessed. These facts do not enable hosted accounts,
+create merchant inventory or verify settlement. Public image remains `85fa789`.
+
+See [checkpoint](evidence/cortensor_checkpoint_2026-11-27.json),
+[real session](evidence/account_local_session_2026-11-27.json),
+[model pass](evidence/cortensor_hybrid_2026-11-27.json),
+[reproduction](evidence/cortensor_hybrid_repeat_2026-11-27.json) and
+[Cortensor package](submissions/cortensor/README.md).
+
+## Historical source results below
+
+
 [Exact-source CI 45996700235](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235)
 passed: Python 3.14 core 970 passed / 7 skipped; optional SDK job 73 passed.
 Dependency audits and secret scan passed. The local results below also execute

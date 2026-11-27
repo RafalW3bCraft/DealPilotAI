@@ -24,7 +24,8 @@
 - `ENABLE_MERCHANT_CHECKOUT=true` remains, but online legacy checkout fails closed;
   the separate tenant sandbox-payment flag defaults false.
 - New account/affiliate focused independent review: 50 passed, repaired findings rechecked;
-  actual password sign-in and Amazon catalog evidence remain absent. See evidence/account_affiliate_2026-11-27.json.
+  hosted password sign-in and Amazon catalog evidence remain absent. A subsequent
+  real local session passed, recorded separately in account_local_session_2026-11-27.json. See evidence/account_affiliate_2026-11-27.json.
 - `/offers` is read-only and truthful while disabled; no hosted worker/affiliate migration/API request ran.
 - Old session-check/review URLs were removed; old revisions preserved.
 - Rollback while accounts remain off: `dealpilotai-staging-00018-xel`, source `5347144`,
@@ -40,3 +41,7 @@ After account activation/cutover, reassess an account-compatible rollback; never
 remove the guest-consumption journal or return to signed-cookie authorization.
 After tenant payment activation, a hold-only rollback image is also unsafe for
 availability: it ignores retained orders. See [recovery](../PAYMENT_RECONCILIATION.md).
+
+Newer optional runtime source87dddde has two real sample-model passes, fresh
+installation and a full1,040-pass local suite (see TEST_EVIDENCE.md). It has not
+replaced the deployed image above or activated any hosted financial/account gate.
