@@ -509,3 +509,13 @@ from the private archive passed `PRAGMA integrity_check`; it was restored to the
 missing configured path using exclusive creation, with no existing file
 overwritten. The restored database and `.env` are ignored by Git. Do not run
 production or destructive tests against it.
+
+## Shopper account integration — 2026-11-27
+
+The optional shopper blueprint now has a Firebase-backed account page and an
+explicit CSRF-protected guest-order claim endpoint. Local tests use SDK doubles;
+claimed-order reads skip payment reconciliation. The blueprint is not registered
+in the deployed app. A read-only Firebase Auth configuration check returned HTTP
+403, leaving email/password enablement and domain authorization unverified.
+Account activation still requires the gates in ACCOUNT_AUTH_PLAN_2026-11-26.md.
+The task checklist was moved unchanged to `docs/hackathon-mania/task-check-dec22.md`.

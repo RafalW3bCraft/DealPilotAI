@@ -497,3 +497,15 @@ SQLite file did not exist. The archived recovered `commerce.db` passed SQLite
 `PRAGMA integrity_check` and was restored using an exclusive-create operation.
 A second integrity check passed. Account tests used disposable databases rather
 than the restored database.
+
+## Shopper UI and claims — 2026-11-27
+
+TDD checkpoints `4b2a1dd`, `14d307c`, `ff5400c` and `35f0c26` recorded
+failing tests; subsequent commits implemented server-derived claim identities,
+claimed-order reads without reconciliation, a gated account UI and an isolated
+Firebase Admin runtime. Browser coverage exercises email verification, resend,
+login, local logout and recovery with SDK doubles. A read-only Identity Platform
+configuration lookup returned HTTP 403; email/password and domain configuration
+were not verified. A live mobile assistant request at `https://ifdeal.tech/shop`
+returned HTTP 200, Featherless, `fallback=false`, one catalog item, and zero page
+errors. This is inference evidence only, not account or payment evidence.

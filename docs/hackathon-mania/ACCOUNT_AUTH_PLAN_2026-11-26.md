@@ -89,3 +89,25 @@ browser. It is not wired into order authorization. SQLite and disposable
 PostgreSQL 17 tests passed; versioned schema migration and independent security
 review remain required before activation. Logout currently clears only the local
 Firebase session cookie, not all devices or a stolen copy.
+
+## 2026-11-27 shopper UI and claim integration
+
+The optional `register_shopper_session` blueprint can now expose a shopper page
+with Firebase email/password sign-in, registration, verification resend,
+recovery and local sign-out. The SDK uses in-memory client persistence. Its
+session and explicit order-claim POST routes require CSRF; the claim derives
+both identities server-side and never accepts actor IDs from the request. A
+verified account can read an explicitly claimed order while the status endpoint
+skips the payment reconciliation normally available to the original owner.
+These components are not registered by the main application and are disabled on
+the public site. Browser tests use Firebase SDK doubles; no actual Firebase
+registration, email delivery, reset or revoked-token flow was verified.
+
+The documented Identity Platform project configuration GET returned HTTP 403 on
+2026-11-27, so email/password enablement and authorized-domain settings remain
+unverified. Required before activation: project permissions/configuration,
+versioned database migrations, trusted shared ingress limits, real provider and
+email tests, monitoring, privacy/support procedures and independent security
+review. Logout clears this browser's session cookie, not all devices. See
+[Firebase password authentication](https://firebase.google.com/docs/auth/web/password-auth)
+and [session management](https://firebase.google.com/docs/auth/admin/manage-cookies).
