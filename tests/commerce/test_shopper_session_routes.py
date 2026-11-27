@@ -52,3 +52,21 @@ def test_invalid_session_and_bad_requests_fail_closed(app):
     assert client.post('/api/shopper/session', json={'id_token': 'valid', 'actor_id': 'forged'}, headers=header).status_code == 400
     client.set_cookie('shopper_session', 'revoked', secure=True)
     assert client.get('/api/shopper/session').status_code == 401
+
+
+def test_shopper_auth_page_requires_explicit_public_configuration():
+    app = Flask(__name__, template_folder='../../templates', static_folder='../../static')
+    app.secret_key = 'isolated-session-test-secret'
+    config = {'apiKey': 'public-test-key', 'authDomain': 'test.firebaseapp.com',
+              'projectId': 'test-project', 'appId': 'test-app'}
+    register_shopper_session(app, FakeSessions(), web_config=config)
+    response = app.test_client().get('/shopper/account')
+    assert response.status_code == 200
+    assert response.headers['Cache-Control'] == 'no-store'
+    assert b'Create account' in response.data
+    assert b'Forgot password' in response.data
+    assert b'public-test-key' in response.data
+
+
+def test_shopper_auth_page_is_unavailable_without_configuration(app):
+    assert app.test_client().get('/shopper/account').status_code == 404
