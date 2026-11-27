@@ -4,8 +4,10 @@ The SDK app must be explicitly initialized for the expected Firebase project.
 No browser-provided subject or email can bypass SDK token verification.
 """
 from datetime import timedelta
+import logging
 import time
 
+logger = logging.getLogger(__name__)
 
 class ShopperAuthenticationError(PermissionError):
     """Authentication failed without revealing provider details."""
@@ -54,7 +56,8 @@ class FirebaseShopperSessions:
             if not self._valid_token(cookie):
                 raise ValueError('Invalid session cookie')
             return cookie
-        except Exception:
+        except Exception as exc:
+            logger.warning('Shopper session creation failed; category=%s', type(exc).__name__)
             raise ShopperAuthenticationError('Authentication unavailable') from None
 
     def resolve_session(self, cookie):
@@ -63,6 +66,7 @@ class FirebaseShopperSessions:
         try:
             claims = self.auth_sdk.verify_session_cookie(cookie, app=self.sdk_app, check_revoked=True)
             uid = self._validate_claims(claims, require_recent=False)
-        except Exception:
+        except Exception as exc:
+            logger.warning('Shopper session verification failed; category=%s', type(exc).__name__)
             raise ShopperAuthenticationError('Authentication unavailable') from None
         return self.identity_store.resolve_verified_subject('firebase', self.project_id, uid)
