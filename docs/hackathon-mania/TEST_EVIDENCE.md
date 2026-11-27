@@ -718,3 +718,32 @@ RAISE while the application continued after logging the security failure.
 Startup now propagates that failure before routes/background work can run.
 The focused security/staging/session/platform rerun passed **37 tests**, with
 one existing datetime deprecation warning; repository Ruff passed.
+
+## Rejected no-traffic candidate — fixture catalog, 2026-11-27
+
+Source `8dbd9cf` passed 872 tests, six skipped, with 86.19% coverage and built
+a clean allowlisted image. It was deployed as revision
+`dealpilotai-staging-00008-jeq` with zero public traffic. Mobile Chromium
+returned an actual Featherless response with four recommendations: investigation
+showed the non-demo legacy path had loaded repository JSON fixtures. This is
+not legitimate merchant inventory or useful real-merchant evidence. The candidate
+was rejected and its review URL tag removed; the prior public revision retained
+100% traffic. No payment or submission was performed.
+
+The source also called legacy inventory upsert during catalog initialization.
+That path may have overwritten/inserted legacy fixture inventory in the shared
+staging database; its previous values were not captured. Do not claim that no
+database writes occurred. Existing records have not been silently removed.
+Legacy inventory needs an operator audit before pilot checkout; it is not an
+authoritative published tenant catalog.
+
+Regression tests now reject fixture loading or seeding outside explicit offline
+mode, preserve existing legacy stock/version, and reject empty-catalog inference
+without consuming model quota. The approved platform continues to use its live
+tenant catalog. The first regression failed before the source correction; the
+focused affected suite passed (25 tests), and Ruff passed. A replacement candidate
+must pass full verification before promotion.
+
+The service-wide Cloud Run maximum was three while the revision maximum was one.
+The service-wide maximum was corrected to one, matching the approved staging
+limit. This remains a capacity limit, not a hard dollar spending cap.

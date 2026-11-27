@@ -20,6 +20,19 @@ from .schemas import CatalogProduct
 _ASIN_RE = re.compile(r"^B0[A-Z0-9]{8}$")
 
 
+class EmptyCatalog:
+    """No published merchant source; never substitute repository fixtures."""
+
+    def list_products(self, active_only=True):
+        return []
+
+    def search_products(self, query=None, category=None, budget_max=None, limit=8):
+        return []
+
+    def get_product(self, sku):
+        return None
+
+
 def _looks_like_asin(sku: str) -> bool:
     return bool(_ASIN_RE.match(sku))
 

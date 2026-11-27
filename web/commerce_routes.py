@@ -334,19 +334,21 @@ def _populate_services(config, app, ext):
         from commerce.published_catalog import PublishedCatalog
         catalog = PublishedCatalog(app.extensions['merchant_directory'],
                                    getattr(config, 'PRIMARY_STORE_SLUG', ''))
-    try:
-        from commerce.catalog import Catalog  # type: ignore
-        if catalog is None:
-            catalog = Catalog(CATALOG_PATH)
-        logger.info('DealPilot: commerce.catalog.Catalog loaded')
-    except Exception as e:
-        logger.warning(f'DealPilot: commerce.catalog unavailable ({e}); using offline catalog')
+    if catalog is None and not getattr(config, 'DEMO_MODE', False):
+        from commerce.catalog import EmptyCatalog
+        catalog = EmptyCatalog()
+    elif catalog is None:
         try:
-            from web.catalog_data import SimpleCatalog
-            catalog = SimpleCatalog(CATALOG_PATH)
-        except Exception as e2:
-            logger.error(f'DealPilot: offline catalog also failed: {e2}')
-            catalog = None
+            from commerce.catalog import Catalog  # type: ignore
+            catalog = Catalog(CATALOG_PATH)
+        except Exception as e:
+            logger.warning(f'DealPilot: offline catalog unavailable ({e}); using offline fallback')
+            try:
+                from web.catalog_data import SimpleCatalog
+                catalog = SimpleCatalog(CATALOG_PATH)
+            except Exception as e2:
+                logger.error(f'DealPilot: offline catalog also failed: {e2}')
+                catalog = None
     ext['catalog'] = catalog
 
     # Storage lane. Payment records must be durable: when checkout is possible
@@ -401,7 +403,8 @@ def _populate_services(config, app, ext):
     else:
         ext['storage_durable'] = False
 
-    if catalog is not None and storage is not None and 'merchant_directory' not in app.extensions:
+    if (getattr(config, 'DEMO_MODE', False) and catalog is not None
+            and storage is not None and 'merchant_directory' not in app.extensions):
         try:
             storage.upsert_products(catalog.list_products(active_only=False))
         except Exception as e:
@@ -698,6 +701,9 @@ def create_commerce_blueprint(config):
             except (ValueError, InvalidOperation):
                 return jsonify({'error': 'budget must be a finite nonnegative amount'}), 400
         try:
+            if (not getattr(config, 'DEMO_MODE', False)
+                    and not svc['catalog'].list_products()):
+                return jsonify(error='No verified merchant catalog is published yet.'), 409
             rec = ai.recommend(query, locale=locale, budget_hint=budget, actor_id=actor)
         except Exception as e:
             logger.error(f'AI recommend failed: {e}')

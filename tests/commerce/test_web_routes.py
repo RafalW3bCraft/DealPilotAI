@@ -48,6 +48,46 @@ def _csrf(client):
     return client.get('/api/csrf').get_json()['csrf_token']
 
 
+def test_non_demo_never_loads_fixture_catalog_or_seeds_inventory(monkeypatch, tmp_path):
+    from commerce.storage import CommerceStorage, MerchantProduct
+    from sqlalchemy import select, func
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Non-demo attempted to load or seed fixture catalog')
+    monkeypatch.setattr('commerce.catalog.Catalog', forbidden)
+    monkeypatch.setattr('web.catalog_data.SimpleCatalog', forbidden)
+    monkeypatch.setattr(CommerceStorage, 'upsert_products', forbidden)
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
+    client = app.test_client()
+    assert client.get('/api/catalog').json == []
+    assert 'DP-LAMP-001' not in client.get('/shop').text
+    with app.commerce_storage.engine.connect() as connection:
+        assert connection.execute(select(func.count()).select_from(MerchantProduct)).scalar_one() == 0
+    def no_model(*args, **kwargs):
+        raise AssertionError('Empty catalog consumed model quota')
+    monkeypatch.setattr(app.extensions['dealpilot']['ai_service'], 'recommend', no_model)
+    response = client.post('/api/ai/recommend', json={'query': 'a desk lamp'},
+                           headers={'X-CSRF-Token': _csrf(client)})
+    assert response.status_code == 409
+    assert 'No verified merchant catalog' in response.json['error']
+
+
+def test_non_demo_startup_preserves_existing_legacy_stock(monkeypatch, tmp_path):
+    from commerce.storage import CommerceStorage, MerchantProduct
+    from commerce.schemas import CatalogProduct
+    from tests.commerce.test_merchant_catalog import product
+    from sqlalchemy import select
+    url = f'sqlite:///{tmp_path}/commerce_test.db'
+    storage = CommerceStorage(url)
+    storage.upsert_products([CatalogProduct.model_validate(product(sku='EXISTING', stock=7, version=3))])
+    storage.engine.dispose()
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
+    assert app.test_client().get('/api/catalog').json == []
+    with app.commerce_storage.engine.connect() as connection:
+        row = connection.execute(select(MerchantProduct.stock, MerchantProduct.version).where(
+            MerchantProduct.sku == 'EXISTING')).one()
+        assert tuple(row) == (7, 3)
+
+
 def test_shop_page_lists_catalog_and_lanes(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)
     client = app.test_client()
