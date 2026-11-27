@@ -133,3 +133,10 @@ Revision `dealpilotai-staging-00004-699` serves app commit `5af4f56`; a
 mobile live assistant request returned a Featherless catalog result with no
 fallback. Checkout, individual merchant accounts, CMC and Telegraph remain
 disabled; this does not establish payment or production readiness.
+
+## 2026-11-27 shopper groundwork deployment
+
+App commit `1675a46` is deployed as revision `dealpilotai-staging-00005-gg9`.
+The assistant was verified with a real Featherless response. The shopper account
+blueprint remains unregistered, and merchant accounts and sponsor-payment
+features remain disabled pending the gates in the account plan.

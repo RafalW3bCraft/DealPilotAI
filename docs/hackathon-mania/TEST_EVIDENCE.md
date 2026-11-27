@@ -516,3 +516,13 @@ checks passed. The Identity Toolkit API was enabled in the existing Firebase
 project after its prior disabled-service response. The subsequent project-scoped
 configuration GET returned 404; real Firebase registration and email delivery
 remain unverified and public account routes are not enabled.
+
+Deployed app commit `1675a46` as Cloud Run revision
+`dealpilotai-staging-00005-gg9`, image digest
+`sha256:6bd18e47e5beaf48973c274b5449246e18de0274cf2709208216e7631a770629`.
+The built image imported Firebase Admin and shopper modules successfully. A live
+mobile browser observed shop HTTP 200, one Featherless result with
+`fallback=false`, zero page errors and shopper account HTTP 404 (feature not
+registered). The service retains one maximum instance with merchant accounts,
+CMC and Telegraph disabled. This proves neither provider registration nor
+payment settlement.

@@ -527,3 +527,13 @@ authorized-domain configuration remain unverified. This did not enable public
 registration. Focused shopper, merchant and security verification: 82 passed,
 three datetime deprecation warnings. A mobile live assistant call returned a
 real Featherless result with no fallback.
+
+## Staging revision — 2026-11-27
+
+Cloud Run revision `dealpilotai-staging-00005-gg9` serves application commit
+`1675a46` at `https://ifdeal.tech`. A mobile browser verified shop HTTP 200 and
+one real Featherless response with `fallback=false`; no browser page errors.
+The shopper account page returns 404 because the optional blueprint remains
+unregistered, and merchant accounts, CMC and Telegraph remain disabled. Firebase
+Authentication initialization and the other account/security gates remain open.
+The project remains staging, not production- or hackathon-submission-ready.
