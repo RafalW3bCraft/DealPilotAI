@@ -573,3 +573,9 @@ The user reported a failed verification-link experience, but Firebase Admin
 subsequently confirmed the test account's email is verified. The cause of the
 reported UI failure is unknown. The user must set their own password through the
 local recovery page and test sign-in; public accounts remain disabled.
+
+The user reports successful password recovery and local shopper sign-in.
+Firebase Admin independently confirms the test account is enabled and verified.
+Server-session behavior and order access still need independent confirmation;
+public account activation, ingress controls and independent security review
+remain open.

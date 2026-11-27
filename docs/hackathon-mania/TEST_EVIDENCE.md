@@ -567,3 +567,10 @@ no custom verification action URL, and its default Firebase action endpoint
 returned HTTP 200 without an action code; this does not establish why the user
 saw a failure. Password recovery and actual account sign-in are pending. No
 verification link, code, password or account identifier was recorded.
+
+The user reports successful password recovery and sign-in in the local shopper
+page on 2026-11-27. A separate Firebase Admin lookup confirmed that the account
+is enabled and email verified. The user-reported browser result is not yet an
+independently observed server-session or order-claim test. No password, account
+identifier, recovery link or code was recorded. Public shopper accounts remain
+disabled pending release gates.
