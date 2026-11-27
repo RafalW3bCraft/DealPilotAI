@@ -13,7 +13,8 @@ from integrations.cortensor.advisor import OpenMinionRunner
 from scripts.cortensor_model_smoke import bounded_config
 
 
-def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch):
+@pytest.mark.parametrize('typed_finalization', [False, True])
+def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch, typed_finalization):
     pytest.importorskip('openminion')
     calls = []
 
@@ -32,6 +33,9 @@ def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch
                         'arguments': json.dumps({'request': 'desk lamp'})}}]}
             else:
                 message = {'role': 'assistant', 'content': '{"sku":"TEST-LAMP","reason":"Within the budget"}'}
+                if typed_finalization:
+                    message['content'] += '\n<finalization_status>{"status":"final_answer",' \
+                        '"reasoning":"","remaining_work":"","blocking_reason":""}</finalization_status>'
             body = json.dumps({'id': 'synthetic-provider-response', 'object': 'chat.completion',
                 'model': 'synthetic-test-model', 'choices': [{'index': 0, 'message': message,
                 'finish_reason': 'tool_calls' if message.get('tool_calls') else 'stop'}]}).encode()
@@ -59,8 +63,17 @@ def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch
     try:
         result = OpenMinionRunner(str(config_path))('desk lamp', [
             {'sku': 'TEST-LAMP', 'price': '12.50', 'currency': 'USD'}])
-        assert json.loads(result['text'])['sku'] == 'TEST-LAMP', result['text']
+        if typed_finalization:
+            assert json.loads(result['text'])['sku'] == 'TEST-LAMP', result['sdk_diagnostics']
+        else:
+            # The SDK can supply a valid-looking body despite incomplete
+            # finalization. That is not a successfully completed recommendation.
+            assert result['text'] == '', result['sdk_diagnostics']
+            assert result['sdk_diagnostics']['finalization_status'] in {'incomplete', 'blocked'} \
+                or result['sdk_diagnostics']['termination_reason'] != 'unknown'
         assert result['tool_calls']
+        assert set(result['sdk_diagnostics']) == {'run_state', 'termination_reason', 'finalization_status'}
+        assert any('finalization_status' in str(call.get('messages', [])) for call in calls)
         # SDK planning/finalization calls are separate from its loop-step budget.
         assert len(calls) <= 6
         assert all(call['max_tokens'] == 1024 for call in calls)

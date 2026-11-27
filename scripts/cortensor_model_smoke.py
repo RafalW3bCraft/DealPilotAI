@@ -142,6 +142,7 @@ def child(config):
         'selected_sku': result['selected']['sku'], 'quote_total': result['quote']['total'],
         'runtime_note': result['runtime_note'], 'catalog_tool_observed': bool(result.get('tool_trace')),
         'output_format': output_format, 'output_characters': len(text),
+        'sdk_diagnostics': result.get('sdk_diagnostics', {}),
         'environment': 'synthetic isolated catalog; real model API; no production writes or payments'}))
     return 0 if valid else 1
 

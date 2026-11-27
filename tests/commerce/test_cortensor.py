@@ -103,7 +103,15 @@ def test_invalid_query_is_rejected_before_model(query):
 
 
 @pytest.mark.parametrize('prefix', ['', 'openminion: '])
-def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix):
+@pytest.mark.parametrize('state,status,termination,accepted', [
+    ('completed', 'final_answer', 'final_answer', True),
+    ('completed', 'incomplete', 'tool_loop_max_steps', False),
+    ('completed', 'blocked', 'final_answer', False),
+    ('failed', 'final_answer', 'provider_error', False),
+    (None, 'final_answer', 'final_answer', False),
+    ('completed', None, 'unknown', False),
+])
+def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix, state, status, termination, accepted):
     import sys
     from integrations.cortensor.advisor import OpenMinionRunner
     observed = {}
@@ -120,7 +128,9 @@ def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix)
         def run(self, query, **options):
             observed['run'] = options
             observed['agent']['tools'][0]('headphones')
-            return SimpleNamespace(text=prefix + '{"sku":"HP-2","reason":"Within budget"}')
+            return SimpleNamespace(text=prefix + '{"sku":"HP-2","reason":"Within budget"}',
+                run_state=state, metadata={'adaptive.finalization_status': {'status': status},
+                                          'tool_loop_termination_reason': termination})
     monkeypatch.setitem(sys.modules, 'openminion', SimpleNamespace(Agent=Agent, tool=tool))
     rows = [{'sku': 'HP-2', 'price': '25.00'}]
     result = OpenMinionRunner('/isolated/config.json', non_thinking=True)('headphones', rows)
@@ -130,4 +140,4 @@ def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix)
     assert observed['run']['timeout_seconds'] == 45
     assert observed['closed'] is True
     assert result['tool_calls'][0]['result']['items'] == rows
-    assert result['text'] == '{"sku":"HP-2","reason":"Within budget"}'
+    assert result['text'] == ('{"sku":"HP-2","reason":"Within budget"}' if accepted else '')
