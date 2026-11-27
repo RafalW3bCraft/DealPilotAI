@@ -12,6 +12,8 @@ def test_platform_navigation_availability_and_merchant_paths(platform_server, wi
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={'width': width, 'height': 844})
+        # This journey checks navigation, not real Firebase authentication.
+        page.route('https://www.gstatic.com/**', lambda route: route.abort())
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.goto(url + '/integrations')

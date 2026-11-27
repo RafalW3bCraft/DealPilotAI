@@ -102,7 +102,9 @@ def test_shop_page_lists_catalog_and_lanes(monkeypatch, tmp_path):
     (tmp_path / 'affiliate').mkdir()
     affiliate = _make_app(monkeypatch, tmp_path / 'affiliate', ENABLE_EXTERNAL_AFFILIATE='true')
     affiliate_body = affiliate.test_client().get('/shop').get_data(as_text=True)
-    assert 'Lane 2: Amazon deals' in affiliate_body
+    assert 'Amazon referrals' in affiliate_body
+    assert 'href="/offers"' in affiliate_body
+    assert 'External affiliate checkout is off' not in affiliate_body
 
 
 def test_landing_page_uses_commerce_shell(monkeypatch, tmp_path):
@@ -437,9 +439,10 @@ def test_offline_cart_explains_that_paypal_approval_is_unavailable(monkeypatch, 
 
 def test_staging_shop_does_not_link_to_disabled_legacy_owner_route(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='false')
-    body = app.test_client().get('/shop').get_data(as_text=True)
-    assert 'Owner access unavailable' in body
+    client = app.test_client()
+    body = client.get('/shop').get_data(as_text=True)
     assert 'href="/merchant"' not in body
+    assert client.get('/merchant').status_code in (401, 403)
 
 
 def test_individual_owner_link_points_to_individual_sign_in(monkeypatch, tmp_path):

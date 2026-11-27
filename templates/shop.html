@@ -33,7 +33,7 @@
     </article>
     <article class="dp-lane-card dp-lane-affiliate">
       <span class="dp-lane-icon" aria-hidden="true">02</span>
-      <div><h2>Amazon referrals</h2><p>Explore current listings when available. You buy from the original seller on Amazon.</p></div>
+      <div><h2>Amazon referrals</h2><p>Explore current listings when available. You buy from the original seller on Amazon.</p>{% if not affiliate_enabled %}<p>External affiliate checkout is off. No offers are fetched until the provider is configured.</p>{% endif %}</div>
       <a class="dp-lane-arrow" href="/offers" aria-label="Check Amazon referral offers">↗</a>
     </article>
   </section>
