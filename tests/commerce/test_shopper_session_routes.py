@@ -70,3 +70,15 @@ def test_shopper_auth_page_requires_explicit_public_configuration():
 
 def test_shopper_auth_page_is_unavailable_without_configuration(app):
     assert app.test_client().get('/shopper/account').status_code == 404
+
+
+def test_shopper_page_rejects_invalid_or_mismatched_firebase_configuration():
+    from types import SimpleNamespace
+    app = Flask(__name__)
+    with pytest.raises(ValueError):
+        register_shopper_session(app, SimpleNamespace(project_id='expected'), web_config={
+            'apiKey': 'public-key', 'authDomain': 'test.firebaseapp.com',
+            'projectId': 'another', 'appId': 'test-app',
+        })
+    with pytest.raises(ValueError):
+        register_shopper_session(app, FakeSessions(), web_config={'apiKey': 'incomplete'})

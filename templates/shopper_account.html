@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Shopper account · DealPilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/shopper-account.js') }}"></script>
+</head>
+<body class="dp-body">
+  <a class="dp-skip-link" href="#main-content">Skip to content</a>
+  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/shop">DealPilot<span class="dp-brand-dot">.</span></a></div></header>
+  <main class="dp-page dp-auth-page" id="main-content" data-api-key="{{ firebase.apiKey }}" data-auth-domain="{{ firebase.authDomain }}" data-project-id="{{ firebase.projectId }}" data-app-id="{{ firebase.appId }}">
+    <section class="dp-auth-card">
+      <p class="dp-eyebrow">SHOPPER ACCOUNT</p><h1>Welcome to DealPilot</h1>
+      <p>Use your email to sign in. Verify your email before signing in for the first time.</p>
+      <noscript><p>JavaScript is required for account access.</p></noscript>
+      <p id="shopper-message" role="status" aria-live="polite"></p>
+      <form id="shopper-auth-form" class="dp-form-stack">
+        <label for="shopper-email">Email</label><input id="shopper-email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="shopper-password">Password</label><input id="shopper-password" type="password" autocomplete="current-password" maxlength="1024" required>
+        <button type="submit" class="dp-btn dp-btn-primary">Sign in</button>
+        <button type="button" id="shopper-register" class="dp-btn dp-btn-secondary">Create account</button>
+        <button type="button" id="shopper-resend" class="dp-btn dp-btn-secondary">Resend verification email</button>
+        <button type="button" id="shopper-reset" class="dp-btn dp-btn-secondary">Forgot password</button>
+      </form>
+      <button type="button" id="shopper-logout" class="dp-btn dp-btn-secondary" hidden>Sign out</button>
+      <a href="/shop">Return to shopping</a>
+    </section>
+  </main>
+</body>
+</html>

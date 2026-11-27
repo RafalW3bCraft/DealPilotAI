@@ -3,7 +3,7 @@
 An optional claim endpoint grants order read access only with explicit consent.
 Logout clears the local cookie; it does not revoke Firebase sessions on other devices.
 """
-from flask import Blueprint, jsonify, request, session
+from flask import Blueprint, jsonify, render_template, request, session
 
 from commerce.firebase_shopper_session import ShopperAuthenticationError
 from web.auth import ACTOR_SESSION_KEY, require_csrf
@@ -11,10 +11,21 @@ from web.auth import ACTOR_SESSION_KEY, require_csrf
 COOKIE_NAME = 'shopper_session'
 
 
-def register_shopper_session(app, sessions, claims=None):
+def register_shopper_session(app, sessions, claims=None, web_config=None):
     if sessions is None:
         raise ValueError('Shopper session verifier is required')
     bp = Blueprint('shopper_session', __name__)
+
+    if web_config is not None:
+        required = {'apiKey', 'authDomain', 'projectId', 'appId'}
+        if (not isinstance(web_config, dict) or set(web_config) != required
+                or any(not isinstance(web_config[key], str) or not web_config[key] for key in required)
+                or (getattr(sessions, 'project_id', web_config['projectId']) != web_config['projectId'])):
+            raise ValueError('Invalid Firebase web configuration')
+
+        @bp.get('/shopper/account')
+        def account_page():
+            return render_template('shopper_account.html', firebase=web_config)
 
     @bp.after_request
     def no_cache(response):
