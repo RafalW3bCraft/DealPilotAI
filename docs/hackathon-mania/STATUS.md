@@ -5,77 +5,78 @@ branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
 ## Current hosted checkpoint
 
-https://ifdeal.tech runs application **bbc2d97**, revision
-**dealpilotai-staging-00030-wix**, at 100% traffic. The source-only image passed
-local isolated-PostgreSQL and no-traffic checks before promotion. HTTPS, health,
-readiness, public navigation, 320px layout and anonymous protected-route denial
-pass. The review tag is removed; runtime configuration, secrets, schema 9,
-concurrency 4, service/revision max 1 and financial switches are unchanged.
-Rollback: account-compatible revision **00027-zuq**. See
-[release record](RELEASE_CANDIDATE.md) and [evidence](evidence/qday_protocol_2026-11-27.json).
+https://ifdeal.tech runs application **45d30c7**, revision
+**dealpilotai-staging-00033-juc**, at 100% traffic. Source-only image, local isolated
+PostgreSQL boot, no-traffic checks and promoted-domain verification passed.
+HTTPS, health/readiness, mobile navigation, anonymous cookie/CSRF behavior and
+protected-route denial pass. Runtime configuration, secrets, schema 9,
+concurrency 4 and service/revision max 1 are unchanged. Review tag removed;
+account-compatible rollback is **00030-wix**.
 
-Real operator sign-in, session restore, owner access and logout passed on
-75b1eb7/revision 00024; the account implementation is unchanged in this checkpoint.
-Fresh password sign-in was not repeated on 00030. Limited shopper/platform,
-merchant applications, community and private support routes remain enabled.
-Legacy merchant password login, new merchant checkout, tenant sandbox payments,
-affiliate fetching and sponsor financial operations remain disabled.
+Limited shopper/platform accounts, merchant applications, community and private
+support remain enabled. Real operator sign-in, session restore, owner access and
+logout passed on 75b1eb7/revision 00024; account code/config are unchanged here.
+Fresh password sign-in was not repeated on 00033. All new merchant checkout,
+tenant sandbox payments, affiliate fetching and sponsor financial controls remain off.
 
 ## Implemented and verified this checkpoint
 
-- Original invoice-aware QDay contract, exact-amount payment planning and strict
-  read-only receipt verification. Local Python/Solidity agreement and EVM receipt,
-  replay, token-failure and authorization checks pass. Output is only
-  `verified_observation`, with `settlement_journaled: false`; existing claims stay
-  in review. No public contract deployment or funded payment occurred.
-- Merchant onboarding/store cards, correct product/service form requirements,
-  service availability/stock handling and mobile CSV wrapping. Store approval
-  remains mandatory; no fictional goods or services were inserted.
-- Public Aevum test-wallet/network guidance with clear inactive-payment states.
-  Public demo-session wording corrected without removing sandbox safeguards.
-- Reactive optional test tools migrated from vulnerable Ganache dependencies to
-  pinned EDR; shared isolated test helper and a dedicated pinned-Omni CI job.
-  Both optional local package audits report zero known vulnerabilities.
+- Original QDay invoice contract, exact-amount plan and read-only router receipt
+  verifier. Local Python/Solidity agreement, EVM failure/replay cases and strict
+  evidence checks pass. Existing transfers remain in review; observations do not
+  grant settlement or fulfillment authority.
+- Durable internal same-ID router reservation: persisted immutable plan/policy,
+  atomic concurrency guards, older-writer/REPLACE protection, retained ambiguous
+  attempts, canonical inspection and malformed-history denial. Scoped independent
+  review repaired configured-floor and blank-actor gaps. **205 combined QDay
+  tests pass**, independently repeated with extra adversarial probes.
+- Separate-process abrupt exit/recovery retained the identical local reservation
+  and denied a competing router. This is local SQLite evidence, not hosted
+  financial durability or an actual payment. No public route activates the module.
+- Merchant onboarding/store cards, product/service form requirements and mobile
+  CSV wrapping; public inactive Aevum setup guidance and corrected cart wording.
+- Vulnerable optional Reactive test tools replaced with pinned EDR; both local
+  EVM suites and npm audits pass. CI pins the official Omni library.
 
-Application source a446bbb: **1,136 passed / 5 skipped / 38 warnings**, 333.78s,
-Python 3.13.5, **86.86% line coverage**, real disposable PostgreSQL and Chromium.
-bbc2d97 changes only the local EVM clock. Its exact-source
-[CI46049627079](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46049627079)
-passed: Python 3.14 core **1,132 passed/9 skipped**, optional SDK **94 passed**,
-QDay EVM/audits/secret scan passed. New test-tools source fe39fed is covered by
-[CI46050707784](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784);
-its result is recorded in TEST_EVIDENCE once complete. No project-wide type or
-branch-coverage claim. Independent scoped review repaired plan guards and mobile
-CSV overflow; no remaining material finding in the reviewed scope.
+Full source 45d30c7: **1,168 passed / 5 skipped / 39 warnings**, 216.09 seconds,
+Python 3.13.5, **87.01% line coverage**; actual disposable PostgreSQL/Chromium.
+Exact-source [CI46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+passed all four jobs: Python 3.14 core **1,164 passed / 9 skipped**, SDK **94 passed**,
+both local EVMs, audits and secret scan. Follow-up 41aee98 closes one test fixture
+connection and clarifies durability docs; runtime unchanged, 32 focused tests pass and all four follow-up CI jobs pass.
+A final test-only abrupt-exit regression passes with 33 reservation cases
+(independently 33) and 206 combined QDay cases.
+No project-wide types, branch coverage or warning-free release is claimed.
 
-Genuine Aevum read-only RPC confirmed chain 44005, token code present and 6 decimals.
-This does not verify settlement or independently attest the token implementation.
-The merchant catalog remains empty; the assistant returns an honest 409 rather
-than inventing products or spending inference quota. Approved Creators API
-credentials remain missing; an affiliate feed cannot substitute for merchant stock.
+Genuine Aevum read-only RPC confirmed chain 44005, code present and 6 decimals;
+no independently reviewed token implementation, public deployment or transfer.
+Catalog remains empty and the assistant returns an honest 409 without model use.
+Creators API credential fields remain **0/3 present**; no HTML scraper ran and
+no scraped offers were published as merchant inventory.
 
-## Remaining gates and executable queue
+## Remaining executable queue and gates
 
-1. QDay: implement a versioned authoritative router invoice/dispatch/evidence
-   journal, single-workflow reservation, cross-store consumption, actor/wallet
-   ownership and restart reconciliation. Then independently review the buyer
-   wallet flow. Contract deployment/payment still need explicit authorization.
-2. Merchant operator: sign in, apply at `/workspace`, enter authentic products or
-   services/CSV, then approve the store at `/owner`. Select PRIMARY_STORE_SLUG
-   after publication. No scraping-based stock seeding is permitted.
+1. QDay: durable hosted policy/dispatch/receipt/settlement journal, shared policy
+   epoch, business-order mapping and cross-store consumption. Internal SQLite
+   reservations cannot coordinate unrelated IDs/files or stale process policy.
+   Complete wallet ownership, buyer review and recovery before public activation.
+2. Merchant operator: apply at `/workspace`, enter authentic offerings/CSV, then
+   approve at `/owner`. Select PRIMARY_STORE_SLUG after publication. Approved
+   Creators access is a separate referral lane; it cannot create merchant stock.
 3. Complete Telegraph paid/account/receipt verification, deployed Reactive loop
-   with runtime AI, T3 actual SDK and Algorand event-specific x402. Obtain genuine
-   authorized evidence. CMC originality/access and Cortensor publication/official
-   submission destination remain gates; BCH's build period ended.
+   with runtime AI, T3 actual SDK and event-specific Algorand x402. Obtain genuine
+   authorized evidence; CMC originality/access and Cortensor publication/official
+   submission destination remain gates. BCH's build period ended.
 4. Refund/dispute/shipping, safe ambiguous-outcome inventory release, hosted
    restore, cleanup/monitoring, privacy/abuse/support operations and historical
    credential revocation remain production work.
 
-No competition is marked ready to submit and no production readiness is claimed.
-Not all remaining work is external: the missing financial workflows above still
-require code. Guest cutover deadline remains 2026-11-28T17:29:59Z; retain its journal.
+No entry is ready to submit and no production readiness is claimed. Remaining
+work includes engineering as well as external dependencies. No funded action,
+public contract deployment, post or submission occurred. Guest cutover deadline
+remains 2026-11-28T17:29:59Z; retain its journal.
 
-[Acceptance registry](ACCEPTANCE_MATRIX.json) · [Blockers](BLOCKERS.md) ·
-[Test evidence](TEST_EVIDENCE.md) · [Submission dashboard](SUBMISSION_DASHBOARD.md).
-
-[Prior status and historical checkpoints](../archive/2026-11-27/STATUS_BEFORE_QDAY_PROTOCOL.md).
+[Release](RELEASE_CANDIDATE.md) · [Evidence](evidence/qday_dispatch_2026-11-27.json) ·
+[Protocol and gates](QDAY_INVOICE_PROTOCOL.md) · [Acceptance](ACCEPTANCE_MATRIX.json) ·
+[Blockers](BLOCKERS.md) · [Submissions](SUBMISSION_DASHBOARD.md) ·
+[Earlier status history](../archive/2026-11-27/STATUS_BEFORE_QDAY_PROTOCOL.md).

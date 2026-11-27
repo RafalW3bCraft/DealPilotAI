@@ -2,7 +2,11 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import replace
+import os
+from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 
 import pytest
 
@@ -36,6 +40,35 @@ def test_reservation_survives_restart_and_prevents_bound_direct_payment(context)
         store.settle(invoice.id, 'buyer', TX, rpc)
     assert rpc.calls == []
     assert store.get(invoice.id, 'buyer').status == 'pending'
+
+
+def test_committed_reservation_survives_abrupt_process_exit(context):
+    store, invoice, policy = context
+    # Exit without returning calldata to model an interrupted response after
+    # commit. A fresh process/connection must retain the ambiguous reservation.
+    program = '''
+import os, sys
+from integrations.aevum.bound_invoices import BoundInvoiceStore
+from integrations.aevum.invoice_protocol import RouterPolicy
+from integrations.aevum.router_dispatch import RouterDispatchReservations
+store = BoundInvoiceStore(sys.argv[1], clock=lambda: 1000)
+policy = RouterPolicy('0x' + '44' * 20, 'aa' * 32, 'bb' * 32, 12)
+RouterDispatchReservations(store).reserve(sys.argv[2], 'buyer', policy)
+os._exit(0)
+'''
+    result = subprocess.run(
+        [sys.executable, '-c', program, store.path, invoice.id],
+        cwd=Path(__file__).resolve().parents[2],
+        env={**os.environ, 'PYTHON_DOTENV_DISABLED': '1'},
+        capture_output=True, check=True, timeout=15,
+    )
+    assert result.stdout == b''
+    restarted = RouterDispatchReservations(BoundInvoiceStore(store.path, clock=lambda: 1000))
+    assert restarted.inspect(invoice.id, 'buyer')['state'] == 'reserved'
+    assert restarted.reserve(invoice.id, 'buyer', policy)['commitment'] == restarted.inspect(
+        invoice.id, 'buyer')['commitment']
+    with pytest.raises(PaymentUnverified):
+        restarted.reserve(invoice.id, 'buyer', replace(policy, router='0x' + '55' * 20))
 
 
 @pytest.mark.parametrize('change', [

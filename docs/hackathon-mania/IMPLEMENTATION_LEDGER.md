@@ -206,7 +206,7 @@ Implemented explicit catalog-task/strict-output request, documented Qwen transpo
 setting, SDK hybrid protocol, fixed-label/depth-bounded diagnostics and token-alias/
 completion-count controls. Tests first exposed the missing transport setting and
 output-diagnostic helper (8fail), then allowance bypasses (5fail); repaired. Review
-found recursive JSON diagnostics; portable edge tests repaired after Python3.13
+found recursive JSON diagnostics; portable edge tests repaired after Python 3.13
 decoder behavior differed from the initial test assumption. Strict catalog/tool/
 budget/completion authority remains unchanged. Focused94pass; final hybrid actual
 SDK/localHTTP fixtures4pass, independently4pass; edge review13pass.
@@ -241,7 +241,7 @@ implicit SQLite REPLACE deletion, mutable legacy terms and replaceable evidence;
 13 of14 replacement/term cases initially failed before repair. Explicit PK/rowid/
 hash replacement guards now cover both invoice tables and retained evidence.
 
-115 focused checks passed in2.12seconds, helper100% Python line coverage. Review
+115 focused checks passed in 2.12seconds, helper100% Python line coverage. Review
 independently ran113 checks and two extra startup/caller-transaction cases. New
 raw SQLite test connections are closed; five pre-existing test warnings remain.
 No real RPC/payment, hosted database change, signing or fulfillment occurred.
@@ -293,3 +293,46 @@ evidence journal with single-workflow locking, actor/wallet ownership and
 restart/replay tests. Authentic merchant publication, independent token review,
 explicit testnet authorization, remaining sponsor code and production operations
 remain gates. No entry or production release is declared complete.
+
+
+### 2026-11-27 18:51 UTC — durable internal QDay plan reservation
+
+Source 45d30c7, branch hackathon-mania; test/docs follow-up 41aee98. New
+router_dispatch.py reserves canonical persisted invoice terms and the full router
+policy under a SQLite write lock before calldata leaves the boundary. Exact
+same-ID retries reuse the plan; competing policy/actor, unsafe schema/history and
+alternate direct-transfer writes/REPLACE fail closed. Expired/ambiguous attempts
+remain reserved. No signing, broadcast, receipt consumption or paid transition.
+
+Independent review reproduced a confirmation-floor bypass and blank historical
+actor case; both repaired with regressions. Root/independent combined 205 tests
+pass, plus independent older-writer probes; no remaining material scoped issue.
+Separate abrupt process exit/recovery retained identical plan without network.
+Configured floors remain per process, not a shared policy epoch; unrelated IDs/
+files and hosted durable journal, wallet ownership and settlement remain gates.
+
+Full frozen source: 1,168 passed/5 skipped/39 warnings, 216.09 seconds, 87.01% line
+coverage. CI46051802129 all four jobs pass: core 1,164/9 skipped, SDK 94, both local
+EVMs, audits/secret scan. Follow-up closes one fixture connection; 32 tests pass.
+No new paid provider call or transaction. See evidence/qday_dispatch_2026-11-27.json.
+
+Source-only image digest 4b3151dfd90f946e9e07f176ccf12a44c6c5c655870b60299d68476fd7ad9f16
+passed isolated image boot/no-traffic checks, then promoted as 00033-juc, 100% traffic.
+Settings/secrets/schema 9/instance limits preserved, review tag removed, rollback
+00030-wix. ifdeal.tech HTTPS/public/mobile/anonymous security passes; initial probe
+catalog-shape error corrected without app change. Account implementation unchanged;
+no fresh password sign-in repeated. No hosted financial schema or controls enabled.
+
+Next engineering: durable shared policy/dispatch/receipt journal, business-order
+mapping and transaction consumption, then wallet ownership and reviewed buyer UI.
+Actual merchant publication/Creators access, sponsor evidence/eligibility and
+production operations remain unmet. No submission or production-ready claim.
+
+
+Final follow-up verification: 41aee98 CI46052535686 passed all four jobs. The
+isolated abrupt-exit probe is now a reproducible test-only regression; 33 cases
+pass independently in 0.95s and 206 combined QDay cases pass in 2.26s. It covers
+post-commit lost-response recovery, not mid-commit crash or hosted settlement.
+No runtime/image change from 45d30c7. All source/test/evidence paths in the 25-criterion
+registry resolve. Public controls remain unchanged; tracked checkpoint is committed
+separately from the operator's untracked task note.

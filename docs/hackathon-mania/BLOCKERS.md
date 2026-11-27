@@ -2,9 +2,10 @@
 
 ## Engineering still required
 
-- QDay invoice-aware protocol and local receipt checks now exist, but no atomic
-  dispatch/settlement journal, wallet-ownership binding, buyer payment UI or hosted
-  reconciliation exists. Do not promote observations or legacy transfers to paid.
+- QDay invoice-aware protocol, local receipt checks and same-ID persistent plan
+  reservation now exist. Authoritative hosted policy/dispatch/settlement journal,
+  wallet ownership, buyer payment UI and reconciliation remain. Local SQLite is
+  not hosted financial storage; policy floors are still per process. Do not promote observations or legacy transfers to paid.
 - Telegraph escrow mapping and independently trustworthy paid receipt; deployed
   Reactive origin/event/callback plus real AI; Terminal3 actual SDK; event-specific
   Algorand x402 remain incomplete code plus external access/authorization.
@@ -26,16 +27,15 @@
 ## Resolved / limited staging only
 
 Public accounts and platform routes are enabled. Real hosted sign-in/owner/logout
-passed on 75b1eb7; current00030 preserves that account implementation and configuration.
-Current application bbc2d97 passes exact-source CI and runs at ifdeal.tech; no new
+passed on 75b1eb7; current 00033 preserves that account implementation and configuration.
+Current application 45d30c7 passes exact-source CI and runs at ifdeal.tech; no new
 password-login repetition is claimed. Runtime readiness200 is not catalog,
 settlement or business readiness. Reviewed QDay prototype, merchant guidance and
 mobile fixes are live; payment controls remain off. Old Reactive optional test-tool
-vulnerabilities are repaired in fe39fed (test/CI-only delta, not in the current
-image's unused npm metadata). Both current local package audits report 0.
+vulnerabilities are repaired in fe39fed (included in the current source-only image). Both current local package audits report 0.
 
 See [current status](STATUS.md), [protocol gates](QDAY_INVOICE_PROTOCOL.md),
-[release](RELEASE_CANDIDATE.md) and [evidence](evidence/qday_protocol_2026-11-27.json).
+[release](RELEASE_CANDIDATE.md) and [evidence](evidence/qday_dispatch_2026-11-27.json).
 The following snapshots preserve historical diagnostics; statements about disabled
 accounts, older deployments or unimplemented prototype files are superseded above.
 

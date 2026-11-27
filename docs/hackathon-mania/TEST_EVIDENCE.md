@@ -1,6 +1,52 @@
 # Test evidence
 
-## Current application — bbc2d97, QDay protocol and merchant UI
+## Current application — 45d30c7, internal QDay dispatch reservation
+
+Full frozen source: **1,168 passed / 5 skipped / 39 warnings in 216.09 seconds**,
+Python 3.13.5, **87.0134% line coverage**. Actual disposable PostgreSQL and Chromium.
+Identity/finance/provider results use doubles except separately named historical
+probes. No new funded provider workflow is claimed. New reservation module has
+94.85% line coverage; types/branch coverage and warning-free release not claimed.
+
+Exact-source [CI46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+passed all four jobs: Python 3.14 **1,164 passed / 9 skipped** in 167.574 seconds,
+87.01% line coverage; pinned SDK **94 passed**; QDay and Reactive local EVMs;
+compile/Ruff/pipcheck/core+optional audits/available-history secret scan. Downloaded
+JUnit/coverage artifacts confirm counts. Action Node20 deprecation annotations
+remain nonblocking; runner forces those actions to Node24.
+
+**205 focused QDay tests pass**, independently 205 in 2.12 seconds plus additional
+old-writer, PK/rowid REPLACE, floor/actor/schema/history/expiry probes. Review
+repaired store-floor bypass and historical blank-actor acceptance; no remaining
+material finding in the internal trusted-caller scope. Global policy epochs,
+wallet ownership, different-order identity and hosted settlement remain gates.
+
+An isolated abrupt child exit after commit followed by a fresh process recovered
+the identical persisted plan and rejected a competing router. Zero RPC/provider
+calls/funds. This verifies local SQLite reservation persistence only. It is not a
+hosted financial restart, settled receipt or genuine Aevum transaction.
+
+Source-only image passed local PostgreSQL boot, no-traffic HTTPS/CSRF/mobile and
+promoted-domain checks. Public source 45d30c7/revision 00033 is at 100% traffic,
+settings unchanged. The first post-promotion probe wrongly expected a catalog
+mapping instead of its existing JSON-list API; corrected probe passes. Cookie/CSRF
+continuity assertion had already passed before that probe error. No app patch or
+fabricated success. Empty catalog 409 invokes no model; protected routes deny
+anonymous access. Real password sign-in remains historical on 75b1eb7.
+
+Follow-up 41aee98 closes the new malformed-schema test's SQLite connection and
+clarifies hosted durability docs; runtime/image unchanged. **32 focused tests
+passed** afterward. [Follow-up CI46052535686](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46052535686)
+passed all four jobs. A final test-only abrupt-exit regression is now codified: 33 reservation cases
+pass (independently 33 in 0.95 seconds), and 206 combined QDay cases pass in 2.26s.
+No application runtime change. The full source 45d30c7 run's 39 warnings
+remain its exact result, not retroactively edited.
+
+[Evidence](evidence/qday_dispatch_2026-11-27.json) ·
+[Release](RELEASE_CANDIDATE.md) · [Protocol/gates](QDAY_INVOICE_PROTOCOL.md).
+
+
+## Previous application — bbc2d97, QDay protocol and merchant UI
 
 Frozen application source a446bbb: **1,136 passed, 5 skipped, 38 warnings in
 333.78 seconds**, Python 3.13.5, **86.86% line coverage**. Actual disposable
@@ -31,6 +77,9 @@ Both package audits report **zero known vulnerabilities**. No public transaction
 or operator wallet is involved. The new dedicated Reactive CI job pins the
 reviewed official Omni library revision; see
 [CI46050707784](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784).
+All four jobs passed: core 1,132/9 skipped in162.247 seconds,86.85% coverage,
+optional SDK 94 and both EVM jobs. Nonblocking action Node20 deprecation annotations
+remain; the runner forced those actions to Node24.
 
 Failures preserved: missing module/form requirements first failed acceptance
 checks; corrected. A mixed-source intermediate run saw 2 failed/982 passed/5 skipped

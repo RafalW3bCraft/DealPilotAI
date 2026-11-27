@@ -227,3 +227,20 @@ scraped listing becomes authoritative merchant stock. Preserve accurate sandbox,
 inactive-wallet and unavailable-catalog language while improving public UI.
 App bbc2d97 was safely promoted without financial activation. fe39fed changes only
 test tools/CI/docs; record actual deployed source separately from Git head.
+
+
+## 2026-11-27 — Retain ambiguous dispatch; do not infer payment from a reservation
+
+A committed plan can already be signed or sent even if the client never receives
+its response. Never release/replace its reservation automatically after timeout
+or expiry. Store exact original terms/policy, reject incompatible schema/history,
+and preserve old review claims. Inspection yields metadata only, not new calldata
+or settlement. Actor identity and policy must come from trusted server authority;
+the internal module is not authentication or consent.
+
+Enforce the current store-instance confirmation minimum but document stale-process
+configuration risk. Public activation needs a shared policy epoch/authoritative
+configuration, business-order mapping, wallet ownership and durable settlement
+journal. Local SQLite process-recovery is not hosted durability; never rely on a
+Cloud Run instance filesystem for financial records. No module is activated by
+merely deploying its source. Keep all public payment controls disabled.

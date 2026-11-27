@@ -48,7 +48,13 @@
     "dependency_and_secret_scans": "passed",
     "test_tools_source": "fe39fed70fbcca3876f5b40b8f7edb55c329386f",
     "test_tools_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784",
-    "test_tools_status": "pending at evidence creation"
+    "test_tools_status": "success",
+    "test_tools_core_passed": 1132,
+    "test_tools_core_skipped": 9,
+    "test_tools_core_line_coverage_percent": 86.85,
+    "test_tools_sdk_passed": 94,
+    "test_tools_qday_local_evm": "passed",
+    "test_tools_reactive_local_evm": "passed"
   },
   "static_checks": [
     "compileall",

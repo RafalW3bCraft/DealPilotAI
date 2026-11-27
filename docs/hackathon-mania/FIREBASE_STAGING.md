@@ -212,3 +212,14 @@ local-test/CI-only update, not a new image. See [release](RELEASE_CANDIDATE.md) 
 [sanitized evidence](evidence/qday_protocol_2026-11-27.json). Earlier deployment
 and disabled-account notes above are historical observations, superseded by the
 current release record; no production or hackathon readiness claim follows.
+
+
+## Reservation checkpoint — 2026-11-27 18:51 UTC
+
+Application 45d30c7 is promoted as dealpilotai-staging-00033-juc, 100% traffic,
+through ifdeal.tech. Source-only build, isolated PostgreSQL boot, no-traffic and
+promoted-domain/mobile/anonymous security checks pass. Runtime configuration,
+secrets, schema 9 and service/revision max 1 unchanged. Internal QDay reservation
+is not activated; no hosted migration or payment. Rollback 00030-wix; exact image,
+CI and limits in [release](RELEASE_CANDIDATE.md) and
+[evidence](evidence/qday_dispatch_2026-11-27.json). Follow-up 41aee98 is test/docs only.

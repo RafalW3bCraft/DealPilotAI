@@ -1,3 +1,17 @@
+# Current audit scope — 2026-11-27
+
+Limited account staging is deployed at ifdeal.tech on 45d30c7/revision 00033.
+Full local 1,168/5 skipped and exact-source four-job CI pass; scoped independent
+QDay/UI reviews completed. Catalog remains empty. The QDay protocol/reservation
+is locally tested and inactive; no sponsor settlement is claimed. Production and
+all submission gates remain open as detailed in [current gates](PRODUCTION_GATES.md),
+[release](RELEASE_CANDIDATE.md), [status](STATUS.md) and
+[evidence](evidence/qday_dispatch_2026-11-27.json). No fresh numerical production
+score is inferred from test coverage. The dated audit below is historical and its
+statements about missing SDK/CI/browser/account evidence are superseded above.
+
+---
+
 # Production audit
 
 Date: 2026-11-16. Commit: `cd1e579` on `hackathon-mania`. ECC skills used from a local checkout of `affaan-m/ECC`: `production-audit`, `verification-loop`, and `security-review`. The full Cursor installer was not copied in, because its minimal profile also installs unrelated skills.

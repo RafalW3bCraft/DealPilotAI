@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:37:35.977187+00:00",
+  "updated_utc": "2026-11-27T18:54:00.119286+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -64,7 +64,8 @@
         "integrations/aevum/verification.py",
         "integrations/aevum/replay.py",
         "integrations/aevum/invoice_protocol.py",
-        "integrations/aevum/contracts/QDayInvoicePayments.sol"
+        "integrations/aevum/contracts/QDayInvoicePayments.sol",
+        "integrations/aevum/router_dispatch.py"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
@@ -72,19 +73,20 @@
         "tests/integration/test_aevum_live.py",
         "tests/commerce/test_aevum_shared_replay.py",
         "tests/commerce/test_aevum_invoice_protocol.py",
-        "tests/commerce/qday_contracts.cjs"
+        "tests/commerce/qday_contracts.cjs",
+        "tests/commerce/test_aevum_router_dispatch.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
         "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json"
       ],
-      "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
-      "blocker": "Missing authoritative router dispatch/settlement journal, single-workflow reservation, cross-store consumption, actor/wallet ownership and buyer UI/reconciliation. Token/proxy implementation review, authorized public deployment and real testnet payment also required.",
-      "next_action": "Implement and review the versioned authoritative invoice/dispatch/evidence journal with atomic workflow locking and replay/restart tests before enabling wallet controls."
+      "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+      "blocker": "Missing authoritative durable hosted dispatch/receipt/settlement journal, shared policy epoch, cross-store transaction consumption and business-order mapping, actor/wallet ownership and buyer UI/reconciliation. Local SQLite is not hosted Cloud Run storage. Reviewed token implementation, authorized deployment and genuine testnet payment also required.",
+      "next_action": "Implement the durable hosted policy/dispatch/receipt journal and business-order mapping, preserving reservations and review states, then review wallet ownership and buyer payment UI before any authorization for deployment/payment."
     },
     {
       "id": "CMC-API-001",
@@ -626,6 +628,29 @@
       "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
       "blocker": "Not wired to an authoritative settlement/dispatch journal or public wallet flow; router undeployed; token implementation not independently reviewed.",
       "next_action": "Build the journal and wallet-ownership boundary, then independent review and explicitly authorized testnet verification."
+    },
+    {
+      "id": "QDAY-DISPATCH-RESERVATION-001",
+      "integration": "qday",
+      "requirement": "Reserve one immutable router plan per persisted actor-bound invoice before returning calldata, retaining ambiguous attempts across local process restart",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/router_dispatch.py",
+        "integrations/aevum/bound_invoices.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_router_dispatch.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_aevum.py tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum_invoice_protocol.py tests/commerce/test_aevum_shared_replay.py tests/commerce/test_aevum_router_dispatch.py -q",
+      "observed_result": "205 combined QDay checks independently passed; final test-only follow-up adds real abrupt child-process exit regression and closes a fixture connection:206 combined cases and33 reservation cases pass, independently33. Exact immutable plans survive local process exit/recovery. Competing policies, blank actors, unsafe schema/history and same-ID alternate writes/REPLACE denied. Locks retained. No public RPC/payment or hosted financial activation.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_dispatch_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
+      ],
+      "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+      "blocker": "Internal SQLite only, no hosted PostgreSQL journal/shared policy epoch, no mapping across different business IDs/files, no wallet ownership/consent, signing, broadcast, receipt consumption or settlement. Stale processes can retain older policy floors.",
+      "next_action": "Integrate a reviewed authoritative durable journal/policy epoch and business-order identity before any public wallet route; never use Cloud Run local files for financial persistence."
     }
   ]
 }
