@@ -278,6 +278,12 @@ class BoundInvoiceStore:
             tx_hash = _bytes(tx_hash, 32)
         except ValueError as exc:
             raise PaymentUnverified("Invalid transaction hash") from exc
+        # This early check avoids unnecessary RPC. The reservation's persistent
+        # write trigger is still required to close the race after this read.
+        with closing(self._connect()) as db:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='aevum_router_reservations'").fetchone():
+                if db.execute('SELECT 1 FROM aevum_router_reservations WHERE invoice_id=?', (invoice_id,)).fetchone():
+                    raise PaymentUnverified('Invoice has a router reservation; alternate payment requires review')
         if invoice.historical_status == "paid":
             raise PaymentUnverified("Historical paid claim lacks invoice-specific binding; review required")
         if self._terminal(invoice, tx_hash):

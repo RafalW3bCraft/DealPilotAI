@@ -84,6 +84,37 @@ package. The `tmp` 0.2.7 patch override addresses the compiler wrapper's vulnera
 dependency. Earlier Ganache/Hardhat tool experiments failed audit and were removed;
 the final clean lock audits with zero known vulnerabilities at this checkpoint.
 
+## Internal dispatch reservation — implemented, not activated
+
+`integrations/aevum/router_dispatch.py` adds a separate version1 reservation
+boundary. Initialize both invoice stores in one authoritative SQLite file, then
+use `RouterDispatchReservations(bound_store).reserve(invoice_id, actor_id, policy)`.
+The actor and policy must come from trusted server authentication/configuration;
+this internal method does not authenticate a user or obtain financial consent.
+
+The method reads persisted invoice terms under `BEGIN IMMEDIATE`, rejects
+nonpending/review/historical/expired invoices, and records the exact canonical
+plan and complete router policy before returning calldata. Concurrent identical
+requests reuse one plan; changed router, code pins, confirmation requirement or
+actor cannot replace it. Unknown schema, missing guards, malformed identity
+history and corrupt retained records fail closed. Persistent SQL guards prevent
+same-ID alternate bound/legacy writes, deletion and SQLite replacement. An early
+bound-adapter check avoids unnecessary RPC; triggers close its final write race.
+
+Expiry does not release the reservation: a released plan may already have been
+signed or sent. `inspect` revalidates immutable retained terms and returns only
+reservation metadata, including after expiry. It never supplies payment calldata
+or labels a payment settled. No release, receipt journal or fulfillment occurs.
+No hosted migration or public route calls this code.
+
+The policy must meet the current store instance's confirmation floor on every
+reserve, including retries after restart. **This is not a shared policy epoch**:
+a stale process with older settings can still return its original permitted plan.
+Uniform authoritative configuration or a persistent policy-version mechanism is
+required before activation. Distinct invoice IDs/business orders and independent
+SQLite files are not coordinated. Raw `payment_plan` remains a pure helper, so a
+future public route must not expose it while bypassing reservation.
+
 ## Activation gates — still unfinished
 
 1. Obtain and review the real tUSD8 implementation/source and whether it can
@@ -93,10 +124,11 @@ the final clean lock audits with zero known vulnerabilities at this checkpoint.
 2. Review the contract independently, approve a testnet deployment, record exact
    build/creation receipt/address and confirm published runtime code. No payment
    contract address is currently configured or invented.
-3. Persist versioned router invoice/dispatch/evidence records in one authoritative
-   database with cross-store transaction consumption. Reserve a single payment
-   workflow atomically before exposing calldata; plans from distinct routers can
-   otherwise pay the same server invoice twice. Do not rewrite old review states.
+3. Integrate the internal reservation into an authoritative server workflow and
+   versioned dispatch/receipt/settlement journal with cross-store transaction
+   consumption and business-order mapping. The new local same-ID reservation
+   does not record signing/broadcast, coordinate independent files or enforce a
+   shared policy epoch. Never bypass it or rewrite old review states.
 4. Bind actor/merchant/quote and payer wallet ownership, trusted RPC and router
    version server-side. Resolve ambiguous dispatch before offering a fresh plan.
 5. Build buyer-visible network/account/amount/expiry review. Handle rejected

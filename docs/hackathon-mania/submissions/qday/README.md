@@ -14,6 +14,8 @@ tUSD8 payment. The live staging site is not a working QDay payment demonstration
 ## Source and reproduction
 
 - Contract: [QDayInvoicePayments.sol](../../../../integrations/aevum/contracts/QDayInvoicePayments.sol).
+- Durable internal reservation: [router_dispatch.py](../../../../integrations/aevum/router_dispatch.py),
+  tested locally with same-ID concurrency/restart guards; no broadcast/settlement.
 - Wallet plan and verifier: [invoice_protocol.py](../../../../integrations/aevum/invoice_protocol.py).
 - Exact architecture, safeguards, local setup, dependency notices and remaining
   activation gates: [protocol guide](../../QDAY_INVOICE_PROTOCOL.md).
