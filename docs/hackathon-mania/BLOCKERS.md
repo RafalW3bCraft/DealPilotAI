@@ -11,9 +11,10 @@
   refund/dispute operations and genuine PayPal capture/webhook/recovery evidence.
 - **Operations:** privacy/support and retention policies, expired-session/quota
   cleanup scheduling, monitored workers and a backup/restore drill remain open.
-- **Chat archive:** license declaration is present, but the modified source's
-  attribution is unverified. New Flask discussion behavior is implemented; no
-  archive JavaScript was copied and the ZIP has not been removed.
+- **Community/support rollout:** original Flask discussion and private support
+  behavior is implemented and locally tested. No archive code was copied; its
+  checksum/provenance is retained after authorized removal. Independent review,
+  privacy/abuse operations and hosted verification remain open.
 - **Submissions:** sponsor settlements/runtime evidence, program-specific access
   and eligibility and operator submission artifacts remain open. BCH's November
   22 build window has ended; no late-entry approval is evidenced.

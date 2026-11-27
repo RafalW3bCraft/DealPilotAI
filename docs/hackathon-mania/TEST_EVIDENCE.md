@@ -645,3 +645,23 @@ inventory or production records were created. Source reference:
 The new real Firebase shared-session browser check is pending at local port
 5057. No new public account activation, cloud schema upgrade, sponsor payment,
 production release or hackathon submission is claimed by this checkpoint.
+
+## Final local platform suite and browser inspection — 2026-11-27
+
+Source `0327938` passed **851 tests, 6 skipped, 24 warnings**, with **85.95%**
+line coverage (86% rounded), against a fresh disposable PostgreSQL 17 database.
+The command used the five coverage packages above and included browser tests.
+The skipped opt-in cases are not sponsor or real-account evidence. Machine-readable
+summary: `evidence/platform_verification_2026-11-27.json`.
+
+A separate real Chromium request loaded the local account page and both Firebase
+13.4.0 modules with HTTP 200, no failed requests or page errors, a stable CSRF
+token and one `__session` cookie. The fresh browser was unauthenticated (401);
+this does not verify the user's actual sign-in or new Firebase server session.
+The available browser automation cannot attach to the user's existing IDE browser.
+
+A subsequent shared admission cap limits new browser-session creation to 120 per
+minute across workers. Existing sessions remain usable. Its focused regression
+suite returned **11 passed**; Ruff and diff checks passed. That later source
+change was not included in the full-suite revision above. The original chat ZIP
+was removed only after checksum validation; no archive source was copied.

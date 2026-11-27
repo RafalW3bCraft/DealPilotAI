@@ -8,7 +8,7 @@ revision with no real merchant catalog. No sponsor submission is ready and no
 genuine sponsor settlement has been recorded.
 
 See [the current platform checkpoint](PLATFORM_COMPLETION.md)
-for implemented behavior and remaining work, and [the evidence report](VERIFICATION_2026-11-20.md)
+for implemented behavior and remaining work, and [the current evidence](TEST_EVIDENCE.md)
 for actual checks. Earlier test totals are historical baselines, not acceptance.
 Node 22 is available. The pinned Playwright browser was installed and existing
 browser tests now run. The previous QDay ETH-holding faucet requirement is obsolete.
@@ -16,6 +16,8 @@ browser tests now run. The previous QDay ETH-holding faucet requirement is obsol
 Release is blocked on complete merchant isolation across legacy checkout,
 production settlement verification, live sponsor access/evidence and remaining
 SDK/protocol implementation. Do not enable pilot or live-money processing.
+
+## Historical checkpoints below (superseded where stated)
 
 ## Local account and market checkpoint
 

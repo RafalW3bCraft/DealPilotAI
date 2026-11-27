@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-11-24",
+  "updated_utc": "2026-11-27",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
-  "scope_note": "Initial tracked criteria for active gates, not an exhaustive denominator for submission completion. Working-tree changes are not represented as a verified commit.",
+  "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
     {
       "id": "BCH-ELIGIBILITY-001",
@@ -17,8 +17,8 @@
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
       ],
       "verified_commit": "",
-      "blocker": "Roll-call/Telegram status, controlling track rules and public demo requirements remain open; build window ends 2026-11-22 14:00 UTC.",
-      "next_action": "Verify project registration and qualifying bounty/track using authorized account or organizer guidance."
+      "blocker": "Published build window ended 2026-11-22 14:00 UTC; no late-entry acceptance or attendance waiver is evidenced.",
+      "next_action": "Keep outside active submission readiness unless organizer explicitly accepts a late entry."
     },
     {
       "id": "TELEGRAPH-PAID-001",
@@ -241,6 +241,128 @@
       "verified_commit": "",
       "blocker": "Authoritative transactional tenant-scoped inventory and complete lifecycle authorization remain unfinished.",
       "next_action": "Specify and implement a safe tenant-scoped lifecycle with migration and concurrency tests before enabling checkout."
+    },
+    {
+      "id": "PLATFORM-SESSIONS-001",
+      "integration": "platform",
+      "requirement": "Encrypted revocable shared browser sessions with rotation, expiry and explicit guest-order claiming",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/browser_sessions.py",
+        "web/server_session.py",
+        "web/shopper_session.py",
+        "commerce/guest_order_claims.py"
+      ],
+      "test_files": [
+        "tests/security/test_server_sessions.py",
+        "tests/integration/test_browser_sessions_postgres.py",
+        "tests/e2e/test_shopper_account_ui.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Real Firebase shared-session login/recovery and deployed verification pending.",
+      "next_action": "Complete actual authenticated browser exchange without bypassing email verification."
+    },
+    {
+      "id": "PLATFORM-CATALOG-001",
+      "integration": "platform",
+      "requirement": "Approved merchant publication and one tenant catalog shared by storefront and AI",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/merchant_directory.py",
+        "commerce/merchant_catalog.py",
+        "commerce/published_catalog.py",
+        "web/platform.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_routes.py",
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Local owner approval, tenant catalog, service, CSV and browser checks passed with synthetic test products and identity doubles.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Authentic merchant data, hosted rollout, independent review; tenant financial checkout remains disabled.",
+      "next_action": "Provision verified owner internally after deployment gates, then enter authentic products/services."
+    },
+    {
+      "id": "PLATFORM-COMMUNICATION-001",
+      "integration": "platform",
+      "requirement": "Account-owned community discussions and private shopper-to-merchant support",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/community.py",
+        "commerce/support_messages.py",
+        "web/community_routes.py"
+      ],
+      "test_files": [
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Original Flask implementation passed local security and browser flows; archive code was not copied.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Hosted verification, independent review, privacy/abuse procedures.",
+      "next_action": "Review authorization and privacy operations before activation."
+    },
+    {
+      "id": "PLATFORM-AI-001",
+      "integration": "platform",
+      "requirement": "Actual model-backed catalog-grounded recommendation",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "ai/providers.py",
+        "ai/agent.py",
+        "scripts/platform_ai_smoke.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_ai_agent.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "One real bounded Featherless request after documented Qwen template correction returned fallback=false, expected synthetic TEST-LAMP and 12.50 USD.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Not a real merchant catalog or deployed-candidate proof; no sponsor proof.",
+      "next_action": "Exercise same workflow against authentic approved merchant inventory after rollout."
+    },
+    {
+      "id": "PLATFORM-DEPLOY-001",
+      "integration": "platform",
+      "requirement": "Verified shared Firebase account and platform workflows on ifdeal.tech",
+      "source_url": "",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "deployment/staging_wsgi.py",
+        "deployment/firebase/firebase.json"
+      ],
+      "test_files": [],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Domain HTTPS responds; previous staging revision remains live. New platform features are local only.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Real account flow, hosted permissions/schema/owner bootstrap, independent review and exact-candidate CI.",
+      "next_action": "Finish protected release checks, apply additive schema, deploy without traffic, then verify and promote."
     }
   ]
 }

@@ -146,3 +146,22 @@ def test_shopper_tokens_never_reach_browser_and_old_session_cannot_replay(tmp_pa
         assert stolen.get('/api/shopper/session').status_code == 401
     finally:
         store.close()
+
+
+def test_session_admission_is_shared_and_does_not_block_existing_sessions(tmp_path):
+    first, store = make_app(tmp_path / 'browser.db')
+    second, other = make_app(tmp_path / 'browser.db')
+    first.config['SESSION_CREATIONS_PER_MINUTE'] = 2
+    second.config['SESSION_CREATIONS_PER_MINUTE'] = 2
+    try:
+        existing = first.test_client()
+        assert existing.get('/session').status_code == 200
+        assert second.test_client().get('/session').status_code == 200
+        denied = second.test_client().get('/session')
+        assert denied.status_code == 429 and denied.headers['Retry-After'] == '60'
+        assert '__session=' not in str(denied.headers)
+        assert existing.get('/session').status_code == 200
+        assert existing.post('/login').status_code == 200
+    finally:
+        store.close()
+        other.close()

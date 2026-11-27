@@ -16,6 +16,9 @@ The new Flask/SQLAlchemy implementation follows the thread/reply/report product
 behavior with verified-account ownership, explicit board scoping, separate reply
 rows, bounded reads, plain-text rendering, reporting and audited moderation.
 No JavaScript source was copied from the archive, and its Express/MongoDB
-dependencies are not installed. Source licensing/attribution must be resolved
-before literal reuse. The original ZIP remains intact pending that check and
-the agreed final acceptance/removal checkpoint.
+dependencies are not installed. Source licensing/attribution would need to be resolved before any literal reuse.
+The user authorized building an original implementation instead. The mobile
+community/support regression journey and security tests passed; the original
+ZIP was removed on 2026-11-27 only after its checksum matched the value above.
+No third-party source was copied, so unresolved source attribution does not
+block this original implementation. Its provenance remains recorded here.

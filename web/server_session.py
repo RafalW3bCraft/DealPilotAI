@@ -61,6 +61,15 @@ class DatabaseSessionInterface(SessionInterface):
             return
         try:
             if session.new:
+                limits = app.extensions.get('shared_request_limits')
+                if limits is None or not limits.allow('browser-session-admission', 'all',
+                    limit=app.config.get('SESSION_CREATIONS_PER_MINUTE', 120), window=60):
+                    response.status_code = 429
+                    response.set_data('{"error":"Session capacity reached. Please try again shortly."}')
+                    response.content_type = 'application/json'
+                    response.headers['Retry-After'] = '60'
+                    response.headers['Cache-Control'] = 'no-store'
+                    return
                 session.token, session.version = self.store.create(dict(session))
             elif session.modified:
                 session.version = self.store.save(session.token, session.version, dict(session))
