@@ -61,3 +61,42 @@ def test_other_guest_and_expired_account_cannot_claim(setup):
     client.set_cookie('shopper_session', 'revoked', secure=True)
     assert client.post('/api/shopper/claim-order', json=data, headers=headers).status_code == 401
     assert not claims.has_access(attempt_id, 'opaque-actor-id')
+
+
+def test_claimed_order_is_readable_only_by_verified_account_without_reconciliation(monkeypatch, tmp_path):
+    from tests.commerce.test_web_routes import _make_app
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
+    services = app.extensions['dealpilot']
+    storage = services['storage']
+    cart = services['cart_service']
+    quote = cart.create_quote('guest-owner', [CartItem(sku='DP-LAMP-001', quantity=1)])
+    attempt = storage.create_checkout_attempt(storage.get_quote(quote.quote_id).id, 'guest-owner', 'request-b', 'ORDER_CREATED')
+    claims = GuestOrderClaims(storage.engine)
+    sessions = FakeSessions()
+    register_shopper_session(app, sessions, claims)
+    app.extensions['shopper_sessions'] = sessions
+    app.extensions['shopper_claims'] = claims
+    class Reconciler:
+        def __init__(self):
+            self.calls = 0
+        def reconcile(self, _):
+            self.calls += 1
+    reconciler = Reconciler()
+    services['checkout_service'] = reconciler
+    owner = app.test_client()
+    with owner.session_transaction() as browser:
+        browser['actor_id'] = 'guest-owner'
+    csrf = owner.get('/api/csrf').json['csrf_token']
+    headers = {'X-CSRF-Token': csrf}
+    assert owner.post('/api/shopper/session', json={'id_token': 'valid'}, headers=headers).status_code == 200
+    assert owner.post('/api/shopper/claim-order', json={'attempt_id': attempt.id, 'consent': True}, headers=headers).status_code == 200
+    new_browser = app.test_client()
+    new_browser.set_cookie('shopper_session', 'signed-session', secure=True)
+    assert new_browser.get(f'/orders/{attempt.id}').status_code == 200
+    assert new_browser.get(f'/orders/{attempt.id}/status.json').status_code == 200
+    assert reconciler.calls == 0
+    stranger = app.test_client()
+    assert stranger.get(f'/orders/{attempt.id}/status.json').status_code == 404
+    new_browser.set_cookie('shopper_session', 'revoked', secure=True)
+    assert new_browser.get(f'/orders/{attempt.id}/status.json').status_code == 404
+    assert reconciler.calls == 0
