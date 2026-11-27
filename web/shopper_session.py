@@ -53,6 +53,8 @@ def register_shopper_session(app, sessions, claims=None):
         return response
 
     if claims is not None:
+        app.extensions['shopper_sessions'] = sessions
+        app.extensions['shopper_claims'] = claims
         @bp.post('/api/shopper/claim-order')
         @require_csrf
         def claim_order():

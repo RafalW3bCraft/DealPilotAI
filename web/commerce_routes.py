@@ -1060,11 +1060,26 @@ def create_commerce_blueprint(config):
                 capture = attempt.get('capture')
         return attempt, capture
 
-    def _can_view(attempt):
+    def _is_original_owner(attempt):
         if is_merchant(config):
             return True
         owner = str(attempt.get('buyer_id', ''))
         return bool(owner) and hmac.compare_digest(owner, str(current_actor_id()))
+
+    def _can_view(attempt):
+        if _is_original_owner(attempt):
+            return True
+        sessions = current_app.extensions.get('shopper_sessions')
+        claims = current_app.extensions.get('shopper_claims')
+        if sessions is None or claims is None:
+            return False
+        from commerce.firebase_shopper_session import ShopperAuthenticationError
+        from web.shopper_session import COOKIE_NAME
+        try:
+            shopper = sessions.resolve_session(request.cookies.get(COOKIE_NAME))
+            return claims.has_access(int(attempt['attempt_id']), shopper)
+        except (ShopperAuthenticationError, KeyError, TypeError, ValueError):
+            return False
 
     @bp.route('/orders/<attempt_id>')
     def order_status(attempt_id):
@@ -1087,7 +1102,7 @@ def create_commerce_blueprint(config):
             return jsonify({'error': 'order not found'}), 404
         if not _can_view(attempt):
             return jsonify({'error': 'order not found'}), 404
-        if attempt.get('status') not in ('PAID', 'FAILED', 'CANCELED'):
+        if _is_original_owner(attempt) and attempt.get('status') not in ('PAID', 'FAILED', 'CANCELED'):
             checkout = svc.get('checkout_service')
             if checkout is not None:
                 try:
