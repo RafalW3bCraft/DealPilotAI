@@ -85,3 +85,15 @@ def test_sdk_failures_are_denied_without_leaking_provider_errors(setup):
     _, _, service = setup
     with pytest.raises(ShopperAuthenticationError, match='Authentication unavailable'):
         service.create_session('invalid')
+
+
+def test_provider_failure_logging_does_not_expose_token_or_error_message(setup, caplog):
+    _, sdk, service = setup
+    def fail(*args, **kwargs):
+        raise RuntimeError('sensitive-provider-details')
+    sdk.verify_id_token = fail
+    with pytest.raises(ShopperAuthenticationError):
+        service.create_session('secret-token-value')
+    assert 'RuntimeError' in caplog.text
+    assert 'secret-token-value' not in caplog.text
+    assert 'sensitive-provider-details' not in caplog.text
