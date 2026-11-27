@@ -1,6 +1,45 @@
 # Test evidence
 
-## Latest local source — 00dd90d, 2026-11-27
+## Current application candidate — cb58080, 2026-11-27
+
+Full final local run: **1,075 passed, 5 skipped, 38 warnings in 294.34 seconds**,
+Python 3.13.5, **86.81% line coverage**. Actual disposable PostgreSQL and Chromium
+ran. Providers and finance use doubles except separately named genuine probes.
+Five opt-in live tests skipped. Branch coverage and project-wide types not claimed.
+
+Exact-source [CI 46042987218](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46042987218)
+passed: Python 3.14 core **1,071 passed / 9 skipped**, optional pinned SDK
+**94 passed**. Core line rate 0.8680. Compilation, Ruff, dependency consistency,
+core/optional vulnerability audits and available-history secret scan passed.
+Local source scans found no leaks. The initial run had four UI-contract failures;
+all affected checks and the full suite passed after correction.
+
+Scoped independent review validated 20 distinct account/route/browser checks,
+12 page and three keyboard-menu checks; a final six-case review covered the safe
+legacy redirects. No remaining material scoped finding. Existing SQLite
+ResourceWarnings remain; a warning-free release is not claimed.
+
+Genuine hosted operator sign-in, session read, owner/moderation access, reload and
+logout passed on 75b1eb7 / 00024-xow. Managed request metadata confirms the sequence;
+passwords/tokens/cookies were not accessed by the agent. Current 00027 / cb58080
+changes only public legacy redirects; anonymous session continuity across that
+rollout passed. Real password login was not repeated on 00027. Actual Firebase SDK
+loading and anonymous HTTPS/cookie/CSRF/revocation checks also passed. A provider
+configuration read/update/readback confirmed the 12-character policy and existing
+email privacy protection. No new account, email or financial transaction was
+created by the agent during this checkpoint.
+
+The final live popup check waited for the actual recommendation POST and completed
+rendering: HTTP 409 with “No verified merchant catalog is published yet.” Loading
+cleared with no page errors. It did not invoke a model. Review corrected a probe
+that had previously matched the loading text prematurely.
+
+See [sanitized evidence](evidence/hosted_accounts_2026-11-27.json) and
+[release candidate](RELEASE_CANDIDATE.md). Runtime readiness 200 is not a claim
+that merchant data, production operations or hackathon requirements are complete.
+
+
+## Previous local source — 00dd90d, 2026-11-27
 
 **1,069 passed, 5 skipped, 39 warnings in 196.50 seconds**, Python 3.13.5,
 **86.78% line coverage**. Actual disposable PostgreSQL and Chromium ran; identity,

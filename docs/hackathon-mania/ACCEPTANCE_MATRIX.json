@@ -272,7 +272,7 @@
       "integration": "platform",
       "requirement": "Encrypted revocable shared browser sessions with rotation, expiry and explicit guest-order claiming",
       "source_url": "",
-      "status": "TESTED_MOCK",
+      "status": "TESTED_LIVE",
       "implementation_files": [
         "commerce/browser_sessions.py",
         "web/server_session.py",
@@ -285,18 +285,19 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests. Account recovery UI now distinguishes unknown state, SDK/network, email verification, exchange and cookie confirmation. Existing requested Firebase account is enabled/verified by read-only lookup; actual SDK mobile load succeeds. Subsequent real operator-led local Firebase session POST/GET returned 200 at 2026-11-27 15:07 UTC; hosted forwarding/logout/revocation remains unverified.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json",
         "docs/ACCOUNT_ACCESS.md",
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
-        "docs/hackathon-mania/evidence/account_local_session_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_local_session_2026-11-27.json",
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json"
       ],
-      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Real local session succeeded; hosted migration/ingress, authenticated forwarding and real logout/revocation remain pending. Public accounts are disabled.",
-      "next_action": "Verify hosted account migration/ingress and real logout/revocation; do not infer merchant or financial authority from local shopper login."
+      "verified_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+      "blocker": "Authentic merchant publication and real community/support/order workflows, fresh-user hosted email/recovery and production operating gates remain. Real user password login was not repeated on 00027; no authentication code changed.",
+      "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
     },
     {
       "id": "PLATFORM-CATALOG-001",
@@ -322,8 +323,8 @@
         "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
       ],
       "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
-      "blocker": "Authentic merchant data, hosted rollout, independent review; tenant financial checkout remains disabled.",
-      "next_action": "Provision verified owner internally after deployment gates, then enter authentic products/services."
+      "blocker": "Authentic merchant offerings and actual application/approval/publication are missing; managed migration, owner bootstrap and scoped review are now complete. Tenant payments remain disabled.",
+      "next_action": "Provide authentic products/services through workspace, owner approves, then publish and select intended primary store; never substitute affiliate stock."
     },
     {
       "id": "PLATFORM-COMMUNICATION-001",
@@ -347,8 +348,8 @@
         "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
       ],
       "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
-      "blocker": "Hosted verification, independent review, privacy/abuse procedures.",
-      "next_action": "Review authorization and privacy operations before activation."
+      "blocker": "Routes are deployed and owner moderation access is genuine; actual merchant/customer conversations and operating/privacy/abuse procedures remain unverified.",
+      "next_action": "Review authorization and privacy operations before merchant-pilot use."
     },
     {
       "id": "PLATFORM-AI-001",
@@ -379,25 +380,26 @@
       "integration": "platform",
       "requirement": "Verified shared Firebase account and platform workflows on ifdeal.tech",
       "source_url": "",
-      "status": "BLOCKED",
+      "status": "TESTED_LIVE",
       "implementation_files": [
         "deployment/staging_wsgi.py",
         "deployment/firebase/firebase.json"
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Source85fa789 is deployed at ifdeal.tech, revision00021-lir,100%traffic; no-traffic and promoted HTTPS/mobile checks pass. Accounts/platform/tenant payments and Amazon feed remain gated. Read-only offers unavailable state, no-store and baseline headers verified; review tag removed. Exact-source CI passes; no actual private sign-in, catalog publication or worker deployment.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/account_security_2026-11-27.json",
         "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
         "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json",
-        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json"
       ],
-      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Hosted migrations/owner provisioning, enabled-profile account/ingress/logout verification, authentic catalog and remaining operations gates. Local real session exchange succeeded separately.",
-      "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
+      "verified_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+      "blocker": "Authentic merchant publication and real community/support/order workflows, fresh-user hosted email/recovery and production operating gates remain. Real user password login was not repeated on 00027; no authentication code changed.",
+      "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
     },
     {
       "id": "PLATFORM-FIXTURE-ISOLATION-001",

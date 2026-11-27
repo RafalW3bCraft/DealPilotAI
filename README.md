@@ -2,14 +2,14 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Current status:** https://ifdeal.tech serves application `85fa789` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, merchant-scoped goods quotes/holds, independently reviewed sandbox order recovery and manual fulfillment, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/STATUS.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
+**Current status:** https://ifdeal.tech has limited staging accounts, merchant applications, community and private-support routes enabled. Real hosted sign-in, session read, owner access and logout passed; current release details and evidence are recorded below. The merchant catalog is empty until authentic offerings are published. New purchases, crypto transfers and affiliate fetching remain disabled. Runtime readiness is 200; production and hackathon submission gates remain open. See [current status](docs/hackathon-mania/STATUS.md), [activation record](docs/hackathon-mania/HOSTED_ACCOUNTS_2026-11-27.md) and [test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
 
 On November 27, operator-led real Firebase login established a local server session.
 Separately, the optional OpenMinion advisor completed two real model-backed runs
 against an isolated sample catalog on source `87dddde`. See the
 [Cortensor reproduction package](docs/hackathon-mania/submissions/cortensor/README.md).
-Neither result enables hosted accounts, publishes merchant inventory or completes
-a hackathon submission.
+These results do not publish merchant inventory or complete a hackathon submission;
+limited hosted account activation is recorded separately.
 
 ## Platform workflow
 
@@ -52,7 +52,7 @@ Legacy merchant dashboards and shared-token access are available only in the lab
 
 For AI, set `AI_PROVIDER=featherless` or `openai`, the corresponding private key, and a model accessible to that account. The staging model verified on November 26 was `Qwen/Qwen3-8B` on Featherless; model access and availability depend on the provider account. `AI_RESPONSE_FORMAT=auto` uses prompt-requested JSON on Featherless and JSON-object mode on OpenAI. The verified Featherless model returned empty content with JSON-object mode; prompt JSON succeeded. Both transports require strict server parsing and catalog validation. Timeouts default to 20 seconds and retries to one.
 
-For reviewed sandbox activation, configure `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_WEBHOOK_ID` privately. The tenant path additionally needs explicit `ENABLE_TENANT_PAYPAL_SANDBOX`, organization ID and intended merchant ID; setting keys alone does not enable it. Live PayPal endpoints are refused. A sandbox merchant account and a separate sandbox personal buyer account are required. First publish authentic products through an approved merchant. In the enabled tenant workflow, review a quote, approve a hold, prepare a sandbox order, then separately authorize dispatch and provider-approved capture. The legacy online quote route remains blocked; no fictional lamp/organizer catalog is seeded. The legacy `/merchant/login` is limited to demo use. Individual merchant accounts and their locally tested workspace are disabled on public staging until security and tenant-isolation gates are met. Tokens belong in the login form or bearer header, never URL parameters.
+For reviewed sandbox activation, configure `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_WEBHOOK_ID` privately. The tenant path additionally needs explicit `ENABLE_TENANT_PAYPAL_SANDBOX`, organization ID and intended merchant ID; setting keys alone does not enable it. Live PayPal endpoints are refused. A sandbox merchant account and a separate sandbox personal buyer account are required. First publish authentic products through an approved merchant. In the enabled tenant workflow, review a quote, approve a hold, prepare a sandbox order, then separately authorize dispatch and provider-approved capture. The legacy online quote route remains blocked; no fictional lamp/organizer catalog is seeded. The legacy `/merchant/login` is limited to demo use. Public merchants use the shared Firebase account and owner-approved workspace. Legacy individual password login remains disabled. Tokens belong in the login form or bearer header, never URL parameters.
 
 AI chooses and ranks SKUs and proposes quantities. Price, currency, availability and displayed commercial facts are server-authored from catalog data. The AI cannot capture a payment. Recommendations are alternatives; the proposed cart is independently checked against the whole budget. Unavailable inference is visibly labeled fallback.
 

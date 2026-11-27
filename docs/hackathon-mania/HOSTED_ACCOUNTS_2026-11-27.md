@@ -39,7 +39,7 @@ or forms on the referral page. Provider content escaping remains checked.
   Manager reference. No destructive test fixtures ran against it. Backup restore
   has been tested locally; this hosted backup has not been restored in a drill.
 
-## Deployment and remaining gates
+## Historical pre-deployment snapshot and remaining gates
 
 The public revision has not yet changed at this pre-deployment checkpoint.
 The candidate will enable the Firebase/platform route family with legacy merchant
@@ -56,3 +56,50 @@ separate data gates. No sponsor settlement, public post or submission occurred.
 After account activation, rollback must keep database-backed opaque sessions and
 the guest-consumption journal. Do not restore legacy signed-cookie authority or
 drop the new account/business tables to roll back the UI.
+
+
+## Verified rollout outcome
+
+Source 75b1eb7 was checked without traffic then promoted as 00024-xow. The operator
+subsequently completed genuine password sign-in, authenticated session read,
+owner/moderation access, reload and logout. Sanitized managed request metadata
+corroborates the 200/401 sequence. The agent did not enter a password or use Admin
+impersonation. The reported “No reported support messages yet” page was the
+owner-only moderation area; managed logs also confirm `/owner` 200. No merchant
+approval was performed because no real store application was supplied.
+
+The final legacy-entry repair cb58080 passed independent review and exact-source
+CI, was checked without traffic and promoted as 00027-zuq. Its only runtime delta
+redirects non-demo legacy public entries to supported pages. Anonymous opaque
+session continuity across that rollout passed; real user password login was not
+repeated on 00027. All current source/revision/image/rollback values are recorded
+in [release candidate](RELEASE_CANDIDATE.md).
+
+Final local checks: 1,075 passed/5 skipped/38 warnings, 294.34 seconds, 86.81% line coverage.
+Python 3.14 CI core 1,071 passed/9 skipped and optional SDK 94 passed. Source secret scan,
+core/optional lock audits, compilation, Ruff, pipcheck and diff checks pass. Initial
+four UI-contract failures were repaired and the affected/full checks rerun. One
+manual browser probe used an ambiguous assistant button locator; its corrected
+probe uses the unique launcher ID. Review also found a broad text assertion had
+matched the loading message prematurely. The final probe awaited the real POST:
+HTTP 409, “No verified merchant catalog is published yet.” It confirmed completed
+rendering, cleared loading state and no page errors. No model was invoked for an
+empty catalog. Both were probe corrections, not product failures.
+
+A real owner-authorized provider configuration read confirmed email/password,
+ifdeal.tech authorization and enumeration protection. Password policy had been
+unset. A field-masked official API update set 12-character minimum/ENFORCE without
+forcing existing passwords to upgrade; readback confirmed it. Desired config is
+[auth-policy.json](../../deployment/firebase/auth-policy.json). Do not weaken a
+stricter future policy; this file is an operator-reviewed configuration record,
+not an automatic Hosting deployment. See the official
+[configuration API](https://docs.cloud.google.com/identity-platform/docs/reference/rest/v2/projects/updateConfig).
+
+Runtime health/readiness are 200; the merchant catalog is still empty. Creators
+credentials remain absent. No unverified scraper, fictitious inventory, sponsor
+settlement, live-money enablement, public post or submission was performed.
+Next data path: user applies at `/workspace`, owner approves at `/owner`, merchant
+publishes authentic offerings, then the operator selects PRIMARY_STORE_SLUG for
+`/shop` if desired. Remaining sponsor and refund/shipping engineering stays visible.
+
+[Sanitized evidence](evidence/hosted_accounts_2026-11-27.json) contains exact limits.

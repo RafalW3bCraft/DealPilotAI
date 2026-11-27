@@ -1,18 +1,18 @@
-# Release gates — current platform
+# Production and submission gates
 
-| Gate | Present evidence | Remaining requirement |
+| Gate | Current evidence | Still required |
 |---|---|---|
-| Shared browser session | SQLite and real isolated PostgreSQL lifecycle/concurrency tests; provider credentials encrypted server-side; operator-led real local Firebase session exchange/read passed at 15:07 UTC | Hosted forwarding/logout/revocation; reviewed rollout of tested principal quota/guest cutover; real hosted activation |
-| Merchant publishing | Account-double HTTP tests and actual database approval/isolation checks | Intended owner bootstrap, authentic merchant data and hosted verification |
-| AI | One genuine Featherless request against isolated test catalog returned expected SKU/price with no fallback | Real merchant catalog and full deployed workflow; quotas are request caps, not a dollar budget |
-| Community/support | Local route and mobile-browser isolation, XSS, retry and moderation tests | Privacy/retention/abuse operations, exact-candidate review and rollout |
-| Database upgrades | Additive migration checksum/repeat/concurrency tests on SQLite and PostgreSQL | Local dump/restore passed; hosted backup/restore and approved migration deployment remain |
-| Financial operations | Tenant sandbox recipient/order binding, authoritative receipt GET checks, exactly-once stock consumption, ambiguous recovery and manual fulfillment independently reviewed; real local PostgreSQL races and Chromium with doubles | Authentic merchant/recipient approval, genuine capture/webhook/restart evidence, refunds/disputes, shipping/negative-outcome operations and explicit live-money approval |
-| Affiliate offers | Reviewed API contracts/cache/expiry, local PostgreSQL/Chromium and one genuine bounded AI topic selection | Approved Creators credentials/site/marketplace/use access, real catalog response, deployed monitored worker and cleanup |
-| Operations | Correlation logs, bounded requests and existing health endpoints | Cleanup schedule, monitoring/alerts, incident owner, restore/recovery runbooks exercised |
-| Release candidate | Local tests and dependency audit | Exact-source remote CI passed; scoped independent source/ingress review and anonymous mobile/browser checks passed. Real authenticated workflows and remaining operations gates are still open |
-| Hackathon entries | Historical eligibility research and local adapters; two genuine OpenMinion sample-model runs and Cortensor preparation package | Cortensor video review/publication and controlling destination; remaining sponsors' actual runtime/transaction evidence and complete submission artifacts |
+| Accounts and sessions | Real hosted sign-in/read/owner/moderation/logout on 75b1eb7; full current source contracts; opaque cookie/CSRF/revocation and SDK loading through Hosting | Fresh-user hosted verification/recovery exercise, device/account lifecycle and pilot operating procedures; real password login not repeated on redirect-only cb58080 |
+| Merchant catalog | Approved publishing, CSV/version/tenant tests; managed schema and verified owner deployed | Authentic offerings, real merchant application/approval/publication, selected primary storefront |
+| AI | Genuine sample-model runs; shared inference quotas; popup/backend empty-catalog guidance | Actual merchant catalog and useful deployed recommendation; quota is not a dollar spending cap |
+| Community and support | Reviewed isolation/XSS/retry/moderation contracts and browser journeys; public routes deployed, owner access real | Actual merchant conversations and moderation operating/retention procedures |
+| Database | Backup 1795799821307; managed migration 003–009 and startup verification; local recovery/race tests | Hosted restore/recovery drill, cleanup schedule and monitoring |
+| Payments and fulfillment | Tested recipient/quote/idempotency/reconciliation/hold invariants and manual lifecycle | Authentic recipient, authorized provider capture/webhook/restart evidence, refunds/disputes/shipping and live-money approval |
+| Affiliate referrals | Reviewed Creators adapter, durable five-hour cache/expiry/quotas and tests | Approved credentials/site/marketplace access, genuine products and monitored hosted worker |
+| Release | Source cb58080 full local/CI/secret/dependency checks; no-traffic preflight and 100% promotion; compatible rollback 00024 | Ongoing monitoring/incident operations and operator confirmation of historical credential revocation |
+| Hackathon entries | Track packages and historical genuine evidence where explicitly named | Eligibility/access/publication decisions and each mandatory sponsor runtime/transaction result; no entry is ready |
 
-The platform is not yet merchant-pilot-, live-money-production-, or
-hackathon-submission-ready. Test fixtures and prepared artifacts are not real
-customers, adoption or submitted entries.
+Limited account staging is available. Merchant-pilot, live-money production and
+hackathon submission readiness remain separate and incomplete. Runtime readiness
+200 does not prove any of those levels. No adoption/revenue/payment is fabricated.
+See [release candidate](RELEASE_CANDIDATE.md) and [current status](STATUS.md).

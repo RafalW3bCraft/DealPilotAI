@@ -2,7 +2,7 @@
 
 The platform profile adds approved merchant stores, database catalog management,
 manual service requests, community discussions and private merchant support.
-It is included in the deployed image but remains gated on the public storefront. No real products are
+It is enabled for limited staging at https://ifdeal.tech. No real products are
 automatically seeded, and its multi-merchant checkout is disabled until payment
 and inventory records are fully bound to a merchant.
 
@@ -107,8 +107,9 @@ The result must say `verified: true` and `fallback: false`. This checks a real
 model against local test data; it does not create merchant inventory, demonstrate
 customer adoption, verify a sponsor payment, or establish a production release.
 
-The new workflows still require real-user account tests and an independently
-reviewed deployment candidate before public activation. Consent, retention,
+The deployed candidate has passed scoped independent review and anonymous ingress tests.
+Operator-led hosted sign-in/logout and owner access passed on 75b1eb7; the latest
+public-entry redirect update preserves the same account implementation/configuration. Consent, retention,
 abuse response, cleanup scheduling, backup restore and account recovery operations
 remain operational gates. Live payment execution is not enabled by this guide.
 

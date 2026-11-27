@@ -180,3 +180,28 @@ and evidence against UPDATE, DELETE and implicit REPLACE deletions from older
 connections. Fail startup on conflicting history; do not delete claims to make
 a migration pass. This is not multi-file coordination or invoice-specific payment
 proof. Review observations remain requires_review, with no financial authority.
+
+
+## 2026-11-27 — Separate account activation from purchase authority
+
+The operator explicitly requested public accounts and supplied the intended
+owner's public Firebase UID. Admin verification and internal bootstrap establish
+that exact principal; no email comparison grants a role. Limited staging accounts
+are enabled after scoped review, backup and managed migrations. New merchant and
+tenant payments remain disabled. Readiness checks runtime dependencies, not the
+existence of a usable catalog or qualification for a competition.
+
+Keep browsing and CSRF registered even with all financial/referral switches off.
+Non-demo legacy pages redirect to supported public workflows, while synthetic
+fixtures and security test profiles remain available only for testing. Removing
+public demo branding does not authorize removing sandbox/payment disclosures.
+
+Record operator-led sign-in/owner/logout as genuine evidence on its actual source
+75b1eb7; do not claim it was repeated on cb58080. The final redirect-only image
+preserves the same account implementation/configuration and shared session store.
+Rollback must use compatible 00024, preserving the guest-consumption journal.
+
+The provider now enforces the same 12-character minimum required by the UI.
+Existing passwords are not forcibly upgraded and no account/session is revoked by
+that policy update. Keep improved email privacy enabled. Desired policy is an
+operator-reviewed JSON record, not an automatically applied Hosting rule.

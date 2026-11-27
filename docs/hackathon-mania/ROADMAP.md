@@ -1,3 +1,24 @@
+# Current execution queue — 2026-11-27
+
+1. Publish operator-supplied authentic offerings through the now-enabled merchant
+   application/owner approval workflow. Keep referrals separate; Creators access
+   is still missing. Select PRIMARY_STORE_SLUG after the intended store exists.
+2. Design and implement QDay invoice-specific on-chain binding and wallet flow;
+   preserve the reviewed replay journal and ambiguous-payment holds.
+3. Complete remaining sponsor protocol/runtime work and refund/dispute/shipping
+   operations. Obtain the required account, event, network and financial approvals
+   before genuine external execution; do not describe all code work as externally
+   blocked.
+4. Finish monitored cleanup, hosted restore/recovery, incident/moderation/privacy
+   operations and genuine provider evidence before a pilot or submission.
+
+Real hosted sign-in/owner/logout acceptance is now recorded; do not reopen that
+same failed-local-login investigation. Use [current status](STATUS.md),
+[acceptance registry](ACCEPTANCE_MATRIX.json) and
+[activation evidence](evidence/hosted_accounts_2026-11-27.json).
+
+## Historical roadmap (superseded where stated)
+
 # Executable roadmap — 2026-11-27
 
 Deployed source `85fa789`, revision dealpilotai-staging-00021-lir. Full local suite

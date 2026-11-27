@@ -1,6 +1,8 @@
 # Account access and recovery
 
-Public accounts remain disabled on `ifdeal.tech` until activation gates pass.
+Public accounts are available on `https://ifdeal.tech/shopper/account` in limited staging.
+Operator-led hosted sign-in, session read, owner access and logout passed on 75b1eb7.
+Current release cb58080 changes only public legacy redirects; anonymous cookie continuity passes.
 The local test page is `http://127.0.0.1:5057/shopper/account`. A fresh anonymous
 request returning `401` with `authenticated:false` is expected; it is not a
 password sign-in test. Use the same hostname and browser for both pages.
@@ -79,5 +81,25 @@ local Firebase-to-website session. The agent did not read or enter the password,
 recovery link, or session cookie. This supersedes the earlier failed local attempt.
 
 See [sanitized evidence](hackathon-mania/evidence/account_local_session_2026-11-27.json).
-Public accounts remain disabled; the local result does not verify Firebase Hosting
-cookie forwarding, hosted migrations, real logout/revocation or merchant roles.
+Hosted migrations, owner bootstrap and anonymous Hosting cookie forwarding now pass;
+real hosted sign-in/logout and owner access also passed on 75b1eb7, corroborated
+by managed request logs. See the activation evidence for exact revision limits.
+
+
+## Hosted account checkpoint
+
+The operator confirmed authenticated:true, owner-area access, and false after
+sign-out. Managed logs corroborate session POST 200, GET 200, owner/moderation 200,
+logout POST 200 and subsequent session GET 401 on revision 00024/source 75b1eb7.
+Source cb58080/revision 00027 changes only public legacy redirects; it retains the
+same account configuration, schema and secret references. Anonymous opaque-cookie
+continuity across that rollout passed. No password-based sign-in was repeated on
+00027, and no Admin impersonation was used.
+
+Firebase now enforces a minimum 12-character password for new/updated passwords,
+without forcing existing passwords to upgrade at sign-in. Email enumeration
+protection was already enabled. The desired provider configuration is recorded in
+[auth-policy.json](../deployment/firebase/auth-policy.json); it is not a Firebase
+Hosting configuration or an automatically deployed authentication rule. Read and
+compare current policy before any operator update; never overwrite a stricter one.
+Official [provider configuration API](https://docs.cloud.google.com/identity-platform/docs/reference/rest/v2/projects/updateConfig).

@@ -1,70 +1,77 @@
 # Hackathon Mania status
 
 Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
-branch `hackathon-mania`. Latest application code is `00dd90d`; it is pushed.
-Main and the operator's untracked task notes remain untouched.
+branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-Public staging at https://ifdeal.tech still runs source `85fa789`, Cloud Run
-`dealpilotai-staging-00021-lir`, with 100% traffic and one maximum instance.
-Hosting version is `fbdeea0ac0047e0a`; exact image/rollback details are in
-[release candidate](RELEASE_CANDIDATE.md). The newer SDK and QDay observation changes have not been deployed. HTTPS and health pass; readiness is 503 and merchant catalog is
-empty. Account/platform/tenant-payment and affiliate activation remain off.
-The assistant correctly explains the empty catalog instead of inventing products.
+## Current hosted checkpoint
 
-## Verified progress
+https://ifdeal.tech runs application `cb58080`, revision
+`dealpilotai-staging-00027-zuq`, with 100% traffic and one service/revision instance
+maximum. Limited Firebase account, platform, community and merchant-application
+routes are enabled. The operator-supplied exact public UID was Admin-verified and
+bootstrapped as platform owner. Legacy merchant password login, new merchant
+checkout, tenant sandbox payments and affiliate fetching remain off.
 
-- Operator-led recovery established a real local Firebase/server session:
-  session POST and authenticated GET returned 200 at 15:07 UTC. Password,
-  email link and cookie stayed private. Email delivery was operator-reported.
-  Hosted forwarding/logout/revocation remain separate gates. See
-  [local session evidence](evidence/account_local_session_2026-11-27.json).
-- Two actual OpenMinion 0.1.22 / Featherless model runs passed on `87dddde`, each
-  using three requests in a new temporary runtime. Observed catalog lookup,
-  strict JSON, completed finalization and the server-owned quote were verified
-  against an isolated sample catalog. Earlier failed runs remain preserved.
-  See [runtime](CORTENSOR_RUNTIME.md) and [submission preparation](submissions/cortensor/README.md).
-- A third real model run passed during a 110.8-second local demo recording on
-  `00dd90d`. Its presentation explicitly labels sample data and CLI verification;
-  it is not a deployed storefront or sale. Video remains local/unpublished. See
-  [recording provenance](evidence/cortensor_recording_2026-11-27.json).
-- QDay now prevents cross-store reuse and retained claim/evidence replacement in
-  one authoritative SQLite file. Five initial failures and review-discovered
-  SQLite REPLACE/term/evidence gaps were repaired; 115 focused checks pass.
-  [Scope and limits](QDAY_REPLAY_2026-11-27.md): no multi-file coordination or
-  invoice-specific payment proof; observations remain requires_review.
-- Final local suite: **1,069 passed, 5 skipped, 39 warnings in 196.50 seconds**,
-  Python 3.13.5, **86.78% line coverage**, actual disposable PostgreSQL and Chromium.
-  Fresh pinned SDK environment passed 96 focused checks. Provider doubles and
-  named genuine probes remain distinct.
-- Compile, Ruff, pipcheck, lock audits and secret checks pass. QDay independent
-  review passed 113 cases plus two startup/transaction cases. Prior SDK review
-  and fresh-install results are preserved. ResourceWarnings remain; branch
-  coverage and a project-wide type check are not claimed. Exact-source
-  [CI 46028392471](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46028392471)
-  passed: Python 3.14 core 1,065 passed / 9 skipped, optional SDK 94 passed.
+The operator completed real hosted sign-in, authenticated session read, owner and
+moderation access, reload and logout on source 75b1eb7/revision 00024. Managed request
+logs corroborate 200 sign-in/read/owner/logout followed by 401 session read. No
+password, token or cookie was entered/read by the agent. Current 00027 changes only
+public legacy-entry redirects; anonymous cookie continuity across that rollout
+passed. Real user password login was not repeated on 00027.
 
-## Remaining gates and next task
+HTTPS, health and runtime readiness return 200. Real Firebase SDK loading, secure
+opaque-cookie forwarding, CSRF enforcement, invalid-token denial and anonymous
+revocation pass. Registration is available, with Firebase-enforced 12-character
+minimum and email enumeration protection; no forced upgrade of existing passwords.
+The catalog is empty. No unverified HTML scraper ran or fake merchant stock was
+published. Runtime readiness does not establish business/submission readiness.
 
-Amazon Creators ID/secret/version are still absent; approved site/marketplace/use
-access, a real API result and monitored hosted worker are unverified. The reviewed
-five-hour referral lane never substitutes for merchant-owned stock. See
-[setup](../AFFILIATE_OFFERS.md). No genuine merchant products were supplied.
+## Latest implementation and verification
 
-Hosted migrations, owner provisioning, authenticated ingress/cache checks,
-merchant/recipient approval, genuine provider transactions/webhooks, refund/dispute
-and shipping operations, monitoring/restore and historical credential revocation
-remain open. No live payment, public post or submission was performed. The Cortensor video is recorded locally; operator review/publication and controlling
-event eligibility, cutoff and PR destination remain open. No entry or production release is ready.
+Payment-disabled storefront/CSRF browsing, shared navigation and account/offer
+layouts, keyboard navigation, setup/privacy guidance and safe legacy
+redirects are implemented. Old `/deals` now redirects to `/offers` outside test
+mode. The unconfigured non-demo root redirects to setup guidance.
 
-Next: define and implement QDay's invoice-specific payment protocol and reviewed
-single-file cutover before any authorized testnet transaction. Refund/dispute and
-shipping operations, remaining sponsor protocols and hosted account activation
-also require work; not all remaining tasks are external blockers. Preserve
-financial consent and ambiguous-payment holds. Resume
-[acceptance](ACCEPTANCE_MATRIX.json), [blockers](BLOCKERS.md) and
-[current verification](evidence/qday_replay_2026-11-27.json).
+Final local source cb58080: **1,075 passed, 5 skipped, 38 warnings, 294.34 seconds**, Python 3.13.5,
+**86.81% line coverage**, actual disposable PostgreSQL and Chromium. Exact-source
+[CI 46042987218](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46042987218)
+passed: Python 3.14 core 1,071 passed/9 skipped; pinned SDK 94 passed. Compile, Ruff,
+pipcheck, dependency audits and secret scans pass. ResourceWarnings remain;
+branch coverage and project-wide types are not claimed. Initial four UI-contract
+failures were repaired and affected plus full checks rerun.
+
+Independent review validated 20 distinct account/route/browser cases, 12 page and
+three keyboard-menu checks, then six final redirect cases; no remaining material
+scoped finding. Cloud SQL backup 1795799821307, migration 003–009 execution
+`dealpilot-platform-migrate-7wb4r` and owner execution
+`dealpilot-owner-bootstrap-qmffk` succeeded. No catalog seeding or destructive
+hosted fixtures ran. See [activation record](HOSTED_ACCOUNTS_2026-11-27.md) and
+[sanitized evidence](evidence/hosted_accounts_2026-11-27.json).
+
+## Remaining gates and executable queue
+
+1. Supply authentic merchant offerings through `/workspace`; owner reviews at
+   `/owner`, and approved stores appear under `/stores`. Select the intended
+   PRIMARY_STORE_SLUG for `/shop` after real data exists. Alternatively obtain
+   approved Creators API access for the separate referral feed; all three required
+   Creators variables remain absent. Do not invent inventory.
+2. Continue QDay invoice-specific on-chain payment binding and buyer wallet flow;
+   the shared replay journal alone does not prove invoice payment. Remaining
+   sponsor protocols/runtime evidence and core refund/dispute/shipping operations
+   still require engineering, not merely credentials.
+3. Obtain authorized provider/network evidence and external event/access/originality
+   decisions; finish track-specific demos/publication/submissions. Cortensor's
+   genuine sample-model runs and local unpublished video remain separate evidence.
+4. Finish monitoring/cleanup scheduling, hosted restore, privacy/abuse operations
+   and historical credential-revocation confirmation before a merchant pilot.
+
+No production release or hackathon entry is ready. No wallet funds, live payment,
+public post or submission was executed. Rollback now targets account-compatible
+revision 00024; never return to signed-cookie authority or drop the guest journal.
 
 ## Historical checkpoints below (superseded where stated)
+
 
 ## Local account and market checkpoint
 

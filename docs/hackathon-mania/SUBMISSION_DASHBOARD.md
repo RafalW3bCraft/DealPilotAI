@@ -1,6 +1,6 @@
 # Submission dashboard — 2026-11-27
 
-No entry is ready to submit. Platform functionality is implemented and locally tested; its public account workflows remain gated. The corrected anonymous staging image is deployed, but
+No entry is ready to submit. Limited public account/platform routes are now deployed; real hosted sign-in/owner/logout passed, while authentic merchant data remains pending. This activation
 that does not satisfy a sponsor's mandatory runtime or transaction evidence.
 Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 

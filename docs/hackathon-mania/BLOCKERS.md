@@ -1,5 +1,22 @@
 # Current blockers — 2026-11-27 UTC
 
+## Hosted activation supersedes earlier disabled-route notes
+
+Managed migrations, verified-UID owner bootstrap and limited public account/platform
+activation are now complete. Anonymous HTTPS/cookie/CSRF/revocation and real SDK
+loading pass. Operator-led hosted password sign-in, session restoration, logout
+and owner access also passed on source 75b1eb7; finalcb58080 changes only legacy
+public-entry redirects, with anonymous session continuity verified. Runtime readiness is 200 while the catalog remains empty.
+
+Authentic merchant data, approved Creators API access, remaining financial and
+sponsor code, genuine authorized transaction evidence, recovery/operations and
+submission gates remain open. No fabricated stock, scraped substitute merchant
+inventory, live payment or submission was introduced. See
+[activation evidence](HOSTED_ACCOUNTS_2026-11-27.md) and [current status](STATUS.md).
+
+## Previous diagnostic notes (superseded where stated)
+
+
 ## Latest operator update
 
 User asks for Amazon affiliate offers instead of inventing merchant products,

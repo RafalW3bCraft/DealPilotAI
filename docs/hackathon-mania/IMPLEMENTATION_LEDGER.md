@@ -1,3 +1,32 @@
+# 2026-11-27 — Hosted accounts and coherent public workflows
+
+Branch: hackathon-mania. Application checkpoint: cb58080; live revision:
+00027-zuq at ifdeal.tech. Initial checkpoint was 3e80b6a. Main and the operator's
+untracked task notes are preserved.
+
+Implemented payment-disabled browsing/CSRF, shared account/offer navigation,
+keyboard workspace menu, integration/privacy guidance and non-demo legacy
+redirects. Initial route regressions failed before repair. Scope-specific tests,
+independent review and final full local/CI checks passed. Final local result:
+1,075 passed / 5 skipped / 38 warnings, 86.81% coverage; exact-source CI core
+1,071 passed / 9 skipped and pinned SDK 94 passed.
+
+A real staging backup preceded additive schema 003–009 migration. Owner bootstrap
+used the operator's exact verified UID, never email matching. No catalog seeded.
+Reviewed candidates were checked without traffic before promotion. Real hosted
+operator sign-in/read/owner/logout succeeded on compatible 75b1eb7 / 00024;
+current cb58080 changes only public redirects and preserved anonymous opaque
+sessions across rollout. Provider password minimum is now 12, with existing
+sign-ins preserved and enumeration protection retained. No agent impersonation.
+
+Real evidence, changed-file scope, review and reproduction details:
+[activation record](HOSTED_ACCOUNTS_2026-11-27.md),
+[evidence](evidence/hosted_accounts_2026-11-27.json),
+[release candidate](RELEASE_CANDIDATE.md). No wallet action, live payment,
+public post or submission. Remaining work includes genuine catalog data, approved
+Creators access, QDay invoice binding, remaining sponsor and refund/shipping
+engineering, authorized transaction evidence and production operations.
+
 # 2026-11-27 — deployed reviewed order/header candidate
 
 Source `5347144`; revision dealpilotai-staging-00018-xel; 100% traffic at ifdeal.tech.
