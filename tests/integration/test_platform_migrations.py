@@ -35,7 +35,8 @@ def test_additive_platform_migrations_repeat_without_losing_catalog(tmp_path, ba
         assert directory.memberships(actor)[0]['organization_id'] == org
         tables = inspect(directory.engine).get_table_names()
         for expected in ['browser_sessions', 'request_windows', 'tenant_products', 'service_requests',
-                         'community_threads', 'support_messages', 'guest_order_claims', 'legacy_guest_cutovers']:
+                         'community_threads', 'support_messages', 'guest_order_claims', 'legacy_guest_cutovers',
+                         'tenant_goods_quotes', 'tenant_inventory_holds']:
             assert expected in tables
     finally:
         directory.close()
@@ -50,7 +51,7 @@ def test_migration_checksum_drift_fails_closed(tmp_path, monkeypatch):
     root = tmp_path / 'sql'
     root.mkdir()
     for name in ['003_browser_sessions.sql', '004_shared_request_limits.sql', '005_platform.sqlite.sql',
-                 '006_legacy_identity_links.sql', '007_legacy_guest_cutovers.sql']:
+                 '006_legacy_identity_links.sql', '007_legacy_guest_cutovers.sql', '008_tenant_inventory_holds.sql']:
         (root / name).write_text((platform_migrations.ROOT / name).read_text())
     (root / '003_browser_sessions.sql').write_text('-- changed\n' + (root / '003_browser_sessions.sql').read_text())
     monkeypatch.setattr(platform_migrations, 'ROOT', root)
@@ -78,3 +79,24 @@ def test_upgrade_adds_cutover_journal_without_invalidating_database_sessions(tmp
         assert store.load(token) == ({'actor_id': 'a' * 32, 'firebase_session': 'existing-test-session'}, version)
     finally:
         store.close()
+
+
+def test_migrated_sql_schema_accepts_tenant_quote_foreign_keys(tmp_path):
+    from commerce.merchant_catalog import MerchantCatalog
+    from commerce.tenant_reservations import TenantReservations
+    from tests.commerce.test_merchant_catalog import product
+    url = f'sqlite:///{tmp_path}/quote-migration.db'
+    core = CommerceStorage(url)
+    core.engine.dispose()
+    migrate_platform(url)
+    directory = MerchantDirectory(url, create_schema=False)
+    try:
+        directory.bootstrap_platform_owner('admin')
+        org = directory.apply('merchant', 'Migrated store', 'migrated-store')
+        directory.decide('admin', org, 'approved', 'Verified migration test')
+        MerchantCatalog(directory.catalog_accounts('merchant', org)).create('merchant', product())
+        service = TenantReservations(directory)
+        quote = service.quote('buyer', 'migrated-store', 'SKU-1', 1, 'migration-quote')
+        assert service.reserve('buyer', quote['id'])['status'] == 'HELD'
+    finally:
+        directory.close()

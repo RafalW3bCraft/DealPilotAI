@@ -70,3 +70,5 @@
 | 2026-11-27 | Local account safety increment from 9f30473 | Verified-principal write budget; bounded guest cutover and migration 007; replay/concurrency/rollback/explicit-claim checks | 39 focused tests passed on SQLite and disposable PostgreSQL; compile/Ruff/pip check pass | Not deployed; full regression and independent review pending; no real provider result |
 
 | 2026-11-27 09:24 UTC | 509719a | Full account safety verification and gated staging promotion; optional SDK CI contract job prepared | 889 passed, 5 skipped, 86.36%; extra 62 local SDK contracts; core/optional audit clean; tagged then ordinary domain checks pass | Revision 00014-toz at 100%; all public account flags off; no real sign-in/settlement or hosted platform migration |
+
+| 2026-11-27 | From d044a67 | Merchant-bound quotes, explicit unpaid holds, guarded stock corrections, migration 008 and shopper/staff pages | 29 focused checks including real disposable PostgreSQL concurrency and mobile browser pass; static checks pass | Not deployed; independent review/full regression pending; payments and fulfillment remain gated |

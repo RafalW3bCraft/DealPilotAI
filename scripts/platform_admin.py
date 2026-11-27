@@ -12,6 +12,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('migrate')
     sub.add_parser('cleanup-expired')
+    sub.add_parser('expire-inventory-holds')
     owner = sub.add_parser('bootstrap-owner')
     owner.add_argument('--firebase-uid', required=True)
     link = sub.add_parser('link-legacy-member')
@@ -49,6 +50,18 @@ def main():
             print('Expired browser-session and request-quota records removed.')
         finally:
             engine.dispose()
+        return
+    if args.command == 'expire-inventory-holds':
+        from commerce.merchant_directory import MerchantDirectory
+        from commerce.platform_migrations import verify_platform_schema
+        from commerce.tenant_reservations import TenantReservations
+        verify_platform_schema(url)
+        directory = MerchantDirectory(url, create_schema=False)
+        try:
+            count = TenantReservations(directory).expire()
+            print(f'Expired {count} unpaid inventory holds (maximum batch 1000).')
+        finally:
+            directory.close()
         return
     from firebase_admin import auth
     from commerce.firebase_shopper_bootstrap import FirebaseShopperRuntime

@@ -443,6 +443,37 @@
       "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
       "blocker": "Deployed behind disabled public flags. Independent review, real user sign-in, hosted migration/ownership audit and coordinated activation remain.",
       "next_action": "Review and verify the real user/provider session before managed account activation."
+    },
+    {
+      "id": "PLATFORM-GOODS-HOLDS-001",
+      "integration": "platform",
+      "requirement": "Merchant-bound immutable physical-goods quotes and explicitly approved unpaid inventory holds with safe concurrent availability",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_reservations.py",
+        "commerce/merchant_catalog.py",
+        "commerce/merchant_directory.py",
+        "web/platform.py",
+        "migrations/008_tenant_inventory_holds.sql",
+        "templates/reservations.html",
+        "static/js/platform.js"
+      ],
+      "test_files": [
+        "tests/commerce/test_tenant_reservations.py",
+        "tests/commerce/test_reservation_routes.py",
+        "tests/integration/test_tenant_reservations_postgres.py",
+        "tests/integration/test_platform_migrations.py",
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest tests/commerce/test_tenant_reservations.py tests/commerce/test_reservation_routes.py tests/integration/test_tenant_reservations_postgres.py tests/integration/test_platform_migrations.py tests/e2e/test_platform_journeys.py -q",
+      "observed_result": "29 focused checks pass, including real PostgreSQL locks/migrated schema and mobile Chromium quote -> explicit hold -> release. Identity provider is doubled. Initial absence, stock availability/adjustment gaps and a migration FK typo were reproduced and fixed.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Full candidate regression and independent review pending. Not deployed. Not a payment or fulfillment implementation; no real identity/merchant data or settlement evidence.",
+      "next_action": "Run full regression and review. Keep account/payment activation gated; implement recipient/payment/order/reconciliation binding separately."
     }
   ]
 }

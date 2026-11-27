@@ -1,4 +1,27 @@
 'use strict';
+document.querySelectorAll('time[data-unix-seconds]').forEach(element => {
+  const date = new Date(Number(element.dataset.unixSeconds) * 1000);
+  if (!Number.isNaN(date.getTime())) {element.dateTime=date.toISOString();element.textContent=date.toLocaleString();}
+});
+document.querySelectorAll('.goods-quote-form').forEach(form => {
+  let previousQuantity = null;
+  let key = null;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const quantity=Number(form.elements.quantity.value);
+    if (quantity !== previousQuantity) {key=crypto.randomUUID();previousQuantity=quantity;}
+    platformWork(form, async () => {
+      const quote=await platformPost(form.dataset.endpoint,{sku:form.dataset.sku,quantity,request_key:key});
+      window.location.assign('/reservations/' + encodeURIComponent(quote.id));
+    });
+  });
+});
+for (const [selector, body] of [['.goods-hold-form', {consent:true}], ['.goods-cancel-form', {}]]) {
+  document.querySelectorAll(selector).forEach(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    platformWork(form, async () => {await platformPost(form.dataset.endpoint,body);window.location.reload();});
+  }));
+}
 async function platformPost(endpoint, data) {
   const csrf = await fetch('/api/csrf', {credentials:'same-origin', cache:'no-store'});
   if (!csrf.ok) throw new Error('Could not verify your session. Reload and try again.');

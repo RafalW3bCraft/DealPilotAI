@@ -80,6 +80,8 @@ class MerchantDirectory:
             legacy_metadata.create_all(self.engine)
             catalog_metadata.create_all(self.engine)
             metadata.create_all(self.engine)
+            from commerce.tenant_reservations import metadata as reservation_metadata
+            reservation_metadata.create_all(self.engine)
 
     def close(self):
         self.engine.dispose()
@@ -229,14 +231,17 @@ class MerchantDirectory:
                 storefronts.c.status == 'approved').order_by(storefronts.c.slug)).mappings()]
 
     def published_products(self, slug):
+        from commerce.tenant_reservations import held_quantity
         with self.engine.connect() as connection:
             rows = connection.execute(select(tenant_products)
                 .select_from(tenant_products.join(storefronts,
                     tenant_products.c.organization_id == storefronts.c.organization_id))
                 .where(storefronts.c.slug == slug, storefronts.c.status == 'approved')
                 .order_by(tenant_products.c.sku)).mappings().all()
-        products = [CatalogProduct.model_validate({**row['content'], 'sku': row['sku'],
-                    'stock': row['stock'], 'version': row['version']}) for row in rows]
+            products = [CatalogProduct.model_validate({**row['content'], 'sku': row['sku'],
+                'stock': max(0, row['stock'] - held_quantity(connection, row['organization_id'], row['sku']))
+                    if row['content'].get('offering_type', 'physical') == 'physical' else row['stock'],
+                'version': row['version']}) for row in rows]
         return [product for product in products if product.active]
 
     def catalog_accounts(self, actor, organization):

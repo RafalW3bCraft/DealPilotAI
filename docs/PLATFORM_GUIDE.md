@@ -18,7 +18,7 @@ python scripts/platform_admin.py migrate
 ```
 
 This initializes existing core commerce migrations and applies platform
-migrations 003–007. The platform runner serializes upgrades and verifies SHA-256
+migrations 003–008. The platform runner serializes upgrades and verifies SHA-256
 checksums. It adds tables without seeding a catalog. Never change an applied
 migration; add a new version. Hosted startup with `PLATFORM_SCHEMA_MANAGED=true`
 checks the migration records and expected tables without creating them.
@@ -145,3 +145,34 @@ claim consent and does not change payment state.
 Verified platform accounts also share a 30-write/minute budget across their
 browser sessions. This supplements session admission, CSRF, session write and
 per-feature limits; it is not a financial spending cap.
+
+## Physical quotes and unpaid inventory holds
+
+On an approved store's physical offering, choose quantity and select **Review
+merchant quote**. The server binds the merchant, shopper, product version,
+currency and prices. Reviewing the quote does not reserve stock. Only the quoted
+shopper may press **Approve inventory hold** on the quote page. The hold expires
+at the original quote deadline (ten minutes); retries do not extend it.
+
+`/reservations` shows only that shopper's quotes and the quotes belonging to an
+authorized merchant's organization. Authorized merchant staff may inspect them;
+only the shopper or owner/operator staff may cancel. Platform administration
+alone does not grant access to private merchant/customer quotes.
+
+On-hand stock remains unchanged. Public storefront/AI availability subtracts
+active holds. Catalog edits preserve on-hand stock, and adjustments cannot
+reduce it below reserved units. Only one active hold per shopper and merchant
+SKU is allowed. Expired/canceled holds cannot be reopened with the same quote.
+Expiry is effective at read time; the internal command audits and materializes
+up to 1000 expired hold states per invocation:
+
+```bash
+python scripts/platform_admin.py expire-inventory-holds
+```
+
+Use an explicitly selected database and migration 008. Repeat batches if
+necessary; no hosted scheduler is installed. This command does not touch
+physical on-hand stock, payments or fulfillment. All states remain **UNPAID**.
+Payment and recipient binding are not implemented for this flow. Never attach
+an external payment attempt to this unpaid-only expiry policy: an ambiguous
+provider result needs a separate reconciliation state that retains inventory.

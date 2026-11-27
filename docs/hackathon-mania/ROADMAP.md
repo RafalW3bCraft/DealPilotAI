@@ -11,7 +11,7 @@ relative engineering estimates; account/organizer response times are unknown.
 | 3 | Real Firebase sign-in and secure hosted activation | Medium | Operator-held credentials, independent ingress/auth review, managed migrations and verified-UID owner bootstrap |
 | 4 | Authentic merchant goods/services and owner approval | Operator + small verification | Owner supplies real descriptions, rights, prices and availability; no fabricated products |
 | 5 | Legacy staging inventory audit and hosted recovery | Medium | Read-only audit and managed backup before any correction; preserve historical records |
-| 6 | Tenant-bound physical quotes, atomic reservations and order/payment recipient binding | Large | PostgreSQL concurrency, replay and restart tests before enabling financial paths |
+| 6 | Review/test new tenant quotes and unpaid holds; implement order/payment recipient binding next | Large remaining | 29 focused checks pass for new holds; full regression and independent review pending. Do not attach payment to unpaid-only expiry |
 | 7 | Refund/dispute/fulfillment operations, monitoring and retention | Large | Supported provider operations, operational policies and authorized sandbox evidence |
 | 8 | OpenMinion final output compatibility | Medium | Sanitized SDK finalization diagnostics/local provider fixture; stop unchanged real retries |
 | 9 | Telegraph paid intelligence | External + engineering | Account/network/asset mapping, authenticated consumption receipts, bounded authority and explicit spend authorization |

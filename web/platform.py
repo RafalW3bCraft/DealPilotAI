@@ -13,6 +13,9 @@ def register_platform(app, directory, config):
     from commerce.service_requests import ServiceRequests
     service_requests = ServiceRequests(directory, create_schema=not directory.schema_managed)
     app.extensions['service_requests'] = service_requests
+    from commerce.tenant_reservations import TenantReservations
+    reservations = TenantReservations(directory, max_total=config.MAX_CART_TOTAL)
+    app.extensions['tenant_reservations'] = reservations
     bp = Blueprint('platform', __name__)
 
     authenticated = verified_account
@@ -67,6 +70,40 @@ def register_platform(app, directory, config):
     @authenticated
     def requests_page():
         return render_template('service_requests.html', requests=service_requests.list_for(g.platform_actor))
+
+    @bp.get('/reservations')
+    @authenticated
+    def reservations_page():
+        return render_template('reservations.html', quotes=reservations.list_for(g.platform_actor))
+
+    @bp.get('/reservations/<identifier>')
+    @authenticated
+    def reservation_page(identifier):
+        return render_template('reservations.html', quotes=[reservations.get(g.platform_actor, identifier)])
+
+    @bp.post('/api/stores/<slug>/goods/quotes')
+    @authenticated
+    def goods_quote(slug):
+        data = request.get_json()
+        if set(data) != {'sku', 'quantity', 'request_key'}:
+            raise ValueError('Invalid fields')
+        return jsonify(reservations.quote(g.platform_actor, slug, data['sku'],
+                                          data['quantity'], data['request_key'])), 201
+
+    @bp.post('/api/goods/quotes/<identifier>/hold')
+    @authenticated
+    def hold_goods(identifier):
+        data = request.get_json()
+        if set(data) != {'consent'} or data['consent'] is not True:
+            raise ValueError('Explicit inventory-hold consent required')
+        return jsonify(reservations.reserve(g.platform_actor, identifier))
+
+    @bp.post('/api/goods/quotes/<identifier>/cancel')
+    @authenticated
+    def cancel_hold(identifier):
+        if request.get_json() != {}:
+            raise ValueError('Invalid fields')
+        return jsonify(reservations.cancel(g.platform_actor, identifier))
 
     @bp.post('/api/stores/<slug>/services/<sku>/requests')
     @authenticated

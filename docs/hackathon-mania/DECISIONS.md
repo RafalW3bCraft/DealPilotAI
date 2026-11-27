@@ -108,3 +108,19 @@ signature lifetime. It preserves only guest actor ownership, not account state.
 Migration 007 adds an atomic hashed-actor consumption journal retained beyond
 logout/expiry. Order access still needs explicit account claim consent. Never
 roll back authentication to signed cookies after consuming ownership proofs.
+
+### Tenant inventory holds before financial integration
+
+A physical product quote binds the merchant, verified shopper, SKU, quantity,
+price, currency and product version. Quoting never holds stock. A separate
+consented request can hold units until the original ten-minute quote deadline.
+A separate durable ledger leaves physical on-hand stock unchanged; public and AI
+availability subtract only active unexpired holds. Stock adjustment and hold
+creation serialize on the product row (SQLite serializes writers). A partial
+unique index prevents the same buyer stacking holds for a merchant SKU.
+
+These holds are always UNPAID. They never authorize payment or fulfillment. Do
+not attach a payment rail until merchant recipient/order binding and ambiguous
+outcome reconciliation have been implemented and reviewed; an uncertain payment
+must not release inventory using this unpaid-only expiry rule. Migration 008 is
+additive. No prior migration is rewritten and no hosted schema changed here.

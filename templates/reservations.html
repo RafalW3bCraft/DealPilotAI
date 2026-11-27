@@ -1,0 +1,31 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Inventory reservations · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+  <h1>Quotes and inventory reservations</h1>
+  <p>Quotes use the merchant's recorded prices. A quote alone does not hold stock.</p>
+  <p>Inventory holds expire within ten minutes of the quote. No payment is taken and no shipment is arranged.</p>
+  {% for quote in quotes %}
+  <article class="dp-card goods-reservation" data-quote-id="{{ quote.id }}">
+    <h2>{{ quote.title }}</h2>
+    <p>{{ quote.sku }} · Quantity: {{ quote.quantity }}</p>
+    <p>Unit price: {{ quote.currency }} {{ quote.unit_price }}</p>
+    <p>Total: {{ quote.currency }} {{ quote.total }}</p>
+    <p>Status: <strong>{{ quote.status }}</strong> · Payment: {{ quote.payment_status }}</p>
+    <p>Expires: <time data-unix-seconds="{{ quote.expires_at }}">{{ quote.expires_at }} (Unix seconds, UTC)</time></p>
+    {% if quote.can_reserve %}
+    <form class="goods-hold-form" data-endpoint="{{ url_for('platform.hold_goods', identifier=quote.id) }}">
+      <button type="submit" class="dp-btn dp-btn-primary">Approve inventory hold</button>
+      <p>Only the quoted shopper can approve this hold. This does not authorize a payment.</p><p role="status"></p>
+    </form>
+    {% endif %}
+    {% if quote.can_cancel %}
+    <form class="goods-cancel-form" data-endpoint="{{ url_for('platform.cancel_hold', identifier=quote.id) }}">
+      <button type="submit" class="dp-btn dp-btn-secondary">Cancel quote or release hold</button><p role="status"></p>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>You have no quotes or inventory holds yet.</p>{% endfor %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

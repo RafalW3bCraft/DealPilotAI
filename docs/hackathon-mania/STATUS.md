@@ -41,6 +41,13 @@ and cutover remain off. A registry digest mismatch was diagnosed and corrected
 before promotion; the remote-pulled image ID matches the tested local image.
 Today’s hosted automated backup succeeded; no hosted restore/migration was run.
 
+New local increment from `d044a67`: merchant-scoped physical quotes and unpaid
+inventory holds now pass 29 focused SQLite/PostgreSQL/mobile checks. Public/AI
+availability subtracts held units, and merchant adjustments cannot remove them.
+Migration 008 and shopper/staff pages are implemented; this increment is not
+deployed and its full regression/independent review are pending. It does not
+implement a paid order, payment recipient binding or fulfillment.
+
 Next: actual user/provider sign-in and independent account/ingress review before
 managed migration, owner bootstrap and authentic catalog publication. The corrected
 local account test runs on port 5057. Its fresh browser is correctly anonymous;

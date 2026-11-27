@@ -54,6 +54,8 @@ class MerchantCatalog:
         self.engine = accounts.engine
         if not getattr(accounts, 'schema_managed', False):
             metadata.create_all(self.engine)
+            from commerce.tenant_reservations import metadata as reservation_metadata
+            reservation_metadata.create_all(self.engine)
 
     def _identity(self, token, write=False):
         identity = self.accounts.resolve_session(token)
@@ -196,6 +198,7 @@ class MerchantCatalog:
         return results
 
     def adjust_stock(self, token, sku, delta, reason, *, expected_version=None):
+        from commerce.tenant_reservations import held_quantity, inventory_transaction
         identity = self._identity(token, write=True)
         if not isinstance(sku, str) or not 1 <= len(sku) <= 64:
             raise ValueError("Invalid SKU")
@@ -207,10 +210,10 @@ class MerchantCatalog:
             type(expected_version) is not int or expected_version < 1
         ):
             raise ValueError("Invalid expected version")
-        with self.engine.begin() as connection:
+        with inventory_transaction(self.engine) as connection:
             condition = self._where(identity, sku)
             row = connection.execute(
-                select(tenant_products).where(condition)
+                select(tenant_products).where(condition).with_for_update()
             ).mappings().first()
             if row is None:
                 raise KeyError("Product not found")
@@ -219,6 +222,8 @@ class MerchantCatalog:
             stock, version = row["stock"] + delta, row["version"] + 1
             if not 0 <= stock <= MAX_STOCK:
                 raise ValueError("Adjustment would produce invalid stock")
+            if stock < held_quantity(connection, identity['organization_id'], sku):
+                raise CatalogConflict('Adjustment would remove reserved inventory')
             if version >= MAX_STOCK:
                 raise ValueError("Product version exceeds supported range")
             changed = connection.execute(

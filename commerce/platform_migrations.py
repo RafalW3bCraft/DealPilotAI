@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1] / 'migrations'
 def _files(dialect):
     return [(3, '003_browser_sessions.sql'), (4, '004_shared_request_limits.sql'),
             (5, '005_platform.sqlite.sql' if dialect == 'sqlite' else '005_platform.sql'),
-            (6, '006_legacy_identity_links.sql'), (7, '007_legacy_guest_cutovers.sql')]
+            (6, '006_legacy_identity_links.sql'), (7, '007_legacy_guest_cutovers.sql'),
+            (8, '008_tenant_inventory_holds.sql')]
 
 
 def verify_platform_schema(db_url):
@@ -23,7 +24,8 @@ def verify_platform_schema(db_url):
             required = {'browser_sessions', 'legacy_guest_cutovers', 'request_windows', 'shopper_identities',
                         'guest_order_claims', 'merchant_storefronts', 'merchant_identity_links',
                         'platform_memberships', 'platform_roles', 'platform_audit_events',
-                        'tenant_products', 'service_requests', 'community_threads', 'community_replies',
+                        'tenant_products', 'tenant_goods_quotes', 'tenant_inventory_holds',
+                        'service_requests', 'community_threads', 'community_replies',
                         'community_reports', 'support_conversations', 'support_messages',
                         'support_read_positions', 'support_message_reports', 'platform_migration_checksums'}
             if not required <= tables:

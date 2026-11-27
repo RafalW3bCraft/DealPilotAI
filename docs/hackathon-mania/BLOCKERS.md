@@ -25,8 +25,9 @@
 - Audit legacy staging inventory after the rejected no-traffic candidate's
   potential JSON upsert. Its previous values were not captured; records were
   preserved. Corrected non-demo runtime neither reads fixtures nor seeds stock.
-- Tenant-bound physical quotes/reservations/recipients/payment records, refunds
-  and disputes remain unfinished engineering. Genuine PayPal capture, signed
+- Tenant-bound quotes and unpaid holds are now locally implemented with 29
+  focused checks. Full regression and independent review remain; merchant
+  recipient/payment/order binding, refunds and disputes remain engineering. Genuine PayPal capture, signed
   webhook and recovery evidence and live-payment authorization remain absent.
 - Cortensor SDK/provider execution works but final strict model selection fails.
   Diagnose SDK finalization locally before another paid inference request.

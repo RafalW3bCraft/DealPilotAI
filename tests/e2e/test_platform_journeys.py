@@ -73,3 +73,33 @@ def test_service_request_community_and_private_support_browser_journeys(platform
         shopper.close()
         merchant.close()
         browser.close()
+
+
+def test_physical_quote_requires_approval_then_releases_inventory_in_browser(platform_server):
+    app, url = platform_server
+    directory = app.extensions['merchant_directory']
+    org = directory.memberships('merchant')[0]['organization_id']
+    MerchantCatalog(directory.catalog_accounts('merchant', org)).create('merchant',
+        product(sku='TEST-GOODS', title='Test physical goods', stock=1))
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        shopper = signed_context(browser, app, 'shopper')
+        page = shopper.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(url + '/stores/real-store')
+        page.get_by_role('button', name='Review merchant quote').click()
+        page.wait_for_url('**/reservations/*')
+        expect(page.get_by_text('Total: USD 12.50', exact=True)).to_be_visible()
+        expect(page.locator('strong')).to_have_text('QUOTED')
+        assert next(p for p in directory.published_products('real-store') if p.sku == 'TEST-GOODS').stock == 1
+        page.get_by_role('button', name='Approve inventory hold').click()
+        expect(page.locator('strong')).to_have_text('HELD')
+        assert next(p for p in directory.published_products('real-store') if p.sku == 'TEST-GOODS').stock == 0
+        page.get_by_role('button', name='Cancel quote or release hold').click()
+        expect(page.locator('strong')).to_have_text('CANCELED')
+        assert next(p for p in directory.published_products('real-store') if p.sku == 'TEST-GOODS').stock == 1
+        assert errors == []
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        shopper.close()
+        browser.close()

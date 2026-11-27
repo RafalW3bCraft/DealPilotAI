@@ -852,3 +852,29 @@ was converted to passing mock evidence.
   session is accessible, so no authenticated true claim is made.
 - Today's hosted automatic backup succeeded; no hosted restore, migration, owner
   grant, catalog invention, transaction or submission occurred.
+
+## Tenant quote and inventory increment — 2026-11-27
+
+Based on `d044a67`, working source not deployed. Initial acceptance collection
+failed because TenantReservations did not exist. Integration tests then exposed
+public availability ignoring holds and manual adjustments consuming held units;
+both were fixed. A separate migrated-SQL insertion test reproduced an incorrect
+foreign-key table name in new migration 008; it was corrected before any hosted
+application. Previously applied migrations 003–007 were not edited.
+
+`TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest
+tests/commerce/test_tenant_reservations.py tests/commerce/test_reservation_routes.py
+tests/integration/test_tenant_reservations_postgres.py
+tests/integration/test_platform_migrations.py tests/e2e/test_platform_journeys.py
+-q`: **29 passed**. PostgreSQL inventory cases use generated isolated test schemas
+inside the explicitly expendable database, never the hosted database.
+
+Tests cover authoritative prices/ownership, strict quantities, idempotent input
+binding, expiry/restart/release, stale prices, cross-tenant SKU isolation, one
+active hold per buyer/product, last-unit competition, merchant-adjustment races,
+cancellation during a waiting reserve, audited expiry, composite FK protection,
+HTTP consent/CSRF and mobile browser flow. Identity and merchant data are test
+fixtures; no provider purchase, paid order or fulfillment is claimed.
+
+Ruff, compilation and whitespace checks pass. Full regression and independent
+review remain pending at this checkpoint. Public flags remain off.
