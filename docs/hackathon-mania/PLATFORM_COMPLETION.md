@@ -52,7 +52,7 @@ real Firebase login or email delivery in the changed workflow.
   selected-message reporting, and bounded visible-page polling with backoff.
 - Mobile browser journeys, CSP, CSRF, secure sessions and explicit hosted startup
   gates. Firebase configuration is grouped under deployment/firebase/.
-- Checked migrations 003–006, a read-only managed-schema check, and CLI owner
+- Checked migrations 003–007, a read-only managed-schema check, and CLI owner
   bootstrap/legacy linking. No schema or account changes have been applied to
   the hosted environment for this platform checkpoint.
 
@@ -61,13 +61,37 @@ passed with the expected SKU and exact price after a documented Qwen template
 setting corrected the observed JSON parsing failure. This was not live merchant
 inventory or sponsor transaction evidence. See TEST_EVIDENCE.md for commands.
 
+## Current deployed checkpoint
+
+The application image from `9f30473` is deployed with account/platform flags
+off. The ordinary `ifdeal.tech` URL and mobile popup passed after the Hosting
+refresh. Public recommendations stop with empty-catalog guidance; fixture JSON
+is restricted to explicit offline mode and cannot reseed non-demo stock.
+A rejected candidate's possible legacy inventory writes are retained for audit.
+
+The full suite passed 874 tests with six skips and 86.13% coverage. One skipped
+PostgreSQL evidence case passed separately. Fresh container installation,
+full-process anonymous session persistence and disposable database dump/restore
+passed; none proves real Firebase sign-in or hosted recovery.
+
 ## Remaining gates
 
-The new shared-session real Firebase browser test awaits the user at the local
-5057 account page. Hosted Firebase permissions, actual merchant data, independent
-authorization review, privacy/support/retention operations, cleanup scheduling,
-backup restore, final-candidate CI and a verified deployment remain open.
-Tenant-scoped quotes, inventory and payment reconciliation remain engineering
-work; platform checkout deliberately stays disabled. Sponsor workflows retain
-their separate blockers. Source licensing/attribution is still needed before
-copying or removing the supplied chat archive.
+The existing Firebase account is enabled and email-verified by a real read-only
+Admin SDK check. Backend session IAM permissions are configured. Actual browser
+sign-in and session exchange on the changed flow remain unverified; no password
+or verification code is required in chat. The local account page is on port
+5057, but its existing process predates the latest source checkpoint.
+
+Principal-bound write limits and an opt-in legacy guest cutover now pass 39
+focused checks, including PostgreSQL races and explicit order-claim consent.
+This local increment is not deployed. Before activation, finish full candidate
+regression, independent authorization/ingress review, hosted migrations/owner bootstrap,
+coordinate the disabled-by-default guest cutover and ownership audit, and obtain
+authentic merchant data, privacy/support/retention operations, cleanup scheduling,
+hosted backup restore and exact-candidate CI. Tenant-bound physical quotes,
+reservations, payments/refunds/disputes remain engineering work. Payments stay
+disabled. Sponsor workflows have separate unfinished code and evidence gates.
+
+The original community/support implementation copied no archive source. The
+ZIP was removed after checksum validation with provenance retained; unresolved
+third-party attribution does not block the original implementation.

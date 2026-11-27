@@ -32,6 +32,7 @@ jobs:
       OPENAI_API_KEY: ""
       FEATHERLESS_API_KEY: ""
       TEST_POSTGRES_URL: postgresql://dealpilot:ephemeral-test-password@127.0.0.1:5432/dealpilot_test
+      EVIDENCE_TEST_POSTGRES_URL: postgresql://dealpilot:ephemeral-test-password@127.0.0.1:5432/dealpilot_test
     steps:
       - name: Check out source
         uses: actions/checkout@v4

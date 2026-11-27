@@ -2,7 +2,7 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Current status:** https://ifdeal.tech serves the previously verified staging storefront. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, community and private support. The live catalog remains empty until authentic merchant data is supplied. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [release evidence](docs/release/INTEGRATION_EVIDENCE.md).
+**Current status:** https://ifdeal.tech serves application `9f30473` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
 
 ## Platform workflow
 
@@ -12,7 +12,7 @@ Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11
 
 ## Run locally
 
-Use Python 3.14. A clean Python 3.14.9 installation of the pinned development requirements was verified. The repository license is [MIT](LICENSE).
+CI targets Python 3.14. This platform checkpoint and a fresh container install were verified with Python 3.13.5; exact-candidate Python 3.14 CI remains pending. The repository license is [MIT](LICENSE).
 
 ```bash
 git clone https://github.com/RafalW3bCraft/DealPilotAI.git

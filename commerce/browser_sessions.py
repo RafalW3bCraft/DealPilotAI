@@ -16,6 +16,7 @@ import time
 from cryptography.fernet import Fernet, InvalidToken
 from sqlalchemy import BigInteger, Column, MetaData, String, Table, Text, create_engine, delete, insert, select, update
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import IntegrityError
 
 metadata = MetaData()
 browser_sessions = Table(
@@ -24,6 +25,11 @@ browser_sessions = Table(
     Column('payload', Text, nullable=False),
     Column('version', BigInteger, nullable=False),
     Column('expires_at', BigInteger, nullable=False, index=True),
+)
+legacy_guest_cutovers = Table(
+    'legacy_guest_cutovers', metadata,
+    Column('actor_hash', String(64), primary_key=True),
+    Column('consumed_at', BigInteger, nullable=False),
 )
 
 
@@ -74,6 +80,30 @@ class BrowserSessionStore:
                 token_hash=self._digest(token), payload=self._encode(data),
                 version=1, expires_at=int(self.clock()) + self.TTL_SECONDS,
             ))
+        return token, 1
+
+    def migrate_guest(self, actor, csrf, *, deadline):
+        """Consume old guest ownership once, atomically with the new session.
+
+        Keep this journal after session expiry/logout: deleting it would permit
+        old signed cookies to resurrect guest access during the cutover window.
+        No authentication or roles from a signed cookie are accepted.
+        """
+        if (not isinstance(actor, str) or re.fullmatch(r'[a-f0-9]{32}', actor) is None
+                or not isinstance(csrf, str) or not csrf or type(deadline) is not int
+                or int(self.clock()) >= deadline):
+            raise SessionConflict('Guest migration unavailable')
+        token = secrets.token_hex(32)
+        try:
+            with self.engine.begin() as connection:
+                connection.execute(insert(legacy_guest_cutovers).values(
+                    actor_hash=hashlib.sha256(actor.encode('ascii')).hexdigest(),
+                    consumed_at=int(self.clock())))
+                connection.execute(insert(browser_sessions).values(
+                    token_hash=self._digest(token), payload=self._encode({'actor_id': actor, 'csrf_token': csrf}),
+                    version=1, expires_at=int(self.clock()) + self.TTL_SECONDS))
+        except IntegrityError as error:
+            raise SessionConflict('Guest ownership was already migrated') from error
         return token, 1
 
     def load(self, token):

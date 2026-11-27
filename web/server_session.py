@@ -1,5 +1,9 @@
 """One opaque __session cookie, compatible with Firebase Hosting's proxy."""
-from flask.sessions import SessionInterface, SessionMixin
+import re
+import secrets
+
+from flask.sessions import SecureCookieSessionInterface, SessionInterface, SessionMixin
+from itsdangerous import BadData
 from werkzeug.datastructures import CallbackDict
 
 from commerce.browser_sessions import SessionConflict
@@ -30,6 +34,7 @@ class DatabaseSession(CallbackDict, SessionMixin):
         self.modified = False
         self.new = token is None
         self.rotated = False
+        self.legacy_actor = None
 
 
 class DatabaseSessionInterface(SessionInterface):
@@ -39,7 +44,25 @@ class DatabaseSessionInterface(SessionInterface):
     def open_session(self, app, request):
         token = request.cookies.get(self.get_cookie_name(app))
         loaded = self.store.load(token)
-        return DatabaseSession(loaded[0], token=token, version=loaded[1]) if loaded else DatabaseSession()
+        if loaded:
+            return DatabaseSession(loaded[0], token=token, version=loaded[1])
+        result = DatabaseSession()
+        deadline = app.config.get('LEGACY_GUEST_CUTOVER_UNTIL', 0)
+        # An old cookie cannot authorize a write or reuse its old CSRF token.
+        if (request.method != 'GET' or type(deadline) is not int or self.store.clock() >= deadline
+                or not isinstance(token, str) or len(token) > 4096):
+            return result
+        serializer = SecureCookieSessionInterface().get_signing_serializer(app)
+        try:
+            data = serializer.loads(token, max_age=int(app.permanent_session_lifetime.total_seconds()))
+        except BadData:
+            return result
+        actor = data.get('actor_id') if isinstance(data, dict) else None
+        if isinstance(actor, str) and re.fullmatch(r'[a-f0-9]{32}', actor):
+            result['actor_id'] = actor
+            result['csrf_token'] = secrets.token_urlsafe(32)
+            result.legacy_actor = actor
+        return result
 
     def regenerate(self, session):
         # Persist rotation before a new authentication state is attached.
@@ -70,13 +93,21 @@ class DatabaseSessionInterface(SessionInterface):
                     response.headers['Retry-After'] = '60'
                     response.headers['Cache-Control'] = 'no-store'
                     return
-                session.token, session.version = self.store.create(dict(session))
+                if session.legacy_actor is not None:
+                    session.token, session.version = self.store.migrate_guest(
+                        session.legacy_actor, session['csrf_token'],
+                        deadline=app.config.get('LEGACY_GUEST_CUTOVER_UNTIL', 0))
+                else:
+                    session.token, session.version = self.store.create(dict(session))
             elif session.modified:
                 session.version = self.store.save(session.token, session.version, dict(session))
         except SessionConflict:
             response.status_code = 409
             response.set_data('{"error":"Session changed. Reload and try again."}')
             response.content_type = 'application/json'
+            response.headers['Cache-Control'] = 'no-store'
+            if session.legacy_actor is not None:
+                response.delete_cookie(self.get_cookie_name(app), **cookie_options)
             return
         response.headers['Cache-Control'] = 'no-store'
         # Do not slide cookie expiry beyond the fixed database lifetime.

@@ -204,6 +204,7 @@ def create_app(config: Config):
         from commerce.storage import CommerceStorage
         from web.shopper_session import register_shopper_session
         from web.server_session import configure_browser_sessions
+        app.config['LEGACY_GUEST_CUTOVER_UNTIL'] = config.LEGACY_GUEST_CUTOVER_UNTIL
         create_schema = not getattr(config, 'PLATFORM_SCHEMA_MANAGED', False)
         if not create_schema:
             from commerce.platform_migrations import verify_platform_schema

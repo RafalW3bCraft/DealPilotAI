@@ -79,3 +79,32 @@ Receipts are written only after a signed retry returns HTTP 200 and the body has
 ## 2026-11-20: CMC exhausted-credit response
 
 The official CMC guidance distinguishes minute and IP throttles from daily and monthly allowance exhaustion. The reference service holds 1009/1010 in memory until an operator verifies the account reset and restarts the instance, rather than probing repeatedly. A 1008 response waits at least one minute. Unknown 429s use bounded exponential backoff. This deliberately conservative single-process control does not coordinate workers or survive restarts; distributed quota policy is required before pilot. See [CMC's guide](https://coinmarketcap.com/api/resources/how-to-handle-coinmarketcap-api-errors-and-rate-limit--responses/).
+
+## 2026-11-27 — Catalog provenance and staged account activation
+
+Only explicit offline mode may load repository JSON fixtures or seed legacy
+stock. Non-demo storefronts use approved tenant records; without that configured
+source they expose an empty catalog and skip inference with clear guidance.
+An empty catalog is preferable to presenting test products as merchant stock.
+The rejected candidate and possible legacy writes remain recorded for audit.
+
+The new account profile remains gated until real session exchange, guest
+cutover, identity-bound write quotas and independent ingress/authorization review.
+The backend Firebase IAM role grants only createSession and users.get, not
+user create/update/delete or password-hash permissions. Sources:
+https://firebase.google.com/docs/projects/iam/permissions/ and
+https://firebase.google.com/docs/auth/admin/manage-cookies .
+
+Original Flask discussion/support code was built instead of copying the ZIP's
+unverified source. Its checksum and revision comment remain documented after
+user-authorized removal. No duplicate Node/MongoDB service was introduced.
+
+### One-time guest cutover and identity write budget
+
+Platform writes count against the server-verified principal across sessions as
+well as existing cookie quotas. Legacy signed-cookie conversion is opt-in,
+GET-only, bounded by an explicit at-most-seven-day deadline and the original
+signature lifetime. It preserves only guest actor ownership, not account state.
+Migration 007 adds an atomic hashed-actor consumption journal retained beyond
+logout/expiry. Order access still needs explicit account claim consent. Never
+roll back authentication to signed cookies after consuming ownership proofs.

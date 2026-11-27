@@ -240,7 +240,7 @@
       ],
       "test_files": [],
       "test_command": "",
-      "observed_result": "Non-demo checkout is disabled while legacy inventory and payment paths remain non-tenant-scoped.",
+      "observed_result": "Non-demo fixture loading/upsert is prohibited; current public catalog is empty. Approved platform uses tenant catalog records, but physical quote/inventory/payment lifecycle remains non-tenant legacy engineering and disabled.",
       "evidence_paths": [
         "docs/hackathon-mania/DELIVERY_AUDIT_2026-11-20.md"
       ],
@@ -269,9 +269,10 @@
       "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
-        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
       ],
-      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
       "blocker": "Real Firebase shared-session login/recovery and deployed verification pending.",
       "next_action": "Complete actual authenticated browser exchange without bypassing email verification."
     },
@@ -295,9 +296,10 @@
       "observed_result": "Local owner approval, tenant catalog, service, CSV and browser checks passed with synthetic test products and identity doubles.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
-        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
       ],
-      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
       "blocker": "Authentic merchant data, hosted rollout, independent review; tenant financial checkout remains disabled.",
       "next_action": "Provision verified owner internally after deployment gates, then enter authentic products/services."
     },
@@ -319,9 +321,10 @@
       "observed_result": "Original Flask implementation passed local security and browser flows; archive code was not copied.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
-        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
       ],
-      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
       "blocker": "Hosted verification, independent review, privacy/abuse procedures.",
       "next_action": "Review authorization and privacy operations before activation."
     },
@@ -361,14 +364,84 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Domain HTTPS responds; previous staging revision remains live. New platform features are local only.",
+      "observed_result": "Corrected application 9f30473 deployed at 100% on 00011-zum. Ordinary custom-domain mobile browser, HTTPS, catalog isolation and CSRF checks passed after Hosting cache refresh. Account/platform routes remain disabled.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md"
       ],
-      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
-      "blocker": "Real account flow, hosted permissions/schema/owner bootstrap, independent review and exact-candidate CI.",
-      "next_action": "Finish protected release checks, apply additive schema, deploy without traffic, then verify and promote."
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "blocker": "Real session exchange, review of locally implemented principal quotas/guest cutover, hosted migrations/owner provisioning and authentic data remain.",
+      "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
+    },
+    {
+      "id": "PLATFORM-FIXTURE-ISOLATION-001",
+      "integration": "platform",
+      "requirement": "Non-demo never loads fixture catalogs, seeds stock or spends inference quota for an empty catalog",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "commerce/catalog.py",
+        "web/commerce_routes.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_web_routes.py"
+      ],
+      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "observed_result": "Local SQLite/PostgreSQL/container checks and actual staging HTTP/mobile browser show zero products and 409 guidance; existing local legacy stock unchanged. No payment proof.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "blocker": "Independent review and legacy staging data audit remain broader release gates.",
+      "next_action": "Keep authentic catalog publication behind verified merchant approval."
+    },
+    {
+      "id": "PLATFORM-PRINCIPAL-LIMITS-001",
+      "integration": "platform",
+      "requirement": "Verified-account write limits survive login and browser-session rotation",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/platform_auth.py",
+        "commerce/request_limits.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_routes.py"
+      ],
+      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "observed_result": "Regression initially returned 201 for a fresh cookie after 30 account writes; now returns 429 across sessions, isolates principals and resets at the next window. Identity provider is doubled.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Full candidate verification and independent review pending; no live identity claim.",
+      "next_action": "Run full regression and review before public activation."
+    },
+    {
+      "id": "PLATFORM-GUEST-CUTOVER-001",
+      "integration": "platform",
+      "requirement": "Preserve or explicitly recover legacy guest ownership during account-profile cutover",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/server_session.py",
+        "commerce/browser_sessions.py",
+        "commerce/platform_migrations.py",
+        "migrations/007_legacy_guest_cutovers.sql"
+      ],
+      "test_files": [
+        "tests/security/test_guest_session_cutover.py",
+        "tests/integration/test_browser_sessions_postgres.py",
+        "tests/integration/test_platform_migrations.py"
+      ],
+      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "observed_result": "Signed-cookie regression initially lost guest ownership; local cutover now preserves only actor identity, rejects replay/expired/forged proofs and old CSRF, atomically claims once across SQLite/PostgreSQL workers, rolls back on failed session persistence and still requires explicit order consent.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Not deployed. Independent review, hosted migration 007, guest-data audit and coordinated deadline pending. Default remains disabled.",
+      "next_action": "Run full regression; retain journal and review cutover before enabling."
     }
   ]
 }

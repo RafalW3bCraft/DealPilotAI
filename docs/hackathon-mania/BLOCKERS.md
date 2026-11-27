@@ -1,26 +1,43 @@
 # Current blockers — 2026-11-27 UTC
 
-- **Platform public activation:** new shared-session Firebase login/recovery must
-  be verified by a real user; hosted SDK permissions, additive migrations,
-  owner bootstrap, independent authorization review and exact-candidate CI remain.
-- **Real inventory:** the public catalog is empty. The owner must supply authentic
-  goods/services, prices, rights, scope and delivery terms through the new
-  workspace. Synthetic test products have not been published.
-- **Remaining commerce engineering:** platform checkout is disabled pending
-  organization-bound quote, inventory, recipient and payment records, complete
-  refund/dispute operations and genuine PayPal capture/webhook/recovery evidence.
-- **Operations:** privacy/support and retention policies, expired-session/quota
-  cleanup scheduling, monitored workers and a backup/restore drill remain open.
-- **Community/support rollout:** original Flask discussion and private support
-  behavior is implemented and locally tested. No archive code was copied; its
-  checksum/provenance is retained after authorized removal. Independent review,
-  privacy/abuse operations and hosted verification remain open.
-- **Cortensor engineering:** actual SDK/provider access works, but the final
-  response fails strict model selection. The hard-capped real attempt remains
-  failed; diagnose finalization output locally before another provider call.
-- **Submissions:** sponsor settlements/runtime evidence, program-specific access
-  and eligibility and operator submission artifacts remain open. BCH's November
-  22 build window has ended; no late-entry approval is evidenced.
+## Engineering before public account activation
+
+- Principal-bound write limits and a bounded one-time guest cutover are now
+  implemented with 39 focused passing checks. Complete final regression and
+  independent review before account activation. Cutover stays disabled until
+  migration 007, a coordinated deadline and guest ownership audit are verified.
+  No roles or authentication are inherited from old signed cookies.
+- Hosted ingress/authorization review remains independent work; local source
+  review is not an independent security assessment.
+
+## Operator/provider gates
+
+- Real Firebase browser session exchange remains unverified. The existing account
+  is enabled/email-verified by a fresh Admin SDK lookup. The staging backend's
+  minimal session IAM role is configured. No password needs to be shared.
+- Apply managed platform migrations, provision the owner through a verified UID,
+  and enter authentic merchant goods/services. Public catalog remains empty.
+- Exact-candidate CI, historical credential revocation confirmation, hosted
+  backup/restore, cleanup scheduling, monitoring and privacy/support operations.
+
+## Financial and submission work
+
+- Audit legacy staging inventory after the rejected no-traffic candidate's
+  potential JSON upsert. Its previous values were not captured; records were
+  preserved. Corrected non-demo runtime neither reads fixtures nor seeds stock.
+- Tenant-bound physical quotes/reservations/recipients/payment records, refunds
+  and disputes remain unfinished engineering. Genuine PayPal capture, signed
+  webhook and recovery evidence and live-payment authorization remain absent.
+- Cortensor SDK/provider execution works but final strict model selection fails.
+  Diagnose SDK finalization locally before another paid inference request.
+- Sponsor protocol implementation/access, eligibility, genuine runtime/settlement
+  evidence and videos/forms remain incomplete; see SUBMISSION_DASHBOARD.md.
+  BCH's published build window ended; no late-entry acceptance is evidenced.
+
+Original Flask community/support code is locally tested and copied no archive
+source. The ZIP was removed after checksum verification; provenance is retained.
+The corrected application is deployed as staging with account/platform and
+payment gates retained. It is not merchant-pilot or submission ready.
 
 ## Historical blocker context — November 21
 

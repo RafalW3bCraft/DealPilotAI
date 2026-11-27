@@ -1,23 +1,47 @@
 # Hackathon Mania status
 
-Updated 2026-11-27. Implementation continues only on `hackathon-mania`. The new
-platform profile now has database sessions, merchant approval, catalog management,
-manual service requests, community and private support. It is locally tested and
-not publicly activated. The existing domain still serves the prior staging
-revision with no real merchant catalog. No sponsor submission is ready and no
-genuine sponsor settlement has been recorded. The optional OpenMinion runtime
-now executes a real provider, but final strict selection still fails; see
-[Cortensor diagnostics](CORTENSOR_RUNTIME.md).
+Updated 2026-11-27. Work remains only on `hackathon-mania` in the single
+canonical `/home/watcher/work/DealPilotAI` checkout. The former worktree and
+recovery-backup directories no longer exist. The fetched remote is unchanged;
+no push, reset, force-push or main-branch modification was performed here.
 
-See [the current platform checkpoint](PLATFORM_COMPLETION.md)
-for implemented behavior and remaining work, and [the current evidence](TEST_EVIDENCE.md)
-for actual checks. Earlier test totals are historical baselines, not acceptance.
-Node 22 is available. The pinned Playwright browser was installed and existing
-browser tests now run. The previous QDay ETH-holding faucet requirement is obsolete.
+Application source `9f30473` is deployed as Cloud Run revision
+`dealpilotai-staging-00011-zum`, with 100% traffic through Firebase Hosting and
+`https://ifdeal.tech`. Both service and revision maxima are one. Hosting version
+`ad2a47f09080f8f1` cleared a cached custom-domain 404; the ordinary mobile browser
+URL now works without a query parameter. Health/pages return 200, payment
+readiness 503, protected users 403. The catalog is empty and the assistant popup
+shows clear guidance (409) without spending model quota on an empty catalog.
 
-Release is blocked on complete merchant isolation across legacy checkout,
-production settlement verification, live sponsor access/evidence and remaining
-SDK/protocol implementation. Do not enable pilot or live-money processing.
+The new platform profile implements encrypted database sessions, merchant
+approval, tenant catalog/CSV management, manual services, community and private
+support. These account features remain disabled publicly. Real merchant data,
+real shared-session sign-in, independent review and remaining operations gates still need work.
+
+A rejected no-traffic candidate exposed JSON fixtures and may have upserted
+legacy staging inventory. Its review tag was removed. The corrected runtime
+never loads or seeds JSON fixtures outside explicit offline mode. Existing
+staging records were preserved; audit them before pilot checkout.
+
+Latest full suite: **874 passed, 6 skipped, 26 warnings; 86.13% coverage**,
+Python 3.13.5 with disposable PostgreSQL and Chromium. The additional dedicated
+PostgreSQL evidence-ledger test passed separately, resolving one skip. CI now
+provides its required variable; a remote exact-candidate CI run is still absent.
+
+A real Featherless isolated-catalog check passed. Three real OpenMinion attempts
+still failed strict selection; no sponsor settlement or submission is complete.
+The existing Firebase account is enabled/email-verified by a fresh read-only
+Admin SDK check. The staging service account now has only the two documented
+Firebase session permissions; real authenticated runtime handoff remains pending.
+
+Latest local increment adds principal-bound write quotas and an opt-in one-time
+legacy guest-cookie cutover. Its 39 focused checks pass, including real disposable
+PostgreSQL races. This increment is not deployed; full regression and independent
+review remain pending. Next: final regression and account activation verification. See [ROADMAP.md](ROADMAP.md).
+See [the checkpoint](PLATFORM_COMPLETION.md), [test evidence](TEST_EVIDENCE.md),
+[release record](RELEASE_CANDIDATE.md), [acceptance registry](ACCEPTANCE_MATRIX.json)
+and [submission dashboard](SUBMISSION_DASHBOARD.md). Earlier timelines below
+are historical and do not override this current state.
 
 ## Historical checkpoints below (superseded where stated)
 

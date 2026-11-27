@@ -40,3 +40,29 @@ session revocation and device management are separate future operations.
 
 See [platform guide](../PLATFORM_GUIDE.md) and
 [platform checkpoint](PLATFORM_COMPLETION.md) for actual commands and limits.
+
+## Latest verification and backend permission setup
+
+2026-11-27: the existing account was confirmed enabled/email-verified through
+a real read-only Admin SDK lookup. Real browser session exchange remains
+unverified; account metadata is not proof of a signed-in browser. Public account
+routes are still disabled in revision `dealpilotai-staging-00011-zum`.
+
+The dedicated staging service account now has custom role
+`projects/dealpilotai-hackathon-261126/roles/dealpilotSessionVerifier`, defined
+in `deployment/firebase/shopper-session-role.json`, granting only:
+
+- `firebaseauth.users.createSession`
+- `firebaseauth.users.get`
+
+The role grants no user creation, mutation, deletion or password-hash permission.
+Its binding was confirmed; authenticated runtime behavior still needs a real
+user's token/session exchange. See the official
+[Firebase permissions](https://firebase.google.com/docs/projects/iam/permissions/)
+and [session flow](https://firebase.google.com/docs/auth/admin/manage-cookies).
+
+Verified-principal write quotas and an explicit one-time legacy guest cutover
+are implemented locally. Before activation, complete final regression/review
+and configure a coordinated cutover after migration 007. Cutover defaults off;
+only valid guest actor ownership survives, never roles or old authentication. Keep role and data migration review separate
+from signup. Never grant merchant/owner status by email comparison.

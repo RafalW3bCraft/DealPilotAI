@@ -150,3 +150,35 @@ the public domain retained the CSRF session across requests. A mobile popup
 request reached Featherless and returned no catalog matches for its test query.
 This is a staging deployment; the separate shopper session and merchant account
 features remain disabled, and the existing release gates still apply.
+
+## Corrected platform-source staging — 2026-11-27
+
+Application `9f30473` is deployed as `dealpilotai-staging-00011-zum` with
+100% traffic, pinned image digest
+`sha256:0ee811e4cc6aaefda4dc43408214487b9eb0a147b981c7d19c36a552059d4ceb`.
+Service and revision maxima are one. The existing owner-account deployment
+authorization was used; no new database or live payment mode was enabled.
+
+The no-traffic `00008-jeq` predecessor was rejected for fixture catalog exposure
+and its tag removed. Its potential legacy inventory upsert needs audit; previous
+staging values were not captured and records have not been deleted. The corrected
+non-demo runtime neither loads fixtures nor seeds stock.
+
+The custom-domain browser initially received a cached Firebase 404 while a
+fresh-query control returned the app. Hosting was republished with:
+
+```bash
+firebase deploy --only hosting --project dealpilotai-hackathon-261126 --config deployment/firebase/firebase.json --non-interactive
+```
+
+Hosting version `ad2a47f09080f8f1`, release `1795766901865000`, now serves the
+ordinary `https://ifdeal.tech` URL in mobile Chromium without cache-busting.
+Root/shop and health return 200, session CSRF persists, catalog is empty and
+the popup displays the expected 409 guidance. Payment readiness remains 503.
+Account/community/messenger routes remain disabled (404). Five live sponsor
+opt-in tests were not executed; none is described as settled or submitted.
+
+The backend's minimal Firebase session IAM role is defined alongside the Hosting
+configuration. Its two permissions are createSession and users.get; real browser
+authentication is still an activation gate. Rollback target `00006-tej` remains
+available; preserve database records when changing application traffic.

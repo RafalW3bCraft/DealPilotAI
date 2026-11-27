@@ -79,3 +79,25 @@ def test_platform_rejects_csrf_actor_spoofing_and_cross_tenant_catalog(platform)
     assert post(shopper, path, {'product': product().model_dump(mode='json')}).status_code == 403
     assert post(merchant, path + '/import/preview', {'csv': 'unexpected\nvalue'}).status_code == 400
     assert merchant.get(path).json['products'] == []
+
+
+def test_verified_write_budget_survives_browser_session_changes(platform):
+    app, _ = platform
+    app.extensions['shared_request_limits'].clock = lambda: 1200
+    path = '/api/community/buying-help/threads'
+    body = {'title': 'Buying question', 'text': 'Which service meets these requirements?'}
+    # Two independent cookies represent the same verified Firebase principal.
+    first = actor_client(app, 'shopper')
+    second = actor_client(app, 'shopper')
+    for client in (first, second):
+        for _ in range(15):
+            assert post(client, path, body).status_code == 201
+    replacement = actor_client(app, 'shopper')
+    denied = post(replacement, path, body)
+    assert denied.status_code == 429
+    assert denied.headers['Retry-After'] == '60'
+    # Limits belong to the verified identity, not a supplied actor or all users.
+    assert post(actor_client(app, 'merchant'), path, body).status_code == 201
+    assert post(app.test_client(), path, body).status_code == 401
+    app.extensions['shared_request_limits'].clock = lambda: 1260
+    assert post(replacement, path, body).status_code == 201

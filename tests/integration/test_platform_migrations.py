@@ -35,7 +35,7 @@ def test_additive_platform_migrations_repeat_without_losing_catalog(tmp_path, ba
         assert directory.memberships(actor)[0]['organization_id'] == org
         tables = inspect(directory.engine).get_table_names()
         for expected in ['browser_sessions', 'request_windows', 'tenant_products', 'service_requests',
-                         'community_threads', 'support_messages', 'guest_order_claims']:
+                         'community_threads', 'support_messages', 'guest_order_claims', 'legacy_guest_cutovers']:
             assert expected in tables
     finally:
         directory.close()
@@ -49,9 +49,32 @@ def test_migration_checksum_drift_fails_closed(tmp_path, monkeypatch):
     migrate_platform(url)
     root = tmp_path / 'sql'
     root.mkdir()
-    for name in ['003_browser_sessions.sql', '004_shared_request_limits.sql', '005_platform.sqlite.sql', '006_legacy_identity_links.sql']:
+    for name in ['003_browser_sessions.sql', '004_shared_request_limits.sql', '005_platform.sqlite.sql',
+                 '006_legacy_identity_links.sql', '007_legacy_guest_cutovers.sql']:
         (root / name).write_text((platform_migrations.ROOT / name).read_text())
     (root / '003_browser_sessions.sql').write_text('-- changed\n' + (root / '003_browser_sessions.sql').read_text())
     monkeypatch.setattr(platform_migrations, 'ROOT', root)
     with pytest.raises(RuntimeError, match='checksum'):
         migrate_platform(url)
+
+
+def test_upgrade_adds_cutover_journal_without_invalidating_database_sessions(tmp_path, monkeypatch):
+    from commerce import platform_migrations
+    from commerce.browser_sessions import BrowserSessionStore
+    url = f'sqlite:///{tmp_path}/upgrade.db'
+    core = CommerceStorage(url)
+    core.engine.dispose()
+    current_files = platform_migrations._files
+    with monkeypatch.context() as patch:
+        patch.setattr(platform_migrations, '_files', lambda dialect: current_files(dialect)[:-1])
+        migrate_platform(url)
+    store = BrowserSessionStore(url, 'isolated-upgrade-test-secret', create_schema=False)
+    try:
+        token, version = store.create({'actor_id': 'a' * 32, 'firebase_session': 'existing-test-session'})
+        with pytest.raises(RuntimeError, match='schema is incomplete'):
+            verify_platform_schema(url)
+        migrate_platform(url)
+        verify_platform_schema(url)
+        assert store.load(token) == ({'actor_id': 'a' * 32, 'firebase_session': 'existing-test-session'}, version)
+    finally:
+        store.close()

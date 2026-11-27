@@ -1,5 +1,6 @@
 import os
 import re
+import time
 from typing import Dict, Any, Optional
 from dotenv import load_dotenv
 import logging
@@ -139,6 +140,12 @@ class Config:
         self.ENABLE_PLATFORM = os.getenv('ENABLE_PLATFORM', 'false').lower() == 'true'
         self.ENABLE_PUBLIC_ACCOUNTS = os.getenv('ENABLE_PUBLIC_ACCOUNTS', 'false').lower() == 'true'
         self.PLATFORM_SCHEMA_MANAGED = os.getenv('PLATFORM_SCHEMA_MANAGED', 'false').lower() == 'true'
+        try:
+            self.LEGACY_GUEST_CUTOVER_UNTIL = int(os.getenv('LEGACY_GUEST_CUTOVER_UNTIL', '0'))
+        except ValueError as error:
+            raise RuntimeError('Legacy guest cutover must be a Unix timestamp or zero') from error
+        if not 0 <= self.LEGACY_GUEST_CUTOVER_UNTIL <= int(time.time()) + 7 * 86400:
+            raise RuntimeError('Legacy guest cutover may be enabled for at most seven days')
         self.PRIMARY_STORE_SLUG = os.getenv('PRIMARY_STORE_SLUG', '').strip()
         if self.ENABLE_PLATFORM and (not self.ENABLE_SHOPPER_ACCOUNTS or self.ENABLE_MERCHANT_ACCOUNTS):
             raise RuntimeError('Platform requires Firebase shopper accounts and disables legacy merchant login.')

@@ -18,15 +18,15 @@ python scripts/platform_admin.py migrate
 ```
 
 This initializes existing core commerce migrations and applies platform
-migrations 003–006. The platform runner serializes upgrades and verifies SHA-256
+migrations 003–007. The platform runner serializes upgrades and verifies SHA-256
 checksums. It adds tables without seeding a catalog. Never change an applied
 migration; add a new version. Hosted startup with `PLATFORM_SCHEMA_MANAGED=true`
 checks the migration records and expected tables without creating them.
 
 Before an existing database upgrade, take and verify a backup. Recovery uses a
 known compatible image and the intact prior tables; do not drop new tables to
-simulate rollback while account or support data exists. A restore exercise has
-not yet been recorded for the new platform.
+simulate rollback while account or support data exists. A disposable PostgreSQL dump/restore and process restart were checked locally;
+a hosted recovery drill remains pending.
 
 ## Owner bootstrap and migration of existing merchants
 
@@ -119,3 +119,29 @@ selecting the intended database; no scheduler has been provisioned:
 ```bash
 python scripts/platform_admin.py cleanup-expired
 ```
+
+## Legacy guest-cookie cutover
+
+Leave `LEGACY_GUEST_CUTOVER_UNTIL=0` unless coordinating an existing hosted
+`__session` signed-cookie migration. After taking a backup and applying migration
+007, choose an absolute Unix-seconds deadline at most seven days ahead. The
+original signing key must still validate old cookies. This is not account linking.
+
+On a GET during the window, a valid, unexpired Flask cookie may carry forward
+only its server-issued 32-character guest actor ID. Old authentication, merchant
+roles and CSRF values are discarded. Writes need a fresh CSRF token. A new
+opaque database session and hashed actor consumption record commit together;
+only one concurrent conversion succeeds. Session admission limits still apply.
+A replay returns 409 and clears the old cookie; reload starts a fresh guest.
+
+The consumption journal survives logout and expiry. Do not delete it during the
+cutover or rollback to signed-cookie authentication: either can restore revoked
+guest access. Close the window with zero after migration. A missing, expired or
+invalid old cookie does not prove ownership; never claim orders using email
+matching. Operators must separately resolve lost-cookie cases with a reviewed
+ownership process. Signing in after conversion still requires explicit order
+claim consent and does not change payment state.
+
+Verified platform accounts also share a 30-write/minute budget across their
+browser sessions. This supplements session admission, CSRF, session write and
+per-feature limits; it is not a financial spending cap.

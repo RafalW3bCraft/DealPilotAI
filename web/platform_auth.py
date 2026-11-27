@@ -23,6 +23,14 @@ def verified_account(fn):
             if request.method == 'GET' and not request.path.startswith('/api/'):
                 return redirect('/shopper/account')
             return jsonify(error='Sign in with a verified account'), 401
+        if request.method in {'POST', 'PUT', 'PATCH', 'DELETE'}:
+            # A new browser cookie must not reset an account's shared write budget.
+            # Only the server-verified identity may select this quota bucket.
+            if not current_app.extensions['shared_request_limits'].allow(
+                    'verified-account-write', actor, limit=30, window=60):
+                response = jsonify(error='Too many requests. Please try later.')
+                response.headers['Retry-After'] = '60'
+                return response, 429
         g.platform_actor = actor
         return fn(*args, **kwargs)
     return wrapped

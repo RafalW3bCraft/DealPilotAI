@@ -1,0 +1,9 @@
+{
+  "title": "DealPilot staging Firebase sessions",
+  "description": "Create sessions for already authenticated Firebase users and read user state for revocation checks. No user creation, deletion, update or password hash access.",
+  "stage": "GA",
+  "includedPermissions": [
+    "firebaseauth.users.createSession",
+    "firebaseauth.users.get"
+  ]
+}

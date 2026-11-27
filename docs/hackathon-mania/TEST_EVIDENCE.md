@@ -747,3 +747,72 @@ must pass full verification before promotion.
 The service-wide Cloud Run maximum was three while the revision maximum was one.
 The service-wide maximum was corrected to one, matching the approved staging
 limit. This remains a capacity limit, not a hard dollar spending cap.
+
+## Final corrected staging verification — 2026-11-27
+
+Application source `9f30473`: **874 passed, 6 skipped, 26 warnings**, **86.13%**
+coverage under Python 3.13.5. The prior `3e2d970` run had one historical-order
+fixture failure and 873 passes. That test now creates its historical quote
+explicitly while asserting the non-demo app catalog is empty; its ownership
+and no-reconciliation assertions were preserved. The affected suite passed
+32 tests, then the final full suite passed.
+
+One skip required EVIDENCE_TEST_POSTGRES_URL instead of TEST_POSTGRES_URL. The
+isolated-schema PostgreSQL roundtrip passed separately against the disposable
+database, and CI now supplies its variable. The other five skipped live cases
+are Aevum, BCH, Cortensor echo, Reactive and Telegraph unpaid discovery. They
+were not treated as live passes.
+
+Fresh pinned container installation passed. Anonymous opaque session/CSRF state
+survived a full container process restart; a local PostgreSQL dump/restore kept
+schema checksums and one browser-session row. The corrected container returned
+zero catalog items and left eight existing disposable legacy inventory rows
+unchanged. These are local tests with synthetic data, not hosted recovery or
+real Firebase authentication.
+
+After no-traffic verification, revision `dealpilotai-staging-00011-zum` from
+`9f30473` was promoted to 100%. Pinned image digest:
+`sha256:0ee811e4cc6aaefda4dc43408214487b9eb0a147b981c7d19c36a552059d4ceb`.
+Service/revision maximum instances are both one. The ordinary custom-domain
+browser initially saw a cached Firebase 404 while a fresh-query control and
+HTTP requests succeeded. Hosting version `ad2a47f09080f8f1` was released from
+`deployment/firebase/firebase.json`, after which ordinary-URL mobile Chromium
+root/shop returned 200, the popup showed the expected empty-catalog guidance
+(409), no page errors occurred and there was no horizontal overflow. HTTPS and
+CSRF persistence passed through `ifdeal.tech`. Health 200, payment readiness
+503, protected users 403; account/community/messenger remain unregistered (404).
+
+A fresh real Admin SDK lookup confirmed the existing account is enabled and
+email-verified. The staging service account's custom role was created/bound with
+only the two documented Firebase session permissions. This does not prove a
+browser's ID-token/session-cookie exchange. That gate stays open.
+
+Compilation, Ruff, pip consistency, core and optional dependency audits passed.
+Type checking is not configured/run; full Git-history secret scanning and
+independent review are not completed. Existing resource/datetime warnings remain.
+Machine-readable summary: `evidence/platform_candidate_2026-11-27.json`.
+
+## Account safety increment — 2026-11-27
+
+Base source `9f30473`; working patch, not deployed. ECC security/verification
+guidance applied; this is a source self-review, not an independent assessment.
+
+- Principal quota regression failed with 201 instead of expected 429 before the
+  fix. Verified identity now shares 30 platform writes/minute across cookies.
+- Legacy ownership tests failed by losing the original guest. The opt-in
+  cutover now retains only a valid signed actor; journal+session insert are one
+  transaction. Invalid/expired cookies, expired/disabled windows, replay after
+  logout/restart, admission limits, rollback and SQLite/PostgreSQL races pass.
+- Integration test migrates an existing v6 database to v7 without invalidating
+  its encrypted browser session; old SQL files remain unchanged.
+- Explicit order-claim regression verifies buyer/state unchanged and no grant
+  before consent. No live provider, payment or hosted-account evidence claimed.
+- Focused command: `TEST_POSTGRES_URL=<disposable dealpilot_test> python -m
+  pytest tests/security/test_guest_session_cutover.py
+  tests/security/test_server_sessions.py tests/security/test_shared_request_limits.py
+  tests/integration/test_browser_sessions_postgres.py
+  tests/integration/test_platform_migrations.py tests/commerce/test_platform_routes.py
+  tests/commerce/test_community_routes.py tests/commerce/test_shopper_session_routes.py
+  tests/test_config.py -q`: **39 passed**.
+- Ruff, compilation, pip check and diff whitespace checks pass. Full final
+  candidate regression remains pending at this checkpoint.

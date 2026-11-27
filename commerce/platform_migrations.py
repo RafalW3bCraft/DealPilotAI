@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'migrations'
 def _files(dialect):
     return [(3, '003_browser_sessions.sql'), (4, '004_shared_request_limits.sql'),
             (5, '005_platform.sqlite.sql' if dialect == 'sqlite' else '005_platform.sql'),
-            (6, '006_legacy_identity_links.sql')]
+            (6, '006_legacy_identity_links.sql'), (7, '007_legacy_guest_cutovers.sql')]
 
 
 def verify_platform_schema(db_url):
@@ -20,7 +20,7 @@ def verify_platform_schema(db_url):
     try:
         with engine.connect() as connection:
             tables = set(inspect(connection).get_table_names())
-            required = {'browser_sessions', 'request_windows', 'shopper_identities',
+            required = {'browser_sessions', 'legacy_guest_cutovers', 'request_windows', 'shopper_identities',
                         'guest_order_claims', 'merchant_storefronts', 'merchant_identity_links',
                         'platform_memberships', 'platform_roles', 'platform_audit_events',
                         'tenant_products', 'service_requests', 'community_threads', 'community_replies',
