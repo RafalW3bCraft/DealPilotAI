@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T12:46:20.436170+00:00",
+  "updated_utc": "2026-11-27T14:59:49.244182+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -276,8 +276,8 @@
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
       "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Real Firebase shared-session login/recovery and deployed verification pending.",
-      "next_action": "Use improved same-origin account page to capture the exact private sign-in failure; complete actual Firebase password/session/revocation evidence before public activation."
+      "blocker": "Operator reports Firebase auth/invalid-credential before website exchange; private password recovery/sign-in and hosted verification remain pending.",
+      "next_action": "Operator requests password recovery using the registered email, resets privately, then signs in on the same hostname; record actual session rotation/logout after success."
     },
     {
       "id": "PLATFORM-CATALOG-001",
@@ -543,7 +543,7 @@
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
       ],
       "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
-      "blocker": "Creators API credential ID/secret/version and marketplace/site/use approval absent; hosted worker/scheduler and genuine API publication not verified.",
+      "blocker": "Operator intends to add Creators API credentials; ID/secret/version still absent in latest presence-only local check. Approved marketplace/site/use access and hosted worker/API evidence remain unverified.",
       "next_action": "Obtain approved API access locally, perform a bounded authenticated request, provision monitored scheduling and verify source/expiry through the deployed referral page. Never populate merchant stock from affiliate offers."
     }
   ]

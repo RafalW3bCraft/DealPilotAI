@@ -153,3 +153,15 @@ Gitleaks zero unreviewed. Candidate then ordinary-domain HTTPS/mobile/offer and
 popup 409/final empty-catalog/Escape checks pass. Review tag removed; rollback
 00018-xel retained. No account/affiliate/payment activation or financial action.
 Sanitized lifecycle evidence: evidence/account_affiliate_2026-11-27.json.
+
+### 2026-11-27 — operator credential-rejection follow-up
+
+User reports the current Firebase invalid-credential message before website
+session exchange. The local helper has no successful exchange for this attempt;
+no password guessing, reset-email request or authentication bypass was performed.
+Provided operator-led password recovery instructions. Existing focused account
+and browser suite rerun: 14 passed in 23.69 seconds, with provider doubles; no actual
+password/email/session completion inferred. The operator intends to add Amazon
+credentials, but presence-only inspection still finds ID/secret/version absent.
+Updated current status, account guide, acceptance gates, roadmap and evidence.
+Application code/deployment remains 85fa789/00021-lir; documentation-only update.

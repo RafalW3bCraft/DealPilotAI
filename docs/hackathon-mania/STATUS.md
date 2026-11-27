@@ -66,7 +66,13 @@ OpenMinion recommendation remains failed evidence; successful topic selection
 does not qualify that sponsor. No production, merchant-pilot or submission
 readiness is claimed. No public posts or submission forms were sent.
 
-Next: operator privately retries sign-in using the improved error feedback; saves
+Latest operator reply reports Firebase credential rejection (`auth/invalid-credential`
+in the current UI mapping), before website-session exchange. Recovery instructions
+were provided; no real password/session success is claimed. The operator intends
+to add Creators credentials, but a presence-only local check still finds all three
+API fields absent. Planned configuration is not saved access.
+
+Next: operator privately uses Forgot password, resets, then signs in; saves
 approved Creators credentials or reports its access restriction. Then perform a
 bounded actual catalog fetch and approved monitored worker rollout; continue the
 separate commerce and sponsor engineering backlog. Do not retry unchanged paid

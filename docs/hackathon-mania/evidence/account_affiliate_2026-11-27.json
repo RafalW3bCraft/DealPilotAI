@@ -173,5 +173,19 @@
     "No real password-based Firebase/server-session exchange or new email request was executed.",
     "A gcloud-token Hosting release read returned403; Firebase CLI channel listing succeeded and supplied the finalized live version. No permissions changed.",
     "ResourceWarnings about SQLite test connections remain visible; no claim of warning-free production or complete lifecycle audit."
-  ]
+  ],
+  "latest_operator_update": {
+    "timestamp": "2026-11-27T14:59:49.244182+00:00",
+    "reported_signin_message": "Sign-in could not be completed. Check your email and password, or use Forgot password.",
+    "classification": "Current client maps this text to Firebase auth/invalid-credential, before website-session exchange; this is a user report, not an independently executed password test.",
+    "recovery_action": "Operator uses Forgot password on the same local account page; password and recovery link remain private.",
+    "amazon_access_reply": "Operator intends to add API credentials locally; no saved credentials confirmed.",
+    "amazon_configuration_presence": {
+      "credential_id": false,
+      "credential_secret": false,
+      "credential_version": false
+    },
+    "authenticated_session_verified": false,
+    "credentials_or_password_guessed": false
+  }
 }

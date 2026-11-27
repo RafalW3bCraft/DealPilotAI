@@ -988,3 +988,11 @@ observed 409 and the final message `No verified merchant catalog is published ye
 not merely its intermediate searching state; Escape closes it. Hosting job and
 finalized version, image digest, revision and remaining gates are saved in
 [release evidence](evidence/account_affiliate_2026-11-27.json).
+
+Follow-up after operator-reported Firebase credential rejection: existing
+`tests/e2e/test_shopper_account_ui.py` and
+`tests/commerce/test_shopper_session_routes.py` reran **14 passed in 23.69 seconds**.
+Provider doubles verify the controls, not real recovery delivery or private sign-in.
+No application change, deployment, Amazon request or AI call was made in this
+follow-up. Creators credential ID/secret/version remain absent on a presence-only
+local check; an intent to save them does not close the access gate.

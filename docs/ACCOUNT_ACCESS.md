@@ -66,3 +66,18 @@ scoped independent review found and repaired unknown-state and loading feedback.
 Actual email delivery, operator password sign-in, hosted cookie forwarding and
 revocation remain separate live activation evidence. See
 [account activation plan](hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md).
+
+
+## Latest operator report
+
+The operator reports `Sign-in could not be completed. Check your email and
+password, or use Forgot password.` In the current client this maps to Firebase
+`auth/invalid-credential`, before the website-session exchange. It does not prove
+which input is incorrect or a website-cookie defect. The local helper log has
+no successful session exchange for this attempt.
+
+Next use **Forgot password** with the registered email and no password, open the
+newest recovery email privately, choose a unique password, and sign in again.
+If mail does not arrive, record the recovery page message and check inbox/spam;
+do not repeatedly guess passwords or change account verification to bypass it.
+No recovery email was sent by the agent and no password was requested in chat.

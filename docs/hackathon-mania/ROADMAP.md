@@ -1,12 +1,14 @@
 # Executable roadmap — 2026-11-27
 
-Deployed source `5347144`, revision dealpilotai-staging-00018-xel. Full local suite
-972 passed /5 skipped; scoped independent source/ingress reviews and live
+Deployed source `85fa789`, revision dealpilotai-staging-00021-lir. Full local suite
+1,019 passed/5 skipped; scoped independent source/ingress reviews and live
 anonymous/mobile checks pass. These do not establish genuine settlement or
 real authenticated merchant use. Follow the user's platform-first priorities.
 
 | Order | Next criterion | Dependency and verification |
 |---|---|---|
+| 0 | Real Firebase password/session verification | Operator reports credential rejection before website exchange. Recover privately, then verify session, rotation and logout; do not guess passwords |
+| 0a | Supported Amazon referral activation | Creators ID/secret/version still absent despite intent to configure. Obtain approved access, bounded real API evidence and monitored worker deployment; never substitute affiliate items for merchant stock |
 | 1 | Authentic merchant catalog | Operator-supplied goods/services, rights, prices and quantities; no fictional inventory. Prepare approved publication after identity/schema gates |
 | 2 | Financial operations completion | Reviewed sandbox order lifecycle is implemented. Add refunds/disputes, shipping handling and authoritative negative-outcome recovery; retain unknown payments |
 | 3 | Genuine sandbox payment and hosted recovery | Operator recipient/app binding, buyer consent, signed webhook and full restart; migration/backup gates before activation |
@@ -16,7 +18,6 @@ real authenticated merchant use. Follow the user's platform-first priorities.
 | 7 | QDay invoice payment | Exact invoice/token/network/recipient binding, authorized buyer transaction and genuine recovery evidence |
 | 8 | Terminal3 and Algorand x402 | Actual SDK/account/protected operation and truthful adoption; named qualifying event/access plus official protocol implementation |
 | 9 | CMC submission package | Campaign/originality ruling, genuine useful feature demo, real submission-linked social draft approved before posting |
-| Last identity check | Real Firebase shared-session sign-in | Operator uses the local port 5057 account page; password/cookie never shared. Then test hosted activation with the same security boundaries |
 
 Before public account activation: hosted managed migrations 003–009, reviewed
 legacy inventory, verified-UID owner bootstrap, recipient policy, privacy/support
@@ -26,7 +27,7 @@ Current public account routes intentionally return uncached404s.
 
 Legacy guest cutover stays off until its migration, bounded deadline and ownership
 audit are coordinated. Preserve the one-time journal. Historical credential
-revocation, hosted restore/scheduling/monitoring remain release gates. Exact-source remote CI now passed (run 45996700235). BCH is excluded from active submission delivery without
+revocation, hosted restore/scheduling/monitoring remain release gates. Exact-source remote CI now passed (run 46000463857). BCH is excluded from active submission delivery without
 organizer late-entry acceptance. Existing eligibility research is dated; recheck
 only the specific rule/API question when its dependency changes.
 
