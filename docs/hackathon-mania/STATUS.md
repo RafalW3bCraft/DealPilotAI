@@ -1,14 +1,13 @@
 # Hackathon Mania status
 
 Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
-branch `hackathon-mania`. Latest application code is `87dddde`; it is pushed.
+branch `hackathon-mania`. Latest application code is `00dd90d`; it is pushed.
 Main and the operator's untracked task notes remain untouched.
 
 Public staging at https://ifdeal.tech still runs source `85fa789`, Cloud Run
 `dealpilotai-staging-00021-lir`, with 100% traffic and one maximum instance.
 Hosting version is `fbdeea0ac0047e0a`; exact image/rollback details are in
-[release candidate](RELEASE_CANDIDATE.md). The optional SDK changes have not
-been deployed. HTTPS and health pass; readiness is 503 and merchant catalog is
+[release candidate](RELEASE_CANDIDATE.md). The newer SDK and QDay observation changes have not been deployed. HTTPS and health pass; readiness is 503 and merchant catalog is
 empty. Account/platform/tenant-payment and affiliate activation remain off.
 The assistant correctly explains the empty catalog instead of inventing products.
 
@@ -24,16 +23,25 @@ The assistant correctly explains the empty catalog instead of inventing products
   strict JSON, completed finalization and the server-owned quote were verified
   against an isolated sample catalog. Earlier failed runs remain preserved.
   See [runtime](CORTENSOR_RUNTIME.md) and [submission preparation](submissions/cortensor/README.md).
-- Final local suite: **1,040 passed, 5 skipped, 39 warnings in 242.44 seconds**,
-  Python 3.13.5, **86.71% line coverage**, actual disposable PostgreSQL and Chromium.
-  Named real probes are separate from provider doubles. A fresh pinned environment
-  passed dependency installation, pipcheck and all 96 focused SDK checks.
-- Compile, Ruff, core/optional dependency audits and available-history Gitleaks
-  pass. Scoped independent review passed 89 checks, 13 repaired depth edges and
-  4 actual-SDK/local-HTTP encoding contracts. ResourceWarnings remain; branch
-  coverage and project-wide type checks are not claimed. Current source CI is
-  [46026625713](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46026625713);
-  both jobs passed: Python 3.14 core 1,036 passed / 9 skipped, optional SDK 94 passed.
+- A third real model run passed during a 110.8-second local demo recording on
+  `00dd90d`. Its presentation explicitly labels sample data and CLI verification;
+  it is not a deployed storefront or sale. Video remains local/unpublished. See
+  [recording provenance](evidence/cortensor_recording_2026-11-27.json).
+- QDay now prevents cross-store reuse and retained claim/evidence replacement in
+  one authoritative SQLite file. Five initial failures and review-discovered
+  SQLite REPLACE/term/evidence gaps were repaired; 115 focused checks pass.
+  [Scope and limits](QDAY_REPLAY_2026-11-27.md): no multi-file coordination or
+  invoice-specific payment proof; observations remain requires_review.
+- Final local suite: **1,069 passed, 5 skipped, 39 warnings in 196.50 seconds**,
+  Python 3.13.5, **86.78% line coverage**, actual disposable PostgreSQL and Chromium.
+  Fresh pinned SDK environment passed 96 focused checks. Provider doubles and
+  named genuine probes remain distinct.
+- Compile, Ruff, pipcheck, lock audits and secret checks pass. QDay independent
+  review passed 113 cases plus two startup/transaction cases. Prior SDK review
+  and fresh-install results are preserved. ResourceWarnings remain; branch
+  coverage and a project-wide type check are not claimed. Exact-source
+  [CI 46028392471](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46028392471)
+  passed: Python 3.14 core 1,065 passed / 9 skipped, optional SDK 94 passed.
 
 ## Remaining gates and next task
 
@@ -45,14 +53,16 @@ five-hour referral lane never substitutes for merchant-owned stock. See
 Hosted migrations, owner provisioning, authenticated ingress/cache checks,
 merchant/recipient approval, genuine provider transactions/webhooks, refund/dispute
 and shipping operations, monitoring/restore and historical credential revocation
-remain open. No live payment, public post or submission was performed. The
-Cortensor package still needs a genuine video and controlling event eligibility,
-cutoff and PR destination. No entry or production release is ready.
+remain open. No live payment, public post or submission was performed. The Cortensor video is recorded locally; operator review/publication and controlling
+event eligibility, cutoff and PR destination remain open. No entry or production release is ready.
 
-Next: finish recording the current CI checkpoint, then inspect QDay's cross-store
-transaction replay namespace. This remains engineering work; not all remaining
-tasks are externally blocked. Financial authorization and ambiguous-payment holds
-must remain intact. Resume [acceptance](ACCEPTANCE_MATRIX.json) and [blockers](BLOCKERS.md).
+Next: define and implement QDay's invoice-specific payment protocol and reviewed
+single-file cutover before any authorized testnet transaction. Refund/dispute and
+shipping operations, remaining sponsor protocols and hosted account activation
+also require work; not all remaining tasks are external blockers. Preserve
+financial consent and ambiguous-payment holds. Resume
+[acceptance](ACCEPTANCE_MATRIX.json), [blockers](BLOCKERS.md) and
+[current verification](evidence/qday_replay_2026-11-27.json).
 
 ## Historical checkpoints below (superseded where stated)
 

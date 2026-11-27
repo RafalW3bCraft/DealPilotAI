@@ -10,7 +10,7 @@ Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 | Reactive | Reactive Meets AI | Actual deployed origin → reactive transaction → callback, correlated hashes and runtime AI |
 | CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |
 | QDay | Invoice Payments | Invoice-bound buyer-approved Aevum payment, authoritative verification and reconciliation |
-| Cortensor | OpenMinion catalog advisor | Two real model-backed sample runs passed on87dddde; package/findings drafted in submissions/cortensor. Fresh optional install passed; actual video, final checks and controlling PR destination/eligibility remain |
+| Cortensor | OpenMinion catalog advisor | Two real model-backed sample runs passed on87dddde; package/findings drafted in submissions/cortensor. Fresh install and final CI pass; actual local video recorded. Operator video review/publication and controlling PR destination/eligibility remain |
 | Terminal 3 | Trusted procurement agent | Actual SDK identity/protected operation and genuine adoption/credit evidence |
 | AlgoBharat | Agentic Commerce | Named eligible event/access and an authorized official Algorand x402 payment flow |
 | BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |

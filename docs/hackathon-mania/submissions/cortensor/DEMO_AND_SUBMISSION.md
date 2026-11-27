@@ -1,6 +1,6 @@
 # Cortensor demo and submission preparation
 
-Status: draft, not submitted. Do not substitute the public storefront for the
+Status: a 110.8-second genuine local recording exists, but is not published or submitted. Do not substitute the public storefront for the
 working CLI example or imply that its sample SKU is live merchant inventory.
 
 ## Honest 2–3 minute video outline
@@ -31,7 +31,7 @@ make failures visible and prevent model output from authorizing a purchase.
 **Public source:** https://github.com/RafalW3bCraft/DealPilotAI/tree/hackathon-mania
 
 **Implementation, setup and evidence:** this directory's README and linked JSON
-evidence. **Video:** not yet recorded/uploaded. **Submission destination:** not
+evidence. **Video:** recorded locally, not uploaded; see the linked provenance below. **Submission destination:** not
 yet confirmed; the official technical page still lists its PR repository as TBD.
 
 ## Gate checklist
@@ -42,12 +42,18 @@ yet confirmed; the official technical page still lists its PR repository as TBD.
 - [x] Both tool encodings and missing completion tested with local doubles.
 - [x] Building-block findings and prior-code/dependency disclosure drafted.
 - [x] Fresh pinned local environment installed;96 focused checks passed.
-- [ ] Record and publish a genuine 1–5 minute working video with operator approval.
+- [x] Record a genuine 110.8-second real CLI/model workflow locally.
+- [ ] Operator reviews the footage and approves its publication.
 - [ ] Confirm controlling deadline, event eligibility and official PR destination.
 - [ ] Operator verifies required fork/star/follow participation steps.
-- [ ] Attach final source revision, full checks and reproduction results.
+- [x] Attach source revisions, full checks, CI and fresh-install reproduction results.
 - [ ] Review public source/licenses and submit the actual PR only when authorized.
 - [ ] Store the genuine submission URL/confirmation after it exists.
 
-This package is not `READY_TO_SUBMIT`; no video, social action, upstream issue,
-PR submission, adoption or prize is claimed.
+The private video path, checksum and actual-run summary are in
+[recording provenance](../../evidence/cortensor_recording_2026-11-27.json). Footage
+and recorder source are ignored local artifacts and were not pushed to GitHub.
+The presentation page is a CLI recorder, not a new deployed storefront feature.
+
+This package is not `READY_TO_SUBMIT`; no public video URL, social action, upstream
+issue, PR submission, adoption or prize is claimed.

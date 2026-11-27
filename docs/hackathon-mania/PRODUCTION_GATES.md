@@ -11,7 +11,7 @@
 | Affiliate offers | Reviewed API contracts/cache/expiry, local PostgreSQL/Chromium and one genuine bounded AI topic selection | Approved Creators credentials/site/marketplace/use access, real catalog response, deployed monitored worker and cleanup |
 | Operations | Correlation logs, bounded requests and existing health endpoints | Cleanup schedule, monitoring/alerts, incident owner, restore/recovery runbooks exercised |
 | Release candidate | Local tests and dependency audit | Exact-source remote CI passed; scoped independent source/ingress review and anonymous mobile/browser checks passed. Real authenticated workflows and remaining operations gates are still open |
-| Hackathon entries | Historical eligibility research and local adapters; two genuine OpenMinion sample-model runs and Cortensor preparation package | Cortensor video/controlling destination; remaining sponsors' actual runtime/transaction evidence and complete submission artifacts |
+| Hackathon entries | Historical eligibility research and local adapters; two genuine OpenMinion sample-model runs and Cortensor preparation package | Cortensor video review/publication and controlling destination; remaining sponsors' actual runtime/transaction evidence and complete submission artifacts |
 
 The platform is not yet merchant-pilot-, live-money-production-, or
 hackathon-submission-ready. Test fixtures and prepared artifacts are not real

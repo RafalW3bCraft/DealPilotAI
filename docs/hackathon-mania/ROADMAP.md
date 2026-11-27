@@ -42,3 +42,10 @@ and 96 focused checks pass; the final local suite has 1,040 passes. Submission
 video/event destination and hosted platform/data gates remain separate. Next
 inspect QDay's cross-store transaction replay namespaces, write a failing local
 regression, and repair accounting without authorizing signing or transfers.
+
+QDay replay checkpoint `00dd90d` is now complete within its same-file scope:
+1,069 full tests passed and exact-source CI passed. Retained observations remain
+requires_review. The actual Cortensor video is recorded locally and unpublished.
+Next engineering task is invoice-specific protocol/buyer authorization; separate
+file cutover/history must be resolved before activation. Hosted account, merchant
+data, refund/dispute, shipping and other sponsor integrations remain explicit work.

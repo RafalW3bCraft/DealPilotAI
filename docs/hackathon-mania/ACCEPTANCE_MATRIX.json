@@ -61,20 +61,24 @@
       "implementation_files": [
         "integrations/aevum/bound_invoices.py",
         "integrations/aevum/invoices.py",
-        "integrations/aevum/verification.py"
+        "integrations/aevum/verification.py",
+        "integrations/aevum/replay.py"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
         "tests/commerce/test_aevum_bound_invoices.py",
-        "tests/integration/test_aevum_live.py"
+        "tests/integration/test_aevum_live.py",
+        "tests/commerce/test_aevum_shared_replay.py"
       ],
       "test_command": "",
-      "observed_result": "Matching direct transfers are recorded as requiring review, not invoice settlement. Historical paid records are projected as requiring review with their original stored status preserved. Deterministic tests only; no invoice-bound testnet payment is evidenced.",
+      "observed_result": "Local actor-bound transfer verification retains evidence but stays requires_review without invoice-specific on-chain binding. Source 00dd90d adds same-file case-normalized cross-store replay and immutable historical claim/evidence guards, including old SQLite REPLACE writers; 115 focused checks passed. No wallet approval or real testnet invoice payment.",
       "evidence_paths": [
-        "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md"
+        "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
+        "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
+        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json"
       ],
-      "verified_commit": "",
-      "blocker": "No invoice-specific on-chain binding, buyer-approved wallet flow, or genuine testnet payment; legacy and bound stores have separate replay namespaces. Older binaries and direct SQL can bypass the read projection.",
+      "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+      "blocker": "Invoice-specific on-chain binding, buyer-approved wallet flow and genuine testnet payment are missing. Both stores must use one authoritative file; separate-file cutover/history remains a gate. Older unprotected binaries/direct schema changes remain outside the current read projection.",
       "next_action": "Design and independently review invoice-specific on-chain binding and unified replay control, then perform an explicitly authorized testnet payment."
     },
     {
@@ -134,7 +138,7 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved.",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
         "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
@@ -143,11 +147,12 @@
         "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
-        "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json"
+        "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json"
       ],
       "verified_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
-      "blocker": "Technical sample workflow and fresh local install passed. Genuine video, controlling event cutoff/PR destination/eligibility and submission actions remain open. No hosted merchant workflow is claimed.",
-      "next_action": "Complete the genuine 1\u20135 minute video and confirm controlling event destination/eligibility; attach final CI evidence. Do not claim Portal/Gemma4 or live merchant data."
+      "blocker": "Real sample workflow, fresh local install and local video passed. Operator video review/publication and controlling event cutoff/PR destination/eligibility remain open; no hosted merchant workflow claimed.",
+      "next_action": "Review the local genuine video, confirm controlling event rules/destination, then prepare its approved publication and actual submission. Do not invent a public demo URL."
     },
     {
       "id": "TERMINAL3-ADK-001",
@@ -559,6 +564,32 @@
       "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
       "blocker": "Operator intends to add Creators API credentials; ID/secret/version still absent in latest presence-only local check. Approved marketplace/site/use access and hosted worker/API evidence remain unverified.",
       "next_action": "Obtain approved API access locally, perform a bounded authenticated request, provision monitored scheduling and verify source/expiry through the deployed referral page. Never populate merchant stock from affiliate offers."
+    },
+    {
+      "id": "QDAY-REPLAY-001",
+      "integration": "qday",
+      "requirement": "Preserve transaction claims and verification evidence across legacy/bound adapters sharing one authoritative SQLite file",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/replay.py",
+        "integrations/aevum/bound_invoices.py",
+        "integrations/aevum/invoices.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_shared_replay.py",
+        "tests/commerce/test_aevum.py",
+        "tests/commerce/test_aevum_bound_invoices.py"
+      ],
+      "test_command": "python -m pytest tests/commerce/test_aevum.py tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum_shared_replay.py -q",
+      "observed_result": "115 passed using disposable SQLite files and synthetic chain evidence. Review repaired implicit REPLACE deletion, mutable legacy terms and replaceable retained evidence. Startup conflicts fail closed without record rewrites; observations remain requires_review.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md"
+      ],
+      "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+      "blocker": "No multi-file coordination, hosted cutover or genuine provider payment evidence. Invoice-specific on-chain proof remains a separate unmet requirement.",
+      "next_action": "Audit/consolidate any retained QDay files before activation; implement invoice-bound protocol and explicit buyer-authorized TestNet payment without weakening review states."
     }
   ]
 }

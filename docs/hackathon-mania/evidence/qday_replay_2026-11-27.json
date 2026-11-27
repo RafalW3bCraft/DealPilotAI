@@ -1,0 +1,79 @@
+{
+  "recorded_utc": "2026-11-27T15:52:18.316652+00:00",
+  "source_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+  "branch": "hackathon-mania",
+  "scope": "Same-file QDay SQLite observation stores only; no genuine RPC, signing, payment or production database write",
+  "initial_regression": "Five acceptance failures reproduced duplicate cross-store sequential/concurrent claims, removable legacy bindings and unblocked historical conflicts",
+  "review_regression": "13 of14 old-SQL replacement/term cases initially failed; repaired. Evidence replacement cases added from independent reproduction.",
+  "focused": {
+    "passed": 115,
+    "warnings": 5,
+    "seconds": 2.12,
+    "command": "python -m pytest tests/commerce/test_aevum.py tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum_shared_replay.py -q --cov=integrations.aevum",
+    "line_coverage_percent": 91.14688128772636,
+    "replay_helper_line_coverage_percent": 100.0
+  },
+  "review": {
+    "independent": true,
+    "focused_passed": 113,
+    "seconds": 1.95,
+    "extra_startup_transaction_tests_passed": 2,
+    "extra_seconds": 0.6,
+    "findings_repaired": [
+      "SQLite REPLACE can implicitly delete retained rows without normal delete triggers",
+      "Retained legacy identity/merchant/amount/status remained mutable",
+      "Retained verification evidence could be replaced"
+    ],
+    "limitation": "Startup event test demonstrates eventual committed-conflict audit, not deterministic observation of the lock-attempt ordering"
+  },
+  "implementation": [
+    "Case-normalized same-store uniqueness and cross-store insert/update guards",
+    "Immutable retained invoice terms, transaction bindings and evidence",
+    "Explicit PK/rowid/hash collision guards against old-writer REPLACE variants",
+    "BEGIN IMMEDIATE schema/conflict validation, fail-closed without rewriting historical claims",
+    "Caller-owned transaction is rejected without commit/rollback"
+  ],
+  "limits": [
+    "No cross-file coordination; both adapters must use one authoritative database",
+    "No invoice-specific on-chain binding, wallet approval or genuine payment demonstrated",
+    "Observations stay requires_review; no fulfillment/payment authority granted",
+    "Startup schema guard upgrade is local adapter DDL, not a hosted platform migration or release",
+    "Financial/provider operations and production readiness remain gated"
+  ],
+  "full_suite": {
+    "passed": 1069,
+    "skipped": 5,
+    "warnings": 39,
+    "seconds": 196.5,
+    "line_coverage_percent": 86.78451178451178,
+    "python": "3.13.5",
+    "scope": "Real disposable PostgreSQL and Chromium; provider identities/finance doubled except named separate live probes; five opt-in live probes skipped",
+    "command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest -q --durations=10 --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term"
+  },
+  "ci": {
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46028392471",
+    "source_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+    "status": "PASS",
+    "python314_core": {
+      "passed": 1065,
+      "skipped": 9,
+      "failed": 0,
+      "line_coverage_percent": 86.78
+    },
+    "optional_sdk": {
+      "passed": 94,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "static_checks": {
+    "compile": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "diff_check": "PASS",
+    "dependency_audit": "Exact-source core and optional CI audits passed; lockfiles unchanged",
+    "secret_scan": "PASS local available-history scan on current code with existing historical exact exclusions; exact-source CI also passed",
+    "branch_coverage": "NOT RUN",
+    "project_wide_type_checks": "NOT RUN"
+  }
+}

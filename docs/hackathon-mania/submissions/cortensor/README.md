@@ -65,7 +65,9 @@ capture or fulfillment tool is exposed.
 - [Building blocks and findings](BUILDING_BLOCKS_AND_LEARNINGS.md).
 - [Video and submission checklist](DEMO_AND_SUBMISSION.md).
 
-No Portal/Gemma4 access, Cortensor-chain transaction, public merchant deployment,
+A third real run was recorded in a 110.8-second local review video; see
+[recording provenance](../../evidence/cortensor_recording_2026-11-27.json). No
+Portal/Gemma4 access, Cortensor-chain transaction, public merchant deployment,
 customer adoption, video upload or actual submission is claimed. A fresh local virtual environment installed the pinned core/development and
 optional dependencies, passed pipcheck and all96 focused checks (including actual
 SDK with local HTTP doubles). The two real-model runs used the earlier pinned

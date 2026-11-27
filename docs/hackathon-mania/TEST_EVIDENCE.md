@@ -1,6 +1,24 @@
 # Test evidence
 
-## Latest local source — 87dddde, 2026-11-27
+## Latest local source — 00dd90d, 2026-11-27
+
+**1,069 passed, 5 skipped, 39 warnings in 196.50 seconds**, Python 3.13.5,
+**86.78% line coverage**. Actual disposable PostgreSQL and Chromium ran; identity,
+financial and sponsor providers are doubled except separately named genuine
+probes. Opt-in live probes skipped. Compile/Ruff/pipcheck/diff checks passed.
+Exact-source [CI 46028392471](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46028392471)
+passed: Python 3.14 core 1,065 passed / 9 skipped, optional SDK 94 passed; both
+dependency audits and secret scan passed. No new deployed revision is claimed.
+
+QDay checks: 115 passed, five existing warnings, 91.15% adapter line coverage and
+100% new helper Python line coverage. Independent review ran 113 checks plus two
+startup/transaction cases. See [scoped evidence](evidence/qday_replay_2026-11-27.json).
+A third real OpenMinion sample run passed while recording a genuine 110.8-second
+local video; [provenance](evidence/cortensor_recording_2026-11-27.json). The video
+is unpublished, contains no credentials and is not a deployed-product claim.
+Branch coverage, project-wide type checks and genuine payment are not claimed.
+
+## Previous SDK source — 87dddde, 2026-11-27
 
 Full final suite: **1,040 passed, 5 skipped, 39 warnings in 242.44 seconds**,
 Python 3.13.5, **86.71% line coverage**. Actual disposable PostgreSQL and Chromium

@@ -27,7 +27,7 @@ OpenMinion hosted workflow.
 - [Failed transport-only attempt](evidence/cortensor_transport_2026-11-27.json) and
   [failed explicit-task attempt](evidence/cortensor_explicit_task_2026-11-27.json).
 - [Submission preparation](submissions/cortensor/README.md), including building
-  blocks, findings, prior work and honest demo instructions. Fresh installation and 96 focused checks passed. Video and controlling event
+  blocks, findings, prior work and honest demo instructions. Fresh installation and 96 focused checks passed. The actual local video is recorded; operator publication and controlling event
   destination/eligibility remain gates. The official technical page rechecked November 27 still lists timeline/destination as TBD.
 
 ## Historical failed checkpoints (superseded by the scoped real passes above)

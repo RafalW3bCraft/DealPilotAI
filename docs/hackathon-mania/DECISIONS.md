@@ -171,3 +171,12 @@ A read-only verified-account lookup and actual SDK page load are diagnostic
 facts, not real password login evidence. Retain opaque secure sessions, CSRF,
 verification, revocation and same-origin controls. Distinguish unknown status
 from signed out and verify a session read before reporting successful sign-in.
+
+## QDay replay scope and retained history — 2026-11-27
+
+Use one authoritative SQLite file for both invoice adapters. Normalize hashes
+for uniqueness, reject cross-store claims atomically, and preserve retained terms
+and evidence against UPDATE, DELETE and implicit REPLACE deletions from older
+connections. Fail startup on conflicting history; do not delete claims to make
+a migration pass. This is not multi-file coordination or invoice-specific payment
+proof. Review observations remain requires_review, with no financial authority.

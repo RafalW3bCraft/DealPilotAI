@@ -39,10 +39,13 @@ See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACC
   post-dispatch negative-outcome release remain engineering. Do not release an
   unknown payment's inventory or call it failed to simplify a demonstration.
 - OpenMinion sample workflow now passed twice with actualSDK/model on87dddde.
-  Earlier failures remain recorded. Fresh optional install passed; genuine video and
+  Earlier failures remain recorded. Fresh optional install and a local video passed; operator publication approval and
   official submission destination/eligibility remain; no hosted merchant workflow
   or Portal/Gemma4 access is claimed.
-- Reactive deployed-loop, QDay invoice payment, Terminal3 actual SDK/protected-data
+- QDay same-file cross-store replay and retained-evidence replacement are repaired
+  on00dd90d (115 focused checks). Separate-file history/cutover, invoice-specific
+  on-chain binding, buyer-approved wallet flow and genuine payment remain open.
+- Reactive deployed-loop, Terminal3 actual SDK/protected-data
   runtime and Algorand x402 remain incomplete engineering plus access/authorization.
 - Hosted inventory audit/recovery remains necessary after the earlier rejected
   candidate may have upserted fixture records. No previous values were captured.

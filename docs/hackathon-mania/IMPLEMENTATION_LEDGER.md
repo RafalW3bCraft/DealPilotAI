@@ -201,3 +201,31 @@ pipcheck passed, 96 focused checks passed in 18.01 seconds. Exact-source CI
 46026625713 passed: Python 3.14 core 1,036 passed / 9 skipped, optional SDK 94
 passed. Core/optional audits and available-history secret scan passed. No new
 deployment or account/financial activation. Next: QDay cross-store replay binding.
+
+### 2026-11-27 — QDay same-file replay and historical evidence
+
+Source `00dd90d`, hackathon-mania, pushed. Five new regressions first reproduced
+duplicate legacy/bound claims, concurrent double claims, removable legacy binding
+and accepted historical conflict. Added atomic initialization, normalized indexes,
+cross-table guards and retained history protection. Independent review reproduced
+implicit SQLite REPLACE deletion, mutable legacy terms and replaceable evidence;
+13 of14 replacement/term cases initially failed before repair. Explicit PK/rowid/
+hash replacement guards now cover both invoice tables and retained evidence.
+
+115 focused checks passed in2.12seconds, helper100% Python line coverage. Review
+independently ran113 checks and two extra startup/caller-transaction cases. New
+raw SQLite test connections are closed; five pre-existing test warnings remain.
+No real RPC/payment, hosted database change, signing or fulfillment occurred.
+Separate files are not coordinated; both adapters must use one authoritative
+file before activation. Invoice observations remain requires_review because
+invoice-specific on-chain binding is still missing. Final full suite/CI are
+recorded when complete in evidence/qday_replay_2026-11-27.json.
+
+Final QDay candidate: 1,069 passed / 5 skipped / 39 warnings in 196.50 seconds;
+86.78% line coverage. Exact-source CI 46028392471 passed: core 1,065 passed /
+9 skipped and optional SDK 94 passed, with audits/secret scan. Public deployment
+is unchanged. Separately recorded a genuine 110.8-second CLI/model video while
+an actual bounded OpenMinion command ran: verified=true, three upstream requests.
+Video/recorder remain ignored local artifacts for operator review; sanitized
+provenance is in evidence/cortensor_recording_2026-11-27.json. No publication,
+submission, production write or financial operation occurred.
