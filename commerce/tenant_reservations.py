@@ -15,7 +15,7 @@ from time import time
 from uuid import uuid4
 
 from sqlalchemy import (BigInteger, CheckConstraint, Column, ForeignKey, ForeignKeyConstraint,
-    Index, JSON, MetaData, String, Table, UniqueConstraint, func, insert, select, update)
+    Index, JSON, MetaData, String, Table, UniqueConstraint, func, insert, or_, select, update)
 from sqlalchemy.exc import IntegrityError
 
 from commerce.merchant_accounts import organizations
@@ -61,6 +61,43 @@ Index('uq_active_tenant_hold', inventory_holds.c.shopper_actor, inventory_holds.
       inventory_holds.c.sku, unique=True, sqlite_where=inventory_holds.c.state == 'HELD',
       postgresql_where=inventory_holds.c.state == 'HELD')
 
+# Orders replace an unpaid hold atomically. Pending/ambiguous orders retain stock
+# without consulting the original quote expiry. No provider payload is stored.
+RETAINED_ORDER_STATES = ('PREPARED', 'CREATE_PENDING', 'AWAITING_APPROVAL', 'CAPTURE_PENDING', 'REQUIRES_REVIEW')
+tenant_orders = Table(
+    'tenant_goods_orders', metadata,
+    Column('id', String(32), primary_key=True),
+    Column('quote_id', String(32), nullable=False, unique=True),
+    Column('organization_id', String(64), nullable=False),
+    Column('shopper_actor', String(64), nullable=False),
+    Column('sku', String(64), nullable=False),
+    Column('quantity', BigInteger, nullable=False),
+    Column('snapshot', JSON, nullable=False),
+    Column('recipient', String(13), nullable=False),
+    Column('provider', String(32), nullable=False),
+    Column('provider_order_id', String(64), unique=True),
+    Column('capture_id', String(64), unique=True),
+    Column('approval_url', String(2048)),
+    Column('state', String(24), nullable=False),
+    Column('fulfillment_state', String(24), nullable=False),
+    Column('version', BigInteger, nullable=False),
+    Column('created_at', BigInteger, nullable=False),
+    Column('expires_at', BigInteger, nullable=False),
+    ForeignKeyConstraint(['quote_id', 'organization_id', 'shopper_actor'],
+                         [goods_quotes.c.id, goods_quotes.c.organization_id, goods_quotes.c.shopper_actor]),
+    ForeignKeyConstraint(['organization_id', 'sku'],
+                         [tenant_products.c.organization_id, tenant_products.c.sku]),
+    CheckConstraint('quantity BETWEEN 1 AND 10'),
+    CheckConstraint("provider = 'paypal_sandbox'"),
+    CheckConstraint("state IN ('PREPARED','CREATE_PENDING','AWAITING_APPROVAL','CAPTURE_PENDING','REQUIRES_REVIEW','PAID','CANCELED')"),
+    CheckConstraint("fulfillment_state IN ('UNFULFILLED','PROCESSING','READY','DELIVERED','COMPLETED')"),
+    CheckConstraint("state = 'PAID' OR fulfillment_state = 'UNFULFILLED'"),
+    CheckConstraint("state != 'PAID' OR (capture_id IS NOT NULL AND provider_order_id IS NOT NULL)"),
+    CheckConstraint('version > 0'),
+    CheckConstraint('expires_at > created_at'),
+)
+Index('ix_tenant_order_stock', tenant_orders.c.organization_id, tenant_orders.c.sku, tenant_orders.c.state)
+
 
 @contextmanager
 def inventory_transaction(engine):
@@ -71,11 +108,22 @@ def inventory_transaction(engine):
         yield connection
 
 
+def retained_order_condition(now):
+    """Unsent orders expire; once dispatched, uncertainty cannot release stock."""
+    return or_(tenant_orders.c.state.in_(RETAINED_ORDER_STATES[1:]),
+               (tenant_orders.c.state == 'PREPARED') & (tenant_orders.c.expires_at > now))
+
+
 def held_quantity(connection, organization, sku, *, now=None):
-    return connection.execute(select(func.coalesce(func.sum(inventory_holds.c.quantity), 0)).where(
+    now = int(time()) if now is None else now
+    unpaid = connection.execute(select(func.coalesce(func.sum(inventory_holds.c.quantity), 0)).where(
         inventory_holds.c.organization_id == organization, inventory_holds.c.sku == sku,
-        inventory_holds.c.state == 'HELD', inventory_holds.c.expires_at > (int(time()) if now is None else now),
+        inventory_holds.c.state == 'HELD', inventory_holds.c.expires_at > now,
     )).scalar_one()
+    retained = connection.execute(select(func.coalesce(func.sum(tenant_orders.c.quantity), 0)).where(
+        tenant_orders.c.organization_id == organization, tenant_orders.c.sku == sku,
+        retained_order_condition(now))).scalar_one()
+    return unpaid + retained
 
 
 class TenantReservations:
@@ -138,6 +186,10 @@ class TenantReservations:
             raise PermissionError('Write access denied')
 
     def _view(self, connection, row, actor):
+        order = connection.execute(select(tenant_orders.c.id, tenant_orders.c.state, tenant_orders.c.expires_at).where(
+            tenant_orders.c.quote_id == row['id'])).mappings().first()
+        payment = ('EXPIRED' if order and order['state'] == 'PREPARED'
+                   and order['expires_at'] <= int(self.clock()) else order['state'] if order else 'UNPAID')
         hold = connection.execute(select(inventory_holds).where(
             inventory_holds.c.quote_id == row['id'])).mappings().first()
         state = hold['state'] if hold else row['state']
@@ -146,9 +198,12 @@ class TenantReservations:
         buyer = actor == row['shopper_actor']
         can_cancel = buyer or self.directory.identity(actor, row['organization_id'])['role'] in {'owner', 'operator'}
         return {'id': row['id'], 'organization_id': row['organization_id'], **row['snapshot'],
-                'expires_at': row['expires_at'], 'status': state, 'payment_status': 'UNPAID',
-                'can_reserve': buyer and state == 'QUOTED',
-                'can_cancel': can_cancel and state in {'QUOTED', 'HELD'}}
+                'expires_at': row['expires_at'], 'status': 'ORDERED' if order else state,
+                'order_id': order['id'] if order else None,
+                'payment_status': payment,
+                'can_prepare': buyer and state == 'HELD' and order is None,
+                'can_reserve': buyer and state == 'QUOTED' and order is None,
+                'can_cancel': can_cancel and state in {'QUOTED', 'HELD'} and order is None}
 
     def _expire_rows(self, connection, condition, now):
         rows = connection.execute(select(inventory_holds).where(condition,
@@ -232,6 +287,11 @@ class TenantReservations:
                     if existing['state'] != 'HELD':
                         raise ValueError('Hold cannot be reopened')
                     return self._view(connection, row, actor)
+                retained = connection.execute(select(tenant_orders.c.id).where(
+                    tenant_orders.c.shopper_actor == actor, tenant_orders.c.organization_id == row['organization_id'],
+                    tenant_orders.c.sku == product.sku, retained_order_condition(now))).first()
+                if retained is not None:
+                    raise ValueError('An order already retains inventory for this buyer and product')
                 if (product.version != snapshot['product_version']
                         or format_money(product.price) != snapshot['unit_price']
                         or product.currency != snapshot['currency']):
@@ -257,6 +317,8 @@ class TenantReservations:
                 tenant_products.c.organization_id == row['organization_id'],
                 tenant_products.c.sku == row['snapshot']['sku']).with_for_update()).first()
             row = self._row(connection, identifier)
+            if connection.execute(select(tenant_orders.c.id).where(tenant_orders.c.quote_id == identifier)).first():
+                raise ValueError('This hold was converted to an order; use the order workflow')
             if row['state'] != 'CANCELED':
                 connection.execute(update(goods_quotes).where(goods_quotes.c.id == identifier).values(state='CANCELED'))
                 connection.execute(update(inventory_holds).where(inventory_holds.c.quote_id == identifier,

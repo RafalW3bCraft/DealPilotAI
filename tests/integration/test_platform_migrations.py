@@ -36,7 +36,7 @@ def test_additive_platform_migrations_repeat_without_losing_catalog(tmp_path, ba
         tables = inspect(directory.engine).get_table_names()
         for expected in ['browser_sessions', 'request_windows', 'tenant_products', 'service_requests',
                          'community_threads', 'support_messages', 'guest_order_claims', 'legacy_guest_cutovers',
-                         'tenant_goods_quotes', 'tenant_inventory_holds']:
+                         'tenant_goods_quotes', 'tenant_inventory_holds', 'tenant_goods_orders']:
             assert expected in tables
     finally:
         directory.close()
@@ -51,7 +51,8 @@ def test_migration_checksum_drift_fails_closed(tmp_path, monkeypatch):
     root = tmp_path / 'sql'
     root.mkdir()
     for name in ['003_browser_sessions.sql', '004_shared_request_limits.sql', '005_platform.sqlite.sql',
-                 '006_legacy_identity_links.sql', '007_legacy_guest_cutovers.sql', '008_tenant_inventory_holds.sql']:
+                 '006_legacy_identity_links.sql', '007_legacy_guest_cutovers.sql', '008_tenant_inventory_holds.sql',
+                 '009_tenant_goods_orders.sql']:
         (root / name).write_text((platform_migrations.ROOT / name).read_text())
     (root / '003_browser_sessions.sql').write_text('-- changed\n' + (root / '003_browser_sessions.sql').read_text())
     monkeypatch.setattr(platform_migrations, 'ROOT', root)

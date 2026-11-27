@@ -138,6 +138,17 @@ class Config:
         self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
         self.ENABLE_SHOPPER_ACCOUNTS = os.getenv('ENABLE_SHOPPER_ACCOUNTS', 'false').lower() == 'true'
         self.ENABLE_PLATFORM = os.getenv('ENABLE_PLATFORM', 'false').lower() == 'true'
+        # Deliberately separate from legacy checkout; no tenant payment activation
+        # follows merely from enabling accounts or configuring a provider key.
+        self.ENABLE_TENANT_PAYPAL_SANDBOX = os.getenv('ENABLE_TENANT_PAYPAL_SANDBOX', 'false').lower() == 'true'
+        self.TENANT_PAYPAL_ORGANIZATION_ID = os.getenv('TENANT_PAYPAL_ORGANIZATION_ID', '').strip()
+        self.TENANT_PAYPAL_MERCHANT_ID = os.getenv('TENANT_PAYPAL_MERCHANT_ID', '').strip()
+        if self.ENABLE_TENANT_PAYPAL_SANDBOX and (
+                not self.ENABLE_PLATFORM or not self.ENABLE_MERCHANT_CHECKOUT or self.DEMO_MODE or not self.PAYPAL_CLIENT_ID
+                or not self.PAYPAL_CLIENT_SECRET
+                or re.fullmatch(r'[a-f0-9-]{36}', self.TENANT_PAYPAL_ORGANIZATION_ID) is None
+                or re.fullmatch(r'[A-Z0-9]{13}', self.TENANT_PAYPAL_MERCHANT_ID) is None):
+            raise RuntimeError('Tenant sandbox checkout requires the platform, non-demo mode, sandbox credentials and an explicit merchant/organization binding.')
         self.ENABLE_PUBLIC_ACCOUNTS = os.getenv('ENABLE_PUBLIC_ACCOUNTS', 'false').lower() == 'true'
         self.PLATFORM_SCHEMA_MANAGED = os.getenv('PLATFORM_SCHEMA_MANAGED', 'false').lower() == 'true'
         try:

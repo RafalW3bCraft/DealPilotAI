@@ -12,6 +12,14 @@
     <p>Unit price: {{ quote.currency }} {{ quote.unit_price }}</p>
     <p>Total: {{ quote.currency }} {{ quote.total }}</p>
     <p>Status: <strong>{{ quote.status }}</strong> · Payment: {{ quote.payment_status }}</p>
+    {% if quote.order_id %}<p><a href="{{ url_for('platform.goods_order_page', identifier=quote.order_id) }}">View order and payment recovery</a></p>{% endif %}
+    {% if payment_enabled and quote.can_prepare %}
+    <form class="goods-order-prepare" data-endpoint="{{ url_for('platform.prepare_order', identifier=quote.id) }}">
+      <label><input type="checkbox" name="consent" required> I want to prepare my sandbox order for {{ quote.currency }} {{ quote.total }}.</label>
+      <p>This transfers the hold to an order. Sending a payment request and buyer approval are separate steps.</p>
+      <button type="submit" class="dp-btn dp-btn-primary">Prepare sandbox order</button><p role="status"></p>
+    </form>
+    {% endif %}
     <p>Expires: <time data-unix-seconds="{{ quote.expires_at }}">{{ quote.expires_at }} (Unix seconds, UTC)</time></p>
     {% if quote.can_reserve %}
     <form class="goods-hold-form" data-endpoint="{{ url_for('platform.hold_goods', identifier=quote.id) }}">

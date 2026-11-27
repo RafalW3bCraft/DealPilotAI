@@ -1,4 +1,29 @@
 'use strict';
+document.querySelectorAll('.goods-order-prepare').forEach(form => form.addEventListener('submit', event => {
+  event.preventDefault();
+  if(!form.elements.consent.checked) return;
+  platformWork(form, async () => {
+    const order=await platformPost(form.dataset.endpoint,{consent:true});
+    window.location.assign('/goods-orders/' + encodeURIComponent(order.id));
+  });
+}));
+document.querySelectorAll('.goods-order-action').forEach(form => form.addEventListener('submit', event => {
+  event.preventDefault();
+  const payment=['dispatch','capture'].includes(form.dataset.action);
+  if(payment && !form.elements.consent.checked) return;
+  platformWork(form, async () => {
+    await platformPost(form.dataset.endpoint, payment ? {consent:true} : {});
+    window.location.reload();
+  });
+}));
+document.querySelectorAll('.goods-fulfillment-form').forEach(form => form.addEventListener('submit', event => {
+  event.preventDefault();
+  platformWork(form, async () => {
+    await platformPost(form.dataset.endpoint,{state:form.elements.state.value,
+      version:Number(form.dataset.version),reason:form.elements.reason.value});
+    window.location.reload();
+  });
+}));
 document.querySelectorAll('time[data-unix-seconds]').forEach(element => {
   const date = new Date(Number(element.dataset.unixSeconds) * 1000);
   if (!Number.isNaN(date.getTime())) {element.dateTime=date.toISOString();element.textContent=date.toLocaleString();}

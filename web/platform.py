@@ -16,6 +16,14 @@ def register_platform(app, directory, config):
     from commerce.tenant_reservations import TenantReservations
     reservations = TenantReservations(directory, max_total=config.MAX_CART_TOTAL)
     app.extensions['tenant_reservations'] = reservations
+    from commerce.tenant_orders import TenantOrders
+    gateway, recipients = None, {}
+    if getattr(config, 'ENABLE_TENANT_PAYPAL_SANDBOX', False):
+        from paypal_checkout.client import PayPalClient
+        gateway = PayPalClient(config.PAYPAL_CLIENT_ID, config.PAYPAL_CLIENT_SECRET)
+        recipients[config.TENANT_PAYPAL_ORGANIZATION_ID] = config.TENANT_PAYPAL_MERCHANT_ID
+    orders = TenantOrders(reservations, gateway=gateway, recipients=recipients)
+    app.extensions['tenant_orders'] = orders
     bp = Blueprint('platform', __name__)
 
     authenticated = verified_account
@@ -74,12 +82,58 @@ def register_platform(app, directory, config):
     @bp.get('/reservations')
     @authenticated
     def reservations_page():
-        return render_template('reservations.html', quotes=reservations.list_for(g.platform_actor))
+        return render_template('reservations.html', quotes=reservations.list_for(g.platform_actor),
+                               payment_enabled=app.extensions['tenant_orders'].gateway is not None)
 
     @bp.get('/reservations/<identifier>')
     @authenticated
     def reservation_page(identifier):
-        return render_template('reservations.html', quotes=[reservations.get(g.platform_actor, identifier)])
+        return render_template('reservations.html', quotes=[reservations.get(g.platform_actor, identifier)],
+                               payment_enabled=app.extensions['tenant_orders'].gateway is not None)
+
+    @bp.get('/goods-orders')
+    @authenticated
+    def goods_orders_page():
+        return render_template('goods_orders.html', orders=app.extensions['tenant_orders'].list_for(g.platform_actor))
+
+    @bp.get('/goods-orders/<identifier>')
+    @authenticated
+    def goods_order_page(identifier):
+        return render_template('goods_orders.html', orders=[app.extensions['tenant_orders'].get(g.platform_actor, identifier)])
+
+    @bp.post('/api/goods/quotes/<identifier>/order')
+    @authenticated
+    def prepare_order(identifier):
+        data = request.get_json()
+        if set(data) != {'consent'} or data['consent'] is not True:
+            raise ValueError('Explicit order preparation consent required')
+        return jsonify(app.extensions['tenant_orders'].prepare(g.platform_actor, identifier)), 201
+
+    @bp.post('/api/goods/orders/<identifier>/<action>')
+    @authenticated
+    def order_action(identifier, action):
+        data = request.get_json()
+        service = app.extensions['tenant_orders']
+        if action in {'dispatch', 'capture'}:
+            if set(data) != {'consent'} or data['consent'] is not True:
+                raise ValueError('Explicit sandbox payment consent required')
+            operation = service.dispatch if action == 'dispatch' else service.capture
+        elif action in {'reconcile', 'cancel'}:
+            if data != {}:
+                raise ValueError('Invalid fields')
+            operation = service.reconcile if action == 'reconcile' else service.cancel_prepared
+        else:
+            raise ValueError('Unsupported operation')
+        return jsonify(operation(g.platform_actor, identifier))
+
+    @bp.post('/api/goods/orders/<identifier>/fulfillment')
+    @authenticated
+    def goods_fulfillment(identifier):
+        data = request.get_json()
+        if set(data) != {'state', 'version', 'reason'}:
+            raise ValueError('Invalid fields')
+        return jsonify(app.extensions['tenant_orders'].fulfill(
+            g.platform_actor, identifier, data['state'], data['version'], data['reason']))
 
     @bp.post('/api/stores/<slug>/goods/quotes')
     @authenticated

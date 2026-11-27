@@ -13,6 +13,7 @@ def main():
     sub.add_parser('migrate')
     sub.add_parser('cleanup-expired')
     sub.add_parser('expire-inventory-holds')
+    sub.add_parser('expire-prepared-orders')
     owner = sub.add_parser('bootstrap-owner')
     owner.add_argument('--firebase-uid', required=True)
     link = sub.add_parser('link-legacy-member')
@@ -51,15 +52,21 @@ def main():
         finally:
             engine.dispose()
         return
-    if args.command == 'expire-inventory-holds':
+    if args.command in {'expire-inventory-holds', 'expire-prepared-orders'}:
         from commerce.merchant_directory import MerchantDirectory
         from commerce.platform_migrations import verify_platform_schema
         from commerce.tenant_reservations import TenantReservations
         verify_platform_schema(url)
         directory = MerchantDirectory(url, create_schema=False)
         try:
-            count = TenantReservations(directory).expire()
-            print(f'Expired {count} unpaid inventory holds (maximum batch 1000).')
+            reservations = TenantReservations(directory)
+            if args.command == 'expire-prepared-orders':
+                from commerce.tenant_orders import TenantOrders
+                count = TenantOrders(reservations).expire_prepared()
+                print(f'Expired {count} unsent prepared orders (maximum batch 1000).')
+            else:
+                count = reservations.expire()
+                print(f'Expired {count} unpaid inventory holds (maximum batch 1000).')
         finally:
             directory.close()
         return

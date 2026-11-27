@@ -103,3 +103,49 @@ def test_physical_quote_requires_approval_then_releases_inventory_in_browser(pla
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         shopper.close()
         browser.close()
+
+
+def test_tenant_order_approval_capture_and_manual_fulfillment_browser(platform_server):
+    from commerce.tenant_orders import TenantOrders
+    from tests.commerce.test_tenant_orders import SandboxGateway
+    app, url = platform_server
+    directory = app.extensions['merchant_directory']
+    org = directory.memberships('merchant')[0]['organization_id']
+    MerchantCatalog(directory.catalog_accounts('merchant', org)).create('merchant',
+        product(sku='ORDER-GOODS', title='Synthetic order goods', stock=1))
+    gateway = SandboxGateway()
+    app.extensions['tenant_orders'] = TenantOrders(app.extensions['tenant_reservations'],
+        gateway=gateway, recipients={org: 'MERCHANT12345'})
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        shopper = signed_context(browser, app, 'shopper')
+        merchant = signed_context(browser, app, 'merchant')
+        page = shopper.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(url + '/stores/real-store')
+        page.get_by_role('button', name='Review merchant quote').click()
+        page.wait_for_url('**/reservations/*')
+        page.get_by_role('button', name='Approve inventory hold').click()
+        expect(page.get_by_role('button', name='Prepare sandbox order')).to_be_visible()
+        page.get_by_label('I want to prepare my sandbox order', exact=False).check()
+        page.get_by_role('button', name='Prepare sandbox order').click()
+        page.wait_for_url('**/goods-orders/*')
+        page.get_by_label('I authorize this sandbox payment operation', exact=False).check()
+        page.get_by_role('button', name='Create sandbox payment request').click()
+        expect(page.locator('strong')).to_have_text('AWAITING_APPROVAL')
+        # Provider approval is doubled, never a real user/provider sign-in.
+        gateway.order['status'] = 'APPROVED'
+        page.get_by_label('I authorize this sandbox payment operation', exact=False).check()
+        page.get_by_role('button', name='Verify approval and capture sandbox payment').click()
+        expect(page.locator('strong')).to_have_text('PAID')
+        other = merchant.new_page()
+        other.goto(page.url)
+        other.get_by_label('Non-sensitive action note').fill('Manually preparing order')
+        other.get_by_role('button', name='Record fulfillment update').click()
+        expect(other.get_by_text('Fulfillment: PROCESSING', exact=False)).to_be_visible()
+        assert len(gateway.captured) == 1 and errors == []
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        shopper.close()
+        merchant.close()
+        browser.close()
