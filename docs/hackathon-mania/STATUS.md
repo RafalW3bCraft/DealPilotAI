@@ -606,3 +606,16 @@ it does not enable shopper accounts, whose separate cookie requires a compatible
 session design and the outstanding security gates. The imported chat archive
 contains an MIT license declaration and stores delete passwords in plaintext;
 its code has not been integrated or removed.
+
+The fix was deployed as Cloud Run revision `dealpilotai-staging-00006-tej`
+from source commit `4eb0ccf`. The no-traffic candidate passed health, shop and
+session persistence checks before promotion. After promotion `ifdeal.tech`
+returned a stable CSRF token and the `__session` cookie. A mobile Chromium
+popup test returned HTTP 200 with `provider=featherless`, `fallback=false`,
+and no page errors; its query returned zero items, so recommendation usefulness
+is not established. Shopper accounts remain disabled. Community and messenger
+pages are not implemented. Staging is neither production- nor submission-ready.
+The live `/api/catalog` returned an empty list, explaining why a catalog-grounded
+response cannot recommend a merchant product. Merchant self-service is still
+disabled; adding actual products requires a secure owner workflow and verified
+merchant-provided data. No fictional inventory was inserted.

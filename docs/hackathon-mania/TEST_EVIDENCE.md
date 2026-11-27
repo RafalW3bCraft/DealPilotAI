@@ -589,3 +589,20 @@ tests use SDK doubles; they demonstrate that a rejected session confirmation
 does not display a false success message and that the sign-out button is hidden.
 This is not evidence of a successful real Firebase session. A fresh local demo
 on port 5056 awaits the user's sign-in and session check.
+
+2026-11-27: On source commit `4eb0ccf`, the staging cookie regression plus
+shopper route and browser checks passed (14 tests). The broader command
+`/tmp/dealpilot-account-check-venv/bin/python -m pytest -q tests/security
+tests/commerce` returned 757 passed, 1 skipped, and 3 datetime deprecation
+warnings. Ruff passed for the changed staging source and regression test. These
+results do not verify a real shopper account or payment.
+
+The image from `4eb0ccf` was built by Cloud Build
+`4d2ac926-58a3-49ed-acee-d37126de69ac` and deployed as staging revision
+`dealpilotai-staging-00006-tej`. Candidate health and shop returned 200, two
+CSRF requests retained the same token, and a real Featherless call returned
+200 with `fallback=false` and zero items. After promotion, `ifdeal.tech`
+returned health 200 and retained the CSRF token using `__session`. A mobile
+Chromium test of the assistant popup returned 200 from Featherless with no page
+errors, but zero catalog items. No payment or real account test was performed.
+The live catalog endpoint also returned HTTP 200 with an empty list.

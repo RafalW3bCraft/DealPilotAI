@@ -140,3 +140,13 @@ App commit `1675a46` is deployed as revision `dealpilotai-staging-00005-gg9`.
 The assistant was verified with a real Featherless response. The shopper account
 blueprint remains unregistered, and merchant accounts and sponsor-payment
 features remain disabled pending the gates in the account plan.
+
+## 2026-11-27 session correction
+
+Revision `dealpilotai-staging-00006-tej` serves source commit `4eb0ccf`.
+Flask's staging session cookie is now named `__session`, the cookie forwarded
+by Firebase Hosting; old guest sessions are not carried over. After deployment,
+the public domain retained the CSRF session across requests. A mobile popup
+request reached Featherless and returned no catalog matches for its test query.
+This is a staging deployment; the separate shopper session and merchant account
+features remain disabled, and the existing release gates still apply.
