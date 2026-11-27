@@ -665,3 +665,29 @@ minute across workers. Existing sessions remain usable. Its focused regression
 suite returned **11 passed**; Ruff and diff checks passed. That later source
 change was not included in the full-suite revision above. The original chat ZIP
 was removed only after checksum validation; no archive source was copied.
+
+## OpenMinion adapter repair — 2026-11-27
+
+The optional SDK was absent from the platform environment. Installed the official
+OpenMinion 0.1.22 wheel under existing core constraints; pip check passed. Its
+wheel SHA-256 was `5f3ec671b74febf07818350aadcd4bfbf4c54d0706fcbfba6572605781683f4b`.
+`requirements-cortensor.txt` pins the resolved optional runtime dependencies.
+
+Ten regression cases initially failed: invalid query/budget handling and the
+missing explicit READ_ONLY/idempotent tool declaration. They pass after repair.
+The actual SDK with a local HTTP provider double exposed an SDK-added
+`openminion: ` presentation prefix. Removing exactly that known envelope fixes
+strict downstream JSON parsing; prose, duplicate fields and unknown SKUs remain
+subject to the original validator. Custom profile names are not normalized.
+The local SDK test also observed five provider requests despite two loop steps.
+The smoke script now uses a loopback transport guard capped at six upstream
+requests, each at most 1024 output tokens, and one attempt per SDK provider step.
+The real key remains outside the child runtime. These are request/token bounds,
+not a dollar spending cap.
+
+Two earlier real SDK attempts executed the catalog tool but failed the model
+output check; the second non-thinking prompt change did not resolve it. They
+are failures, not completed model-backed workflow evidence. After the envelope
+and transport fixes, **62 focused tests passed**, including the actual optional
+SDK with a local provider double and negative guard tests. A further real run
+is pending on the repaired source. No production inventory was written.

@@ -3,6 +3,8 @@
 from decimal import Decimal
 from types import SimpleNamespace
 
+import pytest
+
 from integrations.cortensor.advisor import ProcurementAdvisor
 
 
@@ -84,3 +86,48 @@ def test_invented_sku_falls_back_to_catalog_ranking():
     assert advice["model_backed"] is False
     assert advice["selected"]["sku"] == "HP-2"
     assert advice["selected"]["price"] == "25.00"
+
+
+@pytest.mark.parametrize('budget', ['NaN', 'Infinity', '-1', True, 30.5])
+def test_invalid_budget_is_rejected_before_catalog_or_model(budget):
+    def forbidden(*args):
+        pytest.fail('Invalid input reached the model')
+    with pytest.raises(ValueError):
+        ProcurementAdvisor(_catalog(), runner=forbidden, provider='openai').advise('headphones', budget)
+
+
+@pytest.mark.parametrize('query', ['', ' ' * 2, 'x' * 1001, None])
+def test_invalid_query_is_rejected_before_model(query):
+    with pytest.raises(ValueError):
+        ProcurementAdvisor(_catalog()).advise(query)
+
+
+@pytest.mark.parametrize('prefix', ['', 'openminion: '])
+def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix):
+    import sys
+    from integrations.cortensor.advisor import OpenMinionRunner
+    observed = {}
+    def tool(**options):
+        observed['tool_policy'] = options
+        return lambda fn: fn
+    class Agent:
+        def __init__(self, **options):
+            observed['agent'] = options
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            observed['closed'] = True
+        def run(self, query, **options):
+            observed['run'] = options
+            observed['agent']['tools'][0]('headphones')
+            return SimpleNamespace(text=prefix + '{"sku":"HP-2","reason":"Within budget"}')
+    monkeypatch.setitem(sys.modules, 'openminion', SimpleNamespace(Agent=Agent, tool=tool))
+    rows = [{'sku': 'HP-2', 'price': '25.00'}]
+    result = OpenMinionRunner('/isolated/config.json', non_thinking=True)('headphones', rows)
+    assert observed['tool_policy'] == {'min_scope': 'READ_ONLY', 'idempotent': True}
+    assert observed['agent']['forced_tools'] == ['lookup_catalog']
+    assert observed['agent']['instructions'].endswith('/no_think')
+    assert observed['run']['timeout_seconds'] == 45
+    assert observed['closed'] is True
+    assert result['tool_calls'][0]['result']['items'] == rows
+    assert result['text'] == '{"sku":"HP-2","reason":"Within budget"}'
