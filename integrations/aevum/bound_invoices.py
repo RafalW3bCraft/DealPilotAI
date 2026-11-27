@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from .config import AEVUM_CHAIN_HEX, TRANSFER_TOPIC, TUSD8
 from .errors import ChainMismatch, DuplicatePayment, InvoiceNotFound, PaymentUnverified
+from .replay import CROSS_STORE_CONFLICT, install_replay_guards
 
 
 class RPC(Protocol):
@@ -134,6 +135,7 @@ class BoundInvoiceStore:
                     SELECT RAISE(ABORT, 'Payment evidence deletion is forbidden');
                 END;
             """)
+            install_replay_guards(db)
 
     def _connect(self):
         db = sqlite3.connect(self.path, timeout=30, isolation_level=None)
@@ -333,6 +335,8 @@ class BoundInvoiceStore:
                 return result
             except sqlite3.IntegrityError as exc:
                 db.rollback()
+                if str(exc) == CROSS_STORE_CONFLICT:
+                    raise DuplicatePayment('Transaction is already claimed') from exc
                 claimed = db.execute(
                     """SELECT id FROM bound_invoices
                     WHERE tx_hash = ? AND id != ?""",

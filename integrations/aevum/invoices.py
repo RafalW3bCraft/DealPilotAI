@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .errors import DuplicatePayment, InvoiceNotFound, PaymentUnverified
+from .replay import install_replay_guards
 
 
 def atomic_from_units(whole: str) -> int:
@@ -63,6 +64,7 @@ class InvoiceStore:
                 ON aevum_invoices(tx_hash) WHERE tx_hash IS NOT NULL
                 """
             )
+            install_replay_guards(connection)
 
     @contextmanager
     def _connect(self):
