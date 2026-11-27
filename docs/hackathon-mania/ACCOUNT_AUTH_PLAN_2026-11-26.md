@@ -62,3 +62,17 @@ states; explicit atomic guest-order claims with concurrency and cross-account
 coverage; PostgreSQL migrations; shared trusted-ingress controls; independent
 security review and genuine end-to-end verification. The adapter alone is not a
 working registration or authorization system.
+
+## 2026-11-27 local verification
+
+Firebase Admin 7.8.0 and its resolved dependencies were pinned in the lockfile
+and installed in an isolated Python 3.13 environment. SDK initialization with
+an explicit project ID succeeded and an invalid token was rejected; this did not
+verify a real user, email delivery, revocation or provider credentials. The
+existing session route module sets a Secure, HttpOnly, SameSite=Lax cookie and
+requires CSRF for login/logout, but is not registered or enabled in the app.
+The shopper identity mapping passed a concurrency and restart test against a
+disposable local PostgreSQL 17 container named `dealpilot_test`. It does not
+provide order claiming or authenticate the caller by itself. Firebase provider
+setup, real accounts, UI, session integration, migrations and all release gates
+above remain outstanding.

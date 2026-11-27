@@ -465,3 +465,15 @@ missing modules; `c1dd8bd` and `96dd20f` added the implementations. Running
 Firebase SDK calls were test doubles, not real provider verification. Ruff and
 compileall passed. SQLite was used; PostgreSQL, browser, real email and
 revocation at Firebase remain untested.
+
+## Shopper account investigation — 2026-11-27
+
+On branch `hackathon-mania` based on `900a31f`, the existing untracked shopper
+session route and SDK-double tests returned 22 passed in a fresh Python 3.13
+environment with Firebase Admin 7.8.0 and the pinned dependencies. `pip check`
+reported no broken requirements. The real Admin SDK initialized with an
+explicit Firebase project and an invalid-token request failed closed; no real
+provider login was verified. A local disposable PostgreSQL 17 container using a
+database named `dealpilot_test` ran the new shopper identity concurrency and
+restart test: 1 passed. The container was removed. No production database was
+used. Account routes remain unregistered and public accounts disabled.

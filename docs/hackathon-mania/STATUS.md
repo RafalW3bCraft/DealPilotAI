@@ -471,3 +471,15 @@ configured and no provider call was made. Merchant and shopper registration
 remain disabled publicly. Guest-order ownership, shared ingress controls,
 PostgreSQL migration and a real end-to-end verification remain open. Details:
 [ACCOUNT_AUTH_PLAN_2026-11-26.md](ACCOUNT_AUTH_PLAN_2026-11-26.md).
+
+## Account and workspace inventory — 2026-11-27
+
+The branch contained test checkpoint `900a31f` and an untracked shopper session
+route. The route was checked with its existing tests; it remains unregistered.
+Firebase Admin 7.8.0 was pinned and installed in an isolated environment; a real
+SDK initialization and invalid-token rejection were observed, not a real user
+login. A disposable PostgreSQL identity concurrency/restart test passed.
+Guest-order claims, registration and recovery UI, live Firebase configuration,
+shared ingress, independent security review and account enablement remain open.
+A private archive of worktrees, distinct environment files and historical
+recovery bundles was created and integrity-read before any consolidation.
