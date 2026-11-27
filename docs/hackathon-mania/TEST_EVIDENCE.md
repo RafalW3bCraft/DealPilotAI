@@ -549,3 +549,13 @@ could not determine the original signup failure. The signup page now reports
 network and policy failures more clearly, shows an SDK-loading state, and asks for
 at least 12 password characters. The focused browser and route suite passed 10
 tests. A user-led registration, verification and sign-in remain pending.
+
+## Real Firebase registration — 2026-11-27
+
+At the user's explicit request, a local browser submitted one real Firebase
+email/password registration using an ephemeral generated password. The UI
+reported account creation and a verification-email request. An independent
+Firebase Admin lookup confirmed the account exists and is not yet email
+verified. Actual email delivery, verification and server-side sign-in are pending
+user action. The generated password was not stored or logged; the user must set
+a new password through the recovery flow before signing in. No payment was made.

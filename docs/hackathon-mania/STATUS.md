@@ -562,3 +562,9 @@ account does not exist. ADC's quota project was configured for the existing
 Firebase project, resolving the lookup permission problem. Signup UI error
 feedback and minimum password guidance were improved; real registration and
 email verification still need user-led confirmation. No secrets were saved.
+
+A user-authorized real Firebase registration succeeded in the local demo.
+Firebase Admin confirmed the test account exists and is currently unverified;
+email delivery and user verification are pending. The temporary generated
+password was not stored; the user can set their own with password recovery. The
+public account feature remains disabled.
