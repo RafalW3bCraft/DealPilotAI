@@ -52,7 +52,7 @@ real Firebase login or email delivery in the changed workflow.
   selected-message reporting, and bounded visible-page polling with backoff.
 - Mobile browser journeys, CSP, CSRF, secure sessions and explicit hosted startup
   gates. Firebase configuration is grouped under deployment/firebase/.
-- Checked migrations 003–007, a read-only managed-schema check, and CLI owner
+- Checked migrations 003–008, a read-only managed-schema check, and CLI owner
   bootstrap/legacy linking. No schema or account changes have been applied to
   the hosted environment for this platform checkpoint.
 
@@ -63,13 +63,13 @@ inventory or sponsor transaction evidence. See TEST_EVIDENCE.md for commands.
 
 ## Current deployed checkpoint
 
-The application image from `509719a` is deployed with account/platform flags
+The application image from `d6e5c80` is deployed with account/platform flags
 off. The ordinary `ifdeal.tech` URL and mobile popup passed after the Hosting
 refresh. Public recommendations stop with empty-catalog guidance; fixture JSON
 is restricted to explicit offline mode and cannot reseed non-demo stock.
 A rejected candidate's possible legacy inventory writes are retained for audit.
 
-The full suite passed 889 tests with five skips and 86.36% coverage, including
+The full suite passed 913 tests with five skips and 86.55% coverage, including
 both PostgreSQL suites in the same run. Another 62 SDK/local-provider checks pass. Fresh container installation,
 full-process anonymous session persistence and disposable database dump/restore
 passed; none proves real Firebase sign-in or hosted recovery.
@@ -96,3 +96,20 @@ disabled. Sponsor workflows have separate unfinished code and evidence gates.
 The original community/support implementation copied no archive source. The
 ZIP was removed after checksum validation with provenance retained; unresolved
 third-party attribution does not block the original implementation.
+
+## Tenant physical inventory increment
+
+Merchant-bound immutable single-product quotes and unpaid inventory holds are
+implemented. Stock is held only after explicit shopper consent, expires at the
+original ten-minute quote deadline, and releases without consuming on-hand stock.
+Public/AI availability subtracts valid holds. Merchant adjustments share the
+product lock and cannot remove reserved units. Duplicate keys bind the original
+inputs; a buyer cannot stack active holds for one merchant SKU. Composite foreign
+keys, stale-quote rejection, cancellation races and audited expiry are tested.
+
+The 29 focused checks include isolated real PostgreSQL and mobile Chromium.
+The new module has 91.95% line coverage; that is not a production certification.
+The deployed image contains the feature, but all public account/platform flags
+remain off and migration 008 is not applied on staging. Real merchant data and
+identity evidence are absent. Payment recipient/order binding, capture/consumption,
+refunds, fulfillment and ambiguous-outcome reconciliation remain separate work.

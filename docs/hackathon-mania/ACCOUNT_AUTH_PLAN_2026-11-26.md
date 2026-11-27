@@ -46,7 +46,7 @@ See [platform guide](../PLATFORM_GUIDE.md) and
 2026-11-27: the existing account was confirmed enabled/email-verified through
 a real read-only Admin SDK lookup. Real browser session exchange remains
 unverified; account metadata is not proof of a signed-in browser. Public account
-routes are still disabled in revision `dealpilotai-staging-00014-toz`.
+routes are still disabled in revision `dealpilotai-staging-00016-zew`.
 
 The dedicated staging service account now has custom role
 `projects/dealpilotai-hackathon-261126/roles/dealpilotSessionVerifier`, defined

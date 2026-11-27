@@ -5,8 +5,8 @@ canonical `/home/watcher/work/DealPilotAI` checkout. The former worktree and
 recovery-backup directories no longer exist. The fetched remote is unchanged;
 no push, reset, force-push or main-branch modification was performed here.
 
-Application source `509719a` is deployed as Cloud Run revision
-`dealpilotai-staging-00014-toz`, with 100% traffic through Firebase Hosting and
+Application source `d6e5c80` is deployed as Cloud Run revision
+`dealpilotai-staging-00016-zew`, with 100% traffic through Firebase Hosting and
 `https://ifdeal.tech`. Both service and revision maxima are one. Hosting version
 `ad2a47f09080f8f1` cleared a cached custom-domain 404; the ordinary mobile browser
 URL now works without a query parameter. Health/pages return 200, payment
@@ -23,7 +23,7 @@ legacy staging inventory. Its review tag was removed. The corrected runtime
 never loads or seeds JSON fixtures outside explicit offline mode. Existing
 staging records were preserved; audit them before pilot checkout.
 
-Latest full suite at `509719a`: **889 passed, 5 skipped, 25 warnings; 86.36%
+Latest full suite at `d6e5c80`: **913 passed, 5 skipped, 26 warnings; 86.55%
 coverage**, Python 3.13.5 with disposable PostgreSQL and Chromium. Both PostgreSQL
 variables were set in that same run. An additional 62 OpenMinion/local-provider
 contract checks pass; the new CI job installs the optional pinned SDK rather than
@@ -41,16 +41,22 @@ and cutover remain off. A registry digest mismatch was diagnosed and corrected
 before promotion; the remote-pulled image ID matches the tested local image.
 Today’s hosted automated backup succeeded; no hosted restore/migration was run.
 
-New local increment from `d044a67`: merchant-scoped physical quotes and unpaid
-inventory holds now pass 29 focused SQLite/PostgreSQL/mobile checks. Public/AI
-availability subtracts held units, and merchant adjustments cannot remove them.
-Migration 008 and shopper/staff pages are implemented; this increment is not
-deployed and its full regression/independent review are pending. It does not
-implement a paid order, payment recipient binding or fulfillment.
+Merchant-scoped physical quotes and unpaid inventory holds pass 29 focused
+SQLite/PostgreSQL/mobile checks and the full suite. Public/AI availability
+subtracts held units; merchant adjustments cannot remove them. Migration 008
+and shopper/staff pages are deployed with public flags still off. No hosted
+platform migration was applied. Independent review remains; paid orders, payment
+recipient binding and fulfillment are not implemented by the hold workflow.
+
+A full available-history Gitleaks scan flagged 17 matches, reviewed as non-secret
+test inputs, empty-key command examples, source hashes and detector definitions.
+Exact historical fingerprints are documented; the repeat scan has zero unreviewed
+findings and a new synthetic-token control is still detected. Historical database
+credential revocation remains unconfirmed. See [scan review](SECURITY_SCAN_2026-11-27.md).
 
 Next: actual user/provider sign-in and independent account/ingress review before
-managed migration, owner bootstrap and authentic catalog publication. The corrected
-local account test runs on port 5057. Its fresh browser is correctly anonymous;
+managed migration, owner bootstrap and authentic catalog publication. The isolated
+account test on port 5057 predates the new inventory source; auth code is unchanged. Its fresh browser is correctly anonymous;
 there is no accessible user browser session/password. Other unfinished financial
 and sponsor engineering remains on [ROADMAP.md](ROADMAP.md).
 See [the checkpoint](PLATFORM_COMPLETION.md), [test evidence](TEST_EVIDENCE.md),

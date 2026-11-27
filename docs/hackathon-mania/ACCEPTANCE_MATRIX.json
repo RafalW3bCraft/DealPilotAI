@@ -364,13 +364,14 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Application 509719a on 00014-toz has 100% staging traffic. No-traffic HTTP and ordinary custom-domain mobile popup checks pass. Public platform/accounts remain off.",
+      "observed_result": "Application d6e5c80 on revision 00016-zew serves 100% of staging traffic. Candidate and ordinary domain mobile checks pass; public account, reservation, community and messenger routes remain gated.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
-        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json",
+        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json"
       ],
-      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "verified_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
       "blocker": "Real user session exchange, independent review, hosted migrations/owner provisioning and authentic catalog remain.",
       "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
     },
@@ -467,13 +468,14 @@
         "tests/e2e/test_platform_journeys.py"
       ],
       "test_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest tests/commerce/test_tenant_reservations.py tests/commerce/test_reservation_routes.py tests/integration/test_tenant_reservations_postgres.py tests/integration/test_platform_migrations.py tests/e2e/test_platform_journeys.py -q",
-      "observed_result": "29 focused checks pass, including real PostgreSQL locks/migrated schema and mobile Chromium quote -> explicit hold -> release. Identity provider is doubled. Initial absence, stock availability/adjustment gaps and a migration FK typo were reproduced and fixed.",
+      "observed_result": "29 focused SQLite/PostgreSQL/mobile checks and full suite 913 passed. New hold module line coverage 91.95%. Deployed with public account/platform flags off; no live authenticated hold or payment evidence.",
       "evidence_paths": [
+        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
         "docs/hackathon-mania/TEST_EVIDENCE.md"
       ],
-      "verified_commit": "",
-      "blocker": "Full candidate regression and independent review pending. Not deployed. Not a payment or fulfillment implementation; no real identity/merchant data or settlement evidence.",
-      "next_action": "Run full regression and review. Keep account/payment activation gated; implement recipient/payment/order/reconciliation binding separately."
+      "verified_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
+      "blocker": "Independent review, actual user/provider identity, authentic merchant data and managed rollout remain. Payment/order/recipient/reconciliation/fulfillment integration is separate unfinished engineering.",
+      "next_action": "Review/activate safely and implement authoritative payment recipient/order binding without using unpaid-only expiry for uncertain payments."
     }
   ]
 }

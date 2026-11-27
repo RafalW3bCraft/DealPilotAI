@@ -16,6 +16,6 @@ Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 | BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |
 
 The current platform contributes reusable merchant identity, catalog integrity,
-service workflows, community and support. These do not replace the sponsor
+service workflows, immutable goods quotes, unpaid inventory holds, community and support. These do not replace the sponsor
 technology in any entry. Judge demonstrations must identify genuine evidence,
 reused code and limitations. No public post, video or submission form was sent.

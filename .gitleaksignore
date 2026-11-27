@@ -1,0 +1,36 @@
+# Reviewed non-secret historical matches only. See docs/hackathon-mania/SECURITY_SCAN_2026-11-27.md.
+# Fingerprints include the exact commit, file, rule and line; new findings remain subject to scanning.
+# Non-secret request idempotency key in a synthetic support test.
+a803e815648fd272afcc54e176410dfd7379cb2c:tests/commerce/test_community_routes.py:generic-api-key:40
+# Empty provider-key environment assignment; detector consumes the following test command.
+c72a0656315df8710dfaf0d0b1240ec62414ef8a:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:320
+# Empty provider-key environment assignment; detector consumes the following test command.
+bb00fbdfc7c64f5c0efd9d44ee5ae62436cbb238:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:277
+# Empty provider-key environment assignment; detector consumes the following test command.
+5f54de5b6bb6826af4a323dfd223aed232ed7416:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:252
+# Empty provider-key environment assignment; detector consumes the following test command.
+e627b0d84dd06b57ff9f3b98c3616c618d5ac996:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:204
+# Empty provider-key environment assignment; detector consumes the following test command.
+85122b96223806f19bc6a8662511fc1a77f26f95:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:144
+# Empty provider-key environment assignment; detector consumes the following test command.
+1f65a9fcdda9838c71d8c8ccc3313e17d3e8d9d8:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:124
+# Empty provider-key environment assignment; detector consumes the following test command.
+1f65a9fcdda9838c71d8c8ccc3313e17d3e8d9d8:docs/hackathon-mania/TEST_EVIDENCE.md:generic-api-key:136
+# Fixed synthetic test-account password used only against disposable databases.
+6bd15c664b6c16d54cd76ee4da9e66ce2a87d2d4:tests/commerce/test_merchant_accounts.py:generic-api-key:11
+# Fixed synthetic test-account password used only against disposable databases.
+6bd15c664b6c16d54cd76ee4da9e66ce2a87d2d4:tests/commerce/test_merchant_catalog.py:generic-api-key:10
+# Source-file SHA-256 checksum keyed by a filename, not an API credential.
+9cd888ff6b85e0eef7b14bbced048631bd93bf8b:docs/evidence/local_verification.json:generic-api-key:92
+# Source-file SHA-256 checksum keyed by a filename, not an API credential.
+9cd888ff6b85e0eef7b14bbced048631bd93bf8b:docs/evidence/local_verification.json:generic-api-key:102
+# Empty provider-key environment assignment; detector consumes the following test command.
+f758a163f2683d56c2c90bc85bcb9a653977c144:docs/release/BROWSER_EVIDENCE.md:generic-api-key:13
+# Empty provider-key environment assignment; detector consumes the following test command.
+2b7c45b87e404ea5dbf85e7abb07310a2ac196e9:docs/release/TEST_REPORT.md:generic-api-key:39
+# Empty provider-key environment assignment; detector consumes the following test command.
+2b7c45b87e404ea5dbf85e7abb07310a2ac196e9:docs/release/TEST_REPORT.md:generic-api-key:40
+# Vendored secret-detection pattern definition, not a configured key or webhook.
+79c509760c2b5826e5a171f8eb00311c7c3469ce:.config/.semgrep/semgrep_rules.json:private-key:8774
+# Vendored secret-detection pattern definition, not a configured key or webhook.
+79c509760c2b5826e5a171f8eb00311c7c3469ce:.config/.semgrep/semgrep_rules.json:slack-webhook-url:9020

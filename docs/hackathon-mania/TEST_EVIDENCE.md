@@ -878,3 +878,36 @@ fixtures; no provider purchase, paid order or fulfillment is claimed.
 
 Ruff, compilation and whitespace checks pass. Full regression and independent
 review remain pending at this checkpoint. Public flags remain off.
+
+## Full tenant inventory candidate — 2026-11-27
+
+Application `d6e5c80c10870a1b21171e111692d7fa5253bfa9`: **913 passed, 5 skipped, 26 warnings**
+in 180.27 seconds; **86.55% total line coverage**, **91.95%** for the new
+reservation module. Both disposable PostgreSQL variables were set in the same
+run. Exact scope and command are recorded in
+[evidence](evidence/tenant_inventory_2026-11-27.json). Five opt-in sponsor
+network probes remain skipped; no payment or adoption is implied.
+
+Compilation, Ruff, pip check, core pip-audit and whitespace checks pass. The
+current ignored secret-value check matches no tracked file. No configured type
+check was executed. No independent review was performed.
+
+The tested source-only container preserved eight disposable legacy inventory
+rows and exposed an empty catalog with AI 409 guidance. Canonical registry
+digest/source identity was verified. Candidate `00016-zew` passed at no traffic,
+then promoted to 100%; a separate service read confirmed traffic. Ordinary
+mobile `ifdeal.tech` root/shop and assistant guidance passed without page errors
+or overflow. New public account and reservation routes are deliberately 404.
+Hosted migrations and genuine authenticated reservation/customer data remain absent.
+
+## Full available-history secret scan — 2026-11-27
+
+Pinned Gitleaks 8.30.1, official archive checksum verified. Initial full-ref scan
+with 100% redaction/inline allows ignored: exit 2, 17 potential matches. Source
+review classified all as non-secret test idempotency keys/password fixtures,
+empty-key shell commands, source-manifest hashes and vendored detection patterns.
+Exact historical fingerprints only were recorded in .gitleaksignore. Rerun:
+exit 0, zero unreviewed. A newly generated synthetic token still produced exit 2.
+No actual credential was printed, exercised, revoked or implicitly cleared by
+the scan. Historical credential rotation and independent review remain gates.
+See SECURITY_SCAN_2026-11-27.md and evidence/secret_scan_2026-11-27.json.

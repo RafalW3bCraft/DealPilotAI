@@ -72,3 +72,7 @@
 | 2026-11-27 09:24 UTC | 509719a | Full account safety verification and gated staging promotion; optional SDK CI contract job prepared | 889 passed, 5 skipped, 86.36%; extra 62 local SDK contracts; core/optional audit clean; tagged then ordinary domain checks pass | Revision 00014-toz at 100%; all public account flags off; no real sign-in/settlement or hosted platform migration |
 
 | 2026-11-27 | From d044a67 | Merchant-bound quotes, explicit unpaid holds, guarded stock corrections, migration 008 and shopper/staff pages | 29 focused checks including real disposable PostgreSQL concurrency and mobile browser pass; static checks pass | Not deployed; independent review/full regression pending; payments and fulfillment remain gated |
+
+| 2026-11-27 | d6e5c80 | Tenant quote/hold full verification and gated staging rollout | 913 passed, 5 skipped, 86.55%; inventory module 91.95%; static/core audit pass; no-traffic then ordinary mobile domain checks pass | Revision 00016-zew at 100%; accounts/holds/payment publicly off; no hosted platform migration or transaction |
+
+| 2026-11-27 | d6e5c80 runtime; security/CI follow-up | Full available-history secret scan, reviewed exact non-secret fingerprints and full-history CI checkout | Initial 17 matches reviewed; repeat exit 0/zero unreviewed; new synthetic-token control exit 2 | No credential authentication/rotation or independent assessment; historical revocation gate remains |

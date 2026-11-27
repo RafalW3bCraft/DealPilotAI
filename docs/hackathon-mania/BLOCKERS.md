@@ -26,7 +26,7 @@
   potential JSON upsert. Its previous values were not captured; records were
   preserved. Corrected non-demo runtime neither reads fixtures nor seeds stock.
 - Tenant-bound quotes and unpaid holds are now locally implemented with 29
-  focused checks. Full regression and independent review remain; merchant
+  focused checks and 913 full-suite passes. Independent review remains; merchant
   recipient/payment/order binding, refunds and disputes remain engineering. Genuine PayPal capture, signed
   webhook and recovery evidence and live-payment authorization remain absent.
 - Cortensor SDK/provider execution works but final strict model selection fails.

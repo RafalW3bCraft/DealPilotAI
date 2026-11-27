@@ -124,3 +124,12 @@ not attach a payment rail until merchant recipient/order binding and ambiguous
 outcome reconciliation have been implemented and reviewed; an uncertain payment
 must not release inventory using this unpaid-only expiry rule. Migration 008 is
 additive. No prior migration is rewritten and no hosted schema changed here.
+
+### Reviewed secret-scanner false positives
+
+Only exact historical commit/file/rule/line fingerprints for reviewed non-secret
+fixtures, empty-key commands, source hashes and detector definitions are excluded.
+No broad path or rule allowlist is used. Preserve the initial 17-match count and
+triage evidence; a clean reviewed scan does not prove old credentials were revoked.
+CI fetches full history, and a new synthetic-token negative control must remain
+detectable. Keep raw reports private even when redacted.

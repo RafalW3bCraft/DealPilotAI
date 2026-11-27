@@ -50,7 +50,7 @@ PayPal is authoritative for remote approval and capture. Ambiguous network outco
 
 ## Production requirements
 
-This repository does not implement a production merchant operation. Before real commerce: make PostgreSQL inventory authoritative; migrate catalog seed data without resetting stock; reserve stock atomically per order; release reservations only after resolving ambiguous payment outcomes; add managed/versioned migrations, a durable queue and monitored workers, operational user/role authentication, server-side revocation, shared rate limiting, HTTPS/trusted proxy configuration, encrypted backups and restore exercises, fulfillment, refunds, disputes, tax and accounting reconciliation, and an approved live-payment operating process.
+This repository does not yet pass production merchant gates. Identity, merchant catalog, versioned migrations, shared sessions/quotas and unpaid stock holds are implemented behind activation controls. Before real commerce, verify their hosted operation with authentic merchant data and reviewed access; bind quotes to payment recipients/orders; consume stock only after verified settlement; retain inventory for ambiguous payment outcomes; exercise hosted backups/restore and monitored workers; and complete fulfillment, refunds, disputes, tax/accounting and an approved live-payment operating process.
 
 Keep the existing service boundaries. Add those capabilities behind them rather than migrating the frontend framework or merging affiliate referrals into merchant checkout. Production readiness requires separate evidence for these gates; a successful sandbox capture is insufficient.
 
@@ -86,3 +86,25 @@ Checkout start accepts an owned quote ID and returns status, attempt_id, approve
 | POST | `/merchant/logout` |
 | GET | `/merchant` |
 | POST | `/webhooks/paypal` |
+
+## Tenant physical quotes and unpaid stock holds
+
+`commerce/tenant_reservations.py` owns a separate immutable merchant/buyer quote
+snapshot and inventory-hold ledger. These use 32-character UUID identifiers on
+both SQLite and PostgreSQL and never write legacy PayPal paid states. Public
+HTTP handlers obtain the actor from the verified server session, validate exact
+request fields and require separate consent before holding units.
+
+Physical on-hand stock stays in `tenant_products`. Availability is on-hand
+minus active, unexpired holds; services retain their accepting-orders semantics.
+Hold insertion and manual stock adjustment lock the same tenant product on
+PostgreSQL; SQLite uses immediate write transactions. Composite foreign keys and
+a partial unique index bind quote, buyer, organization and SKU, and prevent
+stacked active buyer holds. Expiry and cancellation release only unpaid holds
+without consuming physical stock. Migration 008 adds tables and indexes.
+
+The platform serves quote review and hold/release pages under `/reservations`.
+It does not implement a paid order, merchant payment recipient, capture/stock
+consumption, refund or fulfillment. Those operations require a separate reviewed
+authority/settlement state machine; uncertain payments cannot use unpaid expiry.
+Public platform activation remains gated. See PLATFORM_GUIDE.md for exact flows.
