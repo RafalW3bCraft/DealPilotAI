@@ -50,6 +50,12 @@ form.addEventListener('submit', event => {
         body: JSON.stringify({id_token: token})});
       if (!response.ok) throw new Error('Session unavailable');
       password.value = '';
+      const confirmation = await fetch('/api/shopper/session', {credentials: 'same-origin', cache: 'no-store'});
+      if (!confirmation.ok || !(await confirmation.json()).authenticated) {
+        logout.hidden = true;
+        message.textContent = 'Your session could not be confirmed. Please try signing in again.';
+        return;
+      }
       message.textContent = 'Signed in. You can return to shopping.';
       logout.hidden = false;
     } finally { await signOut(auth); }

@@ -104,3 +104,37 @@ export async function signOut() {}
         page.get_by_role('button', name='Create account').click()
         expect(page.locator('#shopper-message')).to_contain_text('network')
         browser.close()
+
+
+def test_signin_does_not_claim_success_when_session_cannot_be_read(server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        headers = {'Access-Control-Allow-Origin': '*'}
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers,
+                       body='export function initializeApp(config) { return config; }'))
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers, body='''
+export function getAuth() { return {}; }
+export const inMemoryPersistence = {};
+export async function setPersistence() {}
+export async function signInWithEmailAndPassword() { return {user: {emailVerified: true, getIdToken: async () => 'valid'}}; }
+export async function createUserWithEmailAndPassword() {}
+export async function sendEmailVerification() {}
+export async function sendPasswordResetEmail() {}
+export async function signOut() {}
+'''))
+        def session_route(route):
+            if route.request.method == 'GET':
+                route.fulfill(status=401, json={'authenticated': False})
+            else:
+                route.continue_()
+        page.route('**/api/shopper/session', session_route)
+        page.goto(server + '/shopper/account')
+        page.get_by_label('Email').fill('shopper@example.org')
+        page.get_by_label('Password').fill('long-test-password')
+        page.get_by_role('button', name='Sign in', exact=True).click()
+        expect(page.locator('#shopper-message')).to_contain_text('session could not be confirmed')
+        expect(page.get_by_role('button', name='Sign out')).to_be_hidden()
+        browser.close()

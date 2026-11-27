@@ -581,3 +581,11 @@ predated the ADC quota-project correction, so a restart was requested. A TDD
 regression confirmed that provider failures log only their exception category,
 not tokens or exception messages; shopper session, claim and browser checks
 returned 21 passed. No successful real server session is claimed yet.
+
+2026-11-27: `/tmp/dealpilot-account-check-venv/bin/python -m pytest -q
+tests/e2e/test_shopper_account_ui.py tests/commerce/test_shopper_session_routes.py
+tests/commerce/test_firebase_shopper_session.py` returned 19 passed. Browser
+tests use SDK doubles; they demonstrate that a rejected session confirmation
+does not display a false success message and that the sign-out button is hidden.
+This is not evidence of a successful real Firebase session. A fresh local demo
+on port 5056 awaits the user's sign-in and session check.

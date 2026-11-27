@@ -585,3 +585,11 @@ Root cause is not yet confirmed. The local server was launched before ADC's
 quota project was fixed and may have cached earlier credentials. Added redacted
 SDK error-category logging without tokens or provider messages; 21 focused tests
 passed. A local-server restart and user-led sign-in/session recheck are pending.
+
+2026-11-27: The original local process was still running with its old start
+time; a separate loopback-only demo was started on port 5056 for a fresh check.
+The account page previously reported success without confirming that the
+browser could read the server session. It now checks the session first, and a
+CSS rule correctly hides the sign-out button when signed out. Focused browser
+and session tests passed (19); the real-session root cause remains unverified,
+and public account activation remains gated.

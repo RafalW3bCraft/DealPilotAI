@@ -225,6 +225,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   transition: background-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 .dp-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.dp-btn[hidden] { display: none; }
 .dp-btn:disabled { cursor: not-allowed; opacity: .58; }
 .dp-btn-primary { background: var(--dp-primary); color: #fff; }
 .dp-btn-primary:hover:not(:disabled) { background: var(--dp-primary-dark); color: #fff; box-shadow: 0 8px 20px rgb(80 70 216 / 25%); }
