@@ -593,3 +593,16 @@ browser could read the server session. It now checks the session first, and a
 CSS rule correctly hides the sign-out button when signed out. Focused browser
 and session tests passed (19); the real-session root cause remains unverified,
 and public account activation remains gated.
+
+## Firebase Hosting session diagnosis — 2026-11-27
+
+The custom domain returned HTTPS 200 with a valid certificate. Two consecutive
+live CSRF requests did not retain a stable token; the response set Flask's
+`session` cookie. Firebase Hosting documents that only `__session` is forwarded
+to Cloud Run. A separate live assistant request returned a Featherless result;
+this is not proof that the entire browser flow is reliable. The staging entrypoint
+now uses `__session` for the Flask session. This rotates existing guest sessions;
+it does not enable shopper accounts, whose separate cookie requires a compatible
+session design and the outstanding security gates. The imported chat archive
+contains an MIT license declaration and stores delete passwords in plaintext;
+its code has not been integrated or removed.
