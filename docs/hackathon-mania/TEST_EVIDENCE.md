@@ -477,3 +477,17 @@ provider login was verified. A local disposable PostgreSQL 17 container using a
 database named `dealpilot_test` ran the new shopper identity concurrency and
 restart test: 1 passed. The container was removed. No production database was
 used. Account routes remain unregistered and public accounts disabled.
+
+## Account and consolidation verification — 2026-11-27
+
+The prior locked dependency audit returned no known vulnerabilities. The
+relocated checkout passed 80 focused merchant, shopper and web-security tests
+with one datetime warning. Guest-order grant tests first failed on the missing
+module at checkpoint `79993a2`; the implementation passed four SQLite tests.
+Shopper identity and competing guest-order claim tests passed on a disposable
+PostgreSQL 17 `dealpilot_test` database (2 passed). The first PostgreSQL attempt
+failed during initialization because `pg_isready` briefly succeeded before a
+server restart; a new disposable container was tested only after repeated real
+authenticated connections succeeded. The container was removed. Combined
+shopper/claim tests passed 26. No real Firebase user or email was tested. The
+services and routes remain unregistered in the deployed application.

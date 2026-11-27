@@ -57,3 +57,19 @@ def test_competing_claims_have_only_one_winner(order):
         results = list(executor.map(claim, ['shopper-one', 'shopper-two']))
     assert results.count(True) == 1
     assert sum(claims.has_access(attempt_id, name) for name in ['shopper-one', 'shopper-two']) == 1
+
+
+def test_claim_rejects_invalid_ids_and_mismatched_quote_owner(order):
+    from sqlalchemy import update
+    from commerce.storage import CartQuote
+    storage, attempt_id = order
+    claims = GuestOrderClaims(storage.engine)
+    for args in [(True, 'guest-owner', 'shopper-one'), (attempt_id, '', 'shopper-one'),
+                 (attempt_id, 'guest-owner', 'guest-owner')]:
+        with pytest.raises(ValueError):
+            claims.claim(*args)
+    with storage.engine.begin() as connection:
+        connection.execute(update(CartQuote).values(actor_id='different-guest'))
+    with pytest.raises(PermissionError):
+        claims.claim(attempt_id, 'guest-owner', 'shopper-one')
+    assert not claims.has_access(attempt_id, 'shopper-one')

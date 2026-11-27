@@ -483,3 +483,22 @@ Guest-order claims, registration and recovery UI, live Firebase configuration,
 shared ingress, independent security review and account enablement remain open.
 A private archive of worktrees, distinct environment files and historical
 recovery bundles was created and integrity-read before any consolidation.
+
+## Workspace consolidation and guest-order claim — 2026-11-27
+
+The single active checkout is `/home/watcher/work/DealPilotAI`, on
+`hackathon-mania`. The other requested top-level directories were removed after
+their contents, including distinct ignored environment files, SQLite databases
+and recovery bundles, were archived and the archive was read successfully. The
+private archive and the main checkout's prior `.env.example` patch are under
+`.git/dealpilot-preserved/` (not tracked or public). The existing root `.env`
+and untracked `task-check-dec22.md` were preserved. The `.env.example` conflict
+was resolved using the branch version, which includes the existing CMC key
+placeholder and the branch's newer settings. No secrets were merged or printed.
+
+An isolated one-time guest-order read grant was added and tested on SQLite and
+PostgreSQL. It does not change payment ownership/state and is not wired to public
+routes. Session routes are likewise unregistered. Firebase UI, account recovery,
+real verified users, protected route integration, versioned migrations, ingress
+controls and independent security review remain open. Public account enablement
+and production readiness are not claimed.

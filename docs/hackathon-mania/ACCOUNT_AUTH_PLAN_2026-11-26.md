@@ -76,3 +76,16 @@ disposable local PostgreSQL 17 container named `dealpilot_test`. It does not
 provide order claiming or authenticate the caller by itself. Firebase provider
 setup, real accounts, UI, session integration, migrations and all release gates
 above remain outstanding.
+
+## 2026-11-27 guest-order claim groundwork
+
+`commerce/guest_order_claims.py` implements an explicit, one-time read-access
+grant for an individual order when the verified caller supplies a matching
+server-side guest actor and shopper actor. It preserves the original buyer,
+quote and payment state. Competing shopper claims have one winner. This is a
+service boundary, not an HTTP endpoint: the caller must enforce authenticated
+identity, CSRF and explicit consent and must never trust actor IDs supplied by a
+browser. It is not wired into order authorization. SQLite and disposable
+PostgreSQL 17 tests passed; versioned schema migration and independent security
+review remain required before activation. Logout currently clears only the local
+Firebase session cookie, not all devices or a stolen copy.
