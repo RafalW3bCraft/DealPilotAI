@@ -509,3 +509,10 @@ configuration lookup returned HTTP 403; email/password and domain configuration
 were not verified. A live mobile assistant request at `https://ifdeal.tech/shop`
 returned HTTP 200, Featherless, `fallback=false`, one catalog item, and zero page
 errors. This is inference evidence only, not account or payment evidence.
+
+The 2026-11-27 focused shopper, merchant, web and browser/security suite returned
+82 passed, three datetime deprecation warnings. Ruff, JavaScript syntax and diff
+checks passed. The Identity Toolkit API was enabled in the existing Firebase
+project after its prior disabled-service response. The subsequent project-scoped
+configuration GET returned 404; real Firebase registration and email delivery
+remain unverified and public account routes are not enabled.

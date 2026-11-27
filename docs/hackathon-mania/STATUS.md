@@ -519,3 +519,11 @@ in the deployed app. A read-only Firebase Auth configuration check returned HTTP
 403, leaving email/password enablement and domain authorization unverified.
 Account activation still requires the gates in ACCOUNT_AUTH_PLAN_2026-11-26.md.
 The task checklist was moved unchanged to `docs/hackathon-mania/task-check-dec22.md`.
+
+A follow-up on 2026-11-27 found the Identity Toolkit API disabled and enabled it
+for the existing Firebase project. The configuration GET using that project for
+quota then returned 404; Authentication initialization, email/password and
+authorized-domain configuration remain unverified. This did not enable public
+registration. Focused shopper, merchant and security verification: 82 passed,
+three datetime deprecation warnings. A mobile live assistant call returned a
+real Featherless result with no fallback.
