@@ -3,17 +3,28 @@
 An optional claim endpoint grants order read access only with explicit consent.
 Logout clears the local cookie; it does not revoke Firebase sessions on other devices.
 """
-from flask import Blueprint, jsonify, render_template, request, session
+from flask import Blueprint, current_app, jsonify, render_template, request, session
 
 from commerce.firebase_shopper_session import ShopperAuthenticationError
-from web.auth import ACTOR_SESSION_KEY, require_csrf
+from web.auth import ACTOR_SESSION_KEY, csrf_token, require_csrf
+from web.server_session import DatabaseSessionInterface
 
-COOKIE_NAME = 'shopper_session'
+FIREBASE_SESSION_KEY = 'firebase_session'
+
+
+def current_shopper():
+    verifier = current_app.extensions.get('shopper_sessions')
+    if verifier is None:
+        raise ShopperAuthenticationError('Authentication unavailable')
+    return verifier.resolve_session(session.get(FIREBASE_SESSION_KEY))
 
 
 def register_shopper_session(app, sessions, claims=None, web_config=None):
     if sessions is None:
         raise ValueError('Shopper session verifier is required')
+    if not isinstance(app.session_interface, DatabaseSessionInterface):
+        raise ValueError('Shopper authentication requires database browser sessions')
+    app.extensions['shopper_sessions'] = sessions
     bp = Blueprint('shopper_session', __name__)
 
     if web_config is not None:
@@ -43,15 +54,19 @@ def register_shopper_session(app, sessions, claims=None, web_config=None):
             cookie = sessions.create_session(data['id_token'])
         except ShopperAuthenticationError:
             return jsonify(error='Authentication unavailable'), 401
-        response = jsonify(authenticated=True)
-        response.set_cookie(COOKIE_NAME, cookie, max_age=3600, secure=True,
-                            httponly=True, samesite='Lax', path='/')
-        return response
+        guest = session.get(ACTOR_SESSION_KEY)
+        app.session_interface.regenerate(session)
+        session.clear()
+        if guest:
+            session[ACTOR_SESSION_KEY] = guest
+        session[FIREBASE_SESSION_KEY] = cookie
+        csrf_token()
+        return jsonify(authenticated=True)
 
     @bp.get('/api/shopper/session')
     def current():
         try:
-            sessions.resolve_session(request.cookies.get(COOKIE_NAME))
+            current_shopper()
         except ShopperAuthenticationError:
             return jsonify(authenticated=False), 401
         return jsonify(authenticated=True)
@@ -59,9 +74,9 @@ def register_shopper_session(app, sessions, claims=None, web_config=None):
     @bp.post('/api/shopper/logout')
     @require_csrf
     def logout():
-        response = jsonify(authenticated=False)
-        response.delete_cookie(COOKIE_NAME, secure=True, httponly=True, samesite='Lax', path='/')
-        return response
+        app.session_interface.regenerate(session)
+        session.clear()
+        return jsonify(authenticated=False)
 
     if claims is not None:
         app.extensions['shopper_sessions'] = sessions
@@ -75,7 +90,7 @@ def register_shopper_session(app, sessions, claims=None, web_config=None):
                     or data['attempt_id'] < 1):
                 return jsonify(error='Invalid request'), 400
             try:
-                shopper = sessions.resolve_session(request.cookies.get(COOKIE_NAME))
+                shopper = current_shopper()
             except ShopperAuthenticationError:
                 return jsonify(error='Authentication unavailable'), 401
             guest = session.get(ACTOR_SESSION_KEY)

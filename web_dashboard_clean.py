@@ -205,6 +205,9 @@ def create_app(config: Config):
         from commerce.guest_order_claims import GuestOrderClaims
         from commerce.storage import CommerceStorage
         from web.shopper_session import register_shopper_session
+        from web.server_session import configure_browser_sessions
+        browser_store = configure_browser_sessions(app, config.COMMERCE_DATABASE_URL)
+        atexit.register(browser_store.close)
         runtime = FirebaseShopperRuntime(config.FIREBASE_PROJECT_ID, config.COMMERCE_DATABASE_URL)
         try:
             storage = CommerceStorage(config.COMMERCE_DATABASE_URL)

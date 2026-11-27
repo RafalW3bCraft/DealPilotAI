@@ -1074,9 +1074,9 @@ def create_commerce_blueprint(config):
         if sessions is None or claims is None:
             return False
         from commerce.firebase_shopper_session import ShopperAuthenticationError
-        from web.shopper_session import COOKIE_NAME
+        from web.shopper_session import current_shopper
         try:
-            shopper = sessions.resolve_session(request.cookies.get(COOKIE_NAME))
+            shopper = current_shopper()
             return claims.has_access(int(attempt['attempt_id']), shopper)
         except (ShopperAuthenticationError, KeyError, TypeError, ValueError):
             return False

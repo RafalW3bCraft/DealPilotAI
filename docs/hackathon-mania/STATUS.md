@@ -619,3 +619,12 @@ The live `/api/catalog` returned an empty list, explaining why a catalog-grounde
 response cannot recommend a merchant product. Merchant self-service is still
 disabled; adding actual products requires a secure owner workflow and verified
 merchant-provided data. No fictional inventory was inserted.
+
+## Platform implementation — shared sessions, 2026-11-27
+
+Added encrypted database browser sessions and moved opt-in shopper routes/order
+claim checks to that single session. Login rotates the opaque cookie and CSRF;
+logout revokes the database row. SQLite security tests and actual isolated
+PostgreSQL contention/restart tests passed. See PLATFORM_COMPLETION.md for the
+agreed scope and remaining steps. These changes are not deployed and do not
+enable public accounts, live payments, or any hackathon completion claim.

@@ -10,13 +10,15 @@ from werkzeug.serving import make_server
 from tests.commerce.test_shopper_session_routes import FakeSessions
 from web.auth import csrf_token
 from web.shopper_session import register_shopper_session
+from web.server_session import configure_browser_sessions
 
 
 @pytest.fixture
-def server():
+def server(tmp_path):
     root = Path(__file__).resolve().parents[2]
     app = Flask(__name__, template_folder=str(root / 'templates'), static_folder=str(root / 'static'))
     app.secret_key = 'isolated-test-session-secret'
+    store = configure_browser_sessions(app, f'sqlite:///{tmp_path}/browser.db')
     config = {'apiKey': 'public-test-key', 'authDomain': 'test.firebaseapp.com',
               'projectId': 'test-project', 'appId': 'test-app'}
     register_shopper_session(app, FakeSessions(), web_config=config)
@@ -27,6 +29,7 @@ def server():
     yield f'http://127.0.0.1:{http.server_port}'
     http.shutdown()
     thread.join(timeout=5)
+    store.close()
 
 
 def test_registration_verification_signin_recovery_and_logout(server):
