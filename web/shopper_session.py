@@ -1,17 +1,17 @@
 """Shopper session endpoints; registered only with an explicitly configured service.
 
-These endpoints do not associate the shopper with guest orders or merchant roles.
+An optional claim endpoint grants order read access only with explicit consent.
 Logout clears the local cookie; it does not revoke Firebase sessions on other devices.
 """
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, session
 
 from commerce.firebase_shopper_session import ShopperAuthenticationError
-from web.auth import require_csrf
+from web.auth import ACTOR_SESSION_KEY, require_csrf
 
 COOKIE_NAME = 'shopper_session'
 
 
-def register_shopper_session(app, sessions):
+def register_shopper_session(app, sessions, claims=None):
     if sessions is None:
         raise ValueError('Shopper session verifier is required')
     bp = Blueprint('shopper_session', __name__)
@@ -51,5 +51,27 @@ def register_shopper_session(app, sessions):
         response = jsonify(authenticated=False)
         response.delete_cookie(COOKIE_NAME, secure=True, httponly=True, samesite='Lax', path='/')
         return response
+
+    if claims is not None:
+        @bp.post('/api/shopper/claim-order')
+        @require_csrf
+        def claim_order():
+            data = request.get_json(silent=True)
+            if (not isinstance(data, dict) or set(data) != {'attempt_id', 'consent'}
+                    or data['consent'] is not True or type(data['attempt_id']) is not int
+                    or data['attempt_id'] < 1):
+                return jsonify(error='Invalid request'), 400
+            try:
+                shopper = sessions.resolve_session(request.cookies.get(COOKIE_NAME))
+            except ShopperAuthenticationError:
+                return jsonify(error='Authentication unavailable'), 401
+            guest = session.get(ACTOR_SESSION_KEY)
+            if not guest:
+                return jsonify(error='Order unavailable'), 404
+            try:
+                created = claims.claim(data['attempt_id'], guest, shopper)
+            except (PermissionError, ValueError):
+                return jsonify(error='Order unavailable'), 404
+            return jsonify(claimed=created)
 
     app.register_blueprint(bp)
