@@ -502,3 +502,10 @@ routes. Session routes are likewise unregistered. Firebase UI, account recovery,
 real verified users, protected route integration, versioned migrations, ingress
 controls and independent security review remain open. Public account enablement
 and production readiness are not claimed.
+
+After consolidation, the existing `.env` specified a relative SQLite database
+`commerce.db` that was absent in the primary directory. The recovered snapshot
+from the private archive passed `PRAGMA integrity_check`; it was restored to the
+missing configured path using exclusive creation, with no existing file
+overwritten. The restored database and `.env` are ignored by Git. Do not run
+production or destructive tests against it.

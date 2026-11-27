@@ -491,3 +491,9 @@ server restart; a new disposable container was tested only after repeated real
 authenticated connections succeeded. The container was removed. Combined
 shopper/claim tests passed 26. No real Firebase user or email was tested. The
 services and routes remain unregistered in the deployed application.
+
+The consolidated primary checkout retained its original `.env`; its configured
+SQLite file did not exist. The archived recovered `commerce.db` passed SQLite
+`PRAGMA integrity_check` and was restored using an exclusive-create operation.
+A second integrity check passed. Account tests used disposable databases rather
+than the restored database.
