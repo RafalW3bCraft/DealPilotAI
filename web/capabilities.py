@@ -2,6 +2,7 @@
 from flask import Blueprint, current_app, render_template
 
 from web.security_headers import platform_headers
+from integrations.aevum.config import AEVUM_CHAIN_ID, TUSD8, TUSD8_DECIMALS
 
 
 def register_capabilities(app):
@@ -11,7 +12,8 @@ def register_capabilities(app):
     def index():
         return render_template('integrations.html',
             accounts_available='shopper_sessions' in current_app.extensions,
-            stores_available='merchant_directory' in current_app.extensions)
+            stores_available='merchant_directory' in current_app.extensions,
+            qday={'chain_id': AEVUM_CHAIN_ID, 'token': TUSD8, 'decimals': TUSD8_DECIMALS})
 
     @bp.get('/privacy')
     def privacy():

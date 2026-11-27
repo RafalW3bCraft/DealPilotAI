@@ -639,6 +639,23 @@ select:focus-visible, textarea:focus-visible {
 .dp-account-recovery p { margin: 0; font-size: .86rem; font-weight: 700; }
 .dp-account-return { display: inline-block; margin-top: 1rem; font-weight: 650; font-size: .9rem; }
 .dp-form-stack[hidden] { display: none; }
+.dp-onboarding-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.dp-onboarding-steps li { padding: 1.1rem; border: 1px solid var(--dp-line); border-radius: .8rem; background: white; }
+.dp-onboarding-steps strong { display: block; margin-top: .5rem; font-size: 1rem; }
+.dp-onboarding-steps p { margin-bottom: 0; font-size: .88rem; }
+.dp-store-workspaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.dp-store-workspaces h2, .dp-offering-editor summary, .dp-application-card h2 { overflow-wrap: anywhere; }
+.dp-offering-editor { margin-block: 1rem; }
+.dp-offering-editor summary { cursor: pointer; font-weight: 700; }
+#platform-product-form fieldset { border: 1px solid var(--dp-line); border-radius: .5rem; padding: .8rem; margin: .8rem 0; min-width: 0; }
+#platform-product-form fieldset[hidden] { display: none; }
+#platform-product-form legend { padding-inline: .3rem; font-weight: 700; }
+.dp-csv-columns { overflow-wrap: anywhere; }
+#platform-import-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp-network-guide { border-top: 1px solid var(--dp-line); padding-top: 1rem; margin-top: 1rem; }
+.dp-network-guide summary { cursor: pointer; font-weight: 700; }
+.dp-network-guide dd { margin: .2rem 0 1rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .dp-onboarding-steps { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
   .dp-account-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .dp-account-layout .dp-auth-card { width: 100%; }

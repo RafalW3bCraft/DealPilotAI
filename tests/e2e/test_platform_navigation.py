@@ -6,7 +6,7 @@ from tests.commerce.test_platform_routes import platform  # noqa: F401
 from tests.e2e.test_platform_journeys import platform_server  # noqa: F401
 
 
-@pytest.mark.parametrize('width', [390, 1280])
+@pytest.mark.parametrize('width', [320, 390, 1280])
 def test_platform_navigation_availability_and_merchant_paths(platform_server, width):
     _, url = platform_server
     with sync_playwright() as playwright:
@@ -19,6 +19,9 @@ def test_platform_navigation_availability_and_merchant_paths(platform_server, wi
         page.goto(url + '/integrations')
         expect(page.get_by_role('heading', name='Payments stay under your control')).to_be_visible()
         expect(page.get_by_role('link', name='Payments & integrations')).to_have_attribute('aria-current', 'page')
+        page.get_by_text('Prepare an Aevum test wallet for invoice payments', exact=True).click()
+        expect(page.get_by_text('Aevum Testnet · chain 44005')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_text('Your workspace', exact=True).focus()
         page.keyboard.press('Enter')
         expect(page.get_by_role('link', name='Account & sign in')).to_be_visible()

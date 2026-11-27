@@ -71,10 +71,22 @@ document.querySelectorAll('.platform-json-form').forEach(form => {
     platformWork(form, () => platformPost(form.dataset.endpoint, Object.fromEntries(new FormData(form))));});
 });
 const productForm = document.getElementById('platform-product-form');
+if (productForm) {
+  const kind = productForm.elements.offering_type;
+  const syncOfferingFields = () => {
+    productForm.querySelectorAll('[data-offering-fields]').forEach(group => {
+      const selected = group.dataset.offeringFields === kind.value;
+      group.hidden = !selected;
+      group.disabled = !selected;
+    });
+  };
+  kind.addEventListener('change', syncOfferingFields);
+  syncOfferingFields();
+}
 if (productForm) productForm.addEventListener('submit', event => {event.preventDefault();
   platformWork(productForm, async () => {
     const data=Object.fromEntries(new FormData(productForm));
-    data.stock=Number(data.stock); data.version=1; data.active=productForm.elements.active.checked;
+    data.stock=Number(data.stock ?? '0'); data.version=1; data.active=productForm.elements.active.checked;
     data.accepting_orders=productForm.elements.accepting_orders.checked;
     await platformPost(productForm.dataset.endpoint, {product:data});
   });

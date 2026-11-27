@@ -3,6 +3,16 @@
 Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
+## Active local candidate — QDay protocol and merchant publishing UI
+
+New invoice-aware contract, exact-amount wallet planning and a read-only router
+receipt verifier pass local EVM/Python checks. They do not sign, broadcast,
+persist settlement or change existing invoice states. Merchant service forms,
+onboarding, CSV wrapping and test-wallet setup guidance pass focused browser
+checks. Public payment controls remain disabled. Source changes have passed
+scoped independent review; the complete frozen-candidate verification and rollout
+are pending. See [protocol and activation gates](QDAY_INVOICE_PROTOCOL.md).
+
 ## Current hosted checkpoint
 
 https://ifdeal.tech runs application `cb58080`, revision

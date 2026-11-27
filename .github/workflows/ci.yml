@@ -10,6 +10,34 @@ permissions:
   contents: read
 
 jobs:
+  qday-contract:
+    name: QDay invoice protocol (local EVM only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/aevum/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install pinned contract test tools without install scripts
+        run: npm --prefix integrations/aevum ci --ignore-scripts
+      - name: Audit contract test dependencies
+        run: npm --prefix integrations/aevum audit --audit-level=low
+      - name: Compile and exercise contract plus Python receipt verification
+        run: npm --prefix integrations/aevum test
+      - name: Retain compiler output (not public deployment evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: qday-local-contract-build
+          path: integrations/aevum/artifacts/QDayInvoicePayments.json
+          if-no-files-found: error
+          retention-days: 14
+
   test:
     name: Python 3.14 checks
     runs-on: ubuntu-latest

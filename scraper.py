@@ -1,7 +1,7 @@
-"""
-Real-time Amazon Deal Scraper - Production Version
-Only uses live data sources, no mock or demo content.
-Fetches latest and catchy deals from Amazon Associates sources.
+"""Legacy Amazon HTML parser, disabled by the affiliate execution policy.
+
+Approved referral listings use integrations.amazon.creators instead. Parsed
+HTML does not establish seller permission, stock or an authoritative quote.
 """
 
 import asyncio
@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 class DealScraper:
-    """Real-time Amazon deal scraper with no mock data."""
+    """Legacy parser retained for compatibility; provider permission is required."""
     
     def __init__(self, max_deals_per_source: int = 5, request_timeout: int = 30, config=None):
         """Initialize scraper with configuration."""
