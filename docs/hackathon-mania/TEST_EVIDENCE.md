@@ -559,3 +559,11 @@ Firebase Admin lookup confirmed the account exists and is not yet email
 verified. Actual email delivery, verification and server-side sign-in are pending
 user action. The generated password was not stored or logged; the user must set
 a new password through the recovery flow before signing in. No payment was made.
+
+The user reported that the Firebase verification link failed. An independent
+Firebase Admin lookup immediately afterward reported that the real test account
+exists, is enabled and has `email_verified=true`. The project configuration has
+no custom verification action URL, and its default Firebase action endpoint
+returned HTTP 200 without an action code; this does not establish why the user
+saw a failure. Password recovery and actual account sign-in are pending. No
+verification link, code, password or account identifier was recorded.

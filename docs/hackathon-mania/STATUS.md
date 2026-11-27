@@ -568,3 +568,8 @@ Firebase Admin confirmed the test account exists and is currently unverified;
 email delivery and user verification are pending. The temporary generated
 password was not stored; the user can set their own with password recovery. The
 public account feature remains disabled.
+
+The user reported a failed verification-link experience, but Firebase Admin
+subsequently confirmed the test account's email is verified. The cause of the
+reported UI failure is unknown. The user must set their own password through the
+local recovery page and test sign-in; public accounts remain disabled.
