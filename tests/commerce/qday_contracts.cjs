@@ -53,9 +53,10 @@ const artifact=out.contracts['QDayInvoicePayments.sol'].QDayInvoicePayments;
 const tokenArtifact=out.contracts['TestToken.sol'].TestToken;
 const runtime='0x'+artifact.evm.deployedBytecode.object;
 const runtimeHash=createHash('sha256').update(Buffer.from(runtime.slice(2),'hex')).digest('hex');
+// The simulated chain clock is deliberately independent of host wall time.
 const python=process.env.QDAY_TEST_PYTHON||'python';
 function callPython(operation, payload){
- const code=`import json,sys\nfrom integrations.aevum.bound_invoices import Invoice\nfrom integrations.aevum.invoice_protocol import RouterPolicy,payment_plan,verify_router_payment\nx=json.load(sys.stdin)\ni=Invoice(**x['invoice'])\np=RouterPolicy(**x['policy'])\nclass RPC:\n def call(self,method,params):\n  return x['token_code'] if method=='eth_getCode' and params[0].lower()=='0x456569838f1d43009a91eba4263147afd7233483' else x['observations'][method]\nr=payment_plan(i,p) if '${operation}'=='plan' else verify_router_payment(i,x['tx_hash'],p,RPC())\nprint(json.dumps(r))`;
+ const code=`import json,sys\nfrom integrations.aevum.bound_invoices import Invoice\nfrom integrations.aevum.invoice_protocol import RouterPolicy,payment_plan,verify_router_payment\nx=json.load(sys.stdin)\ni=Invoice(**x['invoice'])\np=RouterPolicy(**x['policy'])\nclass RPC:\n def call(self,method,params):\n  return x['token_code'] if method=='eth_getCode' and params[0].lower()=='0x456569838f1d43009a91eba4263147afd7233483' else x['observations'][method]\nr=payment_plan(i,p,now=i.created_at) if '${operation}'=='plan' else verify_router_payment(i,x['tx_hash'],p,RPC())\nprint(json.dumps(r))`;
  return JSON.parse(execFileSync(python,['-c',code],{input:JSON.stringify(payload),encoding:'utf8',env:{...process.env,PYTHON_DOTENV_DISABLED:'1'}}));
 }
 async function main(){
@@ -74,7 +75,7 @@ async function main(){
   coinbase:new Uint8Array(20),genesisState:genesis,hardfork:'shanghai',
   initialBaseFeePerGas:1000000000n,minGasPrice:0n,
   mining:{autoMine:true,blockGasLimit:30000000n,memPool:{order:edr.MineOrdering.Fifo}},
-  network:{genesisBlockGasLimit:30000000n},networkId:localChainId,
+  network:{genesisBlockGasLimit:30000000n,genesisBlockTime:1700000000n},networkId:localChainId,
   observability:{includeCallTraces:edr.IncludeTraces.None,recordStack:edr.StackSnapshotType.None},
   ownedAccounts:wallets.map(w=>w.privateKey),precompileOverrides:[],
  },{enable:false,decodeConsoleLogInputsCallback:()=>[],printLineCallback:()=>{}},
