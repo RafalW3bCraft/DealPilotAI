@@ -2,7 +2,7 @@
 
 ## Mission and current system
 
-Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The deployed storefront remains the earlier single-merchant sandbox profile. The optional platform profile on this branch adds Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
+Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The deployed image at source `5347144` includes the optional tenant platform but publicly serves only the gated anonymous storefront. The optional platform profile on this branch adds Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
 
 ```mermaid
 flowchart LR
@@ -108,3 +108,20 @@ It does not implement a paid order, merchant payment recipient, capture/stock
 consumption, refund or fulfillment. Those operations require a separate reviewed
 authority/settlement state machine; uncertain payments cannot use unpaid expiry.
 Public platform activation remains gated. See PLATFORM_GUIDE.md for exact flows.
+
+## Tenant goods order lifecycle
+
+`TenantReservations` owns immutable merchant/buyer quotes and unpaid expiring
+stock holds. `TenantOrders` transfers an approved hold to an independent order
+reservation under the shared product lock. Unsent PREPARED orders retain the
+original quote deadline. CREATE_PENDING, AWAITING_APPROVAL, CAPTURE_PENDING and
+REQUIRES_REVIEW retain inventory independently of that deadline. No model can
+select a payee, override price, claim settlement or authorize a purchase.
+
+The server-injected PayPal sandbox gateway binds one explicitly configured
+merchant organization/recipient. Browser requests require verified buyer identity,
+CSRF and literal consent. A verified matching provider GET final capture permits
+one transactional stock decrement and sale audit. Manual fulfillment is separate
+and role/version controlled. Unique provider order/capture IDs prevent proof reuse.
+No live-money, refund, dispute or post-dispatch negative-outcome release adapter
+is enabled. [Recovery rules](PAYMENT_RECONCILIATION.md) apply before activation.

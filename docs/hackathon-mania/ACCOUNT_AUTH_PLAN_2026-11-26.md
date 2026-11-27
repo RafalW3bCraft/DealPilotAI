@@ -67,3 +67,36 @@ activation, complete independent review and actual user/provider sign-in
 and configure a coordinated cutover after migration 007. Cutover defaults off;
 only valid guest actor ownership survives, never roles or old authentication. Keep role and data migration review separate
 from signup. Never grant merchant/owner status by email comparison.
+
+## Latest activation checkpoint — 2026-11-27
+
+Source `5347144` is deployed with account/platform gates off. Scoped independent
+source/ingress review is completed; baseline headers and no-store disabled404s
+are verified through Hosting.972 local tests passed with identity/payment doubles,
+real disposable PostgreSQL and Chromium. Real password-based sign-in remains
+unverified; it is the final identity check requested by the user. The isolated
+page on port 5057 is available and a fresh anonymous request correctly returns 401/false.
+Do not confuse that anonymous check with failed or successful user sign-in.
+
+Hosted migrations 003–009, verified owner, authentic data and provider operations
+remain necessary before public activation. Retest actual Firebase rotation,
+revocation/logout, Hosting cookie forwarding and authenticated cache/CSP when
+enabled. Never share a password, verification link or session cookie.
+
+## Account feedback repair — 2026-11-27
+
+The user reports no verification email and an unauthenticated session. Read-only
+Admin lookup confirms the previously requested account is already verified and
+enabled; it needs password sign-in, not repeated registration/verification.
+No private password was entered or reset by the agent. The local cached-template
+and new-script mismatch was reproduced and repaired by restarting the isolated
+helper. Chromium now loads the actual Firebase SDK with no page errors.
+
+The account page now separates SDK loading, unverified email, password recovery,
+identity exchange, cookie confirmation and unknown server status. Reload confirms
+an existing server session without requiring the browser SDK; logout revokes it.
+Independent review repaired unknown-status feedback and loading accessibility;
+20 scoped checks passed, then 50 combined account/affiliate checks passed.
+Provider doubles in those tests do not establish actual email delivery or the
+operator's password/session flow. Public activation remains gated. See
+[account recovery guide](../ACCOUNT_ACCESS.md).

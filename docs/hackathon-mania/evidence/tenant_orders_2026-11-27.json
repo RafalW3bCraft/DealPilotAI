@@ -1,0 +1,205 @@
+{
+  "recorded_utc": "2026-11-27T12:10:48.227291+00:00",
+  "branch": "hackathon-mania",
+  "application_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+  "python_version": "3.13.5",
+  "requirements_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "full_suite": {
+    "passed": 972,
+    "skipped": 5,
+    "warnings": 28,
+    "failed": 0,
+    "seconds": 182.57,
+    "overall_line_coverage": 86.701860231272,
+    "module_line_coverage": {
+      "commerce/tenant_orders.py": 88.57142857142857,
+      "commerce/tenant_reservations.py": 92.06349206349206,
+      "web/security_headers.py": 100.0
+    },
+    "command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>",
+    "skips": [
+      "test_aevum_chain_id_is_44005",
+      "test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+      "test_openminion_echo_turn_stays_catalog_priced",
+      "test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+      "test_live_discovery_and_unpaid_ask_returns_402"
+    ],
+    "providers_and_identity": "doubles; real disposable PostgreSQL and Chromium"
+  },
+  "independent_review": {
+    "reviewer": "independent_platform_review",
+    "existing_account_hold_focused_passes": 69,
+    "new_order_service_route_focused_passes": 29,
+    "cortensor_sdk_contract_passes": 75,
+    "header_session_focused_passes": 13,
+    "findings_fixed": [
+      "Unsent PREPARED orders lacked expiry",
+      "Normal unpaid reconciliation disabled capture",
+      "Missing buyer order-preparation UI",
+      "Missing/unknown SDK completion facts could count as model-backed",
+      "Cached disabled-account404s and missing storefront baseline headers"
+    ],
+    "limitations": "Scoped engineering review, not certification; reviewer inspected PostgreSQL/browser tests, parent executed them. Real sign-in unverified."
+  },
+  "static_checks": {
+    "compileall": "passed",
+    "ruff": "passed",
+    "pip_check": "passed",
+    "pip_audit_requirements_lock": "no known vulnerabilities; unchanged lock",
+    "gitleaks_available_history": "zero unreviewed at application source; reviewed17 historical nonsecret fingerprint exceptions retained",
+    "type_checks": "not configured or run",
+    "branch_coverage": "not run"
+  },
+  "local_image_check": {
+    "source_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "/goods-orders": 404
+    },
+    "catalog_count": 0,
+    "ai_status": 409,
+    "legacy_merchant_product_count": 8,
+    "legacy_merchant_stock_and_versions_unchanged": true,
+    "baseline_headers": true,
+    "error_api_cache_control": "no-store",
+    "scope": "Local container with disposable PostgreSQL; accounts and providers disabled"
+  },
+  "local_restore_check": {
+    "verified": true,
+    "restored_state": "REQUIRES_REVIEW",
+    "reconciled_state": "PAID",
+    "stock": 0,
+    "sale_events": 1,
+    "provider_mutations": 0,
+    "new_process": true,
+    "source_commit": "16a894faecfa625b485d6d2e74e82edea77923e7",
+    "scope": "Local disposable PostgreSQL dump/restore, synthetic merchant and provider double; not hosted or live settlement",
+    "dump_sha256": "c3405570a72785a464e7a2b6a6b3078257f066e0117597344741836cb742c0d6",
+    "schema_version": 9
+  },
+  "candidate_check": {
+    "revision": "dealpilotai-staging-00018-xel",
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/api/users": 403,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "/reservations": 404,
+      "/goods-orders": 404
+    },
+    "catalog_count": 0,
+    "ai_status": 409,
+    "stable_csrf": true,
+    "baseline_headers": true,
+    "error_api_cache_control": "no-store",
+    "public_accounts_enabled": false,
+    "tenant_payments_enabled": false
+  },
+  "deployed_domain_check": {
+    "source_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+    "revision": "dealpilotai-staging-00018-xel",
+    "domain": "https://ifdeal.tech",
+    "tls_verified": true,
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/shopper/account": 404,
+      "/api/shopper/session": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "/goods-orders": 404
+    },
+    "mobile_page_errors": [],
+    "mobile_no_overflow": true,
+    "baseline_headers": true,
+    "error_api_cache_control": "no-store",
+    "catalog_count": 0,
+    "ai_status": 409,
+    "stable_csrf": true,
+    "popup_empty_catalog_guidance": true
+  },
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "revision": "dealpilotai-staging-00018-xel",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:8b92b76e481e2bbafd92663dcdb753dd6aa3c5099c97a677c02cd5bf41635f5b",
+    "traffic_percent": 100,
+    "hosting_version": "c0a6629e0b5ddb2f",
+    "service_maximum_instances": 1,
+    "revision_maximum_instances": 1,
+    "rollback_revision": "dealpilotai-staging-00016-zew",
+    "public_accounts_enabled": false,
+    "tenant_payments_enabled": false,
+    "legacy_checkout_flag": true,
+    "effective_legacy_checkout": "fails closed outside offline mode / platform tenant gate",
+    "hosted_platform_migration_applied": false,
+    "tag_cleanup": {
+      "removed_task_tags": [
+        "session-check",
+        "review-9f30473",
+        "review-509719a",
+        "review-d6e5c80",
+        "review-5347144"
+      ],
+      "remaining_tag_count": 0,
+      "revision": "dealpilotai-staging-00018-xel",
+      "traffic_percent": 100,
+      "rollback_revision_preserved": "dealpilotai-staging-00016-zew"
+    }
+  },
+  "remaining": [
+    "Authentic merchant items and rights/availability",
+    "Real Firebase email-password and shared-session check",
+    "Operator-verified merchant recipient, genuine PayPal approval/capture/webhook",
+    "Refund/dispute and post-dispatch negative-outcome recovery engineering",
+    "Hosted migration/backup-restore/operations",
+    "Sponsor-specific genuine runtime and settlement; strict Cortensor output still fails"
+  ],
+  "ci_run": {
+    "id": 45996700235,
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235",
+    "head_sha": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      }
+    ],
+    "core_python": "3.14",
+    "core_results": {
+      "passed": 970,
+      "failed": 0,
+      "skipped": 7
+    },
+    "core_line_coverage": 86.7,
+    "optional_sdk_python": "3.13",
+    "optional_sdk_results": {
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scope": "Core provider opt-ins and two absent optional-SDK cases skipped; separate optional job executes actual0.1.22 SDK against local HTTP double. No real provider inference or payment."
+  }
+}

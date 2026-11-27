@@ -92,6 +92,7 @@ class Config:
         # Feature gates
         self.ENABLE_MERCHANT_CHECKOUT = os.getenv('ENABLE_MERCHANT_CHECKOUT', 'true').lower() in ('1', 'true', 'yes')
         self.ENABLE_EXTERNAL_AFFILIATE = os.getenv('ENABLE_EXTERNAL_AFFILIATE', 'false').lower() in ('1', 'true', 'yes')
+        self.ENABLE_AMAZON_CREATORS = os.getenv('ENABLE_AMAZON_CREATORS', 'false').lower() == 'true'
         self.DISABLE_UNVERIFIED_AMAZON_SCRAPING = os.getenv('DISABLE_UNVERIFIED_AMAZON_SCRAPING', 'true').lower() in ('1', 'true', 'yes')
 
         # PayPal sandbox settings (never live)

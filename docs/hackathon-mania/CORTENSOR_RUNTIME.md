@@ -1,5 +1,19 @@
 # Cortensor / OpenMinion runtime checkpoint
 
+Latest source `16a894f`: the adapter now requires completed SDK run state and typed
+final_answer status, emits only whitelisted diagnostics, and instructs the model
+to use the SDK finalization trailer. Strict SKU/price/tool provenance checks remain.
+75 local pinned 0.1.22 checks passed independently, including actual SDK against a
+local HTTP double. Missing/blocked/incomplete finalization is rejected.
+
+One changed real Featherless attempt made4 requests under the six-request cap:
+SDK completed/final_answer, but the144-character final response was non-JSON.
+verified=false/model_backed=false. This narrows the remaining formatting problem;
+it does not complete the workflow. [New failed evidence](evidence/cortensor_finalization_2026-11-27.json)
+is separate from the earlier three failures below. No unchanged repeat was made.
+Next: sanitized shape diagnostics or a documented structured-output path, with
+local negative tests before another authorized provider attempt.
+
 2026-11-27. Source `849b1aa`, OpenMinion 0.1.22, optional dependencies pinned in
 `requirements-cortensor.txt`. SDK and official requirements references:
 

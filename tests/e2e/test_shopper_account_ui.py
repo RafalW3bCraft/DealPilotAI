@@ -141,3 +141,85 @@ export async function signOut() {}
         expect(page.locator('#shopper-message')).to_contain_text('session could not be confirmed')
         expect(page.get_by_role('button', name='Sign out')).to_be_hidden()
         browser.close()
+
+
+def test_account_explains_sdk_load_failure_without_dead_controls(server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route('https://www.gstatic.com/firebasejs/**', lambda route: route.abort())
+        page.goto(server + '/shopper/account')
+        expect(page.locator('#shopper-message')).to_contain_text('could not load')
+        expect(page.get_by_role('button', name='Sign in', exact=True)).to_be_disabled()
+        expect(page.get_by_role('button', name='Reload account service')).to_be_visible()
+        browser.close()
+
+
+def test_existing_session_is_confirmed_after_reload_without_firebase_password(server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={'width': 390, 'height': 844})
+        csrf = page.request.get(server + '/api/csrf').json()['csrf_token']
+        response = page.request.post(server + '/api/shopper/session', data={'id_token': 'valid'},
+                                    headers={'X-CSRF-Token': csrf})
+        assert response.status == 200
+        page.route('https://www.gstatic.com/firebasejs/**', lambda route: route.abort())
+        page.goto(server + '/shopper/account')
+        expect(page.locator('#shopper-message')).to_contain_text('Signed in')
+        expect(page.get_by_role('button', name='Sign out')).to_be_visible()
+        expect(page.locator('#shopper-auth-form')).to_be_hidden()
+        assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        page.get_by_role('button', name='Sign out').click()
+        expect(page.locator('#shopper-message')).to_contain_text('Signed out')
+        assert page.request.get(server + '/api/shopper/session').status == 401
+        browser.close()
+
+
+@pytest.mark.parametrize(('action', 'expected'), [
+    ('Create account', 'If you registered before'),
+    ('Sign in', 'secure website session could not be created'),
+    ('Forgot password', 'network error'),
+])
+def test_account_distinguishes_recovery_network_and_exchange_failures(server, action, expected):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        headers = {'Access-Control-Allow-Origin': '*'}
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers,
+                       body='export function initializeApp(config) { return config; }'))
+        page.route('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js',
+                   lambda route: route.fulfill(content_type='text/javascript', headers=headers, body='''
+export function getAuth() { return {}; }
+export const inMemoryPersistence = {};
+export async function setPersistence() {}
+export async function signInWithEmailAndPassword() { return {user: {emailVerified: true, getIdToken: async () => 'valid'}}; }
+export async function createUserWithEmailAndPassword() { throw {code: 'auth/email-already-in-use'}; }
+export async function sendEmailVerification() {}
+export async function sendPasswordResetEmail() { throw {code: 'auth/network-request-failed'}; }
+export async function signOut() {}
+'''))
+        def session_route(route):
+            route.fulfill(status=503 if route.request.method == 'POST' else 401,
+                          json={'authenticated': False})
+        page.route('**/api/shopper/session', session_route)
+        page.goto(server + '/shopper/account')
+        page.get_by_label('Email', exact=True).fill('shopper@example.org')
+        page.get_by_label('Password', exact=True).fill('long-test-password')
+        page.get_by_role('button', name=action, exact=True).click()
+        expect(page.locator('#shopper-message')).to_contain_text(expected)
+        expect(page.get_by_role('button', name='Sign out')).to_be_hidden()
+        browser.close()
+
+
+def test_failed_session_check_is_unknown_and_does_not_assert_signed_out(server):
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route('**/api/shopper/session', lambda route: route.fulfill(status=503, json={'error': 'Unavailable'}))
+        page.goto(server + '/shopper/account')
+        expect(page.locator('#shopper-session-state')).to_have_text('Session status unavailable')
+        expect(page.locator('#shopper-message')).to_contain_text('You have not been signed out')
+        expect(page.locator('#shopper-auth-form')).to_have_attribute('aria-busy', 'false')
+        expect(page.get_by_role('button', name='Reload account service')).to_be_visible()
+        browser.close()

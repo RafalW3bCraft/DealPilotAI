@@ -10,12 +10,12 @@ Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 | Reactive | Reactive Meets AI | Actual deployed origin → reactive transaction → callback, correlated hashes and runtime AI |
 | CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |
 | QDay | Invoice Payments | Invoice-bound buyer-approved Aevum payment, authoritative verification and reconciliation |
-| Cortensor | OpenMinion catalog advisor | Actual SDK/provider ran but strict final selection failed; fix final output, then complete demo/findings and confirm submission destination |
+| Cortensor | OpenMinion catalog advisor | SDK typed completion repaired; latest real4-request run still returned non-JSON and failed strict selection; fix final output, then demo/findings and submission destination |
 | Terminal 3 | Trusted procurement agent | Actual SDK identity/protected operation and genuine adoption/credit evidence |
 | AlgoBharat | Agentic Commerce | Named eligible event/access and an authorized official Algorand x402 payment flow |
 | BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |
 
 The current platform contributes reusable merchant identity, catalog integrity,
-service workflows, immutable goods quotes, unpaid inventory holds, community and support. These do not replace the sponsor
+service workflows, immutable goods quotes, stock holds, reviewed sandbox order recovery/manual fulfillment, community and support. These do not replace the sponsor
 technology in any entry. Judge demonstrations must identify genuine evidence,
 reused code and limitations. No public post, video or submission form was sent.

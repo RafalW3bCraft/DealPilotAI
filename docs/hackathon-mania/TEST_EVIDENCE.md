@@ -1,5 +1,35 @@
 # Test evidence
 
+[Exact-source CI 45996700235](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235)
+passed: Python 3.14 core 970 passed / 7 skipped; optional SDK job 73 passed.
+Dependency audits and secret scan passed. The local results below also execute
+the optional SDK in the same environment and therefore have a different skip count.
+
+Latest final source `5347144`: **972 passed, 5 skipped, 28 warnings in 182.57 seconds**;
+86.70% line coverage. Both disposable PostgreSQL environment variables were set
+in the same full run, including Chromium. [Machine-readable scoped results](evidence/tenant_orders_2026-11-27.json)
+include the exact command, module coverage, separate independent review passes,
+local backup/restore/new-process recovery, image and deployed-domain checks.
+These finance/identity results use doubles. A separate real SDK attempt failed
+strict selection; see [failed evidence](evidence/cortensor_finalization_2026-11-27.json).
+
+The local image harness initially expected an HTTPX session over HTTP to send its
+Secure cookie; CSRF correctly rejected it. Chromium was used instead, preserving
+Secure cookies and application CSRF. Its actual empty-catalog response is 409.
+A system-Python browser probe lacked Playwright; rerunning the pinned environment
+passed. Neither issue required weakening runtime controls. Initial uncommitted
+order code lacked the new service at the failing acceptance run; review found
+three implementation issues, repaired with meaningful regression tests.
+
+Older runs below retain their own dated scope and do not supersede this result.
+
+Latest 2026-11-27 tenant-order verification: [source `aea7e7d`, commands, exact
+scopes, independent review and limitations](TENANT_ORDERS_2026-11-27.md).
+47 focused local PostgreSQL/Chromium checks pass; broader pre-refinement run
+947 passed / 5 skipped / 26 warnings; final service/route/configuration checks
+39 passed. These payment and identity results use doubles. No new sponsor
+settlement or genuine buyer-approved PayPal capture is claimed.
+
 Date: 2026-11-16. Environment: local virtualenv, Python 3.13, dependencies from `requirements-dev.txt`. `x402[evm]==2.28.0` is installed in that virtualenv only.
 
 ## Deterministic
@@ -911,3 +941,38 @@ exit 0, zero unreviewed. A newly generated synthetic token still produced exit 2
 No actual credential was printed, exercised, revoked or implicitly cleared by
 the scan. Historical credential rotation and independent review remain gates.
 See SECURITY_SCAN_2026-11-27.md and evidence/secret_scan_2026-11-27.json.
+
+## Account recovery and supported affiliate feed — 2026-11-27
+
+Candidate based on 5347144; exact new source commit is recorded in the release
+checkpoint after commit. Python 3.13.5 in the existing pinned account-check
+virtualenv, optional OpenMinion 0.1.22. Full command used the explicitly disposable
+localhost PostgreSQL `dealpilot_test` in both TEST_POSTGRES_URL and
+EVIDENCE_TEST_POSTGRES_URL:
+
+```bash
+python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json:/tmp/dealpilot-affiliate-account-coverage.json --cov-report=term --junitxml=/tmp/dealpilot-affiliate-account-junit.xml
+```
+
+Result: **1,019 passed, 5 skipped, 36 warnings in 198.53 seconds**. Coverage and exact
+source are recorded with the final checkpoint. Existing five opt-in live probes
+remain skipped; provider/financial results in this suite are doubles. Actual
+PostgreSQL schema/lease/concurrency and Chromium checks ran.
+
+Focused account/affiliate result 50 passed; independent reviewer reran 50 passed
+in 20.81 seconds. All material review findings were repaired and retested.
+Compilation, whole-repository Ruff, pipcheck, both changed JavaScript syntax
+checks, diff whitespace and core-lock pip-audit pass. No lockfile changes.
+
+A separately capped real Featherless call selected `desk lighting` from three
+operator-owned strings using Qwen/Qwen3.8-27B, one request/256 output tokens,
+15 second timeout/zero SDK retries. No Amazon data/customer input/provider purchase
+was involved. `affiliate_topic_2026-11-27.json` retains its working-source hash.
+This is live topic-selection evidence only, not an authenticated Amazon catalog,
+merchant recommendation, sponsor completion or scheduled hosted execution.
+
+Real Firebase Admin lookup confirmed the existing requested account is enabled
+and email-verified. After correcting a cached-template/new-script local mismatch,
+Chromium loaded the actual Firebase SDK and ready UI without errors or mobile
+overflow. No user password was entered; actual email delivery and password-to-
+website-session verification remain open.

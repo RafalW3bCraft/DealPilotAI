@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27",
+  "updated_utc": "2026-11-27T12:37:20.233272+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -134,14 +134,15 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "Actual OpenMinion 0.1.22 runtime and real Featherless provider executed; catalog tool observed, but final strict model-output validation failed. Repaired SDK default envelope works against a local HTTP double. Latest real attempt made 4 upstream requests under a hard 6-request transport cap and still failed. This is not a completed model-backed workflow.",
+      "observed_result": "75 local pinned SDK/output/guard checks pass. One changed, bounded real Featherless run made4requests; SDK completed/final_answer, but144-character non-JSON final response failed strict selection. model_backed=false, verified=false.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
-        "docs/hackathon-mania/CORTENSOR_RUNTIME.md"
+        "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
+        "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json"
       ],
-      "verified_commit": "849b1aa1094b9f66b33044b995c3bbb284117f54",
-      "blocker": "SDK final-output format remains incompatible with the strict selection contract. Real final selection, repeatable demo and controlling submission destination are unresolved.",
-      "next_action": "Inspect sanitized SDK finalization metadata/output format using a local provider fixture before another real request; do not weaken catalog validation or retry unchanged conditions."
+      "verified_commit": "16a894faecfa625b485d6d2e74e82edea77923e7",
+      "blocker": "Strict real model final recommendation remains invalid; no qualifying model-backed result or demo.",
+      "next_action": "Diagnose sanitized final response shape and select a supported structured-output workflow; no unchanged paid retries."
     },
     {
       "id": "TERMINAL3-ADK-001",
@@ -266,15 +267,16 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests.",
+      "observed_result": "Local SQLite, actual disposable PostgreSQL contention/restart and Chromium passed. Firebase identities are doubles in these tests. Account recovery UI now distinguishes unknown state, SDK/network, email verification, exchange and cookie confirmation. Existing requested Firebase account is enabled/verified by read-only lookup; actual SDK mobile load succeeds. Password-based operator login remains unverified.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
-        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json",
+        "docs/ACCOUNT_ACCESS.md"
       ],
       "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
       "blocker": "Real Firebase shared-session login/recovery and deployed verification pending.",
-      "next_action": "Complete actual authenticated browser exchange without bypassing email verification."
+      "next_action": "Use improved same-origin account page to capture the exact private sign-in failure; complete actual Firebase password/session/revocation evidence before public activation."
     },
     {
       "id": "PLATFORM-CATALOG-001",
@@ -364,14 +366,15 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Application d6e5c80 on revision 00016-zew serves 100% of staging traffic. Candidate and ordinary domain mobile checks pass; public account, reservation, community and messenger routes remain gated.",
+      "observed_result": "Source5347144 is deployed at ifdeal.tech, revision00018-xel; no-traffic and promoted HTTPS/mobile checks pass. Accounts/platform and tenant payments remain gated. Baseline headers and uncached disabled routes verified; old review tags removed.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
         "docs/hackathon-mania/evidence/account_security_2026-11-27.json",
-        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json"
+        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
       ],
-      "verified_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
+      "verified_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
       "blocker": "Real user session exchange, independent review, hosted migrations/owner provisioning and authentic catalog remain.",
       "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
     },
@@ -474,8 +477,71 @@
         "docs/hackathon-mania/TEST_EVIDENCE.md"
       ],
       "verified_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
-      "blocker": "Independent review, actual user/provider identity, authentic merchant data and managed rollout remain. Payment/order/recipient/reconciliation/fulfillment integration is separate unfinished engineering.",
-      "next_action": "Review/activate safely and implement authoritative payment recipient/order binding without using unpaid-only expiry for uncertain payments."
+      "blocker": "Hosted merchant/catalog activation, real account and provider evidence remain; scoped source review completed.",
+      "next_action": "Enter authentic merchant data after activation gates; keep dispatched payments separate from unpaid expiry."
+    },
+    {
+      "id": "PLATFORM-GOODS-ORDERS-001",
+      "integration": "platform",
+      "requirement": "Merchant-bound sandbox goods payment lifecycle, retained ambiguous inventory, exactly-once verified consumption and separate manual fulfillment",
+      "source_url": "https://developer.paypal.com/api/orders/v2",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_orders.py",
+        "commerce/tenant_reservations.py",
+        "migrations/009_tenant_goods_orders.sql",
+        "web/platform.py",
+        "templates/goods_orders.html"
+      ],
+      "test_files": [
+        "tests/commerce/test_tenant_orders.py",
+        "tests/commerce/test_tenant_order_routes.py",
+        "tests/integration/test_tenant_orders_postgres.py",
+        "tests/e2e/test_platform_journeys.py",
+        "tests/test_tenant_payment_config.py"
+      ],
+      "test_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>",
+      "observed_result": "972 passed,5skipped; real local PostgreSQL races and Chromium with provider/identity doubles. A separate local dump/restore recovered an ambiguous order in a new process, one stock decrement/sale event, zero provider mutations. Scoped independent review findings repaired.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
+      ],
+      "verified_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+      "blocker": "Authentic merchant data, real identity, operator recipient binding, hosted migrations and genuine provider evidence. Public activation remains off; refund/dispute/post-dispatch negative-outcome operations incomplete.",
+      "next_action": "Complete operator data and identity gates; verify an approved sandbox buyer transaction without bypassing consent."
+    },
+    {
+      "id": "PLATFORM-AFFILIATE-001",
+      "integration": "affiliate",
+      "requirement": "Separate supported Amazon offer feed with durable five-hour refresh and safe expiry",
+      "source_url": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/amazon/creators.py",
+        "integrations/amazon/refresh.py",
+        "commerce/affiliate_offers.py",
+        "web/affiliate_offers.py",
+        "scripts/refresh_affiliate_offers.py",
+        "migrations/010_affiliate_offers.sql",
+        "templates/affiliate_offers.html"
+      ],
+      "test_files": [
+        "tests/test_amazon_creators.py",
+        "tests/commerce/test_affiliate_offers.py",
+        "tests/test_affiliate_refresh.py",
+        "tests/test_affiliate_offer_routes.py",
+        "tests/integration/test_affiliate_offers_postgres.py",
+        "tests/e2e/test_affiliate_offers_ui.py"
+      ],
+      "test_command": "python -m pytest -q tests/test_amazon_creators.py tests/commerce/test_affiliate_offers.py tests/test_affiliate_refresh.py tests/test_affiliate_offer_routes.py tests/integration/test_affiliate_offers_postgres.py tests/e2e/test_affiliate_offers_ui.py",
+      "observed_result": "HTTP doubles plus real local PostgreSQL and browser expiry pass. One bounded actual Featherless topic selection succeeded on operator-owned topic strings. No Amazon API request/product data, merchant publication or deployed worker is evidenced.",
+      "evidence_paths": [
+        "docs/AFFILIATE_OFFERS.md",
+        "docs/hackathon-mania/evidence/affiliate_topic_2026-11-27.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Creators API credential ID/secret/version and marketplace/site/use approval absent; hosted worker/scheduler and genuine API publication not verified.",
+      "next_action": "Obtain approved API access locally, perform a bounded authenticated request, provision monitored scheduling and verify source/expiry through the deployed referral page. Never populate merchant stock from affiliate offers."
     }
   ]
 }

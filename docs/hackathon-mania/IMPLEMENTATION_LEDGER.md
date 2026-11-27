@@ -1,3 +1,26 @@
+# 2026-11-27 — deployed reviewed order/header candidate
+
+Source `5347144`; revision dealpilotai-staging-00018-xel; 100% traffic at ifdeal.tech.
+Final local 972 passed / 5 skipped / 28 warnings; 86.70% line coverage. SQLite,
+real disposable PostgreSQL and Chromium ran. Independent source/ingress reviews
+found and verified repairs, with scope/results in evidence/tenant_orders_2026-11-27.json.
+Local schema 9 backup/restore/new-process reconciliation passed with a provider
+double; eight pre-existing local product stock/version rows stayed unchanged.
+
+Fresh image canonical digest matched the tested local image/source. No-traffic
+checks passed before promotion; Firebase Hosting refreshed and ordinary domain
+HTTPS/mobile/popup/no-store/header checks passed. Five obsolete task tags removed;
+rollback `00016-zew` retained. Public accounts/platform/tenant payments remain off.
+No hosted platform migrations or authentic merchant/provider data were inserted.
+
+One real SDK attempt at `16a894f` made 4 bounded requests, completed typed SDK status
+but failed strict 144-character non-JSON selection. This is not successful model
+evidence. No wallet/payment/provider settlement or public submission was sent.
+Operator merchant data and final private sign-in check are pending; refund/dispute
+and remaining sponsor engineering stay visible. Historical credential revocation
+and hosted operations remain gated. Exact-source CI 45996700235 passed: Python 3.14 core 970 passed/ 7 skipped,
+optional SDK job 73 passed; source pushed to the existing hackathon-mania branch.
+
 # Implementation ledger
 
 | Feature | Sponsor | Files | Commit | Date | Tests | Outcome | Outstanding |
@@ -76,3 +99,47 @@
 | 2026-11-27 | d6e5c80 | Tenant quote/hold full verification and gated staging rollout | 913 passed, 5 skipped, 86.55%; inventory module 91.95%; static/core audit pass; no-traffic then ordinary mobile domain checks pass | Revision 00016-zew at 100%; accounts/holds/payment publicly off; no hosted platform migration or transaction |
 
 | 2026-11-27 | d6e5c80 runtime; security/CI follow-up | Full available-history secret scan, reviewed exact non-secret fingerprints and full-history CI checkout | Initial 17 matches reviewed; repeat exit 0/zero unreviewed; new synthetic-token control exit 2 | No credential authentication/rotation or independent assessment; historical revocation gate remains |
+# 2026-11-27 — tenant orders and scoped independent review
+
+Branch `hackathon-mania`; implementation `aea7e7d`; deployed source remains
+`d6e5c80`. Added additive migration009, merchant-bound sandbox order states,
+authoritative receipt GET validation, exactly-once inventory consumption,
+explicit buyer consent and separately authorized manual fulfillment pages.
+Dispatched/ambiguous payments retain stock. Expired unsent orders release it.
+No actual provider payment, hosted migration, account enablement or merchant
+data insertion was performed. Independent reviewer found three issues; all
+were repaired and independently rechecked. Exact test scope and remaining work:
+[checkpoint](TENANT_ORDERS_2026-11-27.md). Next: sponsor output-contract diagnostics;
+authentic merchant inventory awaits operator-supplied details; real sign-in last.
+
+### 2026-11-27 — account recovery UX and separate affiliate worker
+
+Branch: hackathon-mania; source parent 5347144; candidate commit recorded after
+verification. The user reports auth:false/no email and requests automated Amazon
+affiliate offers rather than invented merchant inventory.
+
+Implementation: coherent account layout/SDK loading, recovery and stage-specific
+session feedback; cached local template/script mismatch corrected by known-helper
+restart; server-session restoration/logout without SDK; unknown-status feedback
+repaired after independent review. Existing Firebase account is enabled/verified
+by read-only lookup. Actual private password sign-in remains operator-held.
+
+Amazon: documented OAuth/search client, exact marketplace/tag/ASIN/Decimal and
+availability validation, restricted-price rejection, expiring referral-only DB
+cache, additive independent migration 010, durable refresh/fencing, worker CLI,
+five-call/24 hour inference allowance and public read-only `/offers` page. AI sees
+only allowlisted operator topics. Missing Creators credentials block real API use;
+no scraping, publication, worker deployment or merchant-product insertion occurred.
+
+Tests: focused 50 passed including actual disposable PostgreSQL and Chromium;
+independent reviewer reran 50 passed in 20.81 seconds. Repaired findings: unknown-session
+feedback, aria-busy state, SQLite constraint ordering, special-price eligibility,
+dual worker gates, Agent identification, required disclosures and Qwen settings.
+Compilation, Ruff, pipcheck/diff checks pass. Full suite is recorded in latest
+test evidence when complete. One capped real Featherless topic call succeeded;
+no Amazon product, commerce recommendation or sponsor payment proof is inferred.
+
+Next: complete candidate regression/release checks and staged rollout; operator
+supplies approved Creators credentials or its access restriction, and signs in
+privately using improved error reporting. Merchant data, hosted account gates and
+all separate sponsor/settlement/operations blockers remain explicit.

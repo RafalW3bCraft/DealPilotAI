@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon offers · DealPilot</title>
+  <script src="{{ url_for('static', filename='js/affiliate-offers.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+</head>
+<body class="dp-body">
+  <a class="dp-skip-link" href="#main-content">Skip to content</a>
+  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/shop">DealPilot<span class="dp-brand-dot">.</span></a><a href="/shop">Merchant store</a></div></header>
+  <main class="dp-page" id="main-content">
+    <section class="dp-panel"><p class="dp-eyebrow">EXTERNAL AFFILIATE OFFERS</p><h1>Explore on Amazon</h1>
+      <p>These products are sold through Amazon. Purchases, delivery and returns are handled there.</p>
+      <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+      {% if unavailable %}<p role="status">Amazon offers are not available yet. No product availability or discounts are claimed.</p>
+      {% elif not offers %}<p role="status">No current offers are available. Expired listings are hidden automatically.</p>{% endif %}
+    </section>
+    <p id="affiliate-expired-message" role="status" hidden>These offers have expired. Reload to check for new listings.</p>
+    <section class="dp-grid" aria-label="Current Amazon offers">
+      {% for offer in offers %}
+      <article class="dp-panel" data-offer-expires="{{ offer.expires_at }}">
+        <p class="dp-eyebrow">AMAZON OFFER</p><h2>{{ offer.title }}</h2>
+        <p><strong>{{ offer.currency }} {{ offer.price }}</strong></p>
+        <p class="dp-muted">Price and availability checked {{ offer.checked_label }}.</p>
+        <p class="dp-muted">Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.</p>
+        <a class="dp-btn dp-btn-primary" href="{{ offer.url }}" rel="sponsored nofollow noopener noreferrer">View on Amazon ↗</a>
+      </article>
+      {% endfor %}
+    </section>
+    <p class="dp-muted">CERTAIN CONTENT THAT APPEARS ON THIS SITE COMES FROM AMAZON. THIS CONTENT IS PROVIDED ‘AS IS’ AND IS SUBJECT TO CHANGE OR REMOVAL AT ANY TIME.</p>
+  </main>
+</body>
+</html>

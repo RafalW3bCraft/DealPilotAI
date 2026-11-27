@@ -1,44 +1,68 @@
 # Current blockers — 2026-11-27 UTC
 
-## Engineering before public account activation
+## Latest operator update
 
-- Principal-bound write limits and a bounded one-time guest cutover are now
-  implemented with 39 focused passing checks and 889 full-suite passes. They
-  are deployed with public flags off; independent review remains before activation. Cutover stays disabled until
-  migration 007, a coordinated deadline and guest ownership audit are verified.
-  No roles or authentication are inherited from old signed cookies.
-- Hosted ingress/authorization review remains independent work; local source
-  review is not an independent security assessment.
+User asks for Amazon affiliate offers instead of inventing merchant products,
+and reports no verification email/auth:false. The previous Firebase account is
+already verified/enabled by read-only lookup. Cached local template/script
+mismatch was corrected; improved recovery/stage-specific feedback is tested.
+Actual password/session evidence remains private and unverified.
 
-## Operator/provider gates
+The supported referral pipeline is locally tested and independently reviewed;
+Creators API credential ID, secret, version and site/marketplace/use access are
+missing. The partner tag and Featherless key are configured. A single bounded
+actual topic-selection request succeeded. No actual Amazon data or scheduled
+hosted refresh exists. Affiliate products cannot substitute for merchant stock.
+See [affiliate setup](../AFFILIATE_OFFERS.md) and [account guide](../ACCOUNT_ACCESS.md).
 
-- Real Firebase browser session exchange remains unverified. The existing account
-  is enabled/email-verified by a fresh Admin SDK lookup. The staging backend's
-  minimal session IAM role is configured. No password needs to be shared.
-- Apply managed platform migrations, provision the owner through a verified UID,
-  and enter authentic merchant goods/services. Public catalog remains empty.
-- Exact-candidate CI, historical credential revocation confirmation, hosted
-  backup/restore, cleanup scheduling, monitoring and privacy/support operations.
+## Operator and authentic-data dependencies
 
-## Financial and submission work
+- Authentic merchant items, rights, prices, quantities and delivery/service terms
+  have been requested. None have been invented or inserted. The live catalog is empty.
+- Real email/password-to-server-session verification is still required; the
+  newest report makes its diagnosis an immediate user-requested task. The isolated local page on port 5057 is available; a fresh anonymous
+  client correctly receives401/false. Operator-held credentials remain private.
+- Managed hosted migrations 003–009, verified-UID owner provisioning and approved
+  store publication remain gated. No hosted platform data was changed here.
+- Merchant sandbox app/recipient binding and genuine buyer-approved PayPal
+  capture, signed webhook and hosted restart evidence remain unverified.
+- Historical database credential rotation/revocation still needs confirmation.
 
-- Audit legacy staging inventory after the rejected no-traffic candidate's
-  potential JSON upsert. Its previous values were not captured; records were
-  preserved. Corrected non-demo runtime neither reads fixtures nor seeds stock.
-- Tenant-bound quotes and unpaid holds are now locally implemented with 29
-  focused checks and 913 full-suite passes. Independent review remains; merchant
-  recipient/payment/order binding, refunds and disputes remain engineering. Genuine PayPal capture, signed
-  webhook and recovery evidence and live-payment authorization remain absent.
-- Cortensor SDK/provider execution works but final strict model selection fails.
-  Diagnose SDK finalization locally before another paid inference request.
-- Sponsor protocol implementation/access, eligibility, genuine runtime/settlement
-  evidence and videos/forms remain incomplete; see SUBMISSION_DASHBOARD.md.
-  BCH's published build window ended; no late-entry acceptance is evidenced.
+## Unfinished engineering and operations
 
-Original Flask community/support code is locally tested and copied no archive
-source. The ZIP was removed after checksum verification; provenance is retained.
-The corrected application is deployed as staging with account/platform and
-payment gates retained. It is not merchant-pilot or submission ready.
+- Tenant sandbox orders, ambiguous inventory retention, verified exactly-once stock
+  consumption and manual fulfillment are now implemented and independently reviewed.
+  Full source `5347144` passes972 local tests. These provider results use doubles.
+- Refund/dispute workflows, shipping-address operations and safe authoritative
+  post-dispatch negative-outcome release remain engineering. Do not release an
+  unknown payment's inventory or call it failed to simplify a demonstration.
+- Strict OpenMinion final recommendation still fails. The new real attempt had
+  completed/final_answer metadata but a non-JSON body. Diagnose shape locally;
+  no unchanged provider retries. Evidence explicitly retains verified=false.
+- Reactive deployed-loop, QDay invoice payment, Terminal3 actual SDK/protected-data
+  runtime and Algorand x402 remain incomplete engineering plus access/authorization.
+- Hosted inventory audit/recovery remains necessary after the earlier rejected
+  candidate may have upserted fixture records. No previous values were captured.
+- Hosted restore drill, cleanup scheduling, monitoring/alerts, privacy/support/
+  moderation operations and storefront CSP migration remain production work.
+- Exact-source CI now passed (run 45996700235). It does not establish real
+  authenticated use, provider settlement or production readiness.
+
+## Completed review/rollout scope
+
+The source and ingress independent reviews ran. Findings on unsent retention,
+reconciliation, prepare UI, SDK completion, cached404s and baseline headers were
+repaired/rechecked. Source `5347144` is deployed at ifdeal.tech as revision `00018-xel`;
+HTTPS/mobile/popup/header checks pass. Old public review/session URLs are removed;
+previous revisions remain available for rollback. Accounts/platform/tenant-payment
+flags stay off; legacy checkout's flag is true but effective checkout is blocked.
+
+No sponsor has completed qualifying settlement/runtime plus submission evidence.
+CMC still needs a campaign/originality ruling; event access/eligibility, genuine
+transactions, videos and submission actions remain distinct gates. BCH's build
+window ended, with no late-entry acceptance evidenced. No production, merchant-
+pilot or submission readiness is claimed. See RELEASE_CANDIDATE.md and the
+machine-readable tenant_orders_2026-11-27.json evidence.
 
 ## Historical blocker context — November 21
 

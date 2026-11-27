@@ -600,3 +600,29 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 .dp-popup-close { border: 0; background: transparent; color: #252746; font-size: 2rem; line-height: 1; cursor: pointer; }
 .dp-assistant-dialog > p { color: #5f6b7d; }
 @media (max-width: 620px) { .dp-assistant-launch { right: .75rem; bottom: .75rem; } .dp-assistant-dialog { padding: 1rem; } }
+
+/* Account access: explicit loading, recovery and verified server-session states. */
+.dp-account-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; padding-top: clamp(2rem, 6vw, 5rem); padding-bottom: 4rem; max-width: 1100px; }
+.dp-account-intro h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.12; letter-spacing: -.05em; margin: .6rem 0 1.5rem; }
+.dp-account-intro > p { color: var(--dp-muted); max-width: 36rem; }
+.dp-account-steps { display: grid; gap: 1.3rem; padding-left: 1.5rem; margin: 2rem 0; }
+.dp-account-steps li { padding-left: .5rem; }
+.dp-account-steps li::marker { color: var(--dp-primary); font-weight: 750; }
+.dp-account-steps strong, .dp-account-steps span { display: block; }
+.dp-account-steps span { color: var(--dp-muted); font-size: .9rem; margin-top: .25rem; }
+.dp-auth-card h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.04em; margin: 1rem 0 .6rem; }
+.dp-account-state { display: inline-block; border-radius: 2rem; background: #f0eefc; color: var(--dp-primary-dark); font-size: .75rem; font-weight: 700; padding: .4rem .75rem; }
+.dp-account-state[data-authenticated="true"] { background: #e2f6ef; color: #08624e; }
+.dp-account-message { padding: .85rem 1rem; border: 1px solid var(--dp-line); border-left: 3px solid var(--dp-primary); border-radius: .5rem; font-size: .88rem; overflow-wrap: anywhere; }
+.dp-account-recovery { display: grid; gap: .6rem; border-top: 1px solid var(--dp-line); padding-top: 1rem; margin-top: .5rem; }
+.dp-account-recovery p { margin: 0; font-size: .86rem; font-weight: 700; }
+.dp-account-return { display: inline-block; margin-top: 1rem; font-weight: 650; font-size: .9rem; }
+.dp-form-stack[hidden] { display: none; }
+@media (max-width: 760px) {
+  .dp-account-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .dp-account-layout .dp-auth-card { width: 100%; }
+  .dp-account-steps { margin: 1rem 0; gap: .8rem; }
+}
+@media (max-width: 760px) {
+  .dp-account-layout .dp-auth-card { grid-row: 1; }
+}

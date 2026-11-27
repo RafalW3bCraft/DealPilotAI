@@ -1,36 +1,35 @@
 # Executable roadmap — 2026-11-27
 
-Current deployed application: `d6e5c80`, revision `dealpilotai-staging-00016-zew`.
-This is a working staging checkpoint, not overall completion. Sizes below are
-relative engineering estimates; account/organizer response times are unknown.
+Deployed source `5347144`, revision dealpilotai-staging-00018-xel. Full local suite
+972 passed /5 skipped; scoped independent source/ingress reviews and live
+anonymous/mobile checks pass. These do not establish genuine settlement or
+real authenticated merchant use. Follow the user's platform-first priorities.
 
-| Priority | Next acceptance | Size | Dependency / verification |
-|---|---|---|---|
-| 1 | Verify/review the implemented principal quota and one-time guest cutover | Small | 39 focused account checks and 913 full-suite checks pass; deployed mobile checks pass; independent review pending |
-| 2 | Coordinate legacy guest cutover at activation | Operator + verification | Migration 007; explicit at-most-seven-day deadline, guest-data audit and replay-safe journal retention |
-| 3 | Real Firebase sign-in and secure hosted activation | Medium | Operator-held credentials, independent ingress/auth review, managed migrations and verified-UID owner bootstrap |
-| 4 | Authentic merchant goods/services and owner approval | Operator + small verification | Owner supplies real descriptions, rights, prices and availability; no fabricated products |
-| 5 | Legacy staging inventory audit and hosted recovery | Medium | Read-only audit and managed backup before any correction; preserve historical records |
-| 6 | Review/test new tenant quotes and unpaid holds; implement order/payment recipient binding next | Large remaining | 29 focused checks and the full suite pass for new holds; independent review pending. Do not attach payment to unpaid-only expiry |
-| 7 | Refund/dispute/fulfillment operations, monitoring and retention | Large | Supported provider operations, operational policies and authorized sandbox evidence |
-| 8 | OpenMinion final output compatibility | Medium | Sanitized SDK finalization diagnostics/local provider fixture; stop unchanged real retries |
-| 9 | Telegraph paid intelligence | External + engineering | Account/network/asset mapping, authenticated consumption receipts, bounded authority and explicit spend authorization |
-| 10 | Reactive origin → reactive → callback → AI | Large + external | Current Omni interface, approved funded testnet transactions and correlated evidence |
-| 11 | QDay invoice payment | Large + external | Invoice-specific chain binding, wallet consent and genuine Aevum verification |
-| 12 | Terminal 3 and AlgoBharat | External + engineering | Real ADK account/runtime and adoption; named eligible regional event and official x402 implementation |
-| 13 | CMC submission eligibility and artifacts | Organizer + operator | Originality/campaign ruling, real feature demo and approved submission-linked social post |
+| Order | Next criterion | Dependency and verification |
+|---|---|---|
+| 1 | Authentic merchant catalog | Operator-supplied goods/services, rights, prices and quantities; no fictional inventory. Prepare approved publication after identity/schema gates |
+| 2 | Financial operations completion | Reviewed sandbox order lifecycle is implemented. Add refunds/disputes, shipping handling and authoritative negative-outcome recovery; retain unknown payments |
+| 3 | Genuine sandbox payment and hosted recovery | Operator recipient/app binding, buyer consent, signed webhook and full restart; migration/backup gates before activation |
+| 4 | OpenMinion strict final result | Typed completion and sanitized diagnostics repaired; latest real body remains invalid. Diagnose shape/local fixture or documented structured output before a changed bounded attempt |
+| 5 | Telegraph paid intelligence | Independently authenticated account/network/asset/consumption mapping and bounded spending authorization; do not fake escrow receipts |
+| 6 | Reactive runtime loop | Current Omni contracts plus authorized funded testnet origin/reactive/callback transactions and actual AI response |
+| 7 | QDay invoice payment | Exact invoice/token/network/recipient binding, authorized buyer transaction and genuine recovery evidence |
+| 8 | Terminal3 and Algorand x402 | Actual SDK/account/protected operation and truthful adoption; named qualifying event/access plus official protocol implementation |
+| 9 | CMC submission package | Campaign/originality ruling, genuine useful feature demo, real submission-linked social draft approved before posting |
+| Last identity check | Real Firebase shared-session sign-in | Operator uses the local port 5057 account page; password/cookie never shared. Then test hosted activation with the same security boundaries |
 
-BCH remains outside active submission readiness without organizer late-entry
-acceptance. See ELIGIBILITY_MATRIX.md for dated source context rather than
-assuming an open window. Do not repeat completed research without a changed
-dependency or a specific unresolved rule/API question.
+Before public account activation: hosted managed migrations 003–009, reviewed
+legacy inventory, verified-UID owner bootstrap, recipient policy, privacy/support
+operations and real identity verification. Retest proxy cookie forwarding, login
+rotation/logout/replay and authenticated cache/CSP on the actual deployed profile.
+Current public account routes intentionally return uncached404s.
 
-Before any account activation: review Firebase provider-side password policy,
-revocation/device behavior, privacy and moderation operations. Local logout is
-not global Firebase revocation. Remote exact-candidate CI and historical
-credential revocation confirmation remain release gates.
+Legacy guest cutover stays off until its migration, bounded deadline and ownership
+audit are coordinated. Preserve the one-time journal. Historical credential
+revocation, hosted restore/scheduling/monitoring remain release gates. Exact-source remote CI now passed (run 45996700235). BCH is excluded from active submission delivery without
+organizer late-entry acceptance. Existing eligibility research is dated; recheck
+only the specific rule/API question when its dependency changes.
 
-Resume from STATUS.md, ACCEPTANCE_MATRIX.json, BLOCKERS.md and TEST_EVIDENCE.md.
-Implement one criterion with a failing regression, focused verification, review
-and evidence before starting the next. Never describe pending engineering as
-only an external-credential blocker.
+Resume STATUS.md → ACCEPTANCE_MATRIX.json → BLOCKERS.md → TEST_EVIDENCE.md.
+Keep real, doubled, blocked and unimplemented states separate. Do not label all
+remaining work externally blocked: the financial/sponsor gaps above still require code.

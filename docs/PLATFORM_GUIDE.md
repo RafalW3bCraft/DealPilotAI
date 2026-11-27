@@ -2,7 +2,7 @@
 
 The platform profile adds approved merchant stores, database catalog management,
 manual service requests, community discussions and private merchant support.
-It is separate from the currently deployed storefront. No real products are
+It is included in the deployed image but remains gated on the public storefront. No real products are
 automatically seeded, and its multi-merchant checkout is disabled until payment
 and inventory records are fully bound to a merchant.
 
@@ -18,7 +18,7 @@ python scripts/platform_admin.py migrate
 ```
 
 This initializes existing core commerce migrations and applies platform
-migrations 003–008. The platform runner serializes upgrades and verifies SHA-256
+migrations 003–009. The platform runner serializes upgrades and verifies SHA-256
 checksums. It adds tables without seeding a catalog. Never change an applied
 migration; add a new version. Hosted startup with `PLATFORM_SCHEMA_MANAGED=true`
 checks the migration records and expected tables without creating them.
@@ -176,3 +176,27 @@ physical on-hand stock, payments or fulfillment. All states remain **UNPAID**.
 Payment and recipient binding are not implemented for this flow. Never attach
 an external payment attempt to this unpaid-only expiry policy: an ambiguous
 provider result needs a separate reconciliation state that retains inventory.
+
+## Tenant sandbox orders and manual goods fulfillment
+
+[The reviewed order workflow](hackathon-mania/TENANT_ORDERS_2026-11-27.md) adds
+separate buyer consent for preparing, dispatching and capturing a sandbox order.
+Configure the explicit organization/merchant binding and sandbox credentials only
+after operator verification. `ENABLE_TENANT_PAYPAL_SANDBOX` defaults false and
+never follows automatically from accounts or provider keys. The existing checkout
+disable switch also applies. No live-money payment endpoint is supported.
+
+Unsent PREPARED orders share the original quote deadline; dispatched/ambiguous
+payments retain stock for reconciliation. Only authoritative matching provider
+GET evidence permits PAID and one stock decrement. Manual fulfillment is a separate
+role/version/audit-controlled state; recording DELIVERED is a human assertion, not
+a carrier event. Refund/dispute/shipping and safe negative-outcome recovery remain
+release work. Do not switch on financial features based only on doubled tests.
+
+For scheduled bounded maintenance in the explicitly selected database:
+
+```bash
+python scripts/platform_admin.py expire-prepared-orders
+```
+
+This never releases dispatched/ambiguous orders. Hosted scheduling remains unset.

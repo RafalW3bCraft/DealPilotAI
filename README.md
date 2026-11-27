@@ -2,17 +2,21 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Current status:** https://ifdeal.tech serves application `d6e5c80` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, merchant-scoped goods quotes and unpaid stock holds, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
+**Current status:** https://ifdeal.tech serves application `5347144` as verified staging. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, merchant-scoped goods quotes/holds, independently reviewed sandbox order recovery and manual fulfillment, community and private support. The live catalog remains empty until authentic merchant data is supplied. Non-demo runtime never loads repository fixtures or reseeds stock; an empty catalog returns clear assistant guidance without an inference call. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [current test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
 
 ## Platform workflow
 
 Verified accounts apply for a merchant store at `/workspace`. The platform owner reviews applications at `/owner`. Approved merchants publish their own catalog; the same database records feed the storefront and AI. Shoppers can request a service, ask public questions at `/community`, and contact the merchant privately through `/messenger`. Service fulfillment is independent of payment settlement.
 
-Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. Multi-merchant payments remain unavailable until merchant ownership is enforced throughout quoting, inventory and settlement.
+Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 
 ## Run locally
 
-CI targets Python 3.14. This platform checkpoint and a fresh container install were verified with Python 3.13.5; exact-candidate Python 3.14 CI remains pending. The repository license is [MIT](LICENSE).
+See [testing](docs/TESTING.md), [migrations](docs/DATABASE_MIGRATIONS.md) and
+[tenant payment recovery](docs/PAYMENT_RECONCILIATION.md) for exact verification
+commands and operational limits.
+
+CI targets Python 3.14. This platform checkpoint and a fresh container install were verified with Python 3.13.5; [exact-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235), with a separate pinned SDK contract job. The repository license is [MIT](LICENSE).
 
 ```bash
 git clone https://github.com/RafalW3bCraft/DealPilotAI.git
@@ -41,7 +45,7 @@ Legacy merchant dashboards and shared-token access are available only in the lab
 
 For AI, set `AI_PROVIDER=featherless` or `openai`, the corresponding private key, and a model accessible to that account. The staging model verified on November 26 was `Qwen/Qwen3-8B` on Featherless; model access and availability depend on the provider account. `AI_RESPONSE_FORMAT=auto` uses prompt-requested JSON on Featherless and JSON-object mode on OpenAI. The verified Featherless model returned empty content with JSON-object mode; prompt JSON succeeded. Both transports require strict server parsing and catalog validation. Timeouts default to 20 seconds and retries to one.
 
-For payments, configure sandbox `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_WEBHOOK_ID`. Live PayPal endpoints are refused. A sandbox merchant account and a separate sandbox personal buyer account are required. Open `/shop`, ask for a lamp and organizer, select products, review the server quote, follow PayPal approval, then inspect the verified receipt. The legacy `/merchant/login` is limited to demo use. Individual merchant accounts and their locally tested workspace are disabled on public staging until security and tenant-isolation gates are met. Tokens belong in the login form or bearer header, never URL parameters.
+For reviewed sandbox activation, configure `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` and `PAYPAL_WEBHOOK_ID` privately. The tenant path additionally needs explicit `ENABLE_TENANT_PAYPAL_SANDBOX`, organization ID and intended merchant ID; setting keys alone does not enable it. Live PayPal endpoints are refused. A sandbox merchant account and a separate sandbox personal buyer account are required. First publish authentic products through an approved merchant. In the enabled tenant workflow, review a quote, approve a hold, prepare a sandbox order, then separately authorize dispatch and provider-approved capture. The legacy online quote route remains blocked; no fictional lamp/organizer catalog is seeded. The legacy `/merchant/login` is limited to demo use. Individual merchant accounts and their locally tested workspace are disabled on public staging until security and tenant-isolation gates are met. Tokens belong in the login form or bearer header, never URL parameters.
 
 AI chooses and ranks SKUs and proposes quantities. Price, currency, availability and displayed commercial facts are server-authored from catalog data. The AI cannot capture a payment. Recommendations are alternatives; the proposed cart is independently checked against the whole budget. Unavailable inference is visibly labeled fallback.
 
@@ -75,6 +79,8 @@ For PostgreSQL concurrency tests, provide `TEST_POSTGRES_URL` pointing to an exp
 - [Audit and remediation matrix](docs/release/AUDIT.md)
 - [Demo script and recording checklist](docs/DEMO_RUNBOOK.md)
 - [Platform operation and verification](docs/PLATFORM_GUIDE.md)
+- [Account access and recovery](docs/ACCOUNT_ACCESS.md)
+- [Supported Amazon referral feed](docs/AFFILIATE_OFFERS.md)
 - [Deployment and rollback](docs/DEPLOYMENT.md)
 - [Hackathon development history](docs/HACKATHON_CHANGELOG.md)
 
@@ -82,6 +88,8 @@ For PostgreSQL concurrency tests, provide `TEST_POSTGRES_URL` pointing to an exp
 
 The legacy offline profile uses synthetic catalog fixtures and illustrations. The platform profile uses only merchant-published database records; it never seeds those fixtures into live inventory. Its service requests do not move money, and production payments remain gated.
 
-The separate Telegram/Amazon lane is optional. It requires `ENABLE_EXTERNAL_AFFILIATE=true`; scraping additionally requires `DISABLE_UNVERIFIED_AMAZON_SCRAPING=false` and authorization to use the source. It does not turn Amazon items into merchant PayPal products. Legacy bot commands remain available through `python main.py bot` when configured. Web-only startup uses `scripts/run_web.py` and does not initialize Telegram.
+The supported `/offers` referral feed uses Creators API and an independent five-hour worker; it remains disabled pending approved API credentials and hosted scheduling. It never populates merchant inventory. See the affiliate guide above.
+
+The separate legacy Telegram/Amazon lane is optional. It requires `ENABLE_EXTERNAL_AFFILIATE=true`; scraping additionally requires `DISABLE_UNVERIFIED_AMAZON_SCRAPING=false` and authorization to use the source. It does not turn Amazon items into merchant PayPal products. Legacy bot commands remain available through `python main.py bot` when configured. Web-only startup uses `scripts/run_web.py` and does not initialize Telegram.
 
 The public staging site is available for browsing and assistant demonstrations; judges can also use the offline profile, then configure their own sandbox/AI test environment. Free complete integration access has not been established for judges. No public demonstration video or Devpost submission is claimed.

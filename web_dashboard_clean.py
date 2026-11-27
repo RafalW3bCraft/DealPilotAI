@@ -256,6 +256,23 @@ def create_app(config: Config):
             if not getattr(config, 'DEMO_MODE', False):
                 raise
     
+    # The public web process only reads the referral cache; API/AI credentials stay in its worker.
+    from web.affiliate_offers import register_affiliate_offers
+    offer_store = None
+    if getattr(config, 'ENABLE_AMAZON_CREATORS', False):
+        if not getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
+            raise ValueError('Amazon offers require the explicit external affiliate lane')
+        from sqlalchemy import create_engine
+        from commerce.affiliate_offers import AffiliateOffers
+        offer_engine = create_engine(config.COMMERCE_DATABASE_URL, hide_parameters=True)
+        try:
+            offer_store = AffiliateOffers(offer_engine)
+        except Exception:
+            offer_engine.dispose()
+            raise
+        atexit.register(offer_engine.dispose)
+    register_affiliate_offers(app, offer_store)
+
     @app.route('/')
     def landing():
         if getattr(config, 'ENABLE_PLATFORM', False):

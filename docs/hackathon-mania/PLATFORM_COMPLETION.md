@@ -1,5 +1,14 @@
 # Platform completion checkpoint — 2026-11-27
 
+Latest source `5347144` is deployed as revision `00018-xel` at ifdeal.tech, with public account
+and tenant-payment gates off. Added reviewed sandbox order recovery and manual
+fulfillment, pre-dispatch expiry and baseline/header cache fixes. 972 local tests
+passed; exact-source remote CI 45996700235 also passed. Real merchant items and
+final private sign-in remain operator dependencies; qualifying sponsor evidence
+and financial operational engineering remain incomplete. See
+[latest checkpoint](TENANT_ORDERS_2026-11-27.md) and
+[evidence](evidence/tenant_orders_2026-11-27.json).
+
 ## Agreed behavior
 
 Platform first. Firebase email accounts serve shoppers and merchant users.

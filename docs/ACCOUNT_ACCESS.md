@@ -1,0 +1,68 @@
+# Account access and recovery
+
+Public accounts remain disabled on `ifdeal.tech` until activation gates pass.
+The local test page is `http://127.0.0.1:5057/shopper/account`. A fresh anonymous
+request returning `401` with `authenticated:false` is expected; it is not a
+password sign-in test. Use the same hostname and browser for both pages.
+
+## User flow
+
+1. New users enter an accessible email and a unique password of at least 12
+   characters, then choose **Create account**. Do not share passwords in chat.
+2. Open the newest verification link from the inbox or spam folder. If an email
+   did not arrive, use **Resend verification email** with the same email and
+   password. After verification, return and choose **Sign in**.
+3. Existing verified users can sign in directly. They do not need another
+   verification email. If the password is unknown, **Forgot password** requests
+   recovery using only the email; delivery failures are reported without
+   disclosing whether an account exists.
+4. Sign-in succeeds only after Firebase identity verification, a CSRF-protected
+   server exchange, and a separate successful read of the database-backed
+   website session. Provider login alone is not website authentication.
+5. Reloading the account page confirms an existing server session. Sign-out
+   revokes the local website session even if the Firebase browser SDK is blocked.
+   It does not revoke sessions on all other devices.
+
+## Diagnose the exact stage
+
+| Page message | Meaning and next action |
+|---|---|
+| Account service could not load | Browser SDK/network failed. Check the connection/content blocker, then reload. |
+| Verify your email | Firebase sign-in succeeded but verified-email authority is absent. Resend/open newest link, then sign in again. |
+| Sign-in could not be completed | Check email/password or use recovery; do not guess repeatedly. |
+| Secure website session could not be created | Identity stage succeeded, but server verification/exchange failed. Operator checks credential/IAM/project, clock and safe category logs. |
+| Session could not be confirmed | Exchange returned success but its cookie could not be read back. Check site cookies and same-origin hostname. Never disable Secure, HttpOnly, CSRF or revocation checks. |
+| Session status unavailable | A server/network error prevented a current-state check. This is unknown, not a sign-out. Reload when service recovers. |
+
+The server logs safe exception categories, not passwords, ID tokens, cookies or
+provider response bodies. Real account sign-in must be operator-led with the
+password kept in their browser. Admin lookup/custom-token impersonation does not
+prove that flow.
+
+## Latest observed facts — 2026-11-27
+
+A read-only Firebase Admin lookup confirmed the previously requested account
+exists, is enabled and has verified email/password-provider association. Default
+Google credentials refresh successfully. A real Chromium load of the local
+Firebase web SDK has no page errors or mobile overflow. No user password was
+entered and no new verification email was sent during those checks.
+
+The old local process had cached an older Jinja template while serving updated
+JavaScript; the mismatch blocked initialization. Restarting the isolated test
+server loaded a coherent template/script and restored its ready state. After
+local template/JS changes, restart this non-reloading helper:
+
+```bash
+python scripts/run_shopper_auth_demo.py --firebase-config /tmp/dealpilot-firebase-public-config.json --port 5057
+```
+
+Stop only the known helper process first. Its local temporary database is cleared
+on restart; the Firebase account itself is real and is not deleted. In hosted
+rollouts deploy one immutable source image, verify without traffic, then promote.
+Do not hot-replace templates/static files behind a cached non-reloading process.
+
+Registration/recovery/session browser contracts pass with provider doubles;
+scoped independent review found and repaired unknown-state and loading feedback.
+Actual email delivery, operator password sign-in, hosted cookie forwarding and
+revocation remain separate live activation evidence. See
+[account activation plan](hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md).

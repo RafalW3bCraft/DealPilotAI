@@ -133,3 +133,41 @@ No broad path or rule allowlist is used. Preserve the initial 17-match count and
 triage evidence; a clean reviewed scan does not prove old credentials were revoked.
 CI fetches full history, and a new synthetic-token negative control must remain
 detectable. Keep raw reports private even when redacted.
+
+## 2026-11-27 — retain unknown payments; require positive SDK completion
+
+Source `5347144`. Convert a buyer-approved unpaid hold to a separately retained
+order atomically under the product lock. Unsent prepared orders share the original
+quote deadline; dispatched/ambiguous outcomes never use unpaid expiry. The browser
+cannot choose payee/amount or attest PAID. Authoritative bound provider GET plus
+unique capture and one transactional stock event are required. Keep manual
+fulfillment independent and sandbox activation explicitly gated. Do not implement
+unknown-outcome release as an unconditional timeout.
+
+Require SDK completed/final_answer metadata before model-backed acceptance; expose
+only bounded status labels, never raw SDK reasoning/prompts. The changed real run
+still failed strict recommendation parsing and remains failed evidence.
+
+Apply baseline headers and no-store to API/private/error responses before public
+activation, including disabled404s. Preserve stronger route CSP. Remove only known
+obsolete task review/session tags after rollout; keep revisions for rollback.
+
+## 2026-11-27 — account recovery and supported affiliate offers
+
+User steering replaces fictional/guessed inventory with Amazon affiliate offers,
+and prioritizes the reported account failure. Amazon data remains a separate
+link-out feed; it never becomes merchant-owned stock, checkout authority or a
+substitute for authentic merchant services/products. Keep unverified HTML
+scraping disabled. Use current Creators API credentials and marketplace approval,
+not the partner tag alone or the deprecated PA-API endpoint.
+
+AI selects an operator-owned allowlisted search topic. Do not send Amazon product
+content/customer data to the model or let it invent prices, expiry or products.
+Refresh is DB-leased every five hours, with provider-end/freshness expiry and a
+shared five-inference-call/24 hour bound. The new worker is not hosted or enabled;
+API access is missing. No scheduler or automatic live publication is claimed.
+
+A read-only verified-account lookup and actual SDK page load are diagnostic
+facts, not real password login evidence. Retain opaque secure sessions, CSRF,
+verification, revocation and same-origin controls. Distinguish unknown status
+from signed out and verify a session read before reporting successful sign-in.

@@ -3,29 +3,47 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Shopper account · DealPilot</title>
+  <title>Your account · DealPilot</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
   <script type="module" src="{{ url_for('static', filename='js/shopper-account.js') }}"></script>
 </head>
 <body class="dp-body">
   <a class="dp-skip-link" href="#main-content">Skip to content</a>
-  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/shop">DealPilot<span class="dp-brand-dot">.</span></a></div></header>
-  <main class="dp-page dp-auth-page" id="main-content" data-api-key="{{ firebase.apiKey }}" data-auth-domain="{{ firebase.authDomain }}" data-project-id="{{ firebase.projectId }}" data-app-id="{{ firebase.appId }}">
-    <section class="dp-auth-card">
-      <p class="dp-eyebrow">SHOPPER ACCOUNT</p><h1>Welcome to DealPilot</h1>
-      <p>Use your email to sign in. Verify your email before signing in for the first time.</p>
+  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/shop">DealPilot<span class="dp-brand-dot">.</span></a><a class="dp-text-link" href="/shop">Browse the store</a></div></header>
+  <main class="dp-page dp-account-layout" id="main-content" data-api-key="{{ firebase.apiKey }}" data-auth-domain="{{ firebase.authDomain }}" data-project-id="{{ firebase.projectId }}" data-app-id="{{ firebase.appId }}">
+    <section class="dp-account-intro" aria-labelledby="account-heading">
+      <p class="dp-eyebrow">YOUR DEALPILOT ACCOUNT</p>
+      <h1 id="account-heading">Good decisions.<br>A place to keep them.</h1>
+      <p>Sign in to keep your shopping conversations and requests connected to you.</p>
+      <ol class="dp-account-steps">
+        <li><strong>Create your account</strong><span>Use an email address you can access and a unique password of at least 12 characters.</span></li>
+        <li><strong>Verify your email</strong><span>Open the newest verification link in your inbox or spam folder.</span></li>
+        <li><strong>Sign in here</strong><span>Return to this page. We confirm your secure website session before showing success.</span></li>
+      </ol>
+      <p class="dp-muted">Your account does not authorize payments. Every purchase still requires your approval.</p>
+    </section>
+    <section class="dp-auth-card" aria-labelledby="signin-heading">
+      <span class="dp-account-state" id="shopper-session-state">Checking your session…</span>
+      <h2 id="signin-heading">Welcome to DealPilot</h2>
+      <p class="dp-muted">Sign in or create an account with your email.</p>
       <noscript><p>JavaScript is required for account access.</p></noscript>
-      <p id="shopper-message" role="status" aria-live="polite">Loading account service. If this message remains, check your network connection and reload.</p>
-      <form id="shopper-auth-form" class="dp-form-stack">
-        <label for="shopper-email">Email</label><input id="shopper-email" type="email" autocomplete="username" maxlength="254" required>
-        <label for="shopper-password">Password</label><input id="shopper-password" type="password" autocomplete="current-password" maxlength="1024" required>
-        <button type="submit" class="dp-btn dp-btn-primary">Sign in</button>
-        <button type="button" id="shopper-register" class="dp-btn dp-btn-secondary">Create account</button>
-        <button type="button" id="shopper-resend" class="dp-btn dp-btn-secondary">Resend verification email</button>
-        <button type="button" id="shopper-reset" class="dp-btn dp-btn-secondary">Forgot password</button>
+      <p id="shopper-message" class="dp-account-message" role="status" aria-live="polite" aria-atomic="true">Loading account service. If this message remains, check your network connection and reload.</p>
+      <button type="button" id="shopper-reload" class="dp-btn dp-btn-secondary" hidden>Reload account service</button>
+      <form id="shopper-auth-form" class="dp-form-stack" aria-busy="true">
+        <label for="shopper-email">Email</label><input id="shopper-email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required>
+        <label for="shopper-password">Password</label><input id="shopper-password" name="password" type="password" autocomplete="current-password" aria-describedby="password-help" maxlength="1024" required>
+        <small id="password-help" class="dp-muted">Creating an account? Use at least 12 characters. Never share your password in chat.</small>
+        <button type="submit" class="dp-btn dp-btn-primary" disabled>Sign in</button>
+        <button type="button" id="shopper-register" class="dp-btn dp-btn-secondary" disabled>Create account</button>
+        <div class="dp-account-recovery">
+          <p>Need help getting in?</p>
+          <button type="button" id="shopper-resend" class="dp-btn dp-btn-secondary" disabled>Resend verification email</button>
+          <button type="button" id="shopper-reset" class="dp-btn dp-btn-secondary" disabled>Forgot password</button>
+          <small class="dp-muted">Resending needs your email and password. Password recovery only needs your email.</small>
+        </div>
       </form>
       <button type="button" id="shopper-logout" class="dp-btn dp-btn-secondary" hidden>Sign out</button>
-      <a href="/shop">Return to shopping</a>
+      <a class="dp-account-return" href="/shop">Continue shopping →</a>
     </section>
   </main>
 </body>

@@ -1,68 +1,76 @@
 # Hackathon Mania status
 
-Updated 2026-11-27. Work remains only on `hackathon-mania` in the single
-canonical `/home/watcher/work/DealPilotAI` checkout. The former worktree and
-recovery-backup directories no longer exist. The fetched remote is unchanged;
-no push, reset, force-push or main-branch modification was performed here.
+Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
+branch `hackathon-mania`. Main and the operator's untracked task notes are untouched.
 
-Application source `d6e5c80` is deployed as Cloud Run revision
-`dealpilotai-staging-00016-zew`, with 100% traffic through Firebase Hosting and
-`https://ifdeal.tech`. Both service and revision maxima are one. Hosting version
-`ad2a47f09080f8f1` cleared a cached custom-domain 404; the ordinary mobile browser
-URL now works without a query parameter. Health/pages return 200, payment
-readiness 503, protected users 403. The catalog is empty and the assistant popup
-shows clear guidance (409) without spending model quota on an empty catalog.
+Application source `5347144f6df40848e4ecb39e8fe91709c29634fb` is deployed at
+https://ifdeal.tech as Cloud Run revision `dealpilotai-staging-00018-xel`,
+100% traffic, one service/revision instance maximum. Firebase Hosting version
+`c0a6629e0b5ddb2f`. The exact local/registry image IDs and source label match.
+HTTPS/mobile/no-traffic checks pass; obsolete task review/session tags are removed.
+Health returns 200; readiness 503 and catalog `[]` remain honest gated states.
+The popup returns empty-catalog guidance 409 without model inference. Baseline
+browser headers and no-store account 404/API/error responses are verified live.
 
-The new platform profile implements encrypted database sessions, merchant
-approval, tenant catalog/CSV management, manual services, community and private
-support. These account features remain disabled publicly. Real merchant data,
-real shared-session sign-in, independent review and remaining operations gates still need work.
+**Not complete:** authentic merchant items have been requested, not supplied.
+The user now requests Amazon affiliate offers as a separate referral source;
+that does not confer merchant ownership or fix empty merchant inventory.
+Accounts/platform/tenant payments remain disabled publicly. No hosted platform
+migrations 003–009, owner provisioning, merchant publication or provider capture
+was performed. The legacy checkout flag remains true, but effective online
+checkout is fail-closed; do not describe every checkout flag as false.
 
-A rejected no-traffic candidate exposed JSON fixtures and may have upserted
-legacy staging inventory. Its review tag was removed. The corrected runtime
-never loads or seeds JSON fixtures outside explicit offline mode. Existing
-staging records were preserved; audit them before pilot checkout.
+The tenant platform implements encrypted opaque sessions, merchant approval,
+one authoritative catalog/CSV workflow, services, community and private support.
+It now includes merchant-bound goods orders: explicit buyer consent, sandbox
+recipient binding, durable provider request IDs, ambiguous-payment inventory
+retention, authoritative receipt GET verification, exactly-once stock consumption
+and separate manual fulfillment. PREPARED orders expire; sent/ambiguous ones do
+not. Public activation and genuine provider evidence remain separate gates.
 
-Latest full suite at `d6e5c80`: **913 passed, 5 skipped, 26 warnings; 86.55%
-coverage**, Python 3.13.5 with disposable PostgreSQL and Chromium. Both PostgreSQL
-variables were set in that same run. An additional 62 OpenMinion/local-provider
-contract checks pass; the new CI job installs the optional pinned SDK rather than
-silently skipping its contract. No remote exact-candidate CI run is evidenced.
+Latest full suite at the deployed source: **972 passed,5 skipped,28 warnings**,182.57 seconds,
+Python 3.13.5, **86.70% overall line coverage**; new orders88.57%, holds92.06%.
+Real disposable PostgreSQL and Chromium ran; financial/identity providers are
+otherwise doubled. Core dependency audit, compilation, Ruff and pipcheck pass.
+Available-history Gitleaks has zero unreviewed findings with the existing exact
+non-secret historical exceptions. Historical database credential revocation is
+still unconfirmed; branch coverage/type checks were not run. [Exact-source CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235):
+Python 3.14 core 970 passed/ 7 skipped, and optional SDK job 73 passed.
+The source is pushed to the existing remote branch.
 
-A real Featherless isolated-catalog check passed. Three real OpenMinion attempts
-still failed strict selection; no sponsor settlement or submission is complete.
-The existing Firebase account is enabled/email-verified by a fresh read-only
-Admin SDK check. The staging service account now has only the two documented
-Firebase session permissions; real authenticated runtime handoff remains pending.
+A separately executed source/ingress review found and verified repairs for
+unsent-order retention, normal reconciliation disabling capture, missing order
+preparation UI, missing SDK completion provenance, stale account 404 caching and
+baseline headers. The reviewer ran69 existing account/hold checks,29 order
+checks,75 SDK checks and13 header/session checks in their respective passes.
+This scoped review is not a production certification or actual login evidence.
 
-The deployed source includes principal-bound write quotas and an opt-in one-time
-legacy guest-cookie cutover, with 39 focused passing checks. Public account flags
-and cutover remain off. A registry digest mismatch was diagnosed and corrected
-before promotion; the remote-pulled image ID matches the tested local image.
-Today’s hosted automated backup succeeded; no hosted restore/migration was run.
+Local PostgreSQL dump/restore recovered REQUIRES_REVIEW in a new process,
+reconciled a doubled completed payment, and consumed stock/audited a sale once,
+with zero provider mutations. Hosted recovery is still pending. The new image
+exposed zero catalog entries and left eight pre-existing local test product
+stock/version values unchanged. Legacy hosted inventory still needs its own
+read-only audit after the earlier rejected fixture-seeding candidate; its prior
+values were never captured, and no claim of zero historical writes is made.
 
-Merchant-scoped physical quotes and unpaid inventory holds pass 29 focused
-SQLite/PostgreSQL/mobile checks and the full suite. Public/AI availability
-subtracts held units; merchant adjustments cannot remove them. Migration 008
-and shopper/staff pages are deployed with public flags still off. No hosted
-platform migration was applied. Independent review remains; paid orders, payment
-recipient binding and fulfillment are not implemented by the hold workflow.
+One changed bounded real OpenMinion/Featherless attempt on `16a894f` made 4 requests
+under the six-request guard. SDK completion was verified, but its144-character
+non-JSON response still failed strict selection: verified=false/model_backed=false.
+No sponsor transaction, qualifying completed model workflow or submission is claimed.
 
-A full available-history Gitleaks scan flagged 17 matches, reviewed as non-secret
-test inputs, empty-key command examples, source hashes and detector definitions.
-Exact historical fingerprints are documented; the repeat scan has zero unreviewed
-findings and a new synthetic-token control is still detected. Historical database
-credential revocation remains unconfirmed. See [scan review](SECURITY_SCAN_2026-11-27.md).
-
-Next: actual user/provider sign-in and independent account/ingress review before
-managed migration, owner bootstrap and authentic catalog publication. The isolated
-account test on port 5057 predates the new inventory source; auth code is unchanged. Its fresh browser is correctly anonymous;
-there is no accessible user browser session/password. Other unfinished financial
-and sponsor engineering remains on [ROADMAP.md](ROADMAP.md).
-See [the checkpoint](PLATFORM_COMPLETION.md), [test evidence](TEST_EVIDENCE.md),
-[release record](RELEASE_CANDIDATE.md), [acceptance registry](ACCEPTANCE_MATRIX.json)
-and [submission dashboard](SUBMISSION_DASHBOARD.md). Earlier timelines below
-are historical and do not override this current state.
+Latest user steering prioritizes reported account/recovery failures and automatic
+Amazon affiliate offers. Account UX and the separate supported referral pipeline
+are implemented/reviewed locally; see ACCOUNT_ACCESS.md and AFFILIATE_OFFERS.md
+under docs/. Creators API credentials/access and real private sign-in remain gates.
+The earlier preference to run real sign-in last is superseded by this report. The final operator-held sign-in check was
+requested at local port5057. A fresh anonymous request correctly returns 401/false;
+that does not test a signed-in user's session. Never request a shared password.
+Next engineering: diagnose SDK final response shape, safe negative-payment recovery,
+refund/dispute operations and remaining actual sponsor protocols. These are still
+engineering work, not merely credential blockers. See [roadmap](ROADMAP.md),
+[order checkpoint](TENANT_ORDERS_2026-11-27.md), [test evidence](TEST_EVIDENCE.md),
+[release](RELEASE_CANDIDATE.md), [registry](ACCEPTANCE_MATRIX.json) and
+[evidence](evidence/tenant_orders_2026-11-27.json).
 
 ## Historical checkpoints below (superseded where stated)
 

@@ -1,33 +1,39 @@
 # Verified staging candidate — accounts and payments gated
 
-- Application source: `d6e5c80c10870a1b21171e111692d7fa5253bfa9`; branch `hackathon-mania`.
-- Cloud Run revision: `dealpilotai-staging-00016-zew`, us-central1, 100% traffic.
-- Image: `us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:15c356e7f1e29e34a5a0b00828433e44d9a0cb05963cf8d5ede44d6789588d09`.
-- URL: https://ifdeal.tech ; Hosting version `ad2a47f09080f8f1`.
-- Full suite: 913 passed, 5 skipped, 26 warnings; 86.55% line coverage.
-- New inventory module: 91.95% line coverage; 29 focused checks pass.
-- Python 3.13.5; exact candidate Python 3.14 remote CI remains unverified.
-- Compile, Ruff, pip check and core dependency audit pass. No dependencies changed.
-- Allowlisted source build, no environment files; canonical registry digest pulled
-  and image ID/source label matched the locally verified container.
-- No-traffic review: pages/health/catalog 200, payment readiness 503, users 403,
-  account/community/messenger/reservation routes 404, catalog empty, AI 409 with
-  guidance and no provider call; CSRF remains stable.
-- Post-promotion ordinary mobile browser: root/shop 200, popup guidance, no page
-  errors or overflow, clear unpublished-catalog state and honest staging label.
-- One service/revision instance maximum; no hard dollar cap implied.
-- Public accounts/platform remain off. No hosted platform migration 003–008,
-  owner grant, authentic catalog publication or live payment was executed.
-- Rollback while accounts remain off: `dealpilotai-staging-00014-toz`, image
-  `sha256:b7916d76372a9e2d35e788559c55c98b1ba4b8976a02b0226f1a4d24a92e560a`.
+- Application source: `5347144f6df40848e4ecb39e8fe91709c29634fb`, `hackathon-mania`.
+- Cloud Run: `dealpilotai-staging-00018-xel`, us-central1, 100% traffic.
+- Image: `us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:8b92b76e481e2bbafd92663dcdb753dd6aa3c5099c97a677c02cd5bf41635f5b`.
+- Domain: https://ifdeal.tech ; Hosting version `c0a6629e0b5ddb2f`.
+- Full local candidate suite: 972 passed, 5 skipped, 28 warnings, 182.57 seconds, 86.70% line coverage.
+- Local Python 3.13.5; exact-source Python 3.14 CI passed: 970 passed / 7 skipped;
+  separate optional SDK job 73 passed. [Run 45996700235](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/45996700235).
+- Compile, Ruff, pipcheck, unchanged pinned-lock audit and available-history secret scan pass.
+- New order module 88.57% line coverage; holds 92.06%; header module 100%. Branch coverage not run.
+- Explicit allowlisted committed source build includes migration 009 and no .env;
+  canonical remote digest was pulled and matched to the tested local image/source label.
+- Candidate then ordinary-domain HTTPS/mobile checks passed. API/error/account 404
+  responses are no-store; baseline headers present. No mobile overflow/page errors.
+  Popup guidance 409, catalog `[]`, health 200, readiness 503. Real accounts remain disabled.
+- Source and ingress independently reviewed; repaired findings and review limits
+  recorded in TENANT_ORDERS_2026-11-27.md and evidence/tenant_orders_2026-11-27.json.
+- Local schema 9 backup/restore/new-process reconciliation passed with synthetic data
+  and a provider double. Eight pre-existing local test products retained stock/version.
+- One service/revision instance maximum, not a dollar spending cap.
+- No hosted platform migration003–009, owner grant, merchant data publication,
+  buyer approval/capture, sponsor settlement or public account enablement occurred.
+- `ENABLE_MERCHANT_CHECKOUT=true` remains, but online legacy checkout fails closed;
+  the separate tenant sandbox-payment flag defaults false.
+- Old session-check/review URLs were removed; old revisions preserved.
+- Rollback while accounts remain off: `dealpilotai-staging-00016-zew`, source `d6e5c80`,
+  image `sha256:15c356e7f1e29e34a5a0b00828433e44d9a0cb05963cf8d5ede44d6789588d09`.
 
-The new quote/hold workflow is always UNPAID and never authorizes payment or
-fulfillment. Before money movement, implement merchant recipient/order/payment
-binding, stock consumption, uncertain-outcome reconciliation and supported
-operational procedures. Never expire uncertain paid attempts with this unpaid
-hold policy. Independent security review, real shared-session sign-in, hosted
-recovery, historical credential rotation and sponsor/submission evidence remain.
+Tenant orders expire only before dispatch. Unknown payments retain inventory.
+Real merchant/provider/session evidence, refunds/disputes, negative-outcome
+release, hosted recovery/operations, historical credential revocation and each
+sponsor's actual requirements remain open. The failed real SDK response remains
+failed evidence. No production or hackathon submission readiness is claimed.
 
-After guest cutover, do not roll back to signed-cookie authentication or remove
-its one-time-consumption journal. Reassess a compatible account-aware rollback.
-See `evidence/tenant_inventory_2026-11-27.json` for actual test and deployment scopes.
+After account activation/cutover, reassess an account-compatible rollback; never
+remove the guest-consumption journal or return to signed-cookie authorization.
+After tenant payment activation, a hold-only rollback image is also unsafe for
+availability: it ignores retained orders. See [recovery](../PAYMENT_RECONCILIATION.md).
