@@ -30,7 +30,7 @@ def bounded_config(config, model):
     config['providers']['openai'].update(
         api_key='', api_key_env='FEATHERLESS_API_KEY',
         base_url='https://api.featherless.ai/v1', model=model,
-        max_tokens=1024, timeout_seconds=25, tool_call_strategy='native')
+        max_tokens=1024, timeout_seconds=25, tool_call_strategy='hybrid')
     config['runtime'].update(provider_retry_max_attempts=1, agent_loop_max_steps=2,
         memory_enabled=False, memory_dynamic_retrieval_enabled=False,
         telemetry_enabled=False, mcp_servers=[], log_level='ERROR',

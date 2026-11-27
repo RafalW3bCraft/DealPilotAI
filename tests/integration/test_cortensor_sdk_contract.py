@@ -14,7 +14,8 @@ from scripts.cortensor_model_smoke import bounded_config
 
 
 @pytest.mark.parametrize('typed_finalization', [False, True])
-def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch, typed_finalization):
+@pytest.mark.parametrize('tool_encoding', ['native', 'fallback'])
+def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch, typed_finalization, tool_encoding):
     pytest.importorskip('openminion')
     calls = []
 
@@ -31,6 +32,9 @@ def test_sdk_catalog_tool_and_bounded_native_provider_loop(tmp_path, monkeypatch
                     'id': 'call_test_lookup', 'type': 'function', 'function': {
                         'name': tools[0]['function']['name'],
                         'arguments': json.dumps({'request': 'desk lamp'})}}]}
+                if tool_encoding == 'fallback':
+                    message = {'role': 'assistant', 'content': json.dumps({'tool_calls': [{
+                        'name': tools[0]['function']['name'], 'arguments': {'request': 'desk lamp'}}]})}
             else:
                 message = {'role': 'assistant', 'content': '{"sku":"TEST-LAMP","reason":"Within the budget"}'}
                 if typed_finalization:
