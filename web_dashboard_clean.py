@@ -200,6 +200,28 @@ def create_app(config: Config):
     from web.market_references import register_market
     register_market(app,config)
 
+    if getattr(config, 'ENABLE_SHOPPER_ACCOUNTS', False):
+        from commerce.firebase_shopper_bootstrap import FirebaseShopperRuntime
+        from commerce.guest_order_claims import GuestOrderClaims
+        from commerce.storage import CommerceStorage
+        from web.shopper_session import register_shopper_session
+        runtime = FirebaseShopperRuntime(config.FIREBASE_PROJECT_ID, config.COMMERCE_DATABASE_URL)
+        try:
+            storage = CommerceStorage(config.COMMERCE_DATABASE_URL)
+            claims = GuestOrderClaims(storage.engine)
+            register_shopper_session(app, runtime.sessions, claims, web_config={
+                'projectId': config.FIREBASE_PROJECT_ID,
+                'apiKey': config.FIREBASE_API_KEY,
+                'authDomain': config.FIREBASE_AUTH_DOMAIN,
+                'appId': config.FIREBASE_APP_ID,
+            })
+        except Exception:
+            runtime.close()
+            raise
+        app.commerce_storage = storage
+        app.extensions['shopper_runtime'] = runtime
+        atexit.register(runtime.close)
+
     data_manager = AsyncDataManager(config)
     data_manager.start()
     atexit.register(data_manager.stop)

@@ -111,3 +111,16 @@ email tests, monitoring, privacy/support procedures and independent security
 review. Logout clears this browser's session cookie, not all devices. See
 [Firebase password authentication](https://firebase.google.com/docs/auth/web/password-auth)
 and [session management](https://firebase.google.com/docs/auth/admin/manage-cookies).
+
+## 2026-11-27 Firebase configuration confirmed
+
+The user enabled email/password and added `ifdeal.tech` in Firebase. An
+authenticated read-only project configuration request returned HTTP 200 and
+confirmed both settings. An explicitly enabled local demo profile now wires the
+Firebase Admin runtime, shopper page, session routes and guest-order claim
+service. `ENABLE_SHOPPER_ACCOUNTS` defaults to false and startup rejects it
+outside demo mode pending the release gates. This profile is intended only for
+isolated local testing: demo mode permits legacy demo capabilities and is not
+suitable for public hosting. A real verified email registration, recovery,
+revocation and order claim have not yet been tested. Shared ingress protection,
+versioned migrations and independent security review remain open.

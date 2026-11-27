@@ -537,3 +537,12 @@ The shopper account page returns 404 because the optional blueprint remains
 unregistered, and merchant accounts, CMC and Telegraph remain disabled. Firebase
 Authentication initialization and the other account/security gates remain open.
 The project remains staging, not production- or hackathon-submission-ready.
+
+## Firebase account configuration — 2026-11-27
+
+The user completed Firebase console setup. A read-only project configuration
+request returned HTTP 200 with email/password enabled and `ifdeal.tech` an
+authorized domain. Shopper account components are now wired only for an
+explicitly opted-in local demo profile; non-demo startup rejects that switch.
+Tests use isolated stores and fake provider responses, not a real user or email.
+Public staging accounts stay disabled until provider and security gates pass.

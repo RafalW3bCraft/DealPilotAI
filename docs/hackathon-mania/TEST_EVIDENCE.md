@@ -526,3 +526,13 @@ mobile browser observed shop HTTP 200, one Featherless result with
 registered). The service retains one maximum instance with merchant accounts,
 CMC and Telegraph disabled. This proves neither provider registration nor
 payment settlement.
+
+## Firebase local wiring — 2026-11-27
+
+The authenticated project configuration read returned HTTP 200 and confirmed
+email/password enabled and `ifdeal.tech` authorized; no account credentials or
+verification codes were read. The new wiring tests failed before implementation
+and then passed. The focused account, commerce, browser and security suite
+returned 85 passed, three datetime deprecation warnings. Ruff, compileall and
+`git diff --check` passed. The browser account test uses provider doubles; no
+real signup, email delivery, recovery or revocation has been exercised.

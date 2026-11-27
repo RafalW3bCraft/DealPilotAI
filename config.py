@@ -135,6 +135,17 @@ class Config:
             self.AI_PROVIDER = ''
 
         self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
+        self.ENABLE_SHOPPER_ACCOUNTS = os.getenv('ENABLE_SHOPPER_ACCOUNTS', 'false').lower() == 'true'
+        self.FIREBASE_PROJECT_ID = os.getenv('FIREBASE_PROJECT_ID', '').strip()
+        self.FIREBASE_API_KEY = os.getenv('FIREBASE_API_KEY', '').strip()
+        self.FIREBASE_AUTH_DOMAIN = os.getenv('FIREBASE_AUTH_DOMAIN', '').strip()
+        self.FIREBASE_APP_ID = os.getenv('FIREBASE_APP_ID', '').strip()
+        if self.ENABLE_SHOPPER_ACCOUNTS:
+            if not self.DEMO_MODE:
+                raise RuntimeError('Shopper accounts are restricted to isolated demo testing until security gates pass.')
+            if not all((self.FIREBASE_PROJECT_ID, self.FIREBASE_API_KEY,
+                        self.FIREBASE_AUTH_DOMAIN, self.FIREBASE_APP_ID)):
+                raise RuntimeError('Firebase shopper web configuration is incomplete.')
         self.ENABLE_CMC = os.getenv("ENABLE_CMC", "false").lower() == "true"
         self.ENABLE_TELEGRAPH = os.getenv("ENABLE_TELEGRAPH", "false").lower() == "true"
 
