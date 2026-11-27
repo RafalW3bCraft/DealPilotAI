@@ -1,6 +1,58 @@
 # Test evidence
 
-## Current application candidate — cb58080, 2026-11-27
+## Current application — bbc2d97, QDay protocol and merchant UI
+
+Frozen application source a446bbb: **1,136 passed, 5 skipped, 38 warnings in
+333.78 seconds**, Python 3.13.5, **86.86% line coverage**. Actual disposable
+PostgreSQL and Chromium ran. Provider/financial identities are doubled except
+separately named genuine probes. bbc2d97 changes only the local EVM clock;
+production expiry checks remain unchanged. Existing ResourceWarnings remain.
+Project-wide types and branch coverage were not run or claimed.
+
+Exact-source [CI46049627079](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46049627079)
+passed: Python 3.14 **1,132 passed / 9 skipped** in 174.087 seconds, 86.91% line
+coverage; pinned SDK **94 passed** in 15.270 seconds. QDay local EVM, compile,
+Ruff, pipcheck, core/optional audits and available-history secret scan passed.
+Downloaded JUnit and coverage artifacts confirm these counts.
+
+Focused final protocol tests: **58 passed**, module line coverage 94.26%.
+Independent review previously ran 56 protocol cases; root added two historical
+observation-recheck cases and reran all 58. Merchant review ran 23 focused cases
+and manual negatives; the final 9 browser checks passed at 320/390/1280 as
+applicable. CSV overflow was reproduced and repaired without changing CSV syntax.
+No remaining material finding in the scoped independent review.
+
+Local EVMs execute compiled Solidity against synthetic token/system fixtures,
+using generated disposable accounts. QDay verifies Python/Solidity agreement,
+receipt/calldata, allowance, token failures, reentry and replay atomicity; Reactive
+checks owner, authenticated caller, event identity and callback deduplication.
+The agent and root independently reran both suites on fe39fed; both passed.
+Both package audits report **zero known vulnerabilities**. No public transaction
+or operator wallet is involved. The new dedicated Reactive CI job pins the
+reviewed official Omni library revision; see
+[CI46050707784](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784).
+
+Failures preserved: missing module/form requirements first failed acceptance
+checks; corrected. A mixed-source intermediate run saw 2 failed/982 passed/5 skipped
+before being stopped; a fresh frozen full run passed. Initial QDay CI used a host
+clock inconsistent with the simulated chain; test clock fixed and superseding
+CI passed. Old optional Reactive tool audit found 10 vulnerabilities, including
+1 critical; clean pinned EDR replacement removed them. No security suppression.
+
+Genuine read-only Aevum RPC on a446bbb confirmed chain 44005, code present and
+6 decimals. It did not independently review token/proxy implementation or execute
+a transfer. Local image preflight used disposable PostgreSQL and a sentinel key.
+No-traffic then promoted 00030 checks pass HTTPS, health/readiness, public pages,
+secure anonymous session, CSRF, invalid-token denial and mobile layout. Domain
+check at 18:36 UTC confirmed protected pages redirect and anonymous session 401.
+Empty catalog advice returns 409 without invoking the model. Real operator
+password sign-in is historical on 75b1eb7, not repeated on this candidate.
+
+See [sanitized evidence](evidence/qday_protocol_2026-11-27.json),
+[protocol](QDAY_INVOICE_PROTOCOL.md) and [release](RELEASE_CANDIDATE.md).
+
+
+## Previous application candidate — cb58080, 2026-11-27
 
 Full final local run: **1,075 passed, 5 skipped, 38 warnings in 294.34 seconds**,
 Python 3.13.5, **86.81% line coverage**. Actual disposable PostgreSQL and Chromium

@@ -205,3 +205,25 @@ The provider now enforces the same 12-character minimum required by the UI.
 Existing passwords are not forcibly upgraded and no account/session is revoked by
 that policy update. Keep improved email privacy enabled. Desired policy is an
 operator-reviewed JSON record, not an automatically applied Hosting rule.
+
+
+## 2026-11-27 — Invoice proof is separate from settlement authority
+
+Preserve direct-transfer review states. An invoice-aware on-chain commitment is
+required; a matching token transfer alone does not bind an invoice. The new
+fixed-chain/fixed-asset router and read-only verifier return verified_observation
+with settlement_journaled=false. No public payment flow until a single-workflow
+dispatch lock, authoritative cross-store consumption, wallet ownership and restart
+reconciliation exist. Never pin a token implementation merely because the same
+RPC reports a runtime hash; review proxy/implementation trust separately.
+
+Use generated local EDR accounts and synthetic token/system fixtures for contract
+CI. Pin native test tooling, official Omni library and compiler versions. A fixed
+simulated chain clock corrects test reproducibility without relaxing production
+expiry guards. Replacing vulnerable optional tools is not on-chain evidence.
+
+Keep merchant product/service entry distinct from Amazon referrals. No temporary
+scraped listing becomes authoritative merchant stock. Preserve accurate sandbox,
+inactive-wallet and unavailable-catalog language while improving public UI.
+App bbc2d97 was safely promoted without financial activation. fe39fed changes only
+test tools/CI/docs; record actual deployed source separately from Git head.

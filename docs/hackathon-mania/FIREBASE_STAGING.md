@@ -200,3 +200,15 @@ The Firebase plugin environment now points at `deployment/firebase` and this
 existing project; no duplicate root firebase.json was created. Backup
 `1795748400000` completed successfully at 04:30 UTC; PITR is off and a hosted
 restore drill remains pending. See account_security_2026-11-27.json evidence.
+
+
+## Current limited staging — 2026-11-27 18:36 UTC
+
+Application bbc2d97 is promoted as dealpilotai-staging-00030-wix, 100% traffic,
+through https://ifdeal.tech. Source-only image, no-traffic candidate and public
+HTTPS/mobile/anonymous security checks pass. Configuration, schema 9 and service/
+revision max 1 remain unchanged; no new payment controls. fe39fed is a later
+local-test/CI-only update, not a new image. See [release](RELEASE_CANDIDATE.md) and
+[sanitized evidence](evidence/qday_protocol_2026-11-27.json). Earlier deployment
+and disabled-account notes above are historical observations, superseded by the
+current release record; no production or hackathon readiness claim follows.

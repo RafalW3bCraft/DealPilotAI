@@ -26,7 +26,10 @@ the rollback target. Record the source commit, image digest and revision in
 Before enabling the new platform, follow the schema and account gates in
 [the platform guide](PLATFORM_GUIDE.md). Explicit public-account activation is
 separate from deploying the image. Do not use the local demo profile as a hosted
-configuration. New platform functionality is not yet publicly activated.
+configuration. Limited shopper/platform accounts, merchant applications, community
+and support are now activated; payments and affiliate fetching remain off. See the
+[current release record](hackathon-mania/RELEASE_CANDIDATE.md) for the actual source,
+image, revision, rollback target and remaining production gates.
 
 Release checks include compilation, Ruff, dependency consistency and audit,
 working-source secret review, unit/integration/browser tests, a disposable

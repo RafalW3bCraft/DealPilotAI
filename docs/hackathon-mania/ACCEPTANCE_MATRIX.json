@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27",
+  "updated_utc": "2026-11-27T18:37:35.977187+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -62,24 +62,29 @@
         "integrations/aevum/bound_invoices.py",
         "integrations/aevum/invoices.py",
         "integrations/aevum/verification.py",
-        "integrations/aevum/replay.py"
+        "integrations/aevum/replay.py",
+        "integrations/aevum/invoice_protocol.py",
+        "integrations/aevum/contracts/QDayInvoicePayments.sol"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
         "tests/commerce/test_aevum_bound_invoices.py",
         "tests/integration/test_aevum_live.py",
-        "tests/commerce/test_aevum_shared_replay.py"
+        "tests/commerce/test_aevum_shared_replay.py",
+        "tests/commerce/test_aevum_invoice_protocol.py",
+        "tests/commerce/qday_contracts.cjs"
       ],
       "test_command": "",
-      "observed_result": "Local actor-bound transfer verification retains evidence but stays requires_review without invoice-specific on-chain binding. Source 00dd90d adds same-file case-normalized cross-store replay and immutable historical claim/evidence guards, including old SQLite REPLACE writers; 115 focused checks passed. No wallet approval or real testnet invoice payment.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
-        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json"
+        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json"
       ],
-      "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
-      "blocker": "Invoice-specific on-chain binding, buyer-approved wallet flow and genuine testnet payment are missing. Both stores must use one authoritative file; separate-file cutover/history remains a gate. Older unprotected binaries/direct schema changes remain outside the current read projection.",
-      "next_action": "Design and independently review invoice-specific on-chain binding and unified replay control, then perform an explicitly authorized testnet payment."
+      "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+      "blocker": "Missing authoritative router dispatch/settlement journal, single-workflow reservation, cross-store consumption, actor/wallet ownership and buyer UI/reconciliation. Token/proxy implementation review, authorized public deployment and real testnet payment also required.",
+      "next_action": "Implement and review the versioned authoritative invoice/dispatch/evidence journal with atomic workflow locking and replay/restart tests before enabling wallet controls."
     },
     {
       "id": "CMC-API-001",
@@ -183,22 +188,27 @@
         "integrations/reactive/loop.py",
         "integrations/reactive/callback_evidence.py",
         "integrations/reactive/advisor.py",
-        "integrations/reactive/replay_journal.py"
+        "integrations/reactive/replay_journal.py",
+        "integrations/reactive/contracts/PriceGuardReactive.sol",
+        "integrations/reactive/contracts/PriceGuardCallback.sol",
+        "integrations/reactive/contracts/PriceGuardOrigin.sol"
       ],
       "test_files": [
         "tests/commerce/test_reactive.py",
         "tests/commerce/test_reactive_callback_evidence.py",
         "tests/commerce/test_reactive_advisor.py",
-        "tests/commerce/test_reactive_replay_journal.py"
+        "tests/commerce/test_reactive_replay_journal.py",
+        "tests/commerce/reactive_contracts.cjs"
       ],
       "test_command": "",
-      "observed_result": "Local contract tests and callback receipt validation use simulated data; configured deployment identity is not independently attested and no actual deployed loop is evidenced.",
+      "observed_result": "Contract authorization/event identity/callback deduplication pass on isolated EDR with pinned official Omni library. fe39fed replaces vulnerable optional Ganache tools; local audit 0. No actual deployed origin/reactive/callback loop or runtime AI chain evidence.",
       "evidence_paths": [
-        "docs/hackathon-mania/VERIFICATION_2026-11-20.md"
+        "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json"
       ],
-      "verified_commit": "",
-      "blocker": "Testnet deployment, funds and correlated transactions not evidenced; event-period provenance must be established.",
-      "next_action": "Verify authorized testnet infrastructure and prepare reproducible deployment without submitting transactions."
+      "verified_commit": "fe39fed70fbcca3876f5b40b8f7edb55c329386f",
+      "blocker": "No independently attested deployment identity, authorized deployed Omni loop, runtime AI/callback correlation or operational retry/finality policy. Funds/access and event-period provenance also require verification.",
+      "next_action": "Complete trusted deployment/callback/AI correlation and recovery policy; prepare exact approved testnet deployment and obtain explicit authorization before publishing contracts or transactions."
     },
     {
       "id": "ALGO-EVENT-001",
@@ -592,6 +602,30 @@
       "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
       "blocker": "No multi-file coordination, hosted cutover or genuine provider payment evidence. Invoice-specific on-chain proof remains a separate unmet requirement.",
       "next_action": "Audit/consolidate any retained QDay files before activation; implement invoice-bound protocol and explicit buyer-authorized TestNet payment without weakening review states."
+    },
+    {
+      "id": "QDAY-ROUTER-OBSERVATION-001",
+      "integration": "qday",
+      "requirement": "Generate exact invoice-bound wallet plans and independently validate router receipts without granting settlement authority",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/invoice_protocol.py",
+        "integrations/aevum/contracts/QDayInvoicePayments.sol"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_invoice_protocol.py",
+        "tests/commerce/qday_contracts.cjs"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_aevum_invoice_protocol.py -q; QDAY_TEST_PYTHON=python npm --prefix integrations/aevum test",
+      "observed_result": "58 Python checks; actual isolated EDR execution and Python receipt validation. Exact runtime hash d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864. Synthetic token and local receipts only. Genuine RPC read separately confirms metadata, not payment.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
+      ],
+      "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+      "blocker": "Not wired to an authoritative settlement/dispatch journal or public wallet flow; router undeployed; token implementation not independently reviewed.",
+      "next_action": "Build the journal and wallet-ownership boundary, then independent review and explicitly authorized testnet verification."
     }
   ]
 }

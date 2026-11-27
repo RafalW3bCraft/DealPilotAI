@@ -258,3 +258,38 @@ an actual bounded OpenMinion command ran: verified=true, three upstream requests
 Video/recorder remain ignored local artifacts for operator review; sanitized
 provenance is in evidence/cortensor_recording_2026-11-27.json. No publication,
 submission, production write or financial operation occurred.
+
+
+### 2026-11-27 18:36 UTC — QDay invoice proof protocol and merchant publishing
+
+Branch hackathon-mania; application a446bbb, clock-only correction bbc2d97;
+test-tools-only follow-up fe39fed. Preserved the operator's untracked task note.
+Implemented original fixed-chain/fixed-asset payment contract, exact immutable
+invoice commitment/calldata and strict read-only receipt verification. Existing
+invoice states and all financial switches remain unchanged. Merchant onboarding,
+product/service validation, mobile CSV wrapping and inactive network guidance are
+implemented; no catalog data or scraped Amazon stock was fabricated.
+
+ECC acceptance tests exposed absent protocol, incorrect service fields and mobile
+overflow. Scoped independent review repaired plan-state guards and confirmed UI
+fixes. Final 58 Python protocol cases, 9 browser cases and both isolated EVM suites
+pass. Frozen full source: 1,136 passed/5 skipped/38 warnings, 86.86% line coverage.
+CI bbc2d97 passes core 1,132/9 skipped, optional SDK 94 and QDay EVM/audits/secret scan.
+Mixed-source and initial simulated-clock failures are retained in TEST_EVIDENCE.
+Old Reactive optional test tools audited 10 vulnerabilities; migrated to pinned
+EDR with shared helper, local audit 0 for both packages and dedicated Omni CI job.
+No production Node dependency or runtime Solidity change in fe39fed.
+
+Genuine evidence: read-only Aevum chain 44005/code/6decimals observed; not settlement
+or independent token implementation review. Source-only image built, booted on
+isolated PostgreSQL, verified without traffic, then promoted as 00030-wix at
+ifdeal.tech; HTTPS/public/mobile/anonymous security checks pass. Review tag removed;
+runtime settings/secrets/schema 9/instance limits unchanged. Rollback 00027-zuq.
+Real password sign-in was not repeated; existing real account evidence remains
+75b1eb7/operator-led. No funds, public contract deployment or submission occurred.
+
+Next executable engineering: authoritative versioned router invoice/dispatch/
+evidence journal with single-workflow locking, actor/wallet ownership and
+restart/replay tests. Authentic merchant publication, independent token review,
+explicit testnet authorization, remaining sponsor code and production operations
+remain gates. No entry or production release is declared complete.
