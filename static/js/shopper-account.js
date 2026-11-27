@@ -13,12 +13,21 @@ const logout = document.getElementById('shopper-logout');
 const app = initializeApp({apiKey: main.dataset.apiKey, authDomain: main.dataset.authDomain,
   projectId: main.dataset.projectId, appId: main.dataset.appId});
 const auth = getAuth(app);
+message.textContent = '';
 
 async function run(work) {
   buttons.forEach(button => { button.disabled = true; });
   message.textContent = '';
   try { await setPersistence(auth, inMemoryPersistence); await work(); }
-  catch (_) { message.textContent = 'Account service is unavailable or the details are invalid. Please try again.'; }
+  catch (error) {
+    const explanations = {
+      'auth/network-request-failed': 'A network error prevented access to the account service. Check your connection and try again.',
+      'auth/too-many-requests': 'Too many attempts. Please wait before trying again.',
+      'auth/weak-password': 'The password does not meet the account requirements. Choose a stronger password.',
+      'auth/operation-not-allowed': 'Email sign-in is not available. Contact the site owner.',
+    };
+    message.textContent = explanations[error && error.code] || 'Account service is unavailable or the details are invalid. Please try again.';
+  }
   finally { buttons.forEach(button => { button.disabled = false; }); }
 }
 
@@ -68,6 +77,11 @@ fetch('/api/shopper/session', {credentials: 'same-origin', cache: 'no-store'})
 
 document.getElementById('shopper-register').addEventListener('click', () => {
   if (!form.reportValidity()) return;
+  if (password.value.length < 12) {
+    message.textContent = 'Choose a password with at least 12 characters.';
+    password.focus();
+    return;
+  }
   run(async () => {
     const credential = await createUserWithEmailAndPassword(auth, email.value.trim(), password.value);
     try {
