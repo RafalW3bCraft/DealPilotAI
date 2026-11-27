@@ -1,12 +1,12 @@
 # Executable roadmap — 2026-11-27
 
-Current deployed application: `9f30473`, revision `dealpilotai-staging-00011-zum`.
+Current deployed application: `509719a`, revision `dealpilotai-staging-00014-toz`.
 This is a working staging checkpoint, not overall completion. Sizes below are
 relative engineering estimates; account/organizer response times are unknown.
 
 | Priority | Next acceptance | Size | Dependency / verification |
 |---|---|---|---|
-| 1 | Verify/review the implemented principal quota and one-time guest cutover | Small | 39 focused checks pass; full candidate regression, browser checks and independent review pending |
+| 1 | Verify/review the implemented principal quota and one-time guest cutover | Small | 39 focused and 889 full-suite checks pass; deployed mobile checks pass; independent review pending |
 | 2 | Coordinate legacy guest cutover at activation | Operator + verification | Migration 007; explicit at-most-seven-day deadline, guest-data audit and replay-safe journal retention |
 | 3 | Real Firebase sign-in and secure hosted activation | Medium | Operator-held credentials, independent ingress/auth review, managed migrations and verified-UID owner bootstrap |
 | 4 | Authentic merchant goods/services and owner approval | Operator + small verification | Owner supplies real descriptions, rights, prices and availability; no fabricated products |

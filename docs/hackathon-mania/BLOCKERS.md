@@ -3,8 +3,8 @@
 ## Engineering before public account activation
 
 - Principal-bound write limits and a bounded one-time guest cutover are now
-  implemented with 39 focused passing checks. Complete final regression and
-  independent review before account activation. Cutover stays disabled until
+  implemented with 39 focused passing checks and 889 full-suite passes. They
+  are deployed with public flags off; independent review remains before activation. Cutover stays disabled until
   migration 007, a coordinated deadline and guest ownership audit are verified.
   No roles or authentication are inherited from old signed cookies.
 - Hosted ingress/authorization review remains independent work; local source

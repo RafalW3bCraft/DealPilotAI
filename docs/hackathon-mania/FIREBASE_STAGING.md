@@ -182,3 +182,21 @@ The backend's minimal Firebase session IAM role is defined alongside the Hosting
 configuration. Its two permissions are createSession and users.get; real browser
 authentication is still an activation gate. Rollback target `00006-tej` remains
 available; preserve database records when changing application traffic.
+
+## Account safety source deployed — 2026-11-27 09:24 UTC
+
+Application `509719a` now serves as `dealpilotai-staging-00014-toz`, 100% traffic,
+image `us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:b7916d76372a9e2d35e788559c55c98b1ba4b8976a02b0226f1a4d24a92e560a`. Public account/platform and payment gates remain off. Hosted
+platform migration 007 was not applied and guest cutover is disabled.
+
+A local Podman manifest digest was rejected as absent. Always resolve the pushed
+tag with `gcloud artifacts docker images describe IMAGE:TAG --format=json` and
+use `image_summary.fully_qualified_digest`; pull it and compare the verified
+source label/config image ID before no-traffic deployment. A local RepoDigests
+entry can differ from the registry's stored manifest. Do not repeat the failed
+digest. A separate service description verifies traffic after promotion.
+
+The Firebase plugin environment now points at `deployment/firebase` and this
+existing project; no duplicate root firebase.json was created. Backup
+`1795748400000` completed successfully at 04:30 UTC; PITR is off and a hosted
+restore drill remains pending. See account_security_2026-11-27.json evidence.

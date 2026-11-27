@@ -816,3 +816,39 @@ guidance applied; this is a source self-review, not an independent assessment.
   tests/test_config.py -q`: **39 passed**.
 - Ruff, compilation, pip check and diff whitespace checks pass. Full final
   candidate regression remains pending at this checkpoint.
+
+## Full account candidate and deployment — 2026-11-27
+
+Application `509719abcd8018354e209d988747796fceeecf24`: **889 passed, 5 skipped, 25 warnings,
+86.36% coverage** in 175.39 seconds. Both `TEST_POSTGRES_URL` and
+`EVIDENCE_TEST_POSTGRES_URL` named the disposable local `dealpilot_test` database
+in this one run. Commands/artifacts and exact opt-in live skips are in
+[evidence](evidence/account_security_2026-11-27.json). No live opt-in sponsor test
+was converted to passing mock evidence.
+
+- Full command: `TEST_POSTGRES_URL=<disposable> EVIDENCE_TEST_POSTGRES_URL=<same>
+  python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web
+  --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>`.
+- Compilation, Ruff, dependency consistency and core/optional pip-audit pass.
+  Current ignored secret values match no tracked file. Full-history secret scan
+  and configured typechecking were not run.
+- Additional actual SDK/local HTTP-double command:
+  `PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_cortensor.py
+  tests/commerce/test_cortensor_output.py
+  tests/integration/test_cortensor_sdk_contract.py
+  tests/security/test_cortensor_smoke_guard.py --junitxml=<artifact>`:
+  **62 passed**. New optional CI job pins SDK 0.1.22; no GitHub run claimed.
+- Verified source snapshot container leaves eight existing disposable legacy
+  inventory rows unchanged, exposes zero products, AI 409 and disabled accounts.
+- Registry digest resolution fixed a rejected local-manifest deployment. The
+  actual remote digest was pulled and its image ID/source label matched before
+  the corrected no-traffic deployment. Previous serving traffic stayed intact.
+- No-traffic review passed, then revision `dealpilotai-staging-00014-toz` was
+  promoted to 100%; separate service read confirms it. Normal mobile Chromium
+  `ifdeal.tech` root/shop 200, popup 409 guidance, no page errors/overflow.
+- Real account metadata remains verified; actual browser sign-in still absent.
+  The fresh local 5057 browser page is 200 with stable CSRF and opaque cookie;
+  an anonymous session correctly returns 401/false. No private user browser
+  session is accessible, so no authenticated true claim is made.
+- Today's hosted automatic backup succeeded; no hosted restore, migration, owner
+  grant, catalog invention, transaction or submission occurred.

@@ -5,8 +5,8 @@ canonical `/home/watcher/work/DealPilotAI` checkout. The former worktree and
 recovery-backup directories no longer exist. The fetched remote is unchanged;
 no push, reset, force-push or main-branch modification was performed here.
 
-Application source `9f30473` is deployed as Cloud Run revision
-`dealpilotai-staging-00011-zum`, with 100% traffic through Firebase Hosting and
+Application source `509719a` is deployed as Cloud Run revision
+`dealpilotai-staging-00014-toz`, with 100% traffic through Firebase Hosting and
 `https://ifdeal.tech`. Both service and revision maxima are one. Hosting version
 `ad2a47f09080f8f1` cleared a cached custom-domain 404; the ordinary mobile browser
 URL now works without a query parameter. Health/pages return 200, payment
@@ -23,10 +23,11 @@ legacy staging inventory. Its review tag was removed. The corrected runtime
 never loads or seeds JSON fixtures outside explicit offline mode. Existing
 staging records were preserved; audit them before pilot checkout.
 
-Latest full suite: **874 passed, 6 skipped, 26 warnings; 86.13% coverage**,
-Python 3.13.5 with disposable PostgreSQL and Chromium. The additional dedicated
-PostgreSQL evidence-ledger test passed separately, resolving one skip. CI now
-provides its required variable; a remote exact-candidate CI run is still absent.
+Latest full suite at `509719a`: **889 passed, 5 skipped, 25 warnings; 86.36%
+coverage**, Python 3.13.5 with disposable PostgreSQL and Chromium. Both PostgreSQL
+variables were set in that same run. An additional 62 OpenMinion/local-provider
+contract checks pass; the new CI job installs the optional pinned SDK rather than
+silently skipping its contract. No remote exact-candidate CI run is evidenced.
 
 A real Featherless isolated-catalog check passed. Three real OpenMinion attempts
 still failed strict selection; no sponsor settlement or submission is complete.
@@ -34,10 +35,17 @@ The existing Firebase account is enabled/email-verified by a fresh read-only
 Admin SDK check. The staging service account now has only the two documented
 Firebase session permissions; real authenticated runtime handoff remains pending.
 
-Latest local increment adds principal-bound write quotas and an opt-in one-time
-legacy guest-cookie cutover. Its 39 focused checks pass, including real disposable
-PostgreSQL races. This increment is not deployed; full regression and independent
-review remain pending. Next: final regression and account activation verification. See [ROADMAP.md](ROADMAP.md).
+The deployed source includes principal-bound write quotas and an opt-in one-time
+legacy guest-cookie cutover, with 39 focused passing checks. Public account flags
+and cutover remain off. A registry digest mismatch was diagnosed and corrected
+before promotion; the remote-pulled image ID matches the tested local image.
+Today’s hosted automated backup succeeded; no hosted restore/migration was run.
+
+Next: actual user/provider sign-in and independent account/ingress review before
+managed migration, owner bootstrap and authentic catalog publication. The corrected
+local account test runs on port 5057. Its fresh browser is correctly anonymous;
+there is no accessible user browser session/password. Other unfinished financial
+and sponsor engineering remains on [ROADMAP.md](ROADMAP.md).
 See [the checkpoint](PLATFORM_COMPLETION.md), [test evidence](TEST_EVIDENCE.md),
 [release record](RELEASE_CANDIDATE.md), [acceptance registry](ACCEPTANCE_MATRIX.json)
 and [submission dashboard](SUBMISSION_DASHBOARD.md). Earlier timelines below

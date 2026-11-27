@@ -364,13 +364,14 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Corrected application 9f30473 deployed at 100% on 00011-zum. Ordinary custom-domain mobile browser, HTTPS, catalog isolation and CSRF checks passed after Hosting cache refresh. Account/platform routes remain disabled.",
+      "observed_result": "Application 509719a on 00014-toz has 100% staging traffic. No-traffic HTTP and ordinary custom-domain mobile popup checks pass. Public platform/accounts remain off.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
-        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
       ],
-      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
-      "blocker": "Real session exchange, review of locally implemented principal quotas/guest cutover, hosted migrations/owner provisioning and authentic data remain.",
+      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "blocker": "Real user session exchange, independent review, hosted migrations/owner provisioning and authentic catalog remain.",
       "next_action": "Finish account safety criteria and operator/provider checks before public account activation."
     },
     {
@@ -408,14 +409,14 @@
       "test_files": [
         "tests/commerce/test_platform_routes.py"
       ],
-      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "test_command": "See account_security_2026-11-27.json and TEST_EVIDENCE.md: 39 focused checks; 889 full-suite passes with disposable PostgreSQL and browser tests.",
       "observed_result": "Regression initially returned 201 for a fresh cookie after 30 account writes; now returns 429 across sessions, isolates principals and resets at the next window. Identity provider is doubled.",
       "evidence_paths": [
-        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
       ],
-      "verified_commit": "",
-      "blocker": "Full candidate verification and independent review pending; no live identity claim.",
-      "next_action": "Run full regression and review before public activation."
+      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "blocker": "Deployed behind disabled public flags. Independent review, real user sign-in, hosted migration/ownership audit and coordinated activation remain.",
+      "next_action": "Review and verify the real user/provider session before managed account activation."
     },
     {
       "id": "PLATFORM-GUEST-CUTOVER-001",
@@ -434,14 +435,14 @@
         "tests/integration/test_browser_sessions_postgres.py",
         "tests/integration/test_platform_migrations.py"
       ],
-      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "test_command": "See account_security_2026-11-27.json and TEST_EVIDENCE.md: 39 focused checks; 889 full-suite passes with disposable PostgreSQL and browser tests.",
       "observed_result": "Signed-cookie regression initially lost guest ownership; local cutover now preserves only actor identity, rejects replay/expired/forged proofs and old CSRF, atomically claims once across SQLite/PostgreSQL workers, rolls back on failed session persistence and still requires explicit order consent.",
       "evidence_paths": [
-        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
       ],
-      "verified_commit": "",
-      "blocker": "Not deployed. Independent review, hosted migration 007, guest-data audit and coordinated deadline pending. Default remains disabled.",
-      "next_action": "Run full regression; retain journal and review cutover before enabling."
+      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "blocker": "Deployed behind disabled public flags. Independent review, real user sign-in, hosted migration/ownership audit and coordinated activation remain.",
+      "next_action": "Review and verify the real user/provider session before managed account activation."
     }
   ]
 }

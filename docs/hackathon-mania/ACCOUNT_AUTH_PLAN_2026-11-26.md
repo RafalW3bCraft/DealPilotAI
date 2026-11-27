@@ -46,7 +46,7 @@ See [platform guide](../PLATFORM_GUIDE.md) and
 2026-11-27: the existing account was confirmed enabled/email-verified through
 a real read-only Admin SDK lookup. Real browser session exchange remains
 unverified; account metadata is not proof of a signed-in browser. Public account
-routes are still disabled in revision `dealpilotai-staging-00011-zum`.
+routes are still disabled in revision `dealpilotai-staging-00014-toz`.
 
 The dedicated staging service account now has custom role
 `projects/dealpilotai-hackathon-261126/roles/dealpilotSessionVerifier`, defined
@@ -62,7 +62,8 @@ user's token/session exchange. See the official
 and [session flow](https://firebase.google.com/docs/auth/admin/manage-cookies).
 
 Verified-principal write quotas and an explicit one-time legacy guest cutover
-are implemented locally. Before activation, complete final regression/review
+are implemented, tested and deployed behind disabled public flags. Before
+activation, complete independent review and actual user/provider sign-in
 and configure a coordinated cutover after migration 007. Cutover defaults off;
 only valid guest actor ownership survives, never roles or old authentication. Keep role and data migration review separate
 from signup. Never grant merchant/owner status by email comparison.

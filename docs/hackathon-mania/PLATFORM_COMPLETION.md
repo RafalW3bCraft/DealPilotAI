@@ -63,14 +63,14 @@ inventory or sponsor transaction evidence. See TEST_EVIDENCE.md for commands.
 
 ## Current deployed checkpoint
 
-The application image from `9f30473` is deployed with account/platform flags
+The application image from `509719a` is deployed with account/platform flags
 off. The ordinary `ifdeal.tech` URL and mobile popup passed after the Hosting
 refresh. Public recommendations stop with empty-catalog guidance; fixture JSON
 is restricted to explicit offline mode and cannot reseed non-demo stock.
 A rejected candidate's possible legacy inventory writes are retained for audit.
 
-The full suite passed 874 tests with six skips and 86.13% coverage. One skipped
-PostgreSQL evidence case passed separately. Fresh container installation,
+The full suite passed 889 tests with five skips and 86.36% coverage, including
+both PostgreSQL suites in the same run. Another 62 SDK/local-provider checks pass. Fresh container installation,
 full-process anonymous session persistence and disposable database dump/restore
 passed; none proves real Firebase sign-in or hosted recovery.
 
@@ -80,12 +80,13 @@ The existing Firebase account is enabled and email-verified by a real read-only
 Admin SDK check. Backend session IAM permissions are configured. Actual browser
 sign-in and session exchange on the changed flow remain unverified; no password
 or verification code is required in chat. The local account page is on port
-5057, but its existing process predates the latest source checkpoint.
+5057 using the corrected source. A fresh anonymous browser passes its page,
+CSRF and cookie checks; no private signed-in operator browser is accessible.
 
 Principal-bound write limits and an opt-in legacy guest cutover now pass 39
 focused checks, including PostgreSQL races and explicit order-claim consent.
-This local increment is not deployed. Before activation, finish full candidate
-regression, independent authorization/ingress review, hosted migrations/owner bootstrap,
+The increment is deployed with public flags off. Before activation, finish
+independent authorization/ingress review, real sign-in, hosted migrations/owner bootstrap,
 coordinate the disabled-by-default guest cutover and ownership audit, and obtain
 authentic merchant data, privacy/support/retention operations, cleanup scheduling,
 hosted backup restore and exact-candidate CI. Tenant-bound physical quotes,

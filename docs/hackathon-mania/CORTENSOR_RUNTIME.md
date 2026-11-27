@@ -76,3 +76,13 @@ the operator-supplied DoraHacks deadline must be reconciled before submission.
 A successful repeatable model-backed workflow, public-source/new-work disclosure,
 building-block findings, actionable feedback and a genuine 1–5 minute video
 remain required. No submission or social action was performed.
+
+## Optional CI contract coverage
+
+A separate Python 3.13 CI job now installs core plus constrained optional SDK
+requirements and asserts OpenMinion 0.1.22 is installed before testing, preventing
+a missing optional import from silently skipping this contract. The exact
+SDK/output/guard command passed 62 tests locally; core and optional audits report
+no known vulnerabilities. The job has no provider credentials and uses a local
+HTTP double. Its actual GitHub execution remains pending and does not replace
+the failed real-model final selection evidence above.

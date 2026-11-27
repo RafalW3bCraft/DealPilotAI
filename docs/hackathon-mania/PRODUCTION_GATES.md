@@ -2,7 +2,7 @@
 
 | Gate | Present evidence | Remaining requirement |
 |---|---|---|
-| Shared browser session | SQLite and real isolated PostgreSQL lifecycle/concurrency tests; provider credentials encrypted server-side | Real user/provider session exchange; principal quotas/guest cutover; independent review and activation |
+| Shared browser session | SQLite and real isolated PostgreSQL lifecycle/concurrency tests; provider credentials encrypted server-side | Real user/provider session exchange; reviewed rollout of tested principal quota/guest cutover; independent review and activation |
 | Merchant publishing | Account-double HTTP tests and actual database approval/isolation checks | Intended owner bootstrap, authentic merchant data and hosted verification |
 | AI | One genuine Featherless request against isolated test catalog returned expected SKU/price with no fallback | Real merchant catalog and full deployed workflow; quotas are request caps, not a dollar budget |
 | Community/support | Local route and mobile-browser isolation, XSS, retry and moderation tests | Privacy/retention/abuse operations, exact-candidate review and rollout |
