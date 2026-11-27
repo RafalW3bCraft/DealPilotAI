@@ -1,8 +1,14 @@
 # DealPilotAI
 
-Catalog-grounded shopping assistance with human-approved PayPal sandbox checkout. Built for shoppers comparing products and small merchants evaluating conversational commerce.
+Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Current status:** the staging storefront is available at https://ifdeal.tech; a live Featherless assistant request was verified on November 26, 2026. Merchant self-service, crypto payments and sponsor integrations are disabled in staging pending their release gates. Real sandbox OAuth and order creation passed. Buyer-approved capture, genuine signed webhook delivery, final-candidate CI, and the public submission video remain release gates. See [release gates](docs/release/RELEASE_GATE_MATRIX.md) and [integration evidence](docs/release/INTEGRATION_EVIDENCE.md). This is not production payment software.
+**Current status:** https://ifdeal.tech serves the previously verified staging storefront. The new platform profile is implemented and locally tested but is not activated there. It adds encrypted server-side sessions, approved merchant onboarding, a shared database catalog, CSV management, service requests, community and private support. The live catalog remains empty until authentic merchant data is supplied. Payment, production and individual hackathon submission gates remain open. See the [platform guide](docs/PLATFORM_GUIDE.md), [current checkpoint](docs/hackathon-mania/PLATFORM_COMPLETION.md) and [release evidence](docs/release/INTEGRATION_EVIDENCE.md).
+
+## Platform workflow
+
+Verified accounts apply for a merchant store at `/workspace`. The platform owner reviews applications at `/owner`. Approved merchants publish their own catalog; the same database records feed the storefront and AI. Shoppers can request a service, ask public questions at `/community`, and contact the merchant privately through `/messenger`. Service fulfillment is independent of payment settlement.
+
+Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. Multi-merchant payments remain unavailable until merchant ownership is enforced throughout quoting, inventory and settlement.
 
 ## Run locally
 
@@ -68,12 +74,13 @@ For PostgreSQL concurrency tests, provide `TEST_POSTGRES_URL` pointing to an exp
 - [Architecture and production boundaries](docs/ARCHITECTURE.md)
 - [Audit and remediation matrix](docs/release/AUDIT.md)
 - [Demo script and recording checklist](docs/DEMO_RUNBOOK.md)
-- [Devpost draft and compliance](docs/DEVPOST_SUBMISSION.md)
+- [Platform operation and verification](docs/PLATFORM_GUIDE.md)
+- [Deployment and rollback](docs/DEPLOYMENT.md)
 - [Hackathon development history](docs/HACKATHON_CHANGELOG.md)
 
 ![Repaired merchant storefront](docs/screenshots/shop-desktop-repaired.png)
 
-The catalog and illustrations are demo assets, not an assertion of real physical inventory or fulfillment. Stock is a demo catalog snapshot with per-cart limits; concurrent warehouse reservations are a production prerequisite. Nothing is shipped and sandbox funds are not real charges.
+The legacy offline profile uses synthetic catalog fixtures and illustrations. The platform profile uses only merchant-published database records; it never seeds those fixtures into live inventory. Its service requests do not move money, and production payments remain gated.
 
 The separate Telegram/Amazon lane is optional. It requires `ENABLE_EXTERNAL_AFFILIATE=true`; scraping additionally requires `DISABLE_UNVERIFIED_AMAZON_SCRAPING=false` and authorization to use the source. It does not turn Amazon items into merchant PayPal products. Legacy bot commands remain available through `python main.py bot` when configured. Web-only startup uses `scripts/run_web.py` and does not initialize Telegram.
 

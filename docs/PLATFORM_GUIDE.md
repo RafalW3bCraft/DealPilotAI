@@ -1,0 +1,121 @@
+# Platform operation and verification
+
+The platform profile adds approved merchant stores, database catalog management,
+manual service requests, community discussions and private merchant support.
+It is separate from the currently deployed storefront. No real products are
+automatically seeded, and its multi-merchant checkout is disabled until payment
+and inventory records are fully bound to a merchant.
+
+## Environment and schema
+
+Use the pinned requirements from README. Keep secrets in the selected private
+environment or Secret Manager. Do not copy credentials into this guide.
+
+Set `COMMERCE_DATABASE_URL` explicitly to the intended database before running:
+
+```bash
+python scripts/platform_admin.py migrate
+```
+
+This initializes existing core commerce migrations and applies platform
+migrations 003–006. The platform runner serializes upgrades and verifies SHA-256
+checksums. It adds tables without seeding a catalog. Never change an applied
+migration; add a new version. Hosted startup with `PLATFORM_SCHEMA_MANAGED=true`
+checks the migration records and expected tables without creating them.
+
+Before an existing database upgrade, take and verify a backup. Recovery uses a
+known compatible image and the intact prior tables; do not drop new tables to
+simulate rollback while account or support data exists. A restore exercise has
+not yet been recorded for the new platform.
+
+## Owner bootstrap and migration of existing merchants
+
+In Firebase Console → Authentication → Users, select the intended owner and copy
+its public UID. Confirm that the user is enabled and its email is verified.
+Authenticate the internal administrator through Google Application Default
+Credentials and select `FIREBASE_PROJECT_ID` explicitly. Then run:
+
+```bash
+python scripts/platform_admin.py bootstrap-owner --firebase-uid VERIFIED_UID
+```
+
+The command obtains the user through Firebase Admin and creates the single
+platform-owner assignment. It accepts no password and has no HTTP equivalent.
+Do not substitute an email address for the UID.
+
+For an explicitly reviewed existing merchant, identify the exact stored user
+and organization IDs. This preserves the old account and copies its selected
+stored role; it does not approve the storefront:
+
+```bash
+python scripts/platform_admin.py link-legacy-member \
+  --firebase-uid VERIFIED_UID --legacy-user-id STORED_USER_ID \
+  --organization-id STORED_ORGANIZATION_ID --store-slug selected-store
+```
+
+## Merchant and shopper flows
+
+1. Register at `/shopper/account`, verify the email, then sign in. The server
+   session check must succeed before the page reports success.
+2. Apply at `/workspace` with a store name and URL slug. The platform owner
+   reviews it at `/owner`; an applicant cannot approve itself.
+3. Open `/workspace/ORGANIZATION_ID` to create or edit offerings. Pending stores
+   can save private drafts. Only approved stores can publish. Suspension removes
+   the storefront from public catalog reads.
+4. For physical goods, supply authentic stock and audit each adjustment. For a
+   service, supply scope and delivery terms, and select whether requests are
+   accepted. No physical inventory is inferred for a service.
+5. CSV imports require the displayed headers. Preview validates every row;
+   confirming import uses the same merchant authorization and optimistic versions
+   as edits. An existing item's stock is preserved; change stock through the
+   dedicated adjustment operation.
+6. `/stores` lists approved stores. Each store has its own catalog and AI endpoint.
+   `PRIMARY_STORE_SLUG` selects the database catalog used by the existing `/shop`
+   and `/api/catalog`. Leaving it blank displays no primary-store products.
+7. Service requests are tracked at `/service-requests`. The merchant accepts,
+   starts and delivers work; the shopper confirms completion. These operations
+   never mark a payment paid.
+8. `/community` is publicly readable. Verified accounts can post, reply, delete
+   their own text and report content. The owner can hide or restore reported
+   posts at `/owner/moderation`.
+9. Contact a merchant from its store or offering page. `/messenger` shows only
+   conversations belonging to the shopper or that merchant's authorized staff.
+   The page polls while visible and backs off on errors. Message keys prevent
+   duplicate sends. Reporting shares the selected message with the owner for
+   review, not the rest of the conversation.
+
+## Verification
+
+```bash
+python -m pytest -q tests/security/test_server_sessions.py \
+  tests/security/test_shared_request_limits.py tests/commerce/test_platform_routes.py \
+  tests/commerce/test_community_routes.py tests/e2e/test_platform_journeys.py
+```
+
+Provide `TEST_POSTGRES_URL` only for an isolated database named `dealpilot_test`
+before running integration tests. Existing payment fixtures truncate that test
+database. Never use the hosted database as a test fixture.
+
+For one operator-authorized real model request using an isolated synthetic
+catalog, with zero automatic retries and bounded output:
+
+```bash
+python scripts/platform_ai_smoke.py --live --env-file .env
+```
+
+The result must say `verified: true` and `fallback: false`. This checks a real
+model against local test data; it does not create merchant inventory, demonstrate
+customer adoption, verify a sponsor payment, or establish a production release.
+
+The new workflows still require real-user account tests and an independently
+reviewed deployment candidate before public activation. Consent, retention,
+abuse response, cleanup scheduling, backup restore and account recovery operations
+remain operational gates. Live payment execution is not enabled by this guide.
+
+The internal cleanup command removes only expired browser sessions and request
+quota windows. Schedule it in an approved private operations environment after
+selecting the intended database; no scheduler has been provisioned:
+
+```bash
+python scripts/platform_admin.py cleanup-expired
+```

@@ -1,0 +1,6 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Moderation · DealPilotAI{% endblock %}
+{% block content %}<main class="dp-page" id="main-content"><h1>Reported discussions</h1>
+{% for report in reports %}<article class="dp-card"><p class="dp-message-text">{{ report.text }}</p><p>{% if report.hidden %}Hidden{% else %}Visible{% endif %}</p><form class="moderation-form" data-endpoint="{{ url_for('community.moderate', kind=report.target_type, identifier=report.target_id) }}" data-hidden="{{ 'false' if report.hidden else 'true' }}"><label>Review reason <input name="reason" maxlength="500" required></label><button class="dp-btn dp-btn-primary">{{ 'Restore post' if report.hidden else 'Hide post' }}</button><p role="status"></p></form></article>{% else %}<p>No reported discussions.</p>{% endfor %}
+<h2>Reported support messages</h2><p>Only the message selected by a participant is shared for review.</p>{% for report in message_reports %}<article class="dp-card"><p>{{ report.reason }}</p><p class="dp-message-text">{{ report.text }}</p></article>{% else %}<p>No reported support messages.</p>{% endfor %}</main>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script><script src="{{ url_for('static', filename='js/community.js') }}" defer></script>{% endblock %}

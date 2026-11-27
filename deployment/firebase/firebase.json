@@ -1,7 +1,7 @@
 {
   "hosting": {
     "site": "dealpilotai-hackathon-261126",
-    "public": "deployment/firebase-public",
+    "public": "public",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {

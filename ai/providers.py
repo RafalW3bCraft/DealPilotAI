@@ -68,9 +68,14 @@ def build_client(client_kwargs: dict) -> Any:
     return openai.OpenAI(**client_kwargs)
 
 
-def complete(client: Any, model: str, messages: list[dict], response_format='json_object') -> str | None:
+def complete(client: Any, model: str, messages: list[dict], response_format='json_object', *, provider='') -> str | None:
     """Prompt JSON for incompatible gateways; all outputs still require validation."""
     options = {'response_format': {'type': 'json_object'}} if response_format == 'json_object' else {}
+    if provider == 'featherless' and model.startswith('Qwen/Qwen3'):
+        # A single structured ranking response does not require an interleaved
+        # reasoning/tool loop. Keep the bounded output budget for the final JSON.
+        # https://featherless.ai/docs/chat-template-kwargs
+        options['extra_body'] = {'chat_template_kwargs': {'enable_thinking': False}}
     response = client.chat.completions.create(
         model=model,
         messages=messages,

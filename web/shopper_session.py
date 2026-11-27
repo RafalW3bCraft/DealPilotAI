@@ -8,6 +8,7 @@ from flask import Blueprint, current_app, jsonify, render_template, request, ses
 from commerce.firebase_shopper_session import ShopperAuthenticationError
 from web.auth import ACTOR_SESSION_KEY, csrf_token, require_csrf
 from web.server_session import DatabaseSessionInterface
+from web.security_headers import platform_headers
 
 FIREBASE_SESSION_KEY = 'firebase_session'
 
@@ -42,11 +43,15 @@ def register_shopper_session(app, sessions, claims=None, web_config=None):
     def no_cache(response):
         response.headers['Cache-Control'] = 'no-store'
         response.headers['Referrer-Policy'] = 'no-referrer'
-        return response
+        return platform_headers(response)
 
     @bp.post('/api/shopper/session')
     @require_csrf
     def sign_in():
+        limits = current_app.extensions['shared_request_limits']
+        if (not limits.allow('account-exchange-global', 'all', limit=60, window=300)
+                or not limits.allow('account-exchange', session.token or 'missing', limit=10, window=300)):
+            return jsonify(error='Too many attempts. Please try later.'), 429
         data = request.get_json(silent=True)
         if not isinstance(data, dict) or set(data) != {'id_token'}:
             return jsonify(error='Invalid request'), 400

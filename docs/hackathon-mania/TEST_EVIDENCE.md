@@ -606,3 +606,42 @@ returned health 200 and retained the CSRF token using `__session`. A mobile
 Chromium test of the assistant popup returned 200 from Featherless with no page
 errors, but zero catalog items. No payment or real account test was performed.
 The live catalog endpoint also returned HTTP 200 with an empty list.
+
+## Platform checkpoint — 2026-11-27
+
+Environment: isolated Python 3.13 environment at
+`/tmp/dealpilot-account-check-venv`; local disposable PostgreSQL 17 container,
+loopback port 35327, database `dealpilot_test`. No hosted data was used by tests.
+
+- Compilation and repository Ruff checks passed; pip reported no broken
+  requirements; `pip_audit -r requirements.lock` found no known vulnerabilities.
+- Full coverage run initially returned 843 passed, 6 skipped and one failed
+  PostgreSQL competing-order-claim test. Investigation found that psycopg returned
+  `rowcount=-1` for a successful INSERT SELECT. Claims now verify INSERT RETURNING
+  instead. The focused PostgreSQL/claim/browser rerun passed 10 tests.
+- The following full coverage run returned **845 passed, 6 skipped, 24 warnings**
+  and **86%** aggregate line coverage across ai, commerce, paypal_checkout, web
+  and integrations. Warnings include existing unclosed SQLite connections and
+  datetime deprecations; they remain review items, not suppressed successes.
+- The latest service-aware AI prompt and grounding checks passed with their
+  focused regression suite: 51 passed. A final exact-candidate run is still
+  required before release.
+- Local browser tests exercised service requests, community posting and private
+  shopper/merchant support at mobile width. They use identity/provider doubles
+  and synthetic test data, not real registrations, customers or payments.
+- SQLite and actual local PostgreSQL migration repeat/concurrency checks passed;
+  existing merchant records were retained and altered migration checksums rejected.
+
+One real Featherless request against an isolated synthetic database catalog
+initially fell back after JSONDecodeError. After the documented Qwen
+`chat_template_kwargs.enable_thinking=false` request option was added, the
+bounded rerun through `scripts/platform_ai_smoke.py --live --env-file .env`
+returned `verified=true`, `fallback=false`, model `Qwen/Qwen3.8-27B`, expected SKU
+`TEST-LAMP` and exact price `12.50 USD`. The default provider endpoint was used,
+automatic retries were zero and output remained capped at 768 tokens. No live
+inventory or production records were created. Source reference:
+[Featherless chat template options](https://featherless.ai/docs/chat-template-kwargs).
+
+The new real Firebase shared-session browser check is pending at local port
+5057. No new public account activation, cloud schema upgrade, sponsor payment,
+production release or hackathon submission is claimed by this checkpoint.

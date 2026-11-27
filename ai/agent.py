@@ -205,7 +205,11 @@ class AIShoppingService:
             f"| title={html.escape(str(r['title']), quote=True)} "
             f"| price={r['price']} {html.escape(str(r['currency']), quote=True)} "
             f"| category={html.escape(str(r['category']), quote=True)} "
-            f"| stock={r['stock']} "
+            f"| offering_type={r.get('offering_type', 'physical')} "
+            f"| stock={r['stock'] if r.get('offering_type') != 'service' else 'not applicable'} "
+            f"| accepting_requests={r.get('accepting_orders', True)} "
+            f"| service_scope={html.escape(str(r.get('service_scope', '')), quote=True)} "
+            f"| delivery_terms={html.escape(str(r.get('delivery_terms', '')), quote=True)} "
             f"| description={html.escape(str(r['description']), quote=True)}"
             for r in rows
         ) or "(catalog empty)"
@@ -226,7 +230,7 @@ class AIShoppingService:
         if self._provider_callable is not None:
             return self._provider_callable(messages)
         from ai.providers import complete
-        return complete(self._client, self.model, messages, self.response_format) or ''
+        return complete(self._client, self.model, messages, self.response_format, provider=self.provider_name) or ''
 
     # -- grounding ---------------------------------------------------------
 
@@ -254,7 +258,7 @@ class AIShoppingService:
             if product is None:
                 rec.missing_info.append(f"dropped unknown sku: {item.sku}")
                 continue
-            if item.sku in seen or not product.active or product.stock < 1:
+            if item.sku in seen or not getattr(product, 'available', product.active and product.stock > 0):
                 continue
             seen.add(item.sku)
             if budget is not None and product.price > budget:
@@ -283,6 +287,7 @@ class AIShoppingService:
                 rec.missing_info.append(f"dropped unknown sku in cart: {entry.sku}")
                 continue
             if (entry.sku in cart_seen or not product.active
+                    or getattr(product, 'offering_type', 'physical') == 'service'
                     or product.stock < entry.quantity):
                 continue
             cart_seen.add(entry.sku)

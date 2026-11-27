@@ -79,7 +79,7 @@ class Catalog:
         budget_max: Decimal | None = None,
         limit: int = 8,
     ) -> list[CatalogProduct]:
-        results = [p for p in self._products.values() if p.active and p.stock > 0]
+        results = [p for p in self._products.values() if p.available]
         if query:
             results = [p for p in results if relevance(query, p.title, p.category, p.description)]
         if category:

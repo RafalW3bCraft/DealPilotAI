@@ -2,7 +2,7 @@
 
 ## Mission and current system
 
-Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The current application is a single-merchant, USD, sandbox demonstration with a separate affiliate referral lane.
+Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The deployed storefront remains the earlier single-merchant sandbox profile. The optional platform profile on this branch adds Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,20 @@ flowchart LR
 
 `ai` owns provider selection, typed output, catalog grounding, relevant fallback and read-only tools. The model proposes SKU ranking and quantities; unrestricted model commercial prose is not displayed. `commerce` owns immutable quote snapshots, pricing policy, checkout state and persistence. `paypal_checkout` owns sandbox-only OAuth and Orders HTTP transport. `web` owns sessions, CSRF, authorization, request validation and view models. The legacy scheduler/pipeline owns optional affiliate discovery; both its execution entrypoints and the scraper enforce configuration flags.
 
-The JSON merchant catalog is the current catalog source; its database copy supports reporting. Commerce records never use the legacy in-memory deals backend. Explicit offline fallback storage may support browsing/quotes, but cannot support payment capture. PostgreSQL uses its native UUID type; SQLite retains string quote IDs.
+The platform profile reads approved, published tenant catalog rows directly. Owner changes become visible without a restart and runtime seeding is skipped. Stable public offering IDs derive from organization ownership and SKU. The JSON catalog remains a legacy/offline fixture source. Commerce records never use the legacy in-memory deals backend. PostgreSQL uses its native UUID type; SQLite retains string quote IDs.
+
+Browser authentication uses an opaque `__session` token; only its digest is stored
+as the lookup key, and its server-side JSON payload is encrypted. Verified Firebase
+credentials stay inside that encrypted payload. Role checks derive from server
+membership tables. Login rotates the cookie and CSRF token; revocation prevents
+inflight requests from resurrecting old sessions. Database quotas are shared
+across workers. Account activation remains off on the deployed service.
+
+Community threads and replies are scoped by board, use plain-text rendering,
+and require verified-account ownership for writes. Merchant support conversations
+are scoped to one shopper and one merchant organization. Reporting shares only
+the selected message with the platform owner. Neither community content nor
+support messages are supplied to privileged AI/payment tools.
 
 ## Financial consistency
 

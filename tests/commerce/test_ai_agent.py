@@ -562,3 +562,16 @@ def test_provider_request_has_bounded_output():
     client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
     assert complete(client, 'test', [], response_format='prompt') == '{}'
     assert calls[0]['max_tokens'] == 768
+
+
+def test_featherless_qwen_uses_documented_non_thinking_template_for_json_output():
+    from ai.providers import complete
+    calls = []
+    def create(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content='{}'))])
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    assert complete(client, 'Qwen/Qwen3-8B', [], response_format='prompt', provider='featherless') == '{}'
+    assert calls[0]['extra_body'] == {'chat_template_kwargs': {'enable_thinking': False}}
+    complete(client, 'gpt-4o-mini', [], provider='openai')
+    assert 'extra_body' not in calls[1]

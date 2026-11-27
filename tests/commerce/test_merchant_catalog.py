@@ -55,6 +55,15 @@ def test_catalog_products_export_and_restart(setup):
         reopened.close()
 
 
+@pytest.mark.parametrize('changes', [{'sku': 'bad/path'}, {'sku': 'line\nbreak'},
+    {'title': 'x' * 256}, {'description': 'x' * 4001}, {'rights_evidence': 'x' * 2001}])
+def test_catalog_write_rejects_unusable_identifiers_and_unbounded_context(setup, changes):
+    _, catalog, _, token = setup
+    with pytest.raises(ValueError):
+        catalog.create(token, product(**changes))
+    assert catalog.products(token) == []
+
+
 def test_same_sku_isolated_between_organizations(setup):
     accounts, catalog, _, first_token = setup
     second = accounts.bootstrap_owner("owner@second.com", PASSWORD, "Second shop")

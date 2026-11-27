@@ -1,0 +1,188 @@
+"""Verified-account merchant onboarding and public storefront routes."""
+from flask import Blueprint, current_app, g, jsonify, render_template, request
+from commerce.merchant_catalog import MerchantCatalog
+from commerce.published_catalog import PublishedCatalog, parse_catalog_csv
+from web.platform_auth import protect_json_write, verified_account
+from web.security_headers import platform_headers
+
+
+def register_platform(app, directory, config):
+    if 'shopper_sessions' not in app.extensions:
+        raise ValueError('Platform requires verified identity and server sessions')
+    app.extensions['merchant_directory'] = directory
+    from commerce.service_requests import ServiceRequests
+    service_requests = ServiceRequests(directory, create_schema=not directory.schema_managed)
+    app.extensions['service_requests'] = service_requests
+    bp = Blueprint('platform', __name__)
+
+    authenticated = verified_account
+    bp.before_request(protect_json_write)
+
+    @bp.after_request
+    def private_responses(response):
+        response.headers['Cache-Control'] = 'no-store'
+        return platform_headers(response)
+
+    @bp.errorhandler(PermissionError)
+    def denied(_):
+        return jsonify(error='Access denied'), 403
+
+    @bp.errorhandler(ValueError)
+    def invalid(_):
+        return jsonify(error='Invalid values or stale record. Check the form and reload.'), 400
+
+    def catalog(organization):
+        return MerchantCatalog(directory.catalog_accounts(g.platform_actor, organization))
+
+    @bp.get('/stores')
+    def stores():
+        return render_template('stores.html', stores=directory.stores())
+
+    @bp.get('/stores/<slug>')
+    def storefront(slug):
+        store = next((s for s in directory.stores() if s['slug'] == slug), None)
+        if store is None:
+            return render_template('stores.html', stores=[], missing=True), 404
+        published = PublishedCatalog(directory, slug)
+        offerings = published.list_products()
+        return render_template('storefront.html', store=store, products=offerings,
+            product_ids={p.sku: published.public_identifier(p.sku) for p in offerings})
+
+    @bp.get('/stores/<slug>/offerings/<identifier>')
+    def offering(slug, identifier):
+        store = next((s for s in directory.stores() if s['slug'] == slug), None)
+        published = PublishedCatalog(directory, slug)
+        product = next((p for p in published.list_products() if published.public_identifier(p.sku) == identifier), None)
+        if store is None or product is None:
+            return jsonify(error='Offering unavailable'), 404
+        return render_template('offering.html', store=store, product=product)
+
+    @bp.get('/workspace')
+    @authenticated
+    def workspace():
+        return render_template('platform_workspace.html', organizations=directory.memberships(g.platform_actor),
+                               owner=directory.is_platform_owner(g.platform_actor), selected=None)
+
+    @bp.get('/service-requests')
+    @authenticated
+    def requests_page():
+        return render_template('service_requests.html', requests=service_requests.list_for(g.platform_actor))
+
+    @bp.post('/api/stores/<slug>/services/<sku>/requests')
+    @authenticated
+    def create_service_request(slug, sku):
+        data = request.get_json()
+        if set(data) != {'request_key', 'requirements'}:
+            raise ValueError('Invalid fields')
+        result = service_requests.create(g.platform_actor, slug, sku, data['request_key'], data['requirements'])
+        return jsonify(result), 201
+
+    @bp.post('/api/service-requests/<identifier>/state')
+    @authenticated
+    def service_state(identifier):
+        data = request.get_json()
+        if set(data) != {'state', 'version'}:
+            raise ValueError('Invalid fields')
+        return jsonify(service_requests.transition(g.platform_actor, identifier, data['state'], data['version']))
+
+    @bp.get('/workspace/<organization>')
+    @authenticated
+    def organization_workspace(organization):
+        identity = directory.identity(g.platform_actor, organization)
+        return render_template('platform_workspace.html', organizations=directory.memberships(g.platform_actor),
+            owner=directory.is_platform_owner(g.platform_actor), selected=identity,
+            products=catalog(organization).export(g.platform_actor))
+
+    @bp.get('/owner')
+    @authenticated
+    def owner_page():
+        return render_template('platform_owner.html', applications=directory.applications(g.platform_actor))
+
+    @bp.post('/api/merchant/applications')
+    @authenticated
+    def apply():
+        data = request.get_json()
+        if set(data) != {'name', 'slug'}:
+            raise ValueError('Invalid fields')
+        organization = directory.apply(g.platform_actor, data['name'], data['slug'])
+        return jsonify(organization_id=organization, status='pending'), 201
+
+    @bp.post('/api/owner/merchants/<organization>/decision')
+    @authenticated
+    def decide(organization):
+        data = request.get_json()
+        if set(data) != {'status', 'reason'}:
+            raise ValueError('Invalid fields')
+        directory.decide(g.platform_actor, organization, data['status'], data['reason'])
+        return jsonify(updated=True)
+
+    @bp.get('/api/merchant/organizations/<organization>/catalog')
+    @authenticated
+    def products(organization):
+        return jsonify(products=catalog(organization).export(g.platform_actor))
+
+    @bp.post('/api/merchant/organizations/<organization>/catalog')
+    @authenticated
+    def create_product(organization):
+        data = request.get_json()
+        if set(data) != {'product'}:
+            raise ValueError('Invalid fields')
+        product = catalog(organization).create(g.platform_actor, data['product'])
+        return jsonify(product=product.model_dump(mode='json')), 201
+
+    @bp.post('/api/merchant/organizations/<organization>/catalog/import/preview')
+    @authenticated
+    def preview_import(organization):
+        directory.identity(g.platform_actor, organization)
+        data = request.get_json()
+        if set(data) != {'csv'}:
+            raise ValueError('Invalid fields')
+        return jsonify(products=[p.model_dump(mode='json') for p in parse_catalog_csv(data['csv'])])
+
+    @bp.post('/api/merchant/organizations/<organization>/catalog/import')
+    @authenticated
+    def import_products(organization):
+        data = request.get_json()
+        if set(data) != {'products'}:
+            raise ValueError('Invalid fields')
+        rows = catalog(organization).upsert(g.platform_actor, data['products'])
+        return jsonify(products=[p.model_dump(mode='json') for p in rows])
+
+    @bp.post('/api/merchant/organizations/<organization>/catalog/<sku>/stock')
+    @authenticated
+    def stock(organization, sku):
+        data = request.get_json()
+        if set(data) != {'delta', 'reason', 'version'}:
+            raise ValueError('Invalid fields')
+        product = catalog(organization).adjust_stock(g.platform_actor, sku, data['delta'],
+                                                   data['reason'], expected_version=data['version'])
+        return jsonify(product=product.model_dump(mode='json'))
+
+    @bp.post('/api/stores/<slug>/recommend')
+    def recommend(slug):
+        from ai.agent import AIShoppingService
+        from web.auth import current_actor_id
+        if not any(s['slug'] == slug for s in directory.stores()):
+            return jsonify(error='Store unavailable'), 404
+        data = request.get_json()
+        query = data.get('query')
+        if set(data) != {'query'} or not isinstance(query, str) or not 1 <= len(query.strip()) <= 500:
+            raise ValueError('Invalid shopping query')
+        if not getattr(config, 'AI_PROVIDER', ''):
+            return jsonify(error='AI assistance is currently unavailable'), 503
+        limits = current_app.extensions['shared_request_limits']
+        actor = current_actor_id()
+        if (not limits.allow('inference-global', 'all', limit=10, window=60)
+                or not limits.allow('inference', actor, limit=5, window=60)):
+            return jsonify(error='AI request limit reached. Please try later.'), 429
+        published = PublishedCatalog(directory, slug)
+        if not published.list_products():
+            return jsonify(error='This merchant has not published any offerings yet'), 409
+        result = AIShoppingService(config, published).recommend(query.strip(), actor_id=actor)
+        if result.fallback:
+            return jsonify(error='AI assistance is temporarily unavailable'), 503
+        return jsonify(result.model_dump(mode='json'))
+
+    app.register_blueprint(bp)
+    from web.community_routes import register_community
+    register_community(app, directory)

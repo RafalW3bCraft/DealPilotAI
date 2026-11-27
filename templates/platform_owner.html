@@ -1,0 +1,9 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Owner review · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+<section class="dp-page-heading"><div><p class="dp-eyebrow">PLATFORM OWNER</p><h1>Merchant approval</h1><p>Review each applicant before allowing publication.</p></div></section>
+<p><a href="{{ url_for('community.moderation') }}">Review reported discussions</a></p>
+{% for application in applications %}<article class="dp-card"><h2>{{ application.name }}</h2><p>{{ application.slug }} · {{ application.status }}</p>{% if application.status != 'rejected' %}<form class="platform-json-form" data-endpoint="{{ url_for('platform.decide', organization=application.organization_id) }}"><label>Decision <select name="status">{% if application.status in ['pending','suspended'] %}<option value="approved">Approve</option><option value="rejected">Reject</option>{% else %}<option value="suspended">Suspend</option>{% endif %}</select></label><label>Reason <input name="reason" required maxlength="500"></label><button class="dp-btn dp-btn-primary">Record decision</button><p role="status"></p></form>{% endif %}</article>{% else %}<p>No merchant applications.</p>{% endfor %}
+</main>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

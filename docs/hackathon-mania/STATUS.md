@@ -1,11 +1,13 @@
 # Hackathon Mania status
 
-Updated 2026-11-20. The work through `787666b` is merged into main. Implementation
-continues on `hackathon-mania`; main and the host-share checkout are preserved.
-Registrations are user-confirmed. No sponsor submission is ready and no genuine
-sponsor settlement has been recorded.
+Updated 2026-11-27. Implementation continues only on `hackathon-mania`. The new
+platform profile now has database sessions, merchant approval, catalog management,
+manual service requests, community and private support. It is locally tested and
+not publicly activated. The existing domain still serves the prior staging
+revision with no real merchant catalog. No sponsor submission is ready and no
+genuine sponsor settlement has been recorded.
 
-See [the current implementation checkpoint](IMPLEMENTATION_STATUS_2026-11-20.md)
+See [the current platform checkpoint](PLATFORM_COMPLETION.md)
 for implemented behavior and remaining work, and [the evidence report](VERIFICATION_2026-11-20.md)
 for actual checks. Earlier test totals are historical baselines, not acceptance.
 Node 22 is available. The pinned Playwright browser was installed and existing

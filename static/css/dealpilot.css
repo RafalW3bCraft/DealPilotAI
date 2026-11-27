@@ -89,7 +89,7 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   font-weight: 800;
 }
 .dp-brand-dot { color: var(--dp-teal); }
-.dp-nav { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
+.dp-nav { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: clamp(.85rem, 3vw, 2rem); }
 .dp-nav a {
   color: #4a566b;
   font-size: .92rem;
@@ -226,6 +226,14 @@ button:focus-visible, input:focus-visible, a:focus-visible {
 }
 .dp-btn:hover:not(:disabled) { transform: translateY(-1px); }
 .dp-btn[hidden] { display: none; }
+.dp-message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dp-platform-page .dp-card { display: block; min-width: 0; padding: 1rem; margin: 1rem 0; }
+.dp-messenger-layout { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); gap: 1.5rem; }
+.dp-page form label { display: block; margin: .75rem 0; }
+.dp-page form input:not([type="checkbox"]), .dp-page form textarea, .dp-page form select { max-width: 100%; padding: .65rem; border: 1px solid var(--dp-line); border-radius: .5rem; font: inherit; }
+.dp-page form textarea { display: block; width: 100%; min-height: 6rem; }
+.dp-page pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 640px) { .dp-messenger-layout { grid-template-columns: 1fr; } }
 .dp-btn:disabled { cursor: not-allowed; opacity: .58; }
 .dp-btn-primary { background: var(--dp-primary); color: #fff; }
 .dp-btn-primary:hover:not(:disabled) { background: var(--dp-primary-dark); color: #fff; box-shadow: 0 8px 20px rgb(80 70 216 / 25%); }

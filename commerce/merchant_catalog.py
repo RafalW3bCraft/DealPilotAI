@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from time import time
 from uuid import uuid4
+import re
 
 from sqlalchemy import (
     BigInteger, Column, JSON, MetaData, String, Table, insert, select, update,
@@ -51,7 +52,8 @@ class MerchantCatalog:
             raise ValueError("Catalog must use the accounts database")
         self.accounts = accounts
         self.engine = accounts.engine
-        metadata.create_all(self.engine)
+        if not getattr(accounts, 'schema_managed', False):
+            metadata.create_all(self.engine)
 
     def _identity(self, token, write=False):
         identity = self.accounts.resolve_session(token)
@@ -84,6 +86,12 @@ class MerchantCatalog:
             if not isinstance(data, dict) or set(data) - set(CatalogProduct.model_fields):
                 raise ValueError("Unexpected product fields")
             product = CatalogProduct.model_validate(data)
+            if (re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}', product.sku) is None
+                    or not 1 <= len(product.title) <= 255
+                    or not 1 <= len(product.description) <= 4000
+                    or not 1 <= len(product.category) <= 120
+                    or not 1 <= len(product.rights_evidence) <= 2000):
+                raise ValueError('Catalog identifiers or text exceed supported limits')
             if product.sku in seen:
                 raise ValueError("Duplicate SKU")
             if product.stock > MAX_STOCK or product.version >= MAX_STOCK:
@@ -121,6 +129,8 @@ class MerchantCatalog:
         """Create one product atomically; an existing SKU is never overwritten."""
         identity = self._identity(token, write=True)
         product = self._validate_products([data])[0]
+        if product.active and identity.get('approval_status', 'approved') != 'approved':
+            raise PermissionError('Merchant approval required before publishing')
         if product.version != 1:
             raise ValueError('A new product must start at version 1')
         content = product.model_dump(mode='json')
@@ -142,6 +152,8 @@ class MerchantCatalog:
         """Existing version is an optimistic-lock token; existing stock is preserved."""
         identity = self._identity(token, write=True)
         products = self._validate_products(products)
+        if any(product.active for product in products) and identity.get('approval_status', 'approved') != 'approved':
+            raise PermissionError('Merchant approval required before publishing')
         results = []
         try:
             with self.engine.begin() as connection:

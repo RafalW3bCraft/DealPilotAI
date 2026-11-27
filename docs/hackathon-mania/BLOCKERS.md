@@ -1,4 +1,24 @@
-# Active blockers — 2026-11-21 UTC
+# Current blockers — 2026-11-27 UTC
+
+- **Platform public activation:** new shared-session Firebase login/recovery must
+  be verified by a real user; hosted SDK permissions, additive migrations,
+  owner bootstrap, independent authorization review and exact-candidate CI remain.
+- **Real inventory:** the public catalog is empty. The owner must supply authentic
+  goods/services, prices, rights, scope and delivery terms through the new
+  workspace. Synthetic test products have not been published.
+- **Remaining commerce engineering:** platform checkout is disabled pending
+  organization-bound quote, inventory, recipient and payment records, complete
+  refund/dispute operations and genuine PayPal capture/webhook/recovery evidence.
+- **Operations:** privacy/support and retention policies, expired-session/quota
+  cleanup scheduling, monitored workers and a backup/restore drill remain open.
+- **Chat archive:** license declaration is present, but the modified source's
+  attribution is unverified. New Flask discussion behavior is implemented; no
+  archive JavaScript was copied and the ZIP has not been removed.
+- **Submissions:** sponsor settlements/runtime evidence, program-specific access
+  and eligibility and operator submission artifacts remain open. BCH's November
+  22 build window has ended; no late-entry approval is evidenced.
+
+## Historical blocker context — November 21
 
 - **BCH:** Registration was user-reported, but project-specific participation and controlling track/bounty rules remain unverified. [Organizer schedule](https://bchblaze.com/) says hacking ends November 22 at 14:00 UTC. Confirm those gates before starting BCH work.
 - **Telegraph:** The application deliberately supplies no production independent verification adapter, so signing remains disabled. Genuine signed purchase, authenticated provider-consumption evidence, funded permitted test assets, and restart-safe delivery recovery are missing. A chain receipt alone does not authenticate provider consumption.

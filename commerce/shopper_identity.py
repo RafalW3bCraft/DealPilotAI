@@ -26,7 +26,7 @@ shopper_identities = Table(
 class ShopperIdentityStore:
     """Map a verified subject to a durable opaque actor without claiming guest data."""
 
-    def __init__(self, db_url):
+    def __init__(self, db_url, *, create_schema=True):
         url = make_url(db_url)
         backend = url.get_backend_name()
         if backend not in {'sqlite', 'postgresql'}:
@@ -37,7 +37,8 @@ class ShopperIdentityStore:
             raise ValueError('A durable database is required')
         options = {'connect_args': {'timeout': 30}} if backend == 'sqlite' else {}
         self.engine = create_engine(url, hide_parameters=True, **options)
-        metadata.create_all(self.engine)
+        if create_schema:
+            metadata.create_all(self.engine)
 
     def close(self):
         self.engine.dispose()

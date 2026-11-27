@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import select
 
 from commerce.browser_sessions import BrowserSessionStore, SessionConflict, browser_sessions
-from web.server_session import DatabaseSessionInterface
+from web.server_session import configure_browser_sessions
 
 
 def make_app(path, now=None):
@@ -12,8 +12,9 @@ def make_app(path, now=None):
     app.secret_key = 'isolated-test-encryption-secret-with-enough-entropy'
     app.config.update(SESSION_COOKIE_SECURE=True, SESSION_COOKIE_HTTPONLY=True,
                       SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_NAME='__session')
-    store = BrowserSessionStore('sqlite:///' + str(path), app.secret_key, clock=now)
-    app.session_interface = DatabaseSessionInterface(store)
+    store = configure_browser_sessions(app, 'sqlite:///' + str(path))
+    if now is not None:
+        store.clock = now
 
     @app.get('/session')
     def read():

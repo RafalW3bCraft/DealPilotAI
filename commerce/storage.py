@@ -176,7 +176,7 @@ class InventoryReservation(Base):
 class CommerceStorage:
     """Sync storage facade. One instance per process is fine."""
 
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, *, initialize_schema=True):
         if not database_url or database_url.strip().lower() in ("", "memory"):
             raise RuntimeError(
                 "COMMERCE_DATABASE_URL must be a durable postgresql:// or "
@@ -186,6 +186,8 @@ class CommerceStorage:
         self.is_postgres = database_url.startswith("postgresql")
         self.engine = create_engine(database_url, future=True)
         self._session_factory = sessionmaker(bind=self.engine, expire_on_commit=False)
+        if not initialize_schema:
+            return
         if self.is_postgres:
             self._apply_migration()
         else:

@@ -14,6 +14,9 @@ def configure_browser_sessions(app, db_url, *, create_schema=True):
     app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
     app.session_interface = DatabaseSessionInterface(store)
     app.extensions['browser_session_store'] = store
+    from commerce.request_limits import SharedRequestLimits
+    app.extensions['shared_request_limits'] = SharedRequestLimits(
+        db_url, create_schema=create_schema, engine=store.engine)
     return store
 
 

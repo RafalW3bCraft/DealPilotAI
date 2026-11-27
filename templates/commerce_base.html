@@ -20,6 +20,14 @@
       <nav class="dp-nav" aria-label="Main navigation">
         <a href="{{ url_for('commerce.shop') }}">Shop</a>
         <a href="{{ url_for('commerce.platform_info') }}">How it works</a>
+        {% if platform_enabled %}
+        <a href="{{ url_for('platform.stores') }}">Stores</a>
+        <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
+        <a href="/shopper/account">Account</a>
+        <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
+        <a href="{{ url_for('community.index') }}">Community</a>
+        <a href="{{ url_for('community.messenger') }}">Messenger</a>
+        {% endif %}
         {% if affiliate_enabled %}<a href="{{ url_for('deals_page') }}">Community deals</a>{% endif %}
         {% if merchant_accounts_enabled %}
         <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>
@@ -29,7 +37,7 @@
         <span class="dp-nav-merchant">Owner access unavailable</span>
         {% endif %}
       </nav>
-      <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>Sandbox demo</span>
+      <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>{% if platform_enabled %}Merchant catalog{% else %}Sandbox demo{% endif %}</span>
     </div>
   </header>
   {% if demo_mode %}

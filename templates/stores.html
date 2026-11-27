@@ -1,0 +1,9 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Stores · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+<section class="dp-page-heading"><div><p class="dp-eyebrow">MERCHANT DIRECTORY</p><h1>Products and services from approved merchants</h1><p>Explore each merchant's own catalog and ask for help before deciding.</p></div></section>
+{% if missing %}<p role="status">That store is currently unavailable.</p>{% endif %}
+<div class="dp-product-grid">{% for store in stores %}<article class="dp-card"><h2>{{ store.name }}</h2><a class="dp-btn dp-btn-primary" href="{{ url_for('platform.storefront', slug=store.slug) }}">Visit store</a></article>{% else %}<p class="dp-empty">No merchants have been approved yet.</p>{% endfor %}</div>
+<p><a href="{{ url_for('platform.workspace') }}">Apply to become a merchant</a></p>
+</main>{% endblock %}

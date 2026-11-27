@@ -330,9 +330,14 @@ def _populate_services(config, app, ext):
 
     # Catalog lane
     catalog = None
+    if 'merchant_directory' in app.extensions:
+        from commerce.published_catalog import PublishedCatalog
+        catalog = PublishedCatalog(app.extensions['merchant_directory'],
+                                   getattr(config, 'PRIMARY_STORE_SLUG', ''))
     try:
         from commerce.catalog import Catalog  # type: ignore
-        catalog = Catalog(CATALOG_PATH)
+        if catalog is None:
+            catalog = Catalog(CATALOG_PATH)
         logger.info('DealPilot: commerce.catalog.Catalog loaded')
     except Exception as e:
         logger.warning(f'DealPilot: commerce.catalog unavailable ({e}); using offline catalog')
@@ -396,7 +401,7 @@ def _populate_services(config, app, ext):
     else:
         ext['storage_durable'] = False
 
-    if catalog is not None and storage is not None:
+    if catalog is not None and storage is not None and 'merchant_directory' not in app.extensions:
         try:
             storage.upsert_products(catalog.list_products(active_only=False))
         except Exception as e:
@@ -607,6 +612,7 @@ def create_commerce_blueprint(config):
             'merchant_accounts_enabled': bool(getattr(config, 'ENABLE_MERCHANT_ACCOUNTS', False)),
             'ai_provider_configured': bool(getattr(config, 'AI_PROVIDER', '')),
             'affiliate_enabled': bool(getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)),
+            'platform_enabled': 'merchant_directory' in current_app.extensions,
         }
 
     # -- public pages ------------------------------------------------------
@@ -631,7 +637,8 @@ def create_commerce_blueprint(config):
             'shop.html', products=products, labels=labels, lang=lang,
             ai_enabled=svc.get('ai_service') is not None,
             checkout_enabled=svc.get('checkout_service') is not None,
-            cart_enabled=bool(getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True) and svc.get('cart_service')),
+            cart_enabled=bool(getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True) and svc.get('cart_service')
+                              and not getattr(config, 'ENABLE_PLATFORM', False)),
             affiliate_enabled=bool(getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)),
         )
 
@@ -658,6 +665,12 @@ def create_commerce_blueprint(config):
             return jsonify({'error': 'invalid or missing CSRF token'}), 403
         svc = _services()
         actor = ensure_actor()
+        shared = current_app.extensions.get('shared_request_limits')
+        if shared is not None and (
+            not shared.allow('inference-global', 'all', limit=10, window=60)
+            or not shared.allow('inference', actor, limit=5, window=60)
+        ):
+            return jsonify(error='AI request limit reached. Please try later.'), 429
         if not svc.get('rate_bucket', _RateBucket()).allow(actor + ':ai'):
             return jsonify({'error': 'rate limit exceeded'}), 429
         ai = svc.get('ai_service')
@@ -693,6 +706,8 @@ def create_commerce_blueprint(config):
             rec = rec.model_dump()
         rec = dict(rec or {})
         fallback = bool(rec.get('fallback'))
+        if fallback and getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='AI assistance is temporarily unavailable'), 503
         out = {
             'items': [
                 {
@@ -814,6 +829,8 @@ def create_commerce_blueprint(config):
 
     @bp.route('/cart/quote', methods=['POST'])
     def cart_quote():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='Merchant quote isolation is not enabled yet'), 503
         if not getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True):
             return jsonify({'error': 'merchant cart is disabled'}), 503
         if not verify_csrf():
@@ -923,6 +940,8 @@ def create_commerce_blueprint(config):
 
     @bp.route('/checkout/start', methods=['POST'])
     def checkout_start():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='Merchant payment isolation is not enabled yet'), 503
         if not getattr(config, 'DEMO_MODE', False):
             return jsonify({'error': 'checkout unavailable until merchant inventory is isolated'}), 503
         if not getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True):

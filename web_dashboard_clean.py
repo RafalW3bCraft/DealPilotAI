@@ -186,6 +186,7 @@ def create_app(config: Config):
     # Config validates FLASK_SECRET_KEY at construction (fail-closed); no insecure
     # fallback is permitted here.
     app.config['SECRET_KEY'] = config.FLASK_SECRET_KEY
+    app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
     app.config['PREFERRED_URL_SCHEME'] = config.PREFERRED_URL_SCHEME
 
     # Session cookie hardening (DealPilot web layer).
@@ -206,12 +207,16 @@ def create_app(config: Config):
         from commerce.storage import CommerceStorage
         from web.shopper_session import register_shopper_session
         from web.server_session import configure_browser_sessions
-        browser_store = configure_browser_sessions(app, config.COMMERCE_DATABASE_URL)
+        create_schema = not getattr(config, 'PLATFORM_SCHEMA_MANAGED', False)
+        if not create_schema:
+            from commerce.platform_migrations import verify_platform_schema
+            verify_platform_schema(config.COMMERCE_DATABASE_URL)
+        browser_store = configure_browser_sessions(app, config.COMMERCE_DATABASE_URL, create_schema=create_schema)
         atexit.register(browser_store.close)
-        runtime = FirebaseShopperRuntime(config.FIREBASE_PROJECT_ID, config.COMMERCE_DATABASE_URL)
+        runtime = FirebaseShopperRuntime(config.FIREBASE_PROJECT_ID, config.COMMERCE_DATABASE_URL, create_schema=create_schema)
         try:
-            storage = CommerceStorage(config.COMMERCE_DATABASE_URL)
-            claims = GuestOrderClaims(storage.engine)
+            storage = CommerceStorage(config.COMMERCE_DATABASE_URL, initialize_schema=create_schema)
+            claims = GuestOrderClaims(storage.engine, create_schema=create_schema)
             register_shopper_session(app, runtime.sessions, claims, web_config={
                 'projectId': config.FIREBASE_PROJECT_ID,
                 'apiKey': config.FIREBASE_API_KEY,
@@ -224,6 +229,12 @@ def create_app(config: Config):
         app.commerce_storage = storage
         app.extensions['shopper_runtime'] = runtime
         atexit.register(runtime.close)
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            from commerce.merchant_directory import MerchantDirectory
+            from web.platform import register_platform
+            directory = MerchantDirectory(config.COMMERCE_DATABASE_URL, create_schema=create_schema)
+            register_platform(app, directory, config)
+            atexit.register(directory.close)
 
     data_manager = AsyncDataManager(config)
     data_manager.start()
@@ -247,6 +258,8 @@ def create_app(config: Config):
     
     @app.route('/')
     def landing():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return render_template('platform_landing.html')
         if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False) or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
             try:
                 return render_template('landing.html')

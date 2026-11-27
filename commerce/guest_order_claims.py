@@ -25,9 +25,10 @@ def _valid_actor(value):
 
 
 class GuestOrderClaims:
-    def __init__(self, engine):
+    def __init__(self, engine, *, create_schema=True):
         self.engine = engine
-        claims.create(engine, checkfirst=True)
+        if create_schema:
+            claims.create(engine, checkfirst=True)
 
     def claim(self, attempt_id, guest_actor, shopper_actor):
         if (type(attempt_id) is not int or attempt_id < 1 or not _valid_actor(guest_actor)
@@ -47,8 +48,10 @@ class GuestOrderClaims:
                         CartQuote.actor_id == guest_actor)
                 result = connection.execute(insert(claims).from_select(
                     ['attempt_id', 'guest_actor', 'shopper_actor'], statement,
-                ))
-                if result.rowcount != 1:
+                ).returning(claims.c.attempt_id)).scalar_one_or_none()
+                # psycopg may report rowcount=-1 for INSERT ... SELECT, even
+                # when a row was inserted. Check authoritative returned data.
+                if result != attempt_id:
                     raise PermissionError('Claim unavailable')
                 return True
         except IntegrityError:

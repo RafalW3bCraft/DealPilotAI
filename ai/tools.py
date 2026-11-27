@@ -50,6 +50,10 @@ def _product_to_dict(product: Any) -> dict:
         "stock": int(product.stock),
         "category": str(product.category),
         "active": bool(product.active),
+        "offering_type": str(getattr(product, 'offering_type', 'physical')),
+        "service_scope": str(getattr(product, 'service_scope', '')),
+        "delivery_terms": str(getattr(product, 'delivery_terms', '')),
+        "accepting_orders": bool(getattr(product, 'accepting_orders', True)),
     }
 
 
@@ -80,7 +84,7 @@ class CatalogTools:
             for product in self._catalog.search_products(
                 query=token, category=category, budget_max=budget_max, limit=1000
             ):
-                if product.active and product.stock > 0:
+                if getattr(product, 'available', product.active and product.stock > 0):
                     products[product.sku] = product
         ranked = sorted(products.values(), key=lambda p: (
             -relevance(query, p.title, p.category, p.description), p.price, p.sku

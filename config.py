@@ -136,13 +136,23 @@ class Config:
 
         self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
         self.ENABLE_SHOPPER_ACCOUNTS = os.getenv('ENABLE_SHOPPER_ACCOUNTS', 'false').lower() == 'true'
+        self.ENABLE_PLATFORM = os.getenv('ENABLE_PLATFORM', 'false').lower() == 'true'
+        self.ENABLE_PUBLIC_ACCOUNTS = os.getenv('ENABLE_PUBLIC_ACCOUNTS', 'false').lower() == 'true'
+        self.PLATFORM_SCHEMA_MANAGED = os.getenv('PLATFORM_SCHEMA_MANAGED', 'false').lower() == 'true'
+        self.PRIMARY_STORE_SLUG = os.getenv('PRIMARY_STORE_SLUG', '').strip()
+        if self.ENABLE_PLATFORM and (not self.ENABLE_SHOPPER_ACCOUNTS or self.ENABLE_MERCHANT_ACCOUNTS):
+            raise RuntimeError('Platform requires Firebase shopper accounts and disables legacy merchant login.')
+        if self.PRIMARY_STORE_SLUG and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', self.PRIMARY_STORE_SLUG) is None:
+            raise RuntimeError('Invalid primary store slug')
         self.FIREBASE_PROJECT_ID = os.getenv('FIREBASE_PROJECT_ID', '').strip()
         self.FIREBASE_API_KEY = os.getenv('FIREBASE_API_KEY', '').strip()
         self.FIREBASE_AUTH_DOMAIN = os.getenv('FIREBASE_AUTH_DOMAIN', '').strip()
         self.FIREBASE_APP_ID = os.getenv('FIREBASE_APP_ID', '').strip()
         if self.ENABLE_SHOPPER_ACCOUNTS:
-            if not self.DEMO_MODE:
-                raise RuntimeError('Shopper accounts are restricted to isolated demo testing until security gates pass.')
+            if not self.DEMO_MODE and not (self.ENABLE_PLATFORM and self.ENABLE_PUBLIC_ACCOUNTS
+                    and self.PLATFORM_SCHEMA_MANAGED and self.PREFERRED_URL_SCHEME == 'https'
+                    and self.APP_BASE_URL.startswith('https://') and self.AI_PROVIDER):
+                raise RuntimeError('Hosted accounts require explicit activation, managed schema, HTTPS, the platform and a real AI provider.')
             if not all((self.FIREBASE_PROJECT_ID, self.FIREBASE_API_KEY,
                         self.FIREBASE_AUTH_DOMAIN, self.FIREBASE_APP_ID)):
                 raise RuntimeError('Firebase shopper web configuration is incomplete.')
@@ -156,6 +166,8 @@ class Config:
             'COMMERCE_DATABASE_URL',
             os.getenv('DATABASE_URL', f"sqlite:///{os.path.join(os.path.dirname(__file__), 'commerce.db')}")
         )
+        if self.ENABLE_SHOPPER_ACCOUNTS and not self.DEMO_MODE and not self.COMMERCE_DATABASE_URL.startswith(('postgresql://', 'postgresql+')):
+            raise RuntimeError('Hosted accounts require PostgreSQL')
         
         self.REGIONAL_AFFILIATE_IDS = {
             'US': self.AMAZON_AFFILIATE_ID,

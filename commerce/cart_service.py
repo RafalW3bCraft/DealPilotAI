@@ -57,6 +57,8 @@ class CartService:
                 raise CartError(f"unknown sku {item.sku!r}")
             if not product.active:
                 raise CartError(f"product {item.sku!r} is inactive")
+            if getattr(product, 'offering_type', 'physical') == 'service':
+                raise CartError('Services require an explicit service request')
             if product.stock < item.quantity:
                 raise CartError(
                     f"insufficient stock for {item.sku!r}: "
