@@ -1,0 +1,34 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Payments & integrations · DealPilot{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">YOUR ACCOUNT. YOUR DECISIONS.</p>
+    <h1>Payments stay under your control</h1>
+    <p>Explore what is available, what needs setup, and where your approval is required.</p></div></section>
+  <section class="dp-setup-grid" aria-label="Available workflows">
+    <article class="dp-panel"><span class="dp-status-label">{% if accounts_available %}Email accounts available{% else %}Account activation pending{% endif %}</span>
+      <h2>One account, clear permissions</h2>
+      <p>Verified email gives you access to your requests and merchant conversations. Applying for a store does not grant approval to publish.</p>
+      {% if accounts_available %}<a class="dp-btn dp-btn-primary" href="/shopper/account">Sign in or register</a>{% else %}<p class="dp-muted">Registration opens after the hosted session and security checks pass.</p>{% endif %}
+    </article>
+    <article class="dp-panel"><span class="dp-status-label">Merchant-owned catalog</span><h2>Offer real products and services</h2>
+      <p>Merchants enter their own offerings or preview a CSV import. Store approval is required before anything becomes public. Stock, prices and delivery terms come from the merchant.</p>
+      {% if stores_available %}<a class="dp-btn dp-btn-secondary" href="{{ url_for('platform.workspace') }}">Apply for a merchant store</a>{% else %}<p class="dp-muted">Merchant applications are awaiting platform activation.</p>{% endif %}
+    </article>
+    <article class="dp-panel"><span class="dp-status-label">Separate Amazon referrals</span><h2>Shop with the original seller</h2>
+      <p>Amazon listings, when available, open on Amazon. They cannot be added to a merchant cart here. The original seller handles payment, delivery and returns.</p>
+      <a class="dp-text-link" href="/offers">Check current referral offers →</a>
+    </article>
+    <article class="dp-panel"><span class="dp-status-label">Approval required</span><h2>AI advice, deterministic prices</h2>
+      <p>The assistant suggests published merchant items. It cannot change prices, approve a merchant, sign a wallet transaction or spend on your behalf.</p>
+      <a class="dp-text-link" href="/shop#assistant">Ask the shopping assistant →</a>
+    </article>
+  </section>
+  <section class="dp-panel dp-payment-notice" aria-labelledby="crypto-heading">
+    <p class="dp-eyebrow">CRYPTO & CHECKOUT</p><h2 id="crypto-heading">No crypto transfers are enabled</h2>
+    <p>There is no wallet connection, deposit address or automatic token purchase on this site. Do not send funds to a development address. PayPal checkout remains sandbox-only and requires a configured, approved merchant.</p>
+    <p>Market quotes are reference data, not executable exchange rates. Sponsor adapters require their own authorization, network validation and verified receipts before payment controls can become available.</p>
+    <p class="dp-muted">Configuration is not transaction evidence. A pending or unverified payment must never be shown as paid.</p>
+  </section>
+</main>
+{% endblock %}

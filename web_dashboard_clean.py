@@ -245,7 +245,9 @@ def create_app(config: Config):
     auth = require_dashboard_auth(config)
 
     # Register the commerce blueprint (DealPilot two-lane shop) when enabled.
-    if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False) or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
+    if (getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False)
+            or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)
+            or getattr(config, 'ENABLE_PLATFORM', False)):
         try:
             from web.commerce_routes import create_commerce_blueprint
             commerce_bp = create_commerce_blueprint(config)
@@ -258,6 +260,8 @@ def create_app(config: Config):
     
     # The public web process only reads the referral cache; API/AI credentials stay in its worker.
     from web.affiliate_offers import register_affiliate_offers
+    from web.capabilities import register_capabilities
+    register_capabilities(app)
     offer_store = None
     if getattr(config, 'ENABLE_AMAZON_CREATORS', False):
         if not getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):

@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from flask import Flask
+from bs4 import BeautifulSoup
 
 from web.affiliate_offers import register_affiliate_offers
 from tests.commerce.test_affiliate_offers import cache, offer
@@ -32,7 +33,12 @@ def test_provider_content_is_escaped_and_referral_is_external(tmp_path):
     assert b'<script>alert' not in page.data and b'&lt;script&gt;' in page.data
     assert b'sponsored nofollow noopener noreferrer' in page.data
     assert b'As an Amazon Associate' in page.data
-    assert b'checkout' not in page.data
+    # Navigation can explain checkout limitations; the referral itself must not
+    # offer an internal cart/payment action or submit a purchase form.
+    html = BeautifulSoup(page.data, 'html.parser')
+    assert not html.select('form')
+    assert not any(link.get('href', '').startswith(('/checkout', '/cart', '/api/goods'))
+                   for link in html.select('a[href]'))
     now[0] += 18000
     assert client.get('/api/affiliate-offers').json == {'available': True, 'offers': []}
     assert b'No current offers' in client.get('/offers').data

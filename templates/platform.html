@@ -10,7 +10,8 @@
   </section>
   <section class="dp-panel" aria-labelledby="capabilities-title"><h2 id="capabilities-title">Availability and setup</h2>
     <h3>Assistant</h3><p>{% if ai_provider_configured %}A model provider is configured. If it is unavailable, the assistant labels its catalog-only fallback.{% else %}The model provider is not configured; catalog-only suggestions are available.{% endif %}</p>
-    <h3>Merchant accounts</h3><p>{% if merchant_accounts_enabled %}Invited merchants can sign in. Their account catalog is separate from the public storefront.{% else %}Merchant self-service is not enabled in this staging environment.{% endif %}</p>
+    <h3>Merchant accounts</h3><p>{% if platform_enabled %}Verified account holders can apply for a store. Approved merchants manage the same published catalog used by their storefront and assistant.{% elif merchant_accounts_enabled %}Invited merchants can sign in. Their account catalog is separate from the public storefront.{% else %}Merchant self-service is awaiting activation.{% endif %}</p>
+    <p><a href="{{ url_for('capabilities.index') }}">Check account, catalog and payment availability</a></p>
     <h3>Crypto and payments</h3><p>Crypto payments and autonomous purchases are not enabled. Market references, where available, are informational and are not checkout exchange rates. PayPal is sandbox-only and requires configuration.</p>
     <a class="dp-btn dp-btn-primary" href="{{ url_for('commerce.shop') }}#assistant">Try the shopping assistant</a>
   </section>

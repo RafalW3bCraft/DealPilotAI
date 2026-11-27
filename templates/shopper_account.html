@@ -1,15 +1,9 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Your account · DealPilot</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+{% extends 'commerce_base.html' %}
+{% block title %}Your account · DealPilot{% endblock %}
+{% block head %}
   <script type="module" src="{{ url_for('static', filename='js/shopper-account.js') }}"></script>
-</head>
-<body class="dp-body">
-  <a class="dp-skip-link" href="#main-content">Skip to content</a>
-  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/shop">DealPilot<span class="dp-brand-dot">.</span></a><a class="dp-text-link" href="/shop">Browse the store</a></div></header>
+{% endblock %}
+{% block content %}
   <main class="dp-page dp-account-layout" id="main-content" data-api-key="{{ firebase.apiKey }}" data-auth-domain="{{ firebase.authDomain }}" data-project-id="{{ firebase.projectId }}" data-app-id="{{ firebase.appId }}">
     <section class="dp-account-intro" aria-labelledby="account-heading">
       <p class="dp-eyebrow">YOUR DEALPILOT ACCOUNT</p>
@@ -26,6 +20,7 @@
       <span class="dp-account-state" id="shopper-session-state">Checking your session…</span>
       <h2 id="signin-heading">Welcome to DealPilot</h2>
       <p class="dp-muted">Sign in or create an account with your email.</p>
+      <p class="dp-muted">Before registering, read <a href="/privacy">how your account and messages are used</a>. Keep sensitive information out of public discussions.</p>
       <noscript><p>JavaScript is required for account access.</p></noscript>
       <p id="shopper-message" class="dp-account-message" role="status" aria-live="polite" aria-atomic="true">Loading account service. If this message remains, check your network connection and reload.</p>
       <button type="button" id="shopper-reload" class="dp-btn dp-btn-secondary" hidden>Reload account service</button>
@@ -46,5 +41,4 @@
       <a class="dp-account-return" href="/shop">Continue shopping →</a>
     </section>
   </main>
-</body>
-</html>
+{% endblock %}

@@ -32,7 +32,8 @@ body.dp-body {
 a { color: var(--dp-primary); text-underline-offset: .2em; }
 a:hover { color: var(--dp-primary-dark); }
 button, input { font: inherit; }
-button:focus-visible, input:focus-visible, a:focus-visible {
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible,
+select:focus-visible, textarea:focus-visible {
   outline: 3px solid #162033;
   box-shadow: 0 0 0 6px #fff;
   outline-offset: 3px;
@@ -97,6 +98,26 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   text-decoration: none;
 }
 .dp-nav a:hover { color: var(--dp-primary); }
+.dp-nav-more { position: relative; font-size: .85rem; font-weight: 650; }
+.dp-nav-more summary { cursor: pointer; padding: .55rem .2rem; }
+.dp-nav-menu { position: absolute; right: 0; top: 100%; z-index: 10; min-width: 210px;
+  display: grid; gap: .15rem; padding: .6rem; background: var(--dp-surface);
+  border: 1px solid var(--dp-line); border-radius: .8rem; box-shadow: var(--dp-shadow); }
+.dp-nav-menu a { padding: .65rem; border-radius: .4rem; }
+.dp-nav-menu a:hover { background: var(--dp-paper); }
+.dp-setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.dp-setup-grid h2 { font-size: 1.35rem; letter-spacing: -.03em; }
+.dp-status-label { display: inline-block; padding: .3rem .65rem; background: #eef1ff;
+  color: #373088; border-radius: 2rem; font-size: .78rem; font-weight: 700; }
+.dp-payment-notice { border-left: 4px solid var(--dp-primary); }
+.dp-inline-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.dp-catalog-empty { grid-column: 1 / -1; text-align: left; padding: 2rem; }
+.dp-catalog-empty h3 { color: var(--dp-ink); font-size: 1.5rem; margin: .65rem 0; }
+@media (max-width: 760px) {
+  .dp-setup-grid { grid-template-columns: 1fr; }
+  .dp-nav-menu { right: 0; max-width: calc(100vw - 2rem); }
+  .dp-catalog-empty { padding: 1.2rem; }
+}
 .dp-nav .dp-nav-merchant {
   border: 1px solid var(--dp-line);
   border-radius: 999px;

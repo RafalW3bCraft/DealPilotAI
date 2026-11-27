@@ -13,33 +13,33 @@
   <a class="dp-skip-link" href="#main-content">Skip to content</a>
   <header class="dp-header">
     <div class="dp-header-inner">
-      <a class="dp-brand" href="{{ url_for('commerce.shop') }}" aria-label="DealPilot home">
+      <a class="dp-brand" href="/shop" aria-label="DealPilot home">
         <span class="dp-brand-mark" aria-hidden="true">D</span>
         <span>DealPilot<span class="dp-brand-dot">.</span></span>
       </a>
       <nav class="dp-nav" aria-label="Main navigation">
-        <a href="{{ url_for('commerce.shop') }}">Shop</a>
-        <a href="{{ url_for('commerce.platform_info') }}">How it works</a>
+        <a href="/shop" {% if request.path == '/shop' %}aria-current="page"{% endif %}>Shop</a>
+        <a href="/integrations" {% if request.path == '/integrations' %}aria-current="page"{% endif %}>Payments & integrations</a>
         {% if platform_enabled %}
         <a href="{{ url_for('platform.stores') }}">Stores</a>
-        <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
-        <a href="/shopper/account">Account</a>
-        <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
-        <a href="{{ url_for('platform.reservations_page') }}">Stock holds</a>
-        <a href="{{ url_for('platform.goods_orders_page') }}">Goods orders</a>
         <a href="{{ url_for('community.index') }}">Community</a>
         <a href="{{ url_for('community.messenger') }}">Messenger</a>
+        <details class="dp-nav-more"><summary>Your workspace</summary><div class="dp-nav-menu">
+          <a href="/shopper/account">Account & sign in</a>
+          <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
+          <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
+          <a href="{{ url_for('platform.reservations_page') }}">Stock holds</a>
+          <a href="{{ url_for('platform.goods_orders_page') }}">Goods orders</a>
+        </div></details>
         {% endif %}
         <a href="/offers">Amazon offers</a>
         {% if merchant_accounts_enabled %}
         <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>
         {% elif demo_mode %}
         <a class="dp-nav-merchant" href="{{ url_for('commerce.merchant') }}">Merchant</a>
-        {% else %}
-        <span class="dp-nav-merchant">Owner access unavailable</span>
         {% endif %}
       </nav>
-      <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>{% if platform_enabled %}Merchant catalog{% elif demo_mode %}Sandbox demo{% else %}Staging storefront{% endif %}</span>
+      <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>Buyer approval first</span>
     </div>
   </header>
   {% if demo_mode %}
@@ -52,6 +52,7 @@
     <div class="dp-footer-inner">
       <span>DealPilot · Conversational shopping, with you in control.</span>
       <span>Merchant checkout is sandbox-only. Amazon referrals are separate.</span>
+      <a href="/privacy">Privacy & account data</a>
     </div>
   </footer>
   {% block scripts %}{% endblock %}
