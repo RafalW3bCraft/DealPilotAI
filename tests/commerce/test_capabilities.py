@@ -42,3 +42,18 @@ def test_platform_browsing_survives_all_payment_switches_off(monkeypatch, tmp_pa
     csrf = client.get('/api/csrf').json['csrf_token']
     assert client.post('/cart/quote', json={'items': [{'sku': 'UNKNOWN', 'quantity': 1}]},
         headers={'X-CSRF-Token': csrf}).status_code == 503
+
+
+def test_inactive_non_demo_profile_does_not_render_broken_legacy_pages(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, ENABLE_MERCHANT_CHECKOUT='false',
+        ENABLE_EXTERNAL_AFFILIATE='false', ENABLE_PLATFORM='false')
+    client = app.test_client()
+    for path, destination in [('/', '/integrations'), ('/deals', '/offers')]:
+        response = client.get(path)
+        assert response.status_code == 302
+        assert response.headers['Location'] == destination
+        assert response.headers['Cache-Control'] == 'no-store'
+        page = client.get(destination)
+        assert page.status_code == 200
+        assert b'DEAL BOT MATRIX' not in page.data
+        assert b'/api/deals' not in page.data

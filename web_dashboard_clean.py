@@ -286,10 +286,18 @@ def create_app(config: Config):
                 return render_template('landing.html')
             except Exception:
                 pass
-        return render_template('dashboard.html')
+        if getattr(config, 'DEMO_MODE', False):
+            return render_template('dashboard.html')
+        response = redirect(url_for('capabilities.index'))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
     
     @app.route('/deals')
     def deals_page():
+        if not getattr(config, 'DEMO_MODE', False):
+            response = redirect(url_for('affiliate_offers.index'))
+            response.headers['Cache-Control'] = 'no-store'
+            return response
         return render_template('deals.html')
     
     @app.route('/users')
