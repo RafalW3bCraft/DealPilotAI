@@ -11,7 +11,7 @@
         clear pricing, and a checkout that waits for your approval.
       </p>
       <a class="dp-btn dp-btn-primary" href="{{ url_for('commerce.shop') }}">Explore the store <span aria-hidden="true">→</span></a>
-      <p class="dp-hero-disclaimer">Demo experience · PayPal sandbox only · No real charges</p>
+      <p class="dp-hero-disclaimer">Staging environment · PayPal sandbox only · No live payments</p>
     </div>
     <div class="dp-hero-art" aria-hidden="true">
       <div class="dp-art-orbit dp-art-orbit-one"></div>
@@ -30,10 +30,10 @@
     <article><span>03</span><h2>You stay in control</h2><p>Review the cart and approve any sandbox payment yourself.</p></article>
   </section>
   <section class="dp-panel" aria-labelledby="platform-status-title">
-    <h2 id="platform-status-title">About this demo</h2>
+    <h2 id="platform-status-title">Platform status</h2>
     <p>The assistant searches the merchant catalog; the commerce system checks product details and prices. You choose what goes in your cart.</p>
     {% if not ai_provider_configured %}<p>AI is not configured yet. You can still use catalog-only suggestions.</p>{% endif %}
-    <p>Crypto payments and merchant self-service settings are not available in this demo. Checkout is limited to configured PayPal sandbox access.</p>
+    <p>Crypto payments and public merchant self-service are not enabled in this staging environment. Payment processing remains gated pending verification.</p>
   </section>
 </main>
 {% endblock %}

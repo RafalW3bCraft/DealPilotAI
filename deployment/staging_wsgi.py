@@ -13,6 +13,6 @@ for flag in ('ENABLE_TELEGRAPH','ENABLE_CMC'):
 if not os.environ.get('COMMERCE_DATABASE_URL','').startswith(('postgresql://','postgresql+')):
     raise RuntimeError('Staging requires PostgreSQL')
 app=create_app(Config())
-# Firebase Hosting forwards only this cookie to Cloud Run. Shopper accounts
-# remain disabled here until their separate session design is integrated.
+# Firebase Hosting forwards only this cookie to Cloud Run. Enabled accounts
+# use the same opaque database session; public activation has separate gates.
 app.config['SESSION_COOKIE_NAME'] = '__session'
