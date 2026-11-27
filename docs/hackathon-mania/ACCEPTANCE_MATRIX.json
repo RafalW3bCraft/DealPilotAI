@@ -121,21 +121,27 @@
       "integration": "cortensor",
       "requirement": "Demonstrate meaningful real model-backed OpenMinion runtime",
       "source_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
-      "status": "BLOCKED",
+      "status": "IMPLEMENTING",
       "implementation_files": [
-        "integrations/cortensor/advisor.py"
+        "integrations/cortensor/advisor.py",
+        "scripts/cortensor_model_smoke.py",
+        "requirements-cortensor.txt"
       ],
       "test_files": [
-        "tests/integration/test_cortensor_live.py"
+        "tests/commerce/test_cortensor.py",
+        "tests/commerce/test_cortensor_output.py",
+        "tests/integration/test_cortensor_sdk_contract.py",
+        "tests/security/test_cortensor_smoke_guard.py"
       ],
-      "test_command": "",
-      "observed_result": "Echo diagnostic was observed historically; it is not model-backed evidence.",
+      "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+      "observed_result": "Actual OpenMinion 0.1.22 runtime and real Featherless provider executed; catalog tool observed, but final strict model-output validation failed. Repaired SDK default envelope works against a local HTTP double. Latest real attempt made 4 upstream requests under a hard 6-request transport cap and still failed. This is not a completed model-backed workflow.",
       "evidence_paths": [
-        "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md"
+        "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+        "docs/hackathon-mania/CORTENSOR_RUNTIME.md"
       ],
-      "verified_commit": "",
-      "blocker": "Available tool-capable model and a genuine model run not established.",
-      "next_action": "Check authorized provider configuration and SDK prerequisites; capture a real tool trace only when available."
+      "verified_commit": "849b1aa1094b9f66b33044b995c3bbb284117f54",
+      "blocker": "SDK final-output format remains incompatible with the strict selection contract. Real final selection, repeatable demo and controlling submission destination are unresolved.",
+      "next_action": "Inspect sanitized SDK finalization metadata/output format using a local provider fixture before another real request; do not weaken catalog validation or retry unchanged conditions."
     },
     {
       "id": "TERMINAL3-ADK-001",

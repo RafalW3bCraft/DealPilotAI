@@ -15,6 +15,9 @@
   behavior is implemented and locally tested. No archive code was copied; its
   checksum/provenance is retained after authorized removal. Independent review,
   privacy/abuse operations and hosted verification remain open.
+- **Cortensor engineering:** actual SDK/provider access works, but the final
+  response fails strict model selection. The hard-capped real attempt remains
+  failed; diagnose finalization output locally before another provider call.
 - **Submissions:** sponsor settlements/runtime evidence, program-specific access
   and eligibility and operator submission artifacts remain open. BCH's November
   22 build window has ended; no late-entry approval is evidenced.

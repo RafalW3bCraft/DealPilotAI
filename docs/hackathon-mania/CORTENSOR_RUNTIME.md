@@ -1,0 +1,78 @@
+# Cortensor / OpenMinion runtime checkpoint
+
+2026-11-27. Source `849b1aa`, OpenMinion 0.1.22, optional dependencies pinned in
+`requirements-cortensor.txt`. SDK and official requirements references:
+
+- https://docs-v2.cortensor.network/ecosystem/hackathon-5/
+- https://www.openminion.com/docs/getting-started/quickstart-programmatic/
+- https://www.openminion.com/docs/examples/providers/compatible-providers/
+- https://github.com/QwenLM/Qwen3/blob/main/docs/source/inference/transformers.md
+
+## Implemented and verified locally
+
+The procurement advisor performs read-only catalog lookup, rejects malformed
+requests/budgets, validates the selected SKU against actual tool results and
+computes prices deterministically. Its OpenMinion tool explicitly declares
+READ_ONLY/idempotent behavior. The SDK runtime closes after each isolated turn.
+
+An actual SDK test against a local HTTP provider double exposed a default
+`openminion: ` envelope. The adapter removes only that known prefix. Downstream
+strict JSON, duplicate-field and catalog checks remain unchanged. Custom SDK
+profile names are not normalized. The same test showed five provider calls
+despite a two-step loop setting: planning/finalization calls are additional.
+The real-run script therefore has a separate loopback transport guard, capped
+at six upstream requests and 1024 output tokens per request. It is a local
+verification utility, not a public inference proxy or a dollar spending cap.
+Only a temporary loopback credential enters the SDK child runtime.
+
+62 focused tests passed, including the actual optional SDK with a local provider
+double and guard rejection cases. Core and optional dependency vulnerability
+audits reported no known vulnerabilities. Local HTTP doubles are not live
+model evidence.
+
+## Actual model attempts: failed acceptance
+
+Three bounded real SDK attempts used the authorized Featherless model with a
+synthetic local lamp catalog. The catalog tool ran, but strict final selection
+validation failed. The latest attempt on `849b1aa` recorded four upstream
+requests under the six-request guard and returned a 190-character non-JSON
+output. The evidence preserves `verified=false` and `model_backed=false`.
+No production inventory or payments were created.
+
+The Qwen non-thinking prompt did not resolve the SDK's final output contract.
+The known SDK prefix repair passes the local contract fixture but does not
+fully resolve the real path. Do not label these runs as completed recommendations
+or repeat provider calls until a diagnostic condition changes. Next: capture
+sanitized SDK finalization state/format and reproduce its wrapping in the local
+provider fixture; preserve the strict merchant catalog boundary.
+
+## Reproduction
+
+Install core pinned dependencies in an isolated Python environment first, then:
+
+```bash
+python -m pip install -r requirements-cortensor.txt
+python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/integration/test_cortensor_sdk_contract.py tests/security/test_cortensor_smoke_guard.py -q
+```
+
+Only after resolving the format failure, explicitly opt into the real check:
+
+```bash
+python scripts/cortensor_model_smoke.py --live --env-file .env
+```
+
+Set `FEATHERLESS_API_KEY` and the accessible `AI_MODEL` privately. The command
+consumes provider quota. It creates only temporary synthetic catalog/runtime
+data and never sends wallet transactions. Its exit code is nonzero on failed
+acceptance. The recorded real result is in
+`evidence/cortensor_model_2026-11-27.json`.
+
+## Submission gates
+
+This is an OpenMinion procurement-agent project, not a claim of Portal/Gemma4
+access. Official technical rules allow another compatible model provider.
+The official technical page still lists deadline and PR destination as TBD;
+the operator-supplied DoraHacks deadline must be reconciled before submission.
+A successful repeatable model-backed workflow, public-source/new-work disclosure,
+building-block findings, actionable feedback and a genuine 1–5 minute video
+remain required. No submission or social action was performed.

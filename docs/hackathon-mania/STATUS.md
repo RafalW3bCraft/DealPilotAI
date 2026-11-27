@@ -5,7 +5,9 @@ platform profile now has database sessions, merchant approval, catalog managemen
 manual service requests, community and private support. It is locally tested and
 not publicly activated. The existing domain still serves the prior staging
 revision with no real merchant catalog. No sponsor submission is ready and no
-genuine sponsor settlement has been recorded.
+genuine sponsor settlement has been recorded. The optional OpenMinion runtime
+now executes a real provider, but final strict selection still fails; see
+[Cortensor diagnostics](CORTENSOR_RUNTIME.md).
 
 See [the current platform checkpoint](PLATFORM_COMPLETION.md)
 for implemented behavior and remaining work, and [the current evidence](TEST_EVIDENCE.md)

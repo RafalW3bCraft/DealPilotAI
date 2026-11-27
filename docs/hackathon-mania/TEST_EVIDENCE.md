@@ -691,3 +691,30 @@ are failures, not completed model-backed workflow evidence. After the envelope
 and transport fixes, **62 focused tests passed**, including the actual optional
 SDK with a local provider double and negative guard tests. A further real run
 is pending on the repaired source. No production inventory was written.
+
+The repaired real OpenMinion run on `849b1aa` returned **verified=false**,
+`model_backed=false`, a recorded catalog tool call and four upstream requests
+under the hard six-request cap. Its 190-character final output was non-JSON.
+The exact result is preserved in `evidence/cortensor_model_2026-11-27.json`.
+This remains an engineering failure, not a missing-provider-key blocker or
+a completed sponsor workflow. Further unchanged paid retries were stopped.
+See CORTENSOR_RUNTIME.md for the next diagnostic step.
+
+The optional pinned runtime vulnerability audit also found no known
+vulnerabilities. A current-secret-value scan against tracked working files
+found no matching ignored configuration secrets; full Git history was not
+scanned in this checkpoint and historical revocation remains open.
+
+## Exact committed-source regression and startup repair
+
+Source `849b1aa` passed **871 tests, 6 skipped, 26 warnings**, with **86.21%**
+coverage. This includes disposable PostgreSQL, browser journeys, actual optional
+OpenMinion SDK with a local HTTP provider double, and guard tests. It does not
+include a completed real OpenMinion model selection.
+
+A subsequent ECC security pass found that `create_app` caught and ignored a
+failure from `apply_security`. A regression test first failed with DID NOT
+RAISE while the application continued after logging the security failure.
+Startup now propagates that failure before routes/background work can run.
+The focused security/staging/session/platform rerun passed **37 tests**, with
+one existing datetime deprecation warning; repository Ruff passed.

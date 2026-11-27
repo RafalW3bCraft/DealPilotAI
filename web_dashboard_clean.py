@@ -190,11 +190,8 @@ def create_app(config: Config):
     app.config['PREFERRED_URL_SCHEME'] = config.PREFERRED_URL_SCHEME
 
     # Session cookie hardening (DealPilot web layer).
-    try:
-        from web.auth import apply_security
-        apply_security(app)
-    except Exception as e:
-        logger.warning(f"apply_security failed: {e}")
+    from web.auth import apply_security
+    apply_security(app)
 
     from web.merchant_identity import register_identity
     register_identity(app,config)
