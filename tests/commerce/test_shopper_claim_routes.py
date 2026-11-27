@@ -74,7 +74,11 @@ def test_claimed_order_is_readable_only_by_verified_account_without_reconciliati
     app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
     services = app.extensions['dealpilot']
     storage = services['storage']
-    cart = services['cart_service']
+    assert services['catalog'].list_products() == []
+    # Seed a historical order explicitly in this isolated test. Non-demo app
+    # startup must not obtain test products from the repository JSON catalog.
+    cart = CartService(Catalog(Path(__file__).resolve().parents[2] / 'config/merchant_catalog.json'),
+                       storage, FakeConfig())
     quote = cart.create_quote('guest-owner', [CartItem(sku='DP-LAMP-001', quantity=1)])
     attempt = storage.create_checkout_attempt(storage.get_quote(quote.quote_id).id, 'guest-owner', 'request-b', 'ORDER_CREATED')
     claims = GuestOrderClaims(storage.engine)
