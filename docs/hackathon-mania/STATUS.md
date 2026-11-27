@@ -546,3 +546,13 @@ authorized domain. Shopper account components are now wired only for an
 explicitly opted-in local demo profile; non-demo startup rejects that switch.
 Tests use isolated stores and fake provider responses, not a real user or email.
 Public staging accounts stay disabled until provider and security gates pass.
+
+## Local real-email test preparation — 2026-11-27
+
+Added `scripts/run_shopper_auth_demo.py` to start an isolated loopback-only demo
+with a temporary SQLite database, no payment or AI credentials, and the existing
+Firebase web configuration. A local page load returned 200 and an unauthenticated
+session returned 401. A browser rendered the page with no page errors; no test
+account or email was created. Google Application Default Credentials were not
+available when checked, so real server-side session verification awaits operator
+Google sign-in. This is a development-only test and must not be publicly hosted.
