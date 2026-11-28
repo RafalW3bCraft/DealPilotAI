@@ -3,11 +3,13 @@
 Latest checkpoint implements bounded/audited access cleanup and exact minimal
 T3 identity setup.26 retention checks and34 actual-SDK/synthetic-HTTP checks pass,
 with scoped independent review. [Current source/evidence](STATUS.md). Hosted
-cleanup/grants/scheduling remain unapplied. The T3 operator received credits;
-replace the exposed developer key privately before one-time authorized Testnet
-organization/agent provisioning. Verified keyless enclave handshake does not
-grant protected-data or payment authority. Complete real scoped contract flow
-and deployment/operating gates after actual identities/permissions are available.
+cleanup/grants/scheduling remain unapplied. Exact-source e1f0a2d all6 CI jobs
+pass. The T3 developer/org/admin/private-agent/card are now genuinely verified;
+opaque key saved privately, no funding/delegation/publication. Next implement a
+useful scoped protected commerce contract and merchant-principal approval, accepted
+confidential transport and bounded durable dispatch/recovery. Prepare concrete
+credit/scope approval before execution; provisioning is not adoption or payment
+authority. [Setup evidence](evidence/terminal3_provisioning_2026-11-28.json).
 
 Current Reactive increment: three-leg pinned receipt correlation → durable scoped
 AI advice, explicit operator commands and local restore/replay are implemented

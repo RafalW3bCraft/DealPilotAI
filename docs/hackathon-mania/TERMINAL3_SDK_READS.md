@@ -50,6 +50,28 @@ authenticate a website user; there is no public route or automatic account-role
 assignment. The existing Python policy remains a separate local commercial
 restriction, not evidence that Terminal3 permitted or executed an operation.
 
+## Actual setup completed — 2026-11-28
+
+The supplied public DID authenticated as the developer identity. One Testnet
+organization and one private agent now exist; do not rerun creation commands
+for this project:
+
+- Developer: `did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd`.
+- Organization: `did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5`.
+- Agent: `did:t3n:999fed92efc7db3605edfd7586d7050571211077`.
+
+Actual full SDK5.44.1 verified signed manifests and encrypted enclave admin
+sessions; fresh authenticated reads confirm admin membership, agent roster and
+private card. The one-time opaque key was saved in ignored0600.env; it is never
+included here. No agent funding/delegation/publication, merchant-role assignment
+or useful protected workflow. Onboarding consumes metered Testnet credits; exact
+cost not measured. The stateless inspector has not sent the opaque key or run a
+real discovery request; accepted confidential transport remains unresolved.
+[Sanitized evidence and limits](evidence/terminal3_provisioning_2026-11-28.json).
+The full SDK is an isolated operator tool, not a hosted application dependency.
+Old exposed-key revocation remains unconfirmed; new ownership used the fresh
+credential the operator confirmed. Do not reuse or test the old key.
+
 ## Install and verify without an account
 
 Node22:
@@ -97,6 +119,9 @@ The CLI reads a bounded operator file; it is not an untrusted public JSON endpoi
 Review its effective requested scope and retain the file hash. Use a short expiry.
 
 ### Operator terminal steps for a new account
+
+**This project is already provisioned.** The following creation instructions
+are for a separate new account only; skip them for the DIDs above.
 
 First complete the official [claim page](https://terminal3.io/claim-page) yourself.
 Its developer key is a private admin signing key, **not** `T3N_AGENT_API_KEY`.
@@ -160,8 +185,8 @@ The flag is explicit authorization for these reads only, never protected executi
 or credit funding. Files are new-only/0600; a failed request may leave an empty
 file, not evidence of success. Output records selected source hashes and policy
 file hash; it is not an exhaustive release manifest. Inspect private DID evidence
-and redact identities before any public sharing. No remote credentialed run has
-been performed for this checkpoint.
+and redact identities before any public sharing. The stateless inspector has not
+run with a real opaque key; the separate fullSDK admin onboarding above is genuine.
 
 ## Remaining engineering and submission gates
 

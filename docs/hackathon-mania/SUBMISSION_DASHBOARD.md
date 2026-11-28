@@ -5,11 +5,12 @@ does not satisfy a sponsor's mandatory runtime or transaction evidence.
 Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 
 Latest local work adds bounded access maintenance and a minimal T3 identity
-policy,26/34 focused checks respectively. Genuine T3 signed-manifest/keyless
-encrypted handshake diagnostics pass; authenticated identity, protected execution
-and adoption are still missing. Optional TLS-key attestation is unavailable at
-the public endpoint. Replace the exposed developer credential before provisioning.
-No new hosted feature, organization, payment or submission was created.
+policy,26/34 focused checks respectively. Exact-source e1f0a2d passed all6 CI jobs.
+Genuine Testnet developer authentication/org/admin/private-agent/card now pass;
+[onboarding evidence](evidence/terminal3_provisioning_2026-11-28.json). No agent
+funding/delegation, useful business protected workflow or adoption. Optional
+TLS-key attestation remains unavailable; required encrypted admin sessions retain
+signed-manifest/DKG checks. No new hosted feature, payment or submission.
 
 | Entry | Intended track | Outstanding qualifying evidence |
 |---|---|---|
@@ -18,7 +19,7 @@ No new hosted feature, organization, payment or submission was created.
 | CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |
 | QDay | Invoice Payments | Optional atomic goods/stock/settlement backend plus protected wallet/fulfillment UI implemented in `efdc841` and locally tested (synthetic wallet/RPC). Still requires authentic merchant/token recipient approval, reviewed deployed router/asset, legacy ownership/cutover, hosted migration/grants/restore/operations and genuine buyer-approved transaction. Not activated or submission-ready |
 | Cortensor | OpenMinion catalog advisor | Two real model-backed sample runs passed on 87dddde; package/findings drafted in submissions/cortensor. Fresh install and final CI pass; actual local video recorded. Operator video review/publication and controlling PR destination/eligibility remain |
-| Terminal 3 | Trusted procurement agent | Official stateless SDK reads now implemented/tested with synthetic HTTP; [scope](TERMINAL3_SDK_READS.md). Real identity/delegation, reviewed protected operation/attestation, merchant binding, runtime recovery and genuine adoption/credit evidence remain |
+| Terminal 3 | Trusted procurement agent | Official stateless SDK reads now implemented/tested with synthetic HTTP; [scope](TERMINAL3_SDK_READS.md). Actual developer/org/admin/private-agent setup is verified. Agent delegation, reviewed useful protected operation/accepted confidential transport, merchant binding, runtime recovery and genuine adoption/usage evidence remain |
 | AlgoBharat | Agentic Commerce | Named eligible event/access and an authorized official Algorand x402 payment flow |
 | BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |
 

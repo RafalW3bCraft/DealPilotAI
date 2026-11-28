@@ -1,5 +1,29 @@
 # Test evidence
 
+## Verified e1f0a2d CI and genuine T3 onboarding — 2026-11-28
+
+[CI46142162425](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425) passed all6 jobs on exact source
+`e1f0a2d2273d979f43ec734e61d9a11a8daaf859`. Python3.14 core1409 passed/14 skipped,
+190.042s,82.95% line coverage (8245/9940). Dedicated retention26/0,4.513s,100%
+new-module41/41 lines and18/18 branches. Official stateless SDK34/0,0.203s,
+95.87% line/88.64% branch; optional QDay175/0,33.864s,92.56%; Reactive122/0,
+13.472s,92.64%. Selections overlap. Provider/business inputs remain synthetic;
+[retained artifact hashes](evidence/access_cleanup_2026-11-28.json). Local frozen
+full1534/5 opt-in live skips,87.97% remains the separate Python3.13 result below.
+
+**Genuine account setup, separate from tests:** supplied DID authenticated as the
+developer; initial memberships empty. One org and one private agent created once,
+using the actual pinned full SDK5.44.1 verified encrypted admin session. Fresh
+sessions confirmed org admin, roster and private card; direct contract grants0.
+Agent key saved privately; no agent credit transfer/delegation/publication or
+useful business protected workflow. Onboarding is metered; exact per-operation
+credit usage not measured. Optional TLS-key attestation remains unavailable, so
+no opaque-key confidential transport/protected execution/adoption is claimed.
+[Sanitized SDK observations](evidence/terminal3_provisioning_2026-11-28.json).
+No hosted changes or real password/session tests were repeated.
+
+The following candidate notes describe the earlier pre-provisioning state.
+
 ## Current candidate — bounded retention and T3 identity setup
 
 Frozen Python3.13.5 runtime: **1534 passed/5 skipped/37 warnings in765.01s**,

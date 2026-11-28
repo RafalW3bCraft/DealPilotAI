@@ -12,7 +12,7 @@ SDK access or completion. Dates below are targets, not authorization to publish.
 | BCH BLAZE | Nov 22, 14:00 | Resolve mandatory wallet, network/tooling, track/reuse and attendance rules before implementation. No guessed rules. No completed payment workflow. | Not an active submission package |
 | QDay/Aevum | Dec 11, 08:00 | Distinct new invoice core, invoice-specific binding, wallet authorization and genuine testnet flow required. Adding a token is insufficient. Faucet page no longer requires existing ETH holdings. | Blocked |
 | Reactive | Dec 5,20:00 (user-supplied page) | Reviewed local contracts/correlated governed AI worker pass tests. Genuine deployed loop/runtime AI and recording missing; Reactive Meets AI selected, not qualified yet. | Blocked |
-| Terminal 3 | Dec 24,15:59 (user-supplied page) | Official SDK discovery implemented with synthetic HTTP; actual identity/delegation/protected operation, attestation and truthful adoption missing. | Blocked |
+| Terminal 3 | Dec 24,15:59 (user-supplied page) | Actual Testnet developer identity, organization/admin and private agent/card verified. Useful protected operation, approved delegation, accepted confidential transport and truthful adoption remain; provisioning alone is not qualification. | Blocked |
 | Anna | Mar 31, 2027 qualification target | Native app, platform approval and independently measured qualified usage. Node 22 available. | Adoption grant, not hackathon completion |
 | Gensyn | Unresolved | Current evidence-mining eligibility and meaningful commerce fit unproven. Avoid unrelated forecasting work. | Excluded from implementation |
 

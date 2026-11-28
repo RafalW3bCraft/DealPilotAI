@@ -3,13 +3,16 @@
 Selected project: trusted procurement assistant. The local Python policy and
 new [official SDK inspector](../../TERMINAL3_SDK_READS.md) implement independent
 commercial restrictions and actual stateless identity/delegation methods. The
-SDK tests use synthetic HTTP; no real session, protected execution, credit use
-or adoption is claimed. [Evidence](../../evidence/terminal3_sdk_reads_2026-11-28.json).
+SDK tests use synthetic HTTP. Separately, real fullSDK Testnet admin sessions
+created and verified one organization and one private agent/card; see
+[onboarding evidence](../../evidence/terminal3_provisioning_2026-11-28.json).
+No useful protected commerce workflow, agent credit transfer/delegation or
+adoption is claimed. Metered onboarding is not traction. [Evidence](../../evidence/terminal3_sdk_reads_2026-11-28.json).
 
 Before submission:
 
 - Verify current program access/deadline and source/reuse requirements.
-- Obtain actual org/agent/subject identities and owner-approved delegation.
+- Org/agent identities now exist; establish the actual data subject and explicit owner-approved delegation for a reviewed useful workflow.
 - Bind the merchant principal and reviewed protected-data contract; verify
   ownership/attestation, revocation, tenant isolation and durable runtime recovery.
 - Run a genuinely useful permitted protected workflow and retain sanitized SDK

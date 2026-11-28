@@ -1,3 +1,29 @@
+# 2026-11-28 12:05 UTC — Genuine T3 onboarding and exact-source CI
+
+Branch hackathon-mania; verified source e1f0a2d. All6 [CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425)
+pass; Python3.14 core1409/14 skips,82.95%; retention26/0,100%; SDK34/0,95.87%.
+Optional QDay175/0 and Reactive122/0. Selections overlap. [Evidence](evidence/access_cleanup_2026-11-28.json).
+
+Operator confirmed a fresh developer key saved locally. Actual fullSDK5.44.1
+verified signed manifest/encrypted handshake and authenticated supplied DID as
+developer. Checked memberships before one-time org creation; then separately
+confirmed admin/empty agent roster before one-time private procurement agent
+creation. Fresh authenticated read verified membership/roster/private card,0
+direct contract grants. One-time opaque key saved atomically to ignored0600.env,
+preserving other entries. [Actual public DIDs and sanitized evidence](evidence/terminal3_provisioning_2026-11-28.json).
+No funding, delegation, public card, website role, business protected execution,
+hosted deployment or submission. Onboarding consumes metered Testnet credits;
+no exact charge/adoption claim. TLS-key attestation remains unavailable; required
+verified enclave admin session retained, no unsafe trust or OAuth bypass.
+
+ECC security/verification/production guidance applied. Registry35:20 TESTED_MOCK,
+8 TESTED_LIVE,7 BLOCKED,0 VERIFIED_COMPLETE; incomplete denominator. Main/user note
+preserved. No application runtime changed in this evidence-only follow-up. Next:
+reviewed useful scoped contract/merchant binding, accepted confidential transport,
+bounded durable execution/recovery, then explicit scope/credit approvals and real
+permitted use. Historical key revocation and all other sponsor/operating gates
+remain. No claim of production or submission readiness.
+
 # 2026-11-28 — Bounded access retention and new-account T3 identity
 
 Branch hackathon-mania, parent39816f8. Default-dry-run bounded sessions/quota

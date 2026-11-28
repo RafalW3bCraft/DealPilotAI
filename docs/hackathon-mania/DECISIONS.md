@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-11-28 — Provision actual identities once; preserve independent authority gates
+
+Authenticated the operator-confirmed replacement developer credential using the
+actual pinned Testnet SDK and verified encrypted admin session. The supplied DID
+is the developer, not an org. Read memberships before creating one org; verify
+admin/empty roster before one private agent. Retain private pending markers and
+one-time credential without logging it; never retry ambiguous creation blindly.
+No public directory card, automatic agent funding or delegation. Actual DIDs
+and private card are setup evidence, not a protected commerce workflow, tenant
+ownership mapping, accepted TLS binding, genuine adoption or submission approval.
+Old exposed-key revocation remains unconfirmed. [Record](evidence/terminal3_provisioning_2026-11-28.json).
+
 ## 2026-11-28 — Access cleanup is bounded and separate from financial recovery
 
 Replace blanket access deletion with a default-dry-run batch, max1000 rows/table,

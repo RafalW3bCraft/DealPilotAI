@@ -7,18 +7,22 @@
   pass. [Operating prerequisites](../pilot/ACCESS_RETENTION.md) still require
   hosted restricted grants, backup/restore, approved schedule and alerts. No
   hosted cleanup was performed. Financial/guest history is never purged here.
-- T3 operator received developer credits. Optional TLS-key attestation fails
-  behind the public Testnet ALB; signed-manifest/keyless enclave session checks
-  succeed. Standard admin session setup guidance is corrected and reviewed;
-  no unsafe trust. Replace the exposed developer credential before authorized
-  organization creation. Actual DIDs/grants, useful protected workflow and
-  accepted attested transport/adoption remain separate gates.
+- T3 fresh developer credential authenticated; one organization and one private
+  agent were created and independently corroborated through fresh authenticated
+  SDK sessions. [Actual DIDs/evidence](evidence/terminal3_provisioning_2026-11-28.json).
+  No agent funding, delegation or business protected workflow. Optional TLS-key
+  attestation still fails at the public Testnet ALB; required signed-manifest/
+  encrypted admin handshake succeeds without unsafe trust. Useful scoped contract,
+  merchant identity mapping, accepted confidential transport, bounded durable
+  execution/recovery, approved credits/grants and genuine adoption remain. Old
+  exposed-key revocation is unconfirmed; replacement was operator-confirmed.
 
 - Terminal3 now uses the official pinned stateless SDK for identity, read-only
-  descriptor and delegation inspection,31 synthetic-transport tests and
-  independent review. [Setup](TERMINAL3_SDK_READS.md) explains org/agent access.
-  No real account/grants, contract ownership/attestation or protected operation
-  is verified. Merchant-principal binding, a useful TEE workflow, durable
+  descriptor and delegation inspection,34 synthetic-transport tests and
+  exact-source e1f0a2d CI; scoped runtime independently reviewed. [Setup](TERMINAL3_SDK_READS.md) explains org/agent access.
+  Actual admin/org/private-agent setup is verified separately; no real agent
+  delegation, contract ownership/accepted transport or business protected
+  operation is verified. Merchant-principal binding, a useful TEE workflow, durable
   execution/recovery and genuine adoption remain engineering plus access gates.
 
 - Reactive now has a locally tested three-leg runtime-pinned verifier and

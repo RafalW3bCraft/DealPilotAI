@@ -30,8 +30,11 @@ correlated transactions and associated genuine inference remain required.
 
 The optional [Terminal 3 SDK inspector](docs/hackathon-mania/TERMINAL3_SDK_READS.md)
 uses the official pinned stateless SDK for identity, descriptor and delegation
-reads. Actual SDK/synthetic HTTP tests pass; no real account, protected invocation,
-hardware attestation or adoption is claimed. It is internal and inactive hosted.
+reads. Actual SDK/synthetic HTTP tests pass. Separately, authorized Testnet setup
+created and verified a real organization and private agent; see the
+[provisioning evidence](docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json).
+No useful protected invocation, TLS-to-enclave binding or adoption is claimed.
+The inspector remains internal and inactive hosted.
 
 Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 

@@ -3,48 +3,50 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current candidate — bounded access retention and initial T3 identity
+## Current checkpoint — verified e1f0a2d and genuine T3 provisioning
 
-Replaced the internal unbounded cleanup with one default-dry-run batch:
-500 rows/table by default,1000 maximum, at least1h expired grace, paired quota
-keys, PostgreSQL skip-locked partitioning and atomic aggregate audit. Schema
-preflight is inside the same timed transaction; CLI connection establishment
-is bounded. No financial, guest-claim or existing audit history is removed.
-[Operations](../pilot/ACCESS_RETENTION.md). No hosted cleanup/schedule/deploy.
+Exact source `e1f0a2d2273d979f43ec734e61d9a11a8daaf859` passed all6
+[CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425). Python3.14 core1409 passed/14 skipped,
+82.95% line coverage; retention26/0,100% scoped lines/branches; official T3 SDK34/0,
+95.87% lines; optional QDay175/0 and Reactive122/0. Selections overlap. Frozen
+local Python3.13.5 full1534/5 opt-in live skips,87.97%, real disposable PostgreSQL
+and Chromium, synthetic provider/business data. [Evidence](evidence/access_cleanup_2026-11-28.json).
+The bounded default-dry-run maintenance remains internal and unapplied hosted.
 
-Frozen Python runtime: **1534 passed/5 skipped/37 warnings in765.01s**, **87.97%**
-line coverage (8802/10006), real disposable PostgreSQL17.6/Chromium and synthetic
-business/provider inputs. Focused26 pass; new cleanup41/41 lines and18/18 branches.
-Independent26 plus real CLI/SQLite/audit contention probes pass. Review repaired
-the initial preflight timeout gap. A fixture mixed persisted order state with an
-expired presentation field; corrected without changing financial behavior.
+At12:02–12:05UTC the operator-confirmed fresh developer credential genuinely
+authenticated as the supplied DID. Actual membership initially empty, so one
+DealPilotAI Testnet organization was created, then one private procurement agent:
 
-T3 identity now accepts exactly agent DID/org DID/expiry; operation inspection
-rejects this minimal policy before HTTP. Final34 SDK/CLI checks pass95.87%;
-independent33 before final test-only additions, runtime reviewed. The prior
-39816f8 checkpoint passed all6 [CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46140334766).
-Exact-source new CI, source hashes and final checks are tracked in
-[evidence](evidence/access_cleanup_2026-11-28.json).
+- Developer: `did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd`.
+- Organization: `did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5`.
+- Agent: `did:t3n:999fed92efc7db3605edfd7586d7050571211077`.
 
-The operator obtained T3 developer credits but optional TLS-key attestation
-failed before the credentialed organization request. Reproduced without keys:
-public HTTPS endpoint returns400 saying TLS is required. Official SDK documents
-its ALB rollout limitation. Genuine pinned signed-manifest and keyless encrypted
-enclave handshake succeeded, unsafe trust false; no identity/auth/contract/org
-created. [Evidence](evidence/terminal3_public_trust_2026-11-28.json). Reviewed
-standard **Testnet admin session** guidance retains required manifest/DKG checks;
-it makes no protected-data/token/opaque-key production claim. An exposed developer
-credential must be replaced privately before the authorized organization creation.
-Never record its value in this repository or reuse it for new ownership.
+Separate authenticated sessions confirmed organization admin standing, agent
+membership and private card. The one-time opaque key was saved only as
+`T3N_AGENT_API_KEY` in ignored0600.env, preserving existing configuration.
+No duplicate creation, agent credit transfer, standing delegation, public card,
+business protected workflow, website role or deployment. Metered onboarding may
+consume Testnet credits; no per-operation credit cost was independently measured.
+[Sanitized evidence](evidence/terminal3_provisioning_2026-11-28.json).
 
-Registry34:20 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,0 VERIFIED_COMPLETE; not an
-exhaustive completion denominator. Hosted7878875/00038-kow, catalog and financial
-controls unchanged. Main/.env/operator notes preserved. No entry is ready.
+Official fullSDK5.44.1 used signed trust manifests and required encrypted enclave
+handshakes, no unsafe/custom trust or OAuth bypass. Optional TLS-key attestation
+still fails on the public ALB; no accepted confidential stateless transport or
+production claim follows. Old exposed-key revocation is not independently
+confirmed; new ownership uses the operator-confirmed replacement. The actual
+stateless inspector is still synthetic-tested only, not a live agent invocation.
 
-Next: fresh credential → one-time authorized T3 organization/agent setup with
-retained actual DIDs; then scoped reviewed protected workflow. Continue monitored
-operations and sponsor code; authentic merchant terms, deployment approvals,
-genuine transactions/runtime/adoption and event eligibility remain separate gates.
+Registry35:20 TESTED_MOCK,8 TESTED_LIVE,7 BLOCKED,0 VERIFIED_COMPLETE; not an
+exhaustive completion denominator. Hosted7878875/00038-kow unchanged. Latest
+read-only HTTPS health/readiness200; catalog0. Public payment controls remain off.
+Main and the untracked operator note are preserved. No entry is ready.
+
+Next engineering: implement/review a useful scoped protected commerce contract,
+explicit merchant↔T3 identity approval, accepted confidential transport and durable
+bounded dispatch/recovery. Prepare concrete owner-approved delegation and credit
+caps before agent funding or protected execution; neither provisioning nor reads
+establish adoption. Continue QDay/Reactive deployment and operating code alongside
+authentic merchant data and separate genuine sponsor/eligibility gates.
 
 ## Verified source39816f8 — initial official Terminal 3 SDK discovery boundary
 

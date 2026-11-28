@@ -1,22 +1,25 @@
 # Release candidates and deployed staging — 2026-11-28
 
-## Unpromoted access-retention and T3 identity candidate
+## Verified unpromoted source e1f0a2d — retention and T3 identity
 
-Parent39816f8; [source hashes, tests and exact-source CI](evidence/access_cleanup_2026-11-28.json).
-Local frozen full1534 passed/5 opt-in skips/37 warnings,765.01s,87.97% line
-coverage; actual PostgreSQL17.6/Chromium and synthetic business/provider inputs.
-Retention26 cases100% new-module lines/branches; independent26+contention probes.
-New T3 identity34 synthetic-HTTP SDK cases95.87%; runtime independently reviewed.
-CI adds an85% scoped retention branch/line coverage gate. Previous39816f8 all6
-jobs pass; no substitution for new-candidate CI. Platform schema9 unchanged.
+All6 [exact-source CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425) pass. Python3.14 core1409/14 skips,
+82.95%; retention26/0,100% scoped lines/branches; T3 synthetic SDK34/0,95.87%;
+QDay175/0,92.56%; Reactive122/0,92.64%. Counts overlap. Local frozen full1534/5
+opt-in skips,87.97%. [Artifacts and source hashes](evidence/access_cleanup_2026-11-28.json).
+No runtime changed in the following evidence/documentation checkpoint. This CI
+verifies e1f0a2d, not a claim that the later documentation commit already ran CI.
 
-No image, hosted migration/deletion/schedule or traffic change. Public data and
-financial controls remain as hosted7878875/00038-kow. A real no-key T3 verified
-manifest/encrypted handshake succeeded; optional TLS-key attestation did not.
-No authenticated account/contract, credit transfer or organization was created.
-Replace the exposed developer credential before authorized provisioning. Fresh
-key/account, actual merchant/sponsor workflows, deployment/operations and event
-gates remain. This is not production or submission acceptance.
+Genuine authorized T3 fullSDK5.44.1 admin sessions created one organization and
+one private agent, with separate membership/admin/card reads. Private credential
+saved only in ignored.env; no credit transfer/delegation/protected commerce flow
+or public card. [Evidence](evidence/terminal3_provisioning_2026-11-28.json).
+Signed-manifest/DKG session verification succeeded; optional TLS-key attestation
+remains unavailable. No confidential stateless or production acceptance follows.
+
+Hosted7878875/00038-kow remains unchanged: no image, schema, deletion/schedule,
+roles or traffic change. Fresh read-only HTTPS health/readiness200/catalog0 at
+11:57UTC. Authentic merchant data, useful sponsor flows, accepted operating/
+recovery controls and event requirements remain. No submission is ready.
 
 ## Unpromoted optional Terminal 3 inspector candidate
 

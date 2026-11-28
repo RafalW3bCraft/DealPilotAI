@@ -6,10 +6,13 @@ contention review, including audit rollback and financial-history preservation.
 restricted maintenance role, schedule/alerts or restore acceptance yet. This
 cannot reconcile payments or release ambiguous inventory holds.
 
-T3 keyless signed-manifest/encrypted session diagnostics are genuine but not an
-authenticated protected workflow. Optional TLS-to-enclave binding fails on the
-public endpoint; do not claim that protection or use an exposed developer key
-for new ownership. Standard reviewed admin Testnet sessions retain DKG checks.
+T3 developer authentication, organization/admin and private agent/card are now
+verified through actual fullSDK Testnet sessions. [Provisioning evidence](evidence/terminal3_provisioning_2026-11-28.json).
+No useful protected workflow, agent funding/delegation or adoption occurred.
+Optional TLS-to-enclave binding still fails; standard admin sessions retain
+signed-manifest/DKG encryption. Confidential stateless transport and production
+remain unaccepted. Old key revocation is unconfirmed; new ownership uses the
+operator-confirmed replacement. Never reuse the exposed credential.
 
 The [Terminal3 SDK inspector](TERMINAL3_SDK_READS.md) is a locally reviewed
 read-only component, inactive hosted. Actual SDK execution with synthetic HTTP

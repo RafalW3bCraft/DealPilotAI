@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T11:53:42.945788+00:00",
+  "updated_utc": "2026-11-28T12:05:58.452216+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -196,16 +196,17 @@
         "tests/commerce/terminal3_sdk.test.mjs"
       ],
       "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Actual pinned SDK identity/descriptor/delegation reads run with synthetic HTTP;31 tests pass95.73%, independent31+real-timer abort probe. No credentialed remote account or protected invocation. Genuine pinned fullSDK signed-manifest verification and keyless encrypted handshake succeeded without unsafe trust; TLS-key attestation returnsHTTP400. No authenticated org/agent or protected operation.",
+      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass.",
       "evidence_paths": [
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
-        "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json"
+        "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
       ],
       "verified_commit": "",
-      "blocker": "Actual account/DIDs/grants, reviewed protected-data contract/attestation, merchant principal binding, durable invocation/recovery and genuine adoption remain.",
-      "next_action": "Replace exposed developer credential privately, then authorized one-time Testnet admin provisioning using the reviewed standard verified enclave session; obtain actual DIDs/delegation before protected workflow."
+      "blocker": "Reviewed useful protected-data contract, explicit merchant-principal mapping/delegation, accepted confidential transport/attestation, durable invocation/recovery and genuine adoption remain. Agent not funded; no protected execution authorized.",
+      "next_action": "Implement and independently review the least-privilege protected commerce workflow using actual provisioned identities; prepare exact credit/scope authorization before funding or delegation."
     },
     {
       "id": "REACTIVE-LOOP-001",
@@ -890,15 +891,15 @@
         "tests/commerce/terminal3_sdk.test.mjs"
       ],
       "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Initial39816f8 CI46140334766 passed all6 jobs,31 SDK tests. Current minimal-identity extension passes34 synthetic-HTTP tests95.87%, independently33 before final test-only additions; exact-source CI pending.",
+      "observed_result": "Exact-source e1f0a2d CI46142162425 all6 jobs pass;34 SDK tests,95.87% line/88.64% branch. Actual official SDK, synthetic HTTP. Genuine full SDK admin provisioning is separately evidenced; no real opaque-key discovery/permissions invocation is claimed.",
       "evidence_paths": [
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
         "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json"
       ],
-      "verified_commit": "",
-      "blocker": "No real account/DIDs/delegation evidence. Observations do not prove ownership, attestation or authorize invocation.",
-      "next_action": "Verify operator-provided account setup and explicit permission for bounded authenticated discovery; preserve separate protected-workflow/adoption gates."
+      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+      "blocker": "Actual org/agent DIDs now exist; real opaque-key discovery, delegation, contract ownership and accepted attestation/protected invocation remain.",
+      "next_action": "Implement a reviewed useful scoped contract and merchant-principal approval; resolve accepted confidential transport before sending the opaque agent key."
     },
     {
       "id": "OPS-ACCESS-RETENTION-001",
@@ -917,14 +918,33 @@
         "tests/security/test_access_cleanup_cli.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_access_cleanup.py tests/integration/test_access_cleanup_postgres.py tests/security/test_access_cleanup_cli.py --cov=commerce.access_cleanup --cov-branch --cov-fail-under=85",
-      "observed_result": "26 checks pass;100% new-module line/branch coverage, actual disposable PostgreSQL/SQLite. Independent26+contention/audit probes. No hosted deletion or scheduling.",
+      "observed_result": "26 checks pass;100% new-module line/branch coverage, actual disposable PostgreSQL/SQLite. Independent26+contention/audit probes. No hosted deletion or scheduling. Exact-source e1f0a2d CI46142162425 all6 jobs pass; dedicated26/0,100% lines/branches.",
       "evidence_paths": [
         "docs/pilot/ACCESS_RETENTION.md",
         "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
       "blocker": "Hosted restricted maintenance identity/grants, restore rehearsal, approved retention schedule/alerts and operator execution remain.",
       "next_action": "Review private staging backup/grants and dry-run counts before any separately approved hosted apply or scheduling."
+    },
+    {
+      "id": "TERMINAL3-PROVISION-001",
+      "integration": "terminal3",
+      "requirement": "Authenticate the configured developer and provision one private org-owned agent without duplicate orgs, publishing, automatic funding or business data grants",
+      "source_url": "https://docs.terminal3.io/developers/agents/provision-org-agent",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md"
+      ],
+      "test_files": [],
+      "test_command": "Isolated pinned full SDK5.44.1: verified encrypted admin session; myOrgs/createOrganisation/amIAdmin/listAgents/createAgent/agentCardGet. Local operator scripts and hashes in evidence; no secret-bearing reproduction command.",
+      "observed_result": "2026-11-28 12:02\u201312:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
+      ],
+      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+      "blocker": "Provisioning is not useful agent execution, TLS-to-enclave binding, signed usage/adoption or submission completion.",
+      "next_action": "Review actual scoped protected workflow and permission/credit/transport gates before agent execution."
     }
   ]
 }
