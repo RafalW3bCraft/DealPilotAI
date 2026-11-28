@@ -1,0 +1,4 @@
+# Optional read-only Ethereum Keccak; no wallet signer or deployment library.
+-c requirements.lock
+eth-hash==0.8.0
+pycryptodome==3.24.1

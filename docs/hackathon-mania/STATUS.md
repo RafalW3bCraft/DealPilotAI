@@ -3,7 +3,47 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current source checkpoint — efdc841, protected QDay wallet workflow
+## Current candidate — governed Reactive commerce advice
+
+Added the optional [Reactive worker](REACTIVE_WORKFLOW.md): runtime-pinned
+origin → Lasna request → callback correlation, current merchant authority,
+expiring SKU/call grants, atomic PostgreSQL claim/quota before inference,
+immutable history, no automatic retry and grounded retained results. Explicit
+operator CLI only; no public route, hosted migration or financial action.
+Independent review repaired schema drift/ownership, evidence integrity,
+configuration mutation and synthetic-model provenance. Product changes during
+inference withhold advice. Local backup/restore preserves output, quota and replay.
+
+Frozen runtime: **1,507 passed /5 skipped /38 warnings in362.32s**, **87.92% line
+coverage** (8,759/9,963), real disposable PostgreSQL17.6 and Chromium; provider,
+identity/catalog and settlement inputs synthetic. The restore test was added
+after full collection; final focused **122 passed /0 skipped in36.04s**, **93.03%**
+(507/545) includes it. Independent121 focused +8 probes +1 restore passed, with
+no remaining material finding in the internal scope. Compile, Ruff, pipcheck,
+core/new-lock/npm audits and fresh pinned install/import/Keccak/help checks pass.
+Exact committed-source CI and final secret scan are recorded in the follow-up
+[evidence](evidence/reactive_advice_2026-11-28.json), not inferred from older CI.
+
+Genuine read-only chain-ID requests through the new bounded public transport
+matched Base Sepolia84532, Lasna5318007 and Unichain Sepolia1301 at11:14:39UTC.
+No origin/reactive/callback transaction or associated genuine model run occurred.
+[Submission preparation package](submissions/reactive/README.md) is explicitly
+not ready. Hosted source remains7878875/00038-kow; payment controls remain off,
+catalog0 and the new optional worker/schema remain inactive. Ignored.env and
+untracked operator notes were preserved; main unchanged.
+
+Registry tracks32 criteria:18 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+0 VERIFIED_COMPLETE. It remains an incomplete denominator, not a submission score.
+Remaining code includes coordinated deployment/cutover/monitoring/review
+operations, Terminal3 actual SDK and event-specific Algorand x402; authentic
+merchant data, sponsor access/eligibility and genuine settlement/runtime evidence
+remain separate gates. No event is ready to submit or live-money-production-ready.
+
+Next executable work: reviewed testnet deployment/unsigned operator plan and
+coordinated Reactive policy/grant/authoritative-history operation. Enable nothing
+until deployment/funding and genuine model authorization are concrete and approved.
+
+## Previous source checkpoint — efdc841, protected QDay wallet workflow
 
 Implemented the opt-in [wallet checkout](QDAY_WALLET_CHECKOUT.md), scoped merchant
 fulfillment list/actions and separate owner QDay review counts. Default off;

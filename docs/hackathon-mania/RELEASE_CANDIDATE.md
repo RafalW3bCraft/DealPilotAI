@@ -1,5 +1,22 @@
 # Release candidates and deployed staging — 2026-11-28
 
+## Unpromoted optional Reactive worker candidate
+
+Based on parent10df5c0; exact code commit/CI and selected source hashes in
+[evidence](evidence/reactive_advice_2026-11-28.json). Frozen runtime full1507/5 skipped,
+87.92%; final focused122/0,93.03%, including local PostgreSQL restore. Independent
+scope121+8 probes+restore passes. Fresh core+read-only Reactive pins import and
+Keccak checks pass without a wallet signer. Optional schema1/file014 is additive,
+inactive hosted; runtime verifies rather than creating it. No image/deployment,
+worker schedule, database migration, wallet transaction or associated real model
+execution was performed. Hosted source7878875/00038-kow and payment flags unchanged.
+
+Release requires reviewed genuine deployments/pins, authentic catalog mapping,
+operator inference approval, coordinated grant/policy/history cutover, restricted
+runtime grants, hosted restore and operational acceptance. Rollback stops the
+optional worker and preserves schema/history; it never deletes claims or resets
+quota. This is not a merchant-pilot/live-money/sponsor submission release.
+
 ## Unpromoted optional wallet candidate
 
 - Code: `efdc841f4dbe8362b0777f60bdf4abe25e7c9504`, implementation384d688 plus reviewed MVCC repair.

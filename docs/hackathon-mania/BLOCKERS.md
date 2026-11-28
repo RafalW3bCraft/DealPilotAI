@@ -2,6 +2,14 @@
 
 ## Engineering still required
 
+- Reactive now has a locally tested three-leg runtime-pinned verifier and
+  internal governed AI worker with explicit operator CLI, immutable PostgreSQL
+  history, quotas and restore/replay checks. See [scope](REACTIVE_WORKFLOW.md).
+  It is not deployed. Reviewed deployment artifacts, coordinated grant/policy
+  rollout, authoritative DB cutover/grants/hosted restore, monitoring and operator
+  resolution of uncertain claims remain engineering/operational gates. Actual
+  on-chain execution and authorized model evidence are separately missing.
+
 - The optional internal QDay goods order/consent/settlement/stock and manual
   fulfillment boundary is implemented and independently tested (47 focused
   cases +5 adversarial probes). See [exact scope](QDAY_GOODS_ORDERS.md).

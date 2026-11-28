@@ -61,6 +61,11 @@ def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id)
     if not any(item['sku'] == sku for item in candidates):
         raise AdviceUnavailable('Mapped product is absent from the model catalog context')
     recommendation = shopping_service.recommend(query=query, actor_id=actor_id, required_context_sku=sku)
+    current = catalog.get_product(sku)
+    if (current is None or not current.active or current.stock <= 0
+            or (current.price, current.currency, getattr(current, 'version', None)) !=
+               (product.price, product.currency, getattr(product, 'version', None))):
+        raise AdviceUnavailable('Mapped product changed during inference')
     # Never expose a cart proposal as an automatic action.
     result = recommendation.model_dump(exclude={'cart_proposal'})
     return PriceGuardAdvice(

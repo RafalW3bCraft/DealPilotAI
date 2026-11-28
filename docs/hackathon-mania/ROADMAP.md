@@ -1,5 +1,15 @@
 # Current execution queue — 2026-11-28
 
+Current Reactive increment: three-leg pinned receipt correlation → durable scoped
+AI advice, explicit operator commands and local restore/replay are implemented
+and independently reviewed. [Scope and gates](REACTIVE_WORKFLOW.md). Not deployed;
+genuine sponsor execution is missing. Next code: reviewed deployment artifacts/
+unsigned testnet plan, coherent policy/grant rollout and authoritative-history
+operation; then monitored pending claims and authorized review resolution. These
+remain engineering work, separate from funding/deployment/model approval and
+merchant data. Continue documented Terminal3 SDK and event-specific Algorand x402
+when their actual protocol/access requirements are established; invent neither SDK.
+
 1. Publish operator-supplied authentic offerings through the now-enabled merchant
    application/owner approval workflow. Keep referrals separate; Creators access
    is still missing. Select PRIMARY_STORE_SLUG after the intended store exists.

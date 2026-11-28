@@ -1,5 +1,23 @@
 # Decisions
 
+## 2026-11-28 — Reactive inference is a separate durable, explicitly governed workflow
+
+Use the existing approved merchant catalog and grounded shopping service; keep
+unverified event prices outside catalog/financial authority. Correlate all three
+runtime-pinned receipt legs before dispatch. Persist a unique logical-origin
+claim and shared organization/day attempt quota before any model call; keep
+failed/crashed claims and never retry automatically. Reorganizations cannot
+authorize another call for the same origin transaction/log. Freeze provider
+settings with zero SDK retries. Preserve independent synthetic transport labels.
+
+Use an optional additive PostgreSQL schema and an explicit operator command,
+with no public unauthenticated trigger, startup DDL, automatic scheduling,
+deployment or financial action. Coordinate manifests, grants and one retained
+database across workers. This choice advances the running-model boundary while
+actual deployment/transactions/catalog/model authorization are unavailable.
+[Operator scope, limits and recovery](REACTIVE_WORKFLOW.md). Synthetic tests and
+source packages do not satisfy the event's genuine execution gate.
+
 ## 2026-11-16 — Work on the writable hackathon-mania clone
 
 `/mnt/hostshare/DealPilotAI` is owned by uid 1000 and is not writable by this user. The implementation continues in `/home/watcher/work/DealPilotAI` on `hackathon-mania` at `0f24820`. `main` is not checked out for edits.

@@ -1,6 +1,34 @@
 # Test evidence
 
-## Current source — efdc841, protected QDay wallet workflow
+## Current candidate — Reactive correlation and governed inference
+
+Python3.13.5 frozen runtime: **1,507 passed /5 skipped /38 warnings in362.32s**;
+**87.92% line coverage** (8,759/9,963). Actual local PostgreSQL17.6/Chromium and
+existing local signatures; synthetic identities/catalog/wallets/RPC/model inputs.
+Five opt-in live Aevum/BCH/Cortensor/Reactive/Telegraph probes were skipped; no
+types or branch-coverage result is claimed. Existing warnings remain.
+
+The backup/restore test was added after full suite collection, then passed
+separately. Final **122 focused checks passed in36.04s**, **93.03% coverage**
+(507/545) across verifier, transport, advisor, worker and operator CLI;85% gate.
+This includes actual PostgreSQL dump/restore/reopen/replay, synthetic model/RPC,
+quota/concurrency/crash, authorization, schema drift and retained-evidence
+integrity cases. Independent121 focused +8 adversarial probes +1 restore passed.
+Earlier development failures exposed a wrong legacy FK table name, immutable
+mapping copy validation and test fixtures that did not actually mutate data or
+capture the original bound method; repaired and reverified, not hidden.
+
+Compileall, Ruff, pipcheck, core/Reactive pip audits, local EVM and npm audit
+pass. A fresh pinned core+Reactive environment passed imports/Keccak/help and
+contains no wallet signer. Source/artifact SHA256s, commands, exact-source CI and
+staged secret scan are retained in [current evidence](evidence/reactive_advice_2026-11-28.json).
+Overlapping test sets are never summed into one suite count.
+
+Actual new transport read-only chain-ID requests match all three testnets at
+2026-11-28T11:14:39UTC. This is connectivity metadata only: no deployed correlated
+loop, wallet operation, genuine associated model execution or new hosted release.
+
+## Previous source — efdc841, protected QDay wallet workflow
 
 Frozen Python 3.13.5 run: **1,392 passed /5 skipped /38 warnings in 329.82s**,
 **87.65% line coverage** (8,364/9,542). Actual isolated PostgreSQL 17.6, local TLS

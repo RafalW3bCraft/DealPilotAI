@@ -22,6 +22,12 @@ enabled on the hosted site. Local signature/PostgreSQL/browser tests use synthet
 wallet transactions; reviewed deployment, real merchant terms and genuine payment
 evidence remain activation requirements.
 
+An optional [Reactive commerce advisor](docs/hackathon-mania/REACTIVE_WORKFLOW.md)
+correlates reviewed origin/Lasna/callback receipts before a scoped, durable AI
+job. Replay, quota, revocation, result integrity and database restore are tested
+locally. It is an explicit operator workflow, inactive hosted; real deployments,
+correlated transactions and associated genuine inference remain required.
+
 Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 
 ## Run locally

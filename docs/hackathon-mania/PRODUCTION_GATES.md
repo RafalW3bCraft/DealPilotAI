@@ -1,5 +1,13 @@
 # Production and submission gates
 
+The new optional [Reactive advice worker](REACTIVE_WORKFLOW.md) is locally tested
+and independently reviewed, including an actual disposable database restore.
+It is inactive hosted. Do not treat local schema/restore/guard validation or
+read-only public RPC chain IDs as hosted operations, genuine sponsor execution,
+model authorization or production acceptance. Coordinated policy/grant rollout,
+single retained DB cutover, restricted roles, monitoring and uncertain-claim
+resolution remain explicit gates alongside deployments and authentic catalog data.
+
 | Gate | Current evidence | Still required |
 |---|---|---|
 | Accounts and sessions | Real hosted sign-in/read/owner/moderation/logout on 75b1eb7; full current source contracts; opaque cookie/CSRF/revocation and SDK loading through Hosting | Fresh-user hosted verification/recovery exercise, device/account lifecycle and pilot operating procedures; real password login not repeated on 00038; account implementation unchanged |

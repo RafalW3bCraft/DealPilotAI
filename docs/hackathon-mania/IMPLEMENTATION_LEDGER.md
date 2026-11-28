@@ -1,3 +1,30 @@
+# 2026-11-28 — Governed Reactive commerce advice
+
+Branch hackathon-mania, parent10df5c0. Exact source commit and CI are retained by
+the following verification record in [evidence](evidence/reactive_advice_2026-11-28.json).
+Applied project-local ECC security-review/verification-loop/production-audit and
+independent scoped code/security review. Preserved.env/operator note/main.
+
+Implemented pinned three-leg correlation, strict read-only operator transport/
+manifest, durable scoped merchant inference with shared quota, immutable
+PostgreSQL claims/history, no automatic retry, stored result integrity and
+post-inference catalog consistency. Optional additive schema014/schema1;
+CLI verify/migrate/run/get; no public route or startup DDL. Added CI with actual
+disposable PG/restore, CLI/transport and negative tests.
+
+Full frozen runtime1507 passed/5 skipped/38 warnings,87.92%; final focused122
+passed,93.03%, includes restore added after full collection. Independent121+8
+probes+restore passed. Compile/lint/dependency/lock/npm audits, local EVM and
+fresh pinned install pass; exact-source CI/secret scan tracked separately.
+Genuine public RPC chain IDs match three testnets; no genuine loop/model run.
+
+Review repaired schema/body checks, retained-evidence/configuration mutation,
+provider-provenance labels and catalog race; test defects corrected explicitly.
+Prepared an honest Reactive submission package with missing qualifying evidence.
+Hosted revision/financial flags unchanged. Remaining: reviewed authorized
+deployment/runtime pins, authentic mapping, approved genuine inference,
+coordinated policy/history/grants, monitoring/review resolution and public demo.
+
 # 2026-11-28 — Protected QDay wallet workflow and MVCC repair
 
 Branch hackathon-mania; implementation384d688, verified repair/source efdc841.

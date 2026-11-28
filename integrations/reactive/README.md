@@ -1,5 +1,10 @@
 # Reactive Omni contract prototype
 
+The optional [verified commerce advice worker](../../docs/hackathon-mania/REACTIVE_WORKFLOW.md)
+now checks three runtime-pinned receipt legs and bridges them to a PostgreSQL
+at-most-once, permission-scoped AI job. Its operator CLI is explicit and inactive
+by default. Synthetic tests are not deployed or genuine sponsor evidence.
+
 These contracts are disabled and undeployed. They compile against the official
 [Omni library](https://github.com/Reactive-Network/reactive-lib-omni) at revision
 `3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8`. The official

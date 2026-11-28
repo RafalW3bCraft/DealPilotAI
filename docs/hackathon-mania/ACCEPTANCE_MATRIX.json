@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T09:33:47.844916+00:00",
+  "updated_utc": "2026-11-28T11:16:41.584596+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -211,24 +211,36 @@
         "integrations/reactive/replay_journal.py",
         "integrations/reactive/contracts/PriceGuardReactive.sol",
         "integrations/reactive/contracts/PriceGuardCallback.sol",
-        "integrations/reactive/contracts/PriceGuardOrigin.sol"
+        "integrations/reactive/contracts/PriceGuardOrigin.sol",
+        "commerce/reactive_advice.py",
+        "integrations/reactive/verified_loop.py",
+        "integrations/reactive/runtime.py",
+        "integrations/reactive/advisor.py",
+        "scripts/reactive_advice.py",
+        "migrations/014_reactive_advice.sql",
+        "requirements-reactive.txt"
       ],
       "test_files": [
         "tests/commerce/test_reactive.py",
         "tests/commerce/test_reactive_callback_evidence.py",
         "tests/commerce/test_reactive_advisor.py",
         "tests/commerce/test_reactive_replay_journal.py",
-        "tests/commerce/reactive_contracts.cjs"
+        "tests/commerce/reactive_contracts.cjs",
+        "tests/commerce/test_reactive_verified_loop.py",
+        "tests/integration/test_reactive_advice_postgres.py",
+        "tests/security/test_reactive_runtime.py"
       ],
       "test_command": "",
-      "observed_result": "Contract authorization/event identity/callback deduplication pass on isolated EDR with pinned official Omni library. fe39fed replaces vulnerable optional Ganache tools; local audit 0. No actual deployed origin/reactive/callback loop or runtime AI chain evidence.",
+      "observed_result": "Reviewed local EVM contracts plus new runtime-pinned origin/Lasna/callback correlation and scoped durable AI worker; 122 focused synthetic-RPC/model checks (real PG/restore), independent 121+8 probes+restore. Fresh read-only public RPC chain IDs match all three testnets. No actual deployed transaction loop or genuine associated model run.",
       "evidence_paths": [
         "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
-        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json"
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
+        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
       ],
-      "verified_commit": "fe39fed70fbcca3876f5b40b8f7edb55c329386f",
-      "blocker": "No independently attested deployment identity, authorized deployed Omni loop, runtime AI/callback correlation or operational retry/finality policy. Funds/access and event-period provenance also require verification.",
-      "next_action": "Complete trusted deployment/callback/AI correlation and recovery policy; prepare exact approved testnet deployment and obtain explicit authorization before publishing contracts or transactions."
+      "verified_commit": "",
+      "blocker": "Genuine deployed loop/runtime pins, authentic merchant mapping, authorized inference, coordinated hosted DB/grants/restore/monitoring and event submission/recording remain.",
+      "next_action": "Prepare reviewed testnet deployment/unsigned operator plan, obtain specific wallet/deployment authorization, then verify actual receipts and an approved capped model run."
     },
     {
       "id": "ALGO-EVENT-001",
@@ -822,6 +834,36 @@
       "verified_commit": "efdc841f4dbe8362b0777f60bdf4abe25e7c9504",
       "blocker": "Authentic merchant/token approval, reviewed deployment/runtime policy, hosted migrations/grants/cutover/operations and actual wallet-approved transfer",
       "next_action": "Complete hosted/operator gates; record genuine wallet workflow separately from deterministic tests"
+    },
+    {
+      "id": "REACTIVE-ADVICE-001",
+      "integration": "reactive",
+      "requirement": "Runtime-pinned correlated receipts drive one durable scoped catalog-grounded AI dispatch with replay/quota/recovery controls",
+      "source_url": "https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/reactive_advice.py",
+        "integrations/reactive/verified_loop.py",
+        "integrations/reactive/runtime.py",
+        "integrations/reactive/advisor.py",
+        "scripts/reactive_advice.py",
+        "migrations/014_reactive_advice.sql",
+        "requirements-reactive.txt"
+      ],
+      "test_files": [
+        "tests/commerce/test_reactive_verified_loop.py",
+        "tests/integration/test_reactive_advice_postgres.py",
+        "tests/security/test_reactive_runtime.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
+      "observed_result": "122 passed; 93.03% scoped line coverage; independent 121 focused +8 adversarial +1 restore pass. All event/model inputs synthetic; actual disposable PG17.6/backup/restore. Full frozen runtime 1507 passed/5 opt-in live skips, 87.92%.",
+      "evidence_paths": [
+        "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
+        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Not activated hosted; no genuine deployed loop or associated real model run. Internal caller authentication, coordinated grants/policy, single authoritative retained database and operational acceptance required.",
+      "next_action": "Keep internal and opt-in; complete reviewed deployment/history cutover and authorized real workflow before claiming live completion."
     }
   ]
 }
