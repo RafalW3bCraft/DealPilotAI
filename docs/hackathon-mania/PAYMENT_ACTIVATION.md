@@ -23,6 +23,33 @@ Do not fabricate an offer, expiry, discount or permission to fulfill an item.
 
 ## Prepare the test wallet
 
+The public endpoint needs no API credential. Local ignored `.env` uses the
+existing supported variable only:
+
+```dotenv
+AEVUM_RPC_URL=https://rpc-test.qday.info
+```
+
+Chain ID and asset identity are deliberately pinned in
+`integrations/aevum/config.py`; do not invent environment overrides for them.
+Do not put buyer addresses, seeds or signing keys into global environment fields.
+An actor's selected wallet belongs to its verified scoped session/order flow.
+`AEVUM_INVOICE_DB` is legacy local observation history, not the hosted journal;
+preserve any existing path and data. No environment flag can complete the missing
+financial workflow. Setting the public RPC does not enable checkout or change
+the hosted configuration.
+
+In MetaMask, choose the network selector, **Add network**, then **Add a network
+manually**. Enter the [official parameters](https://wiki.qday.info/guide/start/add-network):
+
+| Field | Value |
+|---|---|
+| Network | QDay Aevum |
+| Chain ID | 44005 |
+| RPC | https://rpc-test.qday.info |
+| Explorer | https://explorer-test.qday.info |
+| Currency | tQDAY |
+
 Use a dedicated externally owned test wallet; never paste a private key or seed
 into the website, terminal arguments, repository or chat. Follow the organizer's
 [Aevum setup](https://qday.io/builder-challenge): add chain 44005, then claim test
@@ -30,6 +57,18 @@ gas and tUSD8 through the linked [official faucet](https://faucet.qday.info).
 The organizer publishes tUSD8 at
 `0x456569838f1d43009A91ebA4263147Afd7233483`, six decimals. A testnet balance is
 not real revenue. Share only the public address and whether funding succeeded.
+
+If the token is not visible in the extension, open the token section's menu,
+choose **Manage tokens → Add custom token**, paste the published contract address,
+then choose **Next → Import**. On mobile use the token section's **+** button and
+**Custom token**. See [MetaMask's current token guide](https://support.metamask.com/manage-crypto/tokens/how-to-display-tokens-in-metamask).
+Let the wallet retrieve its metadata;
+the independently checked precision is six decimals. Keep the buyer wallet and
+merchant recipient distinct: the invoice contract rejects self-payments. Copy the
+buyer account's public `0x...` address using the wallet's account-copy button.
+The next operator input is this public address and the result of the faucet claim,
+not a password, API key or signature. Wallet connection/signing is not yet exposed
+by the public application.
 
 The new wallet-proof verifier does not support Anjoman-style smart wallets.
 Its short-lived signature proves control for specified terms, not permission to

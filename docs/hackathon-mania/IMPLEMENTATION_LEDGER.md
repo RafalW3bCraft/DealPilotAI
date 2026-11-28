@@ -1,3 +1,16 @@
+# 2026-11-28 — QDay local environment and wallet setup
+
+The operator supplied official network parameters. Verified the ignored `.env`
+already has `AEVUM_RPC_URL=https://rpc-test.qday.info`; kept every value and its
+0600 permissions. No wallet credential, address override, payment flag or history
+path was added/changed. Actual read-only RPC through that configured URL confirmed
+chain 44005 and six token decimals. `.env.example` comments and activation guide
+now explain the supported configuration and current wallet/network/token steps.
+No application behavior, public endpoint, hosted resource or financial operation
+changed. Deployed image source remains 7878875; all five implementation and 32e7c45
+checkpoint CI jobs passed. Public wallet address/faucet result and the prior
+financial engineering/merchant authority gates remain pending.
+
 # 2026-11-28 — Scoped wallet proofs and owner operations
 
 Branch hackathon-mania; source 7878875; initial2fd249d, matching origin. Preserved

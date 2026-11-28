@@ -3,6 +3,19 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
+## Operator setup follow-up — public Aevum RPC
+
+Confirmed the ignored local `.env` already contains the official `AEVUM_RPC_URL`;
+retained all values and 0600 permissions. No wallet secret or unsupported variable
+was added, and the legacy history path is unchanged. A bounded read-only request
+through that exact configuration confirms chain 44005 and six token decimals.
+Updated `.env.example` comments and the [wallet setup instructions](PAYMENT_ACTIVATION.md#prepare-the-test-wallet),
+including current MetaMask token import, distinct buyer/merchant recipients and
+public-address-only handoff. No API credential is needed for this public RPC.
+Application/runtime configuration, hosted revision and payment activation are
+unchanged. Both implementation 7878875 and documentation 32e7c45 passed all five CI
+jobs; this follow-up changes comments/instructions only, not runtime image files.
+
 ## Current source checkpoint — 7878875, financial adapters inactive
 
 The operator selected QDay TestNet checkout. New internal EOA wallet-control
