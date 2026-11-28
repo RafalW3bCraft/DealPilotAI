@@ -44,11 +44,17 @@ The test now shares a fixed server/browser clock, proves the valid external
 referral, then advances exactly to expiry and verifies both automatic browser
 removal and server API denial. No longer depends on Chromium starting in five
 seconds. Production clock/expiry code and all original safety assertions remain.
-**3 focused cases pass in3.59s**, independently **1 browser case in3.36s**;
+**3 focused cases pass in 3.59s**, independently **1 browser case in 3.36s**;
 Ruff and compilation pass. Independent review found no material issue.
 Official [Playwright Clock guidance](https://playwright.dev/python/docs/clock)
 supports fixed Date while leaving interval timers running. The failed run is
 retained in checkpoint evidence, not relabeled as green.
+
+Correction **a0a6291** passed [CI46109965919](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919)
+in all four jobs. Actual Python 3.14 artifact: **1,207 passed / 9 skipped**,
+160.175 seconds, **87.12% line coverage**; SDK, both local EVMs, audits and
+secret scan pass. All 218 source-only runtime-image files match the deployed
+39cb235 snapshot, so no new application deployment was necessary.
 
 ## Previous hosted application — 45d30c7, internal QDay dispatch reservation
 

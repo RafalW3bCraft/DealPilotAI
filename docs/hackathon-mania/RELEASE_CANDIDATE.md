@@ -34,6 +34,12 @@
 - Guest cutover deadline remains **2026-11-28T17:29:59Z**; do not extend or delete
   its journal. Historical credential revocation still needs operator confirmation.
 
+A test-only follow-up fixed a five-second affiliate fixture race found by the
+final documentation CI. Correction a0a6291 passes all four CI jobs (run46109965919),
+including 1,207 Python 3.14 cases/9 skips and 87.12% coverage. All 218 runtime
+image source files are unchanged; the same promoted image remains the candidate.
+The failed run and deterministic-clock repair are preserved in checkpoint evidence.
+
 Authentic catalog data, trusted order/quote/inventory/wallet authority,
 settlement/reconciliation and legacy cutover, real sponsor evidence,
 refund/dispute/shipping and hosted operating/recovery procedures remain gates.

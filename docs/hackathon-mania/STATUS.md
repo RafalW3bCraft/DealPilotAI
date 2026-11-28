@@ -37,6 +37,9 @@ the real interval must remove it and the API must return an empty list.
 review found no weakened assertion or product change. Full application/CI numbers
 above remain exact evidence for runtime 39cb235; this follow-up changes only a
 test and documentation, so the deployed application does not require rebuilding.
+Correction **a0a6291** passed [all four CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919):
+Python 3.14 **1,207 passed / 9 skipped**, 87.12% coverage, SDK, both local EVMs,
+audits and secret scan. All 218 runtime-image source files match that commit.
 
 ## Current hosted checkpoint
 

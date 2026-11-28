@@ -253,6 +253,21 @@
     "review_remaining_material_findings": 0,
     "runtime_unchanged": true,
     "redeployment_required": false,
-    "official_clock_docs": "https://playwright.dev/python/docs/clock"
+    "official_clock_docs": "https://playwright.dev/python/docs/clock",
+    "verified_commit": "a0a629140ce40909a8fc479de93843a4b3ff4a2c",
+    "ci": {
+      "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919",
+      "status": "success",
+      "jobs_passed": 4,
+      "core_passed": 1207,
+      "core_skipped": 9,
+      "core_seconds": 160.175,
+      "core_line_coverage_percent": 87.12,
+      "sdk_job": "passed",
+      "qday_local_evm": "passed",
+      "reactive_local_evm": "passed",
+      "audits_and_secret_scan": "passed"
+    },
+    "all_218_runtime_image_source_files_equal_current_head": true
   }
 }
