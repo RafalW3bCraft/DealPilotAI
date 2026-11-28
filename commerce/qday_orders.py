@@ -170,12 +170,15 @@ class QDayOrders:
         actor = self.reservations._actor(actor)
         if not isinstance(identifier, str) or re.fullmatch('[a-f0-9]{32}', identifier) is None:
             raise PermissionError('Order unavailable')
-        row = conn.execute(select(tenant_orders).where(tenant_orders.c.id == identifier,
-            tenant_orders.c.provider == 'qday_testnet')).mappings().first()
+        # READ COMMITTED may observe a settlement commit between statements.
+        # Read financial state and immutable/receipt terms in one MVCC snapshot;
+        # this historical read must not lock stock or span network operations.
+        row = conn.execute(text('''SELECT o.*, t.* FROM tenant_goods_orders AS o
+            JOIN qday_goods_terms AS t ON t.order_id=o.id
+            WHERE o.id=:id AND o.provider='qday_testnet' '''), {'id': identifier}).mappings().first()
         if row is None or row['shopper_actor'] != actor:
             raise PermissionError('Buyer order unavailable')
-        terms = conn.execute(text('SELECT * FROM qday_goods_terms WHERE order_id=:id'),
-                             {'id': identifier}).mappings().one()
+        terms = row
         if type(terms['review_required']) is not bool:
             raise PaymentUnverified('Retained review state is invalid')
         invoice = Invoice(**json.loads(terms['invoice_json']))
@@ -252,6 +255,7 @@ class QDayOrders:
             for row in rows:
                 role = 'shopper' if row['shopper_actor'] == actor else self.directory.identity(actor, row['organization_id'])['role']
                 validated, terms, invoice, _ = self._row(conn, row['shopper_actor'], row['id'])
+                row = validated
                 result.append(dict(id=row['id'], title=row['snapshot']['title'], sku=row['sku'], quantity=row['quantity'],
                     payment_status=row['state'], fulfillment_state=row['fulfillment_state'], version=row['version'],
                     amount_atomic=str(invoice.amount), review_required=terms['review_required'],

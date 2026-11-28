@@ -185,6 +185,37 @@ def test_parallel_settlement_debits_and_audits_once(checkout):
         assert len(conn.execute(select(platform_audit).where(platform_audit.c.operation == 'qday_payment_verified')).all()) == 1
 
 
+def test_historical_read_and_concurrent_settlement_use_one_snapshot(checkout):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event, current_thread
+    from sqlalchemy import event
+    service, *_ = checkout
+    order, plan = authorized(checkout)
+    selected, committed = Event(), Event()
+    def pause_reader(conn, cursor, statement, parameters, context, executemany):
+        if (current_thread().name.startswith('qday-historical-reader')
+                and 'tenant_goods_orders' in statement and not selected.is_set()):
+            # The SELECT snapshot exists; make settlement commit before Python
+            # consumes it. Separate subsequent SELECTs would see newer terms.
+            selected.set()
+            assert committed.wait(15), 'Settlement must not wait for a historical read lock'
+    event.listen(service.engine, 'after_cursor_execute', pause_reader)
+    try:
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix='qday-historical-reader') as pool:
+            reader = pool.submit(service.get, 'buyer', order['id'])
+            try:
+                assert selected.wait(15)
+                service.reconcile('buyer', order['id'], TX, payment_rpc(order, plan))
+            finally:
+                committed.set()
+            historical = reader.result(timeout=15)
+            assert historical['payment_status'] == 'CAPTURE_PENDING'
+            assert historical['transaction_hash'] is None
+    finally:
+        event.remove(service.engine, 'after_cursor_execute', pause_reader)
+    assert service.get('buyer', order['id'])['payment_status'] == 'PAID'
+
+
 @pytest.mark.parametrize('change', ['amount', 'recipient', 'revert', 'pending', 'network', 'runtime', 'confirmations'])
 def test_invalid_or_unavailable_payment_retains_stock_without_paid_state(checkout, change):
     service, _, _, binding = checkout
