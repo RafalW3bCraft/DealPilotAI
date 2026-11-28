@@ -244,3 +244,27 @@ configuration, business-order mapping, wallet ownership and durable settlement
 journal. Local SQLite process-recovery is not hosted durability; never rely on a
 Cloud Run instance filesystem for financial records. No module is activated by
 merely deploying its source. Keep all public payment controls disabled.
+
+## 2026-11-28 — PostgreSQL journal observations do not grant payment authority
+
+Source 39cb235 adds an explicitly migrated, independent PostgreSQL journal,
+version 1, outside hosted platform schema 9. A database head epoch/CAS and immutable
+plan/policy snapshots fence stale workers; unique business references and
+chain/transaction identities apply only inside this journal. Authenticated
+platform order/quote/inventory and wallet ownership are not inferred from
+caller-supplied strings. Legacy SQLite files remain separate until reviewed
+single-authority cutover. No public route or hosted migration activates the code.
+
+Inspection replays stored RPC evidence offline and returns fresh_chain_check:false;
+it does not attest current chain finality. New observations still return
+settlement_journaled:false. Neither successful mock verification nor checksum-only
+history establishes paid status. Independent review repaired canonical-proof,
+key/trigger/function and conditional/argument-bearing guard drift cases; 42 actual
+isolated PostgreSQL cases pass independently. The app role must not own DDL or
+search-path authority before a later rollout. A privileged malicious database
+owner is outside these drift checks' protection.
+
+Local postcommit worker-exit and PostgreSQL dump/restore evidence are separate
+from hosted recovery and genuine sponsor payment. Preserve first observations
+and reservations through failures, expiry, pause and rollback. Future settlement
+must also journal durable review/reorganization decisions before fulfillment.

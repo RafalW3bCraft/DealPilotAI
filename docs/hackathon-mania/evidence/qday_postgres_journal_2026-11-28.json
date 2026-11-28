@@ -1,0 +1,235 @@
+{
+  "recorded_utc": "2026-11-28T04:44:11.977724+00:00",
+  "branch": "hackathon-mania",
+  "initial_source": "cf41937e95e5fc0f2ab8df4dabeb7237ca27ded1",
+  "application_source": "39cb235484e7b4ac701978057126349410dc855b",
+  "scope": "Independent internal PostgreSQL policy/reservation/observation journal; no settlement authority",
+  "initial_pg_run": {
+    "passed": 23,
+    "failed": 4,
+    "repairs": "Read-only startup verification, exact invoice retry/idempotency, fail-closed invalid actor; checksum corruption fixture corrected to explicitly simulate privileged corruption without weakening guards."
+  },
+  "focused_pg": {
+    "passed": 42,
+    "seconds": 9.96,
+    "independent_passed": 42,
+    "independent_seconds": 10.36,
+    "command": "PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<disposable dealpilot_test PostgreSQL> python -m pytest tests/integration/test_aevum_journal_postgres.py -q"
+  },
+  "local_full_suite": {
+    "passed": 1211,
+    "skipped": 5,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 38,
+    "seconds": 229.12,
+    "python": "3.13.5",
+    "line_coverage_percent": 87.07258889015108,
+    "postgres": "Actual disposable local PostgreSQL17.6",
+    "browser": "Actual Chromium",
+    "provider_evidence": "Synthetic identity/provider/chain fixtures; no new real sponsor transaction"
+  },
+  "verification_command": "PYTHON_DOTENV_DISABLED=1 DEMO_MODE=true TEST_POSTGRES_URL=<disposable local dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same disposable database> python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing -q",
+  "journal_line_coverage_percent": 89.92,
+  "types": "Not configured/run project-wide",
+  "branch_coverage": "Not claimed",
+  "static_checks": {
+    "compileall": "passed",
+    "ruff": "passed",
+    "pip_check": "passed",
+    "pip_audit_requirements_lock": "No known vulnerabilities found",
+    "staged_secret_scan": "No leaks found",
+    "diff_check": "passed"
+  },
+  "independent_review": {
+    "remaining_material_findings_in_internal_scope": 0,
+    "repaired": [
+      "Canonical retained proof revalidated offline against full receipt rules, not merely a checksum",
+      "Lost primary/unique/foreign key constraints and altered function guards detected",
+      "Trigger schema, enabled state, event mask, condition and arguments validated"
+    ],
+    "trust_limit": "A malicious privileged database owner remains outside schema-drift assurances; role/grant review is an activation gate",
+    "documentation_consistency": "Local/CI XML counts and coverage, exact source hashes, restore/browser artifacts, safe deployment fields and referenced paths independently corroborated."
+  },
+  "local_restore": {
+    "scope": "Actual local PostgreSQL17.6 pg_dump/restore into a second disposable container",
+    "dump_sha256": "29b7e9471abea77cd5d989b7a1302f19e882c0ded55e48e70561990b8bcfe913",
+    "dump_bytes": 18347,
+    "canonical_policy_reservation_and_observation_recovered": true,
+    "stored_evidence_revalidated": true,
+    "fresh_chain_check": false,
+    "new_plan_after_observation_denied": true,
+    "settlement_journaled": false,
+    "provider_evidence": "synthetic RPC fixtures only",
+    "public_rpc_calls": 0,
+    "hosted_database_touched": false,
+    "financial_operations_executed": false
+  },
+  "interrupted_preliminary_full_run": "Interrupted at1022 passed/3skipped when independent review changed source; not used as final-candidate evidence",
+  "source_files": {
+    "integrations/aevum/journal.py": "b4b5355bec628949520ca2dec244178549815c80bd5c9da96052306ce31e28eb",
+    "migrations/011_aevum_journal.sql": "02dec99cb133af3ab960f1375310f4a71a499a6d1d2e639f35fc04bbecd6d6b1",
+    "tests/integration/test_aevum_journal_postgres.py": "f16bb9e7a888f0c2cf8185855e56f830f98de074a830d93dea2df787cfd6b5fa"
+  },
+  "predeployment_domain_check": {
+    "domain": "https://ifdeal.tech",
+    "tls_verified": true,
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200
+    },
+    "catalog_count": 0
+  },
+  "ci": {
+    "source": "39cb235484e7b4ac701978057126349410dc855b",
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161",
+    "status": "success",
+    "jobs_passed": 4,
+    "core_python": "3.14",
+    "core_passed": 1207,
+    "core_skipped": 9,
+    "core_seconds": 172.296,
+    "core_line_coverage_percent": 87.12,
+    "sdk_passed": 94,
+    "qday_local_evm": "passed",
+    "reactive_local_evm": "passed",
+    "audit_and_secret_scan": "passed"
+  },
+  "journal_hosted_migration_executed": false,
+  "public_wallet_controls_enabled": false,
+  "financial_operations_executed": false,
+  "settlement_journaled": false,
+  "production_ready": false,
+  "hackathon_submission_ready": false,
+  "submission_sent": false,
+  "remaining_engineering": [
+    "Trusted canonical tenant/order/quote/recipient mapping and cross-rail inventory authority",
+    "Wallet ownership, buyer consent/review UI and durable settlement/reorganization workflow",
+    "Legacy SQLite claims/cutover and reviewed application/migration database grants",
+    "Remaining sponsor runtimes, refunds/disputes/shipping and hosted operations"
+  ],
+  "external_gates": [
+    "Authentic authorized merchant offerings; Creators fields still0of3 for referral lane",
+    "Actual token/proxy review, deployment/payment approval and genuine correlated sponsor evidence",
+    "Event/account/eligibility/publication decisions and historical credential revocation confirmation"
+  ],
+  "image_preflight": {
+    "source": "39cb235484e7b4ac701978057126349410dc855b",
+    "environment": "Local source-only container with actual disposable PostgreSQL",
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/owner": 302,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "catalog_count": 0,
+    "mobile_320_no_overflow": true,
+    "page_errors": [],
+    "empty_catalog_response": 409,
+    "csrf_stable": true,
+    "legacy_stock_unchanged": true,
+    "journal_schema_auto_created": false,
+    "public_payment_controls_enabled": false,
+    "provider_credentials": "synthetic sentinel only; no model invoked",
+    "real_sign_in": false
+  },
+  "image_provenance": {
+    "source": "39cb235484e7b4ac701978057126349410dc855b",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:1841b8b14f4adf92f36af16b1fc4e88b238508978801c5f3c39415d0a6823d50"
+  },
+  "build_manifest": "Prior verified committed source-only allowlist plus journal.py and011 SQL. An initial manifest comparison caught omitted support/license/config files; corrected before upload/preflight/deployment. No .env, user note, tests or local DB included.",
+  "no_traffic_checks": {
+    "checked_utc": "2026-11-28T04:47:00.877429+00:00",
+    "base_url": "https://pg-journal-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "tls_verified": true,
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/stores": 200,
+      "/offers": 200,
+      "/owner": 302,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "catalog_count": 0,
+    "rollout_anonymous_session_continuity": true,
+    "csrf_stable": true,
+    "missing_csrf_rejected": true,
+    "empty_catalog_response": 409,
+    "mobile_320_no_overflow": true,
+    "page_errors": [],
+    "popup_empty_catalog_guidance": true,
+    "real_password_sign_in_repeated": false,
+    "model_invoked": false,
+    "financial_operations_executed": false
+  },
+  "no_traffic_revision": "dealpilotai-staging-00036-pob",
+  "deployment": {
+    "source": "39cb235484e7b4ac701978057126349410dc855b",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:1841b8b14f4adf92f36af16b1fc4e88b238508978801c5f3c39415d0a6823d50",
+    "revision": "dealpilotai-staging-00036-pob",
+    "traffic_percent": 100,
+    "runtime_configuration_unchanged": true,
+    "managed_schema": 9,
+    "journal_schema_migrated": false,
+    "service_max_instances": 1,
+    "revision_max_instances": 1,
+    "concurrency": 4,
+    "rollback_revision": "dealpilotai-staging-00033-juc",
+    "rollback_source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+    "public_domain_checks": {
+      "checked_utc": "2026-11-28T04:48:16.523619+00:00",
+      "base_url": "https://ifdeal.tech",
+      "tls_verified": true,
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/api/catalog": 200,
+        "/shop": 200,
+        "/integrations": 200,
+        "/shopper/account": 200,
+        "/community": 200,
+        "/stores": 200,
+        "/offers": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "catalog_count": 0,
+      "rollout_anonymous_session_continuity": true,
+      "csrf_stable": true,
+      "missing_csrf_rejected": true,
+      "empty_catalog_response": 409,
+      "mobile_320_no_overflow": true,
+      "page_errors": [],
+      "popup_empty_catalog_guidance": true,
+      "real_password_sign_in_repeated": false,
+      "model_invoked": false,
+      "financial_operations_executed": false
+    },
+    "review_tag_removed": true,
+    "real_password_sign_in_repeated": false
+  },
+  "updated_utc": "2026-11-28T04:49:52.622672+00:00",
+  "metadata_scan_note": "Initial scan mistook a nonsecret environment-variable name in the sanitized command for a key. Provider credential configuration is now recorded separately as explicitly empty; no actual credential was present or removed, and no scanner rule was disabled.",
+  "test_environment": {
+    "model_provider_and_credentials": "explicitly empty; no .env loaded",
+    "provider_or_chain_network_actions": 0
+  }
+}

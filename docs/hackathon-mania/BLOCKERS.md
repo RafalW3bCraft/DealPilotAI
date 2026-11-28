@@ -1,11 +1,14 @@
-# Current blockers — 2026-11-27 UTC
+# Current blockers — 2026-11-28 UTC
 
 ## Engineering still required
 
-- QDay invoice-aware protocol, local receipt checks and same-ID persistent plan
-  reservation now exist. Authoritative hosted policy/dispatch/settlement journal,
-  wallet ownership, buyer payment UI and reconciliation remain. Local SQLite is
-  not hosted financial storage; policy floors are still per process. Do not promote observations or legacy transfers to paid.
+- QDay now has an internal PostgreSQL journal with shared policy epochs,
+  immutable reservations/observations, unique business-reference and transaction
+  slots. 42 actual DB cases pass independently. It is not wired to canonical
+  platform order/quote/inventory/wallet authority, settlement or legacy cross-rail
+  consumption. Hosted cutover/grants/recovery, buyer UI and genuine payments
+  remain. Existing SQLite adapters retain their limits. Never promote an
+  observation or legacy transfer to paid.
 - Telegraph escrow mapping and independently trustworthy paid receipt; deployed
   Reactive origin/event/callback plus real AI; Terminal3 actual SDK; event-specific
   Algorand x402 remain incomplete code plus external access/authorization.
@@ -27,11 +30,12 @@
 ## Resolved / limited staging only
 
 Public accounts and platform routes are enabled. Real hosted sign-in/owner/logout
-passed on 75b1eb7; current 00033 preserves that account implementation and configuration.
-Current application 45d30c7 passes exact-source CI and runs at ifdeal.tech; no new
+passed on 75b1eb7; current 00036 preserves that account implementation and configuration.
+Current application 39cb235 passes exact-source CI and runs at ifdeal.tech; no new
 password-login repetition is claimed. Runtime readiness200 is not catalog,
-settlement or business readiness. Reviewed QDay prototype, merchant guidance and
-mobile fixes are live; payment controls remain off. Old Reactive optional test-tool
+settlement or business readiness. Reviewed QDay prototype and inactive PostgreSQL journal code are deployed, along
+with merchant guidance and mobile fixes. The hosted journal schema is absent;
+payment controls remain off. Old Reactive optional test-tool
 vulnerabilities are repaired in fe39fed (included in the current source-only image). Both current local package audits report 0.
 
 See [current status](STATUS.md), [protocol gates](QDAY_INVOICE_PROTOCOL.md),

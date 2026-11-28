@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-27T18:54:00.119286+00:00",
+  "updated_utc": "2026-11-28T04:49:52.622672+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -65,7 +65,9 @@
         "integrations/aevum/replay.py",
         "integrations/aevum/invoice_protocol.py",
         "integrations/aevum/contracts/QDayInvoicePayments.sol",
-        "integrations/aevum/router_dispatch.py"
+        "integrations/aevum/router_dispatch.py",
+        "integrations/aevum/journal.py",
+        "migrations/011_aevum_journal.sql"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
@@ -74,19 +76,22 @@
         "tests/commerce/test_aevum_shared_replay.py",
         "tests/commerce/test_aevum_invoice_protocol.py",
         "tests/commerce/qday_contracts.cjs",
-        "tests/commerce/test_aevum_router_dispatch.py"
+        "tests/commerce/test_aevum_router_dispatch.py",
+        "tests/integration/test_aevum_journal_postgres.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
         "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
-        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json"
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md",
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json"
       ],
-      "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
-      "blocker": "Missing authoritative durable hosted dispatch/receipt/settlement journal, shared policy epoch, cross-store transaction consumption and business-order mapping, actor/wallet ownership and buyer UI/reconciliation. Local SQLite is not hosted Cloud Run storage. Reviewed token implementation, authorized deployment and genuine testnet payment also required.",
-      "next_action": "Implement the durable hosted policy/dispatch/receipt journal and business-order mapping, preserving reservations and review states, then review wallet ownership and buyer payment UI before any authorization for deployment/payment."
+      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
+      "blocker": "Canonical platform order/quote/inventory and wallet authority, settlement/cross-rail cutover, reviewed real token/router, approved deployment and genuine buyer payment remain incomplete.",
+      "next_action": "Implement trusted order and wallet ownership boundaries without activating public payments; then reviewed hosted journal cutover and explicitly authorized network evidence."
     },
     {
       "id": "CMC-API-001",
@@ -399,7 +404,7 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on75b1eb7/00024. Current39cb235/00036 preserves that account implementation/configuration. Actual no-traffic and promoted-domain HTTPS/public-route/mobile/popup and pre-rollout anonymous session/CSRF continuity passed. Current full local and exact-source CI pass; expiry/guest/order/provider claims remain deterministic unless separately evidenced.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -407,10 +412,11 @@
         "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
         "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json",
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
-        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json"
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json",
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json"
       ],
-      "verified_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
-      "blocker": "Authentic merchant publication and real community/support/order workflows, fresh-user hosted email/recovery and production operating gates remain. Real user password login was not repeated on 00027; no authentication code changed.",
+      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
+      "blocker": "Authentic merchant publication, real merchant/community/support/order journeys, fresh-user hosted email/recovery and production operating gates remain. Password login was not repeated on00036; account code/config are unchanged.",
       "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
     },
     {
@@ -627,7 +633,7 @@
       ],
       "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
       "blocker": "Not wired to an authoritative settlement/dispatch journal or public wallet flow; router undeployed; token implementation not independently reviewed.",
-      "next_action": "Build the journal and wallet-ownership boundary, then independent review and explicitly authorized testnet verification."
+      "next_action": "Connect the tested internal PostgreSQL journal to authoritative order/wallet/reconciliation boundaries; independently reviewed token/router and authorized real deployment/payment remain required."
     },
     {
       "id": "QDAY-DISPATCH-RESERVATION-001",
@@ -649,8 +655,31 @@
         "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
       ],
       "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
-      "blocker": "Internal SQLite only, no hosted PostgreSQL journal/shared policy epoch, no mapping across different business IDs/files, no wallet ownership/consent, signing, broadcast, receipt consumption or settlement. Stale processes can retain older policy floors.",
-      "next_action": "Integrate a reviewed authoritative durable journal/policy epoch and business-order identity before any public wallet route; never use Cloud Run local files for financial persistence."
+      "blocker": "This adapter remains internal SQLite with per-process policy and no hosted settlement/order/wallet authority. A separate tested PostgreSQL foundation now exists but is not wired to platform orders, legacy consumption, signing, broadcast or settlement.",
+      "next_action": "The independent PostgreSQL foundation now supplies a shared epoch/reference/observation boundary inside one DB. Wire trusted order/wallet authority and reconcile legacy files before replacing this local adapter publicly."
+    },
+    {
+      "id": "QDAY-PG-JOURNAL-001",
+      "integration": "qday",
+      "requirement": "Persist shared policy epochs, canonical business-reference slots, immutable dispatch reservations and receipt observations in PostgreSQL without settlement authority",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/journal.py",
+        "migrations/011_aevum_journal.sql"
+      ],
+      "test_files": [
+        "tests/integration/test_aevum_journal_postgres.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest tests/integration/test_aevum_journal_postgres.py -q",
+      "observed_result": "42 passed against actual isolated PostgreSQL, independently 42. CAS, concurrency, policy pause/floor, transaction replay, canonical proof/schema drift and abrupt worker exit verified. Actual local pg_dump/restore recovered immutable history. All chain responses synthetic; no hosted journal, payment or settlement.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md"
+      ],
+      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
+      "blocker": "Not connected to authenticated platform order/wallet/quote authority, inventory, settlement or legacy rail consumption; no hosted migration, database privilege rollout or genuine provider payment.",
+      "next_action": "Implement server-owned business identity and wallet authorization, then reviewed single-authority hosted cutover/settlement and approved actual TestNet evidence."
     }
   ]
 }

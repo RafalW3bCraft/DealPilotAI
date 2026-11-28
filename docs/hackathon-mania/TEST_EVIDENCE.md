@@ -1,6 +1,39 @@
 # Test evidence
 
-## Current application — 45d30c7, internal QDay dispatch reservation
+## Current source — 39cb235, internal PostgreSQL journal
+
+**1,211 passed / 5 skipped / 38 warnings in 229.12 seconds**, Python 3.13.5,
+**87.07% line coverage**. Real isolated local PostgreSQL 17.6 and Chromium ran.
+New Aevum journal line coverage: 89.92%; branch/types not claimed. 42 focused PG
+cases pass in 9.96s, independently **42** in 10.36s. Chain and provider results are
+synthetic; no funded provider workflow or public wallet action was executed.
+
+Compilation, Ruff, pipcheck, requirements.lock audit, staged secret scan and diff
+checks pass. The first draft PG run exposed 3 code defects and 1 fixture error;
+all repaired. Independent review also repaired retained-proof validation and
+constraint/trigger/function drift, including WHEN(false) and trigger arguments.
+Actual local pg_dump/restore recovered retained plans/receipt observations; new
+plans remained denied. This does not prove hosted restore or payment settlement.
+
+The earlier in-progress full run was stopped at 1,022 passed / 3 skipped after
+review changed code. It is excluded from final acceptance. The new full run
+above used frozen source. Remaining ResourceWarnings/deprecations are not hidden.
+
+Exact-source [CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, 87.12% line
+coverage; SDK **94 passed**; QDay/Reactive local EVMs, audits and secret scan.
+Source-only container preflight passed with actual disposable PostgreSQL,
+synthetic provider configuration, public account pages and protected-route denial;
+no automatic journal schema was created and stock stayed unchanged. No-traffic
+and promoted-domain checks passed on 00036-pob at 2026-11-28 04:48 UTC: valid
+HTTPS, public pages, protected denial, 320px layout, popup empty-catalog guidance,
+CSRF and pre-rollout anonymous session continuity. Public catalog remains empty;
+no model invocation, new password sign-in, hosted journal migration or payment.
+Runtime configuration is unchanged, traffic 100%, rollback 00033-juc.
+[Evidence](evidence/qday_postgres_journal_2026-11-28.json) ·
+[Journal guide](QDAY_POSTGRES_JOURNAL.md).
+
+## Previous hosted application — 45d30c7, internal QDay dispatch reservation
 
 Full frozen source: **1,168 passed / 5 skipped / 39 warnings in 216.09 seconds**,
 Python 3.13.5, **87.0134% line coverage**. Actual disposable PostgreSQL and Chromium.

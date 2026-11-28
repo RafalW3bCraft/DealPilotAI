@@ -1,12 +1,13 @@
-# Current execution queue — 2026-11-27
+# Current execution queue — 2026-11-28
 
 1. Publish operator-supplied authentic offerings through the now-enabled merchant
    application/owner approval workflow. Keep referrals separate; Creators access
    is still missing. Select PRIMARY_STORE_SLUG after the intended store exists.
-2. QDay contract, plan/verifier and local same-ID reservation now exist. Implement
-   the authoritative hosted policy/dispatch/receipt/settlement journal, shared
-   policy epoch and business-order mapping; then wallet ownership, buyer UI and
-   authorized deployment/payment. Preserve review states and ambiguous holds.
+2. QDay PostgreSQL policy/reservation/observation foundation is implemented and
+   tested internally. Resolve canonical platform order/quote/inventory and wallet
+   authority; implement settlement and single-authority legacy cutover, reviewed
+   hosted grants/recovery, buyer UI and authorized deployment/payment. Preserve
+   all review states and ambiguous holds.
 3. Complete remaining sponsor protocol/runtime work and refund/dispute/shipping
    operations. Obtain the required account, event, network and financial approvals
    before genuine external execution; do not describe all code work as externally

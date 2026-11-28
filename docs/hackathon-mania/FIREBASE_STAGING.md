@@ -1,3 +1,19 @@
+# Current limited staging — 2026-11-28
+
+Source **39cb235**, revision **00036-pob**, runs at https://ifdeal.tech with
+valid HTTPS and 100% traffic. Maximum 1 instance, concurrency 4 and platform
+schema 9 are unchanged. Account/community/support routes remain enabled;
+payments and affiliate fetching remain off. The new internal PostgreSQL QDay
+journal is not migrated or activated. Rollback: **00033-juc**.
+
+Local/full/independent review, exact-source CI, no-traffic preflight and promoted
+browser/session/CSRF checks passed. Catalog data, genuine sponsor evidence and
+production operations remain gates. See the [current release record](RELEASE_CANDIDATE.md)
+and [evidence](evidence/qday_postgres_journal_2026-11-28.json).
+
+The following checkpoints retain historical setup and deployment diagnostics;
+older claims of disabled accounts or earlier live revisions are superseded.
+
 # Firebase staging preparation — 2026-11-26
 
 Firebase project `dealpilotai-hackathon-261126` was created at the user's request.

@@ -1,25 +1,50 @@
 # Hackathon Mania status
 
-Updated 2026-11-27 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
+Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
+
+## Current source checkpoint — 39cb235, journal inactive
+
+Implemented the independent PostgreSQL QDay policy/reservation/observation
+journal. Shared epoch/CAS fences stale workers; canonical business references and
+transaction hashes are unique inside one journal. Immutable plans and first
+receipts survive worker exit and a local PostgreSQL dump/restore. Inspection
+revalidates retained evidence offline and explicitly performs no fresh chain check.
+
+**42 actual isolated PostgreSQL cases pass**, independently **42**. Review repaired
+canonical-evidence and schema/trigger drift gaps. Frozen full source: **1,211
+passed / 5 skipped / 38 warnings in 229.12 seconds**, Python 3.13.5, **87.07% line
+coverage**; actual local PostgreSQL/Chromium. Compilation, Ruff, dependency
+consistency/audit and staged secret scan pass. Provider/chain evidence is
+synthetic. [Exact-source CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, SDK **94 passed**,
+both local EVMs, audits and secret scan. Source-only image preflight passed.
+
+No hosted journal migration, public route, wallet signing, broadcast, settlement
+or fulfillment was enabled. Trusted platform order/wallet/quote/inventory mapping,
+legacy cutover and real provider evidence remain engineering/activation gates.
+See [journal boundaries](QDAY_POSTGRES_JOURNAL.md) and
+[evidence](evidence/qday_postgres_journal_2026-11-28.json).
 
 ## Current hosted checkpoint
 
-https://ifdeal.tech runs application **45d30c7**, revision
-**dealpilotai-staging-00033-juc**, at 100% traffic. Source-only image, local isolated
+https://ifdeal.tech runs application **39cb235**, revision
+**dealpilotai-staging-00036-pob**, at 100% traffic. Source-only image, local isolated
 PostgreSQL boot, no-traffic checks and promoted-domain verification passed.
 HTTPS, health/readiness, mobile navigation, anonymous cookie/CSRF behavior and
 protected-route denial pass. Runtime configuration, secrets, schema 9,
 concurrency 4 and service/revision max 1 are unchanged. Review tag removed;
-account-compatible rollback is **00030-wix**.
+account-compatible rollback is **00033-juc**. The independent journal remains
+unmigrated and inactive. New domain checks passed at 2026-11-28 04:48 UTC;
+pre-rollout anonymous session/CSRF continuity survived promotion.
 
 Limited shopper/platform accounts, merchant applications, community and private
 support remain enabled. Real operator sign-in, session restore, owner access and
 logout passed on 75b1eb7/revision 00024; account code/config are unchanged here.
-Fresh password sign-in was not repeated on 00033. All new merchant checkout,
+Fresh password sign-in was not repeated on 00036. All new merchant checkout,
 tenant sandbox payments, affiliate fetching and sponsor financial controls remain off.
 
-## Implemented and verified this checkpoint
+## Previous hosted engineering checkpoint
 
 - Original QDay invoice contract, exact-amount plan and read-only router receipt
   verifier. Local Python/Solidity agreement, EVM failure/replay cases and strict
@@ -56,10 +81,10 @@ no scraped offers were published as merchant inventory.
 
 ## Remaining executable queue and gates
 
-1. QDay: durable hosted policy/dispatch/receipt/settlement journal, shared policy
-   epoch, business-order mapping and cross-store consumption. Internal SQLite
-   reservations cannot coordinate unrelated IDs/files or stale process policy.
-   Complete wallet ownership, buyer review and recovery before public activation.
+1. QDay: connect the new internal PostgreSQL epoch/reservation/observation
+   journal to trusted platform order/quote/inventory and wallet ownership. Complete
+   settlement/reorganization and cross-rail/legacy cutover, reviewed database
+   grants and hosted recovery before any public wallet/payment activation.
 2. Merchant operator: apply at `/workspace`, enter authentic offerings/CSV, then
    approve at `/owner`. Select PRIMARY_STORE_SLUG after publication. Approved
    Creators access is a separate referral lane; it cannot create merchant stock.

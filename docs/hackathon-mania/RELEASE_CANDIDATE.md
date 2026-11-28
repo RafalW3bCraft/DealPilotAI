@@ -1,4 +1,49 @@
-# Verified limited staging candidate
+# Verified limited staging candidate — 2026-11-28
+
+- Application source: `39cb235484e7b4ac701978057126349410dc855b`, hackathon-mania.
+- Revision: `dealpilotai-staging-00036-pob`, us-central1, **100% traffic**.
+- Image: `us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:1841b8b14f4adf92f36af16b1fc4e88b238508978801c5f3c39415d0a6823d50`.
+- Domain: https://ifdeal.tech, valid HTTPS. Source-only image, actual local
+  PostgreSQL boot and no-traffic browser checks passed before promotion. Domain
+  checks passed at 2026-11-28 04:48 UTC; review tag removed.
+- Runtime settings/secrets/service account are unchanged. Service/revision
+  maximum 1 instance, concurrency 4, managed platform schema 9. No hosted journal
+  migration or other schema change. Existing Firebase Hosting rewrite unchanged.
+- Enabled: limited shopper/platform accounts, merchant applications, community
+  and private support. Disabled: merchant checkout, tenant sandbox payments,
+  affiliate fetching and unverified sponsor financial operations.
+- New QDay PostgreSQL journal code is inactive: no public caller, wallet signing,
+  broadcast, paid state or fulfillment authority. Local DB/chain fixtures do not
+  establish a genuine sponsor payment.
+- Full local tests: **1,211 passed / 5 skipped / 38 warnings**, 229.12 seconds,
+  Python 3.13.5, **87.07% line coverage**; actual disposable PostgreSQL/Chromium.
+  Focused journal cases: **42 passed**, independently **42**. Actual local
+  PostgreSQL dump/restore recovered immutable history; hosted restore is pending.
+- [Exact-source CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+  passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, 87.12%
+  coverage; pinned SDK **94 passed**; QDay/Reactive local EVMs, audits and secret
+  scan. Project-wide types, branch coverage and warning-free release not claimed.
+- HTTPS/public pages, protected denial, 320px mobile layout, assistant popup,
+  CSRF and pre-rollout anonymous session continuity passed after promotion.
+  Empty catalog returns409 without model use. No fresh password sign-in repeated;
+  real operator login/owner/logout remains evidenced on compatible 75b1eb7/00024.
+- Account-compatible rollback: **`dealpilotai-staging-00033-juc`**, source
+  `45d30c79e3bc4d2f90369e726f77ae78396ad313`, image
+  `sha256:4b3151dfd90f946e9e07f176ccf12a44c6c5c655870b60299d68476fd7ad9f16`.
+  Retain account/community records, guest ownership history and financial claims.
+- Guest cutover deadline remains **2026-11-28T17:29:59Z**; do not extend or delete
+  its journal. Historical credential revocation still needs operator confirmation.
+
+Authentic catalog data, trusted order/quote/inventory/wallet authority,
+settlement/reconciliation and legacy cutover, real sponsor evidence,
+refund/dispute/shipping and hosted operating/recovery procedures remain gates.
+No merchant-pilot, live-money production or hackathon submission readiness is
+claimed. No funded transaction, public post or submission was performed.
+
+[Evidence](evidence/qday_postgres_journal_2026-11-28.json) ·
+[Journal boundaries](QDAY_POSTGRES_JOURNAL.md) · [Status](STATUS.md).
+
+# Previous limited staging candidate — 45d30c7
 
 - Application source: `45d30c79e3bc4d2f90369e726f77ae78396ad313`, hackathon-mania.
 - Cloud Run: `dealpilotai-staging-00033-juc`, us-central1, 100% traffic;

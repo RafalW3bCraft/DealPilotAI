@@ -1,3 +1,38 @@
+# 2026-11-28 — Internal PostgreSQL QDay journal
+
+Branch: hackathon-mania. Source: 39cb235. Initial checkout: cf41937, matching
+origin; operator's untracked task note preserved. ECC security-review,
+verification-loop and production-audit guidance applied with independent review.
+
+Implemented `integrations/aevum/journal.py`, explicit
+`migrations/011_aevum_journal.sql` and 42 PostgreSQL regression cases. Shared
+policy/CAS, canonical reference uniqueness, immutable reservations/observations,
+TX replay, stale/restarted workers, expiry retention and schema/evidence drift
+are tested. Review findings were repaired and independently **42** cases passed.
+Actual local dump/restore into a second disposable PostgreSQL container recovered
+all history. The first restore driver attempt failed on an unavailable short
+image name; the existing fully qualified image repaired the test environment.
+
+Full frozen source: 1,211 passed/5 skipped/38 warnings in 229.12 seconds, 87.07%
+line coverage. Compilation, Ruff, pipcheck, core audit and source secret scan pass.
+Actual local PostgreSQL/Chromium; all new chain/provider evidence synthetic. An
+initial full run was interrupted after review changed source and is not final
+acceptance evidence. Exact-source CI and deployment evidence are recorded in
+[the checkpoint JSON](evidence/qday_postgres_journal_2026-11-28.json).
+
+Exact-source CI passed all four jobs. The source-only image passed local database
+boot and no-traffic HTTPS checks, then was promoted to 00036-pob at ifdeal.tech.
+Public page/mobile/popup and pre-rollout session/CSRF continuity passed afterward.
+Runtime settings, secrets, schema 9, concurrency 4 and maximum 1 instance remain
+unchanged. Rollback is 00033-juc. No new password sign-in was repeated.
+
+No payment, signing, broadcast, hosted journal migration, paid status or
+fulfillment activation. Canonical platform order/quote/inventory/wallet authority,
+settlement/reorganization and legacy cutover, hosted grants/recovery, authentic
+merchant data and real sponsor evidence remain. Next executable task: implement
+the trusted server order/wallet authority boundary without exposing raw planner
+or caller-supplied business references. See [journal guide](QDAY_POSTGRES_JOURNAL.md).
+
 # 2026-11-27 — Hosted accounts and coherent public workflows
 
 Branch: hackathon-mania. Application checkpoint: cb58080; live revision:
