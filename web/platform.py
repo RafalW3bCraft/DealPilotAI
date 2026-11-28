@@ -189,6 +189,19 @@ def register_platform(app, directory, config):
     def owner_page():
         return render_template('platform_owner.html', applications=directory.applications(g.platform_actor))
 
+    @bp.get('/owner/operations')
+    @authenticated
+    def operations_page():
+        from commerce.operations import owner_operations
+        report = owner_operations(directory, g.platform_actor, app.extensions['tenant_orders'])
+        return render_template('platform_operations.html', report=report)
+
+    @bp.get('/api/owner/operations')
+    @authenticated
+    def operations_report():
+        from commerce.operations import owner_operations
+        return jsonify(owner_operations(directory, g.platform_actor, app.extensions['tenant_orders']))
+
     @bp.post('/api/merchant/applications')
     @authenticated
     def apply():

@@ -65,6 +65,53 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  qday-wallet-proofs:
+    name: QDay EOA ownership (local signatures and PostgreSQL only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: dealpilot
+          POSTGRES_PASSWORD: ephemeral-test-password
+          POSTGRES_DB: dealpilot_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dealpilot -d dealpilot_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PYTHON_DOTENV_DISABLED: "1"
+      TEST_POSTGRES_URL: postgresql://dealpilot:ephemeral-test-password@127.0.0.1:5432/dealpilot_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install core pins and optional verifier
+        run: python -m pip install -r requirements-dev.txt -r requirements-qday.txt
+      - name: Check optional dependency consistency and vulnerabilities
+        run: |
+          python -m pip check
+          python -m pip_audit -r requirements-qday.txt
+      - name: Exercise real local signatures and database replay boundaries
+        run: >-
+          python -m pytest tests/integration/test_aevum_wallet_proofs_postgres.py
+          tests/integration/test_quote_wallet_proofs_postgres.py
+          --cov=integrations.aevum.wallet_proofs --cov=commerce.quote_wallet_proofs
+          --cov-fail-under=85 --cov-report=term-missing --cov-report=xml:wallet-proof-coverage.xml
+          --junitxml=wallet-proof-junit.xml -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qday-wallet-proof-evidence
+          path: |
+            wallet-proof-junit.xml
+            wallet-proof-coverage.xml
+          if-no-files-found: warn
+          retention-days: 14
+
   test:
     name: Python 3.14 checks
     runs-on: ubuntu-latest

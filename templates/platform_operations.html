@@ -1,0 +1,23 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Operations · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+<section class="dp-page-heading"><div><p class="dp-eyebrow">PLATFORM OWNER</p><h1>Operations</h1><p>Database observations for review. These counts do not certify production readiness or authorize payments.</p></div></section>
+<p><a href="{{ url_for('platform.owner_page') }}">Merchant approval</a> · <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a></p>
+<section class="dp-panel"><h2>Merchant catalog</h2>
+<p>{{ report.catalog.approved_stores }} approved stores · {{ report.catalog.pending_stores }} awaiting approval · {{ report.catalog.published_offerings }} published offerings</p>
+{% if not report.catalog.published_offerings %}<p><strong>No published offerings.</strong> An approved merchant must enter authentic products or services in the workspace. Affiliate referrals do not create merchant inventory.</p>{% endif %}
+</section>
+<section class="dp-panel"><h2>Payment review</h2>
+<p>Sandbox dispatch configuration: <strong>{{ 'Configured' if report.payments.sandbox_dispatch_configured else 'Disabled' }}</strong>. Live-money processing is not supported by this adapter.</p>
+<p>Configuration alone does not prove an authorized completed payment. Sponsor wallet workflows have separate activation and evidence requirements.</p>
+<p><strong>{{ report.payments.requires_review }} orders require review.</strong> Never release uncertain payment inventory by age. Verify provider outcomes and reconcile through the existing order workflow.</p>
+<ul>{% for state, count in report.payments.states.items() %}<li>{{ state }}: {{ count }}</li>{% else %}<li>No goods orders recorded.</li>{% endfor %}</ul>
+</section>
+<section class="dp-panel"><h2>Cleanup backlog</h2>
+<ul><li>Expired browser sessions: {{ report.cleanup.expired_sessions }}</li><li>Expired quota windows: {{ report.cleanup.expired_quota_windows }}</li><li>Expired unpaid holds: {{ report.cleanup.expired_unpaid_holds }}</li><li>Expired unsent prepared orders: {{ report.payments.expired_unsent_orders }}</li></ul>
+<p>Use the documented internal maintenance commands. Loading this page does not delete records, retry payments or release inventory.</p>
+<p>Observed at Unix timestamp {{ report.observed_at }}. Reload to refresh; counts can change as requests complete.</p>
+</section>
+</main>
+{% endblock %}
