@@ -1,8 +1,19 @@
 # Release candidates and deployed staging — 2026-11-28
 
+## Unpromoted optional Terminal 3 inspector candidate
+
+Parentddcca3d; [selected source hashes and SDK evidence](evidence/terminal3_sdk_reads_2026-11-28.json).
+31 local SDK/CLI tests pass95.73%, actual official0.8.0 SDK/synthetic HTTP.
+Independent31 plus separate real-timer abort probe pass. No new Python runtime,
+web route, image, hosted feature, migration, account, invocation or financial action.
+Exact-source six-job CI is recorded after commit; older CI is not substituted.
+Internal CLI is explicitly opt-in/new-only private output. Real account/DIDs,
+grants, ownership/attestation and protected-data/adoption workflow remain open.
+
 ## Unpromoted optional Reactive worker candidate
 
-Based on parent10df5c0; exact code commit/CI and selected source hashes in
+Source ddcca3d, parent10df5c0; all5 exact-source CI46139262359 jobs green.
+Exact code commit/CI and selected source hashes in
 [evidence](evidence/reactive_advice_2026-11-28.json). Frozen runtime full1507/5 skipped,
 87.92%; final focused122/0,93.03%, including local PostgreSQL restore. Independent
 scope121+8 probes+restore passes. Fresh core+read-only Reactive pins import and

@@ -3,7 +3,34 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current candidate — governed Reactive commerce advice
+## Current candidate — official Terminal 3 SDK discovery boundary
+
+Added the optional [SDK inspector](TERMINAL3_SDK_READS.md), pinned official
+`@terminal3/t3n-client`0.8.0. Actual identity, versioned read-only descriptor and
+member/org delegation methods; fixed testnet host, strict scopes, no redirects,
+bounded reads, generic errors and private new-only evidence CLI. No protected
+invocation, grant write, account creation or financial action. Credential-org
+membership is explicitly not contract ownership or TEE attestation.
+
+**31 SDK/CLI tests pass**,95.73% scoped line coverage; actual SDK with injected
+synthetic HTTP, no real credentials or credit use. Independent31 tests plus a
+real-timer stalled-body probe passed. Review repaired abort handling and clarified
+ownership limits. Final source includes explicit untracked-runtime provenance.
+Pinned npm install/audit (zero vulnerabilities), Node syntax, Ruff, compile,
+pipcheck and diff checks pass. Exact-source CI/secret scan are recorded in the
+[checkpoint evidence](evidence/terminal3_sdk_reads_2026-11-28.json).
+
+Registry now tracks33 criteria:19 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+0 VERIFIED_COMPLETE; not an exhaustive submission denominator. Full T3 protected
+operation and adoption remain blocked by engineering plus real account/delegation
+access. Setup instructions explain how to obtain prerequisites before supplying
+any key. `.env`/operator notes/main/hosted deployment are unchanged.
+
+Next: official Algorand x402 protocol/access analysis and the next unblocked code
+boundary. Reviewed deployments, authentic offerings, sponsor-specific genuine
+evidence and production operations remain required; no submission is ready.
+
+## Previous verified source — ddcca3d, governed Reactive commerce advice
 
 Added the optional [Reactive worker](REACTIVE_WORKFLOW.md): runtime-pinned
 origin → Lasna request → callback correlation, current merchant authority,
@@ -21,8 +48,10 @@ after full collection; final focused **122 passed /0 skipped in36.04s**, **93.03
 (507/545) includes it. Independent121 focused +8 probes +1 restore passed, with
 no remaining material finding in the internal scope. Compile, Ruff, pipcheck,
 core/new-lock/npm audits and fresh pinned install/import/Keccak/help checks pass.
-Exact committed-source CI and final secret scan are recorded in the follow-up
-[evidence](evidence/reactive_advice_2026-11-28.json), not inferred from older CI.
+Exact-source [CI46139262359](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46139262359)
+passed all five jobs. Python3.14 core1383/14 skipped,82.80%; Reactive122/0,92.64%;
+optional QDay175/0,92.56%; local EVM/SDK jobs green. Counts overlap. Final secret
+scan and artifacts are recorded in [evidence](evidence/reactive_advice_2026-11-28.json).
 
 Genuine read-only chain-ID requests through the new bounded public transport
 matched Base Sepolia84532, Lasna5318007 and Unichain Sepolia1301 at11:14:39UTC.
@@ -32,10 +61,10 @@ not ready. Hosted source remains7878875/00038-kow; payment controls remain off,
 catalog0 and the new optional worker/schema remain inactive. Ignored.env and
 untracked operator notes were preserved; main unchanged.
 
-Registry tracks32 criteria:18 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+That checkpoint tracked32 criteria:18 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
 0 VERIFIED_COMPLETE. It remains an incomplete denominator, not a submission score.
 Remaining code includes coordinated deployment/cutover/monitoring/review
-operations, Terminal3 actual SDK and event-specific Algorand x402; authentic
+operations, Terminal3 protected SDK workflow and event-specific Algorand x402; authentic
 merchant data, sponsor access/eligibility and genuine settlement/runtime evidence
 remain separate gates. No event is ready to submit or live-money-production-ready.
 
@@ -281,15 +310,15 @@ no scraped offers were published as merchant inventory.
 
 ## Remaining executable queue and gates
 
-1. QDay: connect the new internal PostgreSQL epoch/reservation/observation
-   journal to trusted platform order/quote/inventory and wallet ownership. Complete
-   settlement/reorganization and cross-rail/legacy cutover, reviewed database
+1. QDay: protected order/quote/inventory/wallet workflow is locally implemented.
+   Complete reviewed deployment, actual merchant token terms, monitored
+   settlement/reorganization and cross-rail/legacy cutover, restricted database
    grants and hosted recovery before any public wallet/payment activation.
 2. Merchant operator: apply at `/workspace`, enter authentic offerings/CSV, then
    approve at `/owner`. Select PRIMARY_STORE_SLUG after publication. Approved
    Creators access is a separate referral lane; it cannot create merchant stock.
 3. Complete Telegraph paid/account/receipt verification, deployed Reactive loop
-   with runtime AI, T3 actual SDK and event-specific Algorand x402. Obtain genuine
+   with runtime AI, T3 protected SDK workflow and event-specific Algorand x402. Obtain genuine
    authorized evidence; CMC originality/access and Cortensor publication/official
    submission destination remain gates. BCH's build period ended.
 4. Refund/dispute/shipping, safe ambiguous-outcome inventory release, hosted

@@ -11,7 +11,7 @@ Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 | CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |
 | QDay | Invoice Payments | Optional atomic goods/stock/settlement backend plus protected wallet/fulfillment UI implemented in `efdc841` and locally tested (synthetic wallet/RPC). Still requires authentic merchant/token recipient approval, reviewed deployed router/asset, legacy ownership/cutover, hosted migration/grants/restore/operations and genuine buyer-approved transaction. Not activated or submission-ready |
 | Cortensor | OpenMinion catalog advisor | Two real model-backed sample runs passed on 87dddde; package/findings drafted in submissions/cortensor. Fresh install and final CI pass; actual local video recorded. Operator video review/publication and controlling PR destination/eligibility remain |
-| Terminal 3 | Trusted procurement agent | Actual SDK identity/protected operation and genuine adoption/credit evidence |
+| Terminal 3 | Trusted procurement agent | Official stateless SDK reads now implemented/tested with synthetic HTTP; [scope](TERMINAL3_SDK_READS.md). Real identity/delegation, reviewed protected operation/attestation, merchant binding, runtime recovery and genuine adoption/credit evidence remain |
 | AlgoBharat | Agentic Commerce | Named eligible event/access and an authorized official Algorand x402 payment flow |
 | BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |
 

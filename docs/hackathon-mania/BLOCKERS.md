@@ -2,6 +2,13 @@
 
 ## Engineering still required
 
+- Terminal3 now uses the official pinned stateless SDK for identity, read-only
+  descriptor and delegation inspection,31 synthetic-transport tests and
+  independent review. [Setup](TERMINAL3_SDK_READS.md) explains org/agent access.
+  No real account/grants, contract ownership/attestation or protected operation
+  is verified. Merchant-principal binding, a useful TEE workflow, durable
+  execution/recovery and genuine adoption remain engineering plus access gates.
+
 - Reactive now has a locally tested three-leg runtime-pinned verifier and
   internal governed AI worker with explicit operator CLI, immutable PostgreSQL
   history, quotas and restore/replay checks. See [scope](REACTIVE_WORKFLOW.md).
@@ -30,7 +37,7 @@
   Existing SQLite adapters retain their limits. Never promote an
   observation or legacy transfer to paid.
 - Telegraph escrow mapping and independently trustworthy paid receipt; deployed
-  Reactive origin/event/callback plus real AI; Terminal3 actual SDK; event-specific
+  Reactive origin/event/callback plus real AI; Terminal3 protected SDK workflow; event-specific
   Algorand x402 remain incomplete code plus external access/authorization.
 - Owner-only aggregate operations views are implemented and locally reviewed;
   actual scheduling/alerts and operational acceptance remain.

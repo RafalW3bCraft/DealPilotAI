@@ -28,6 +28,11 @@ job. Replay, quota, revocation, result integrity and database restore are tested
 locally. It is an explicit operator workflow, inactive hosted; real deployments,
 correlated transactions and associated genuine inference remain required.
 
+The optional [Terminal 3 SDK inspector](docs/hackathon-mania/TERMINAL3_SDK_READS.md)
+uses the official pinned stateless SDK for identity, descriptor and delegation
+reads. Actual SDK/synthetic HTTP tests pass; no real account, protected invocation,
+hardware attestation or adoption is claimed. It is internal and inactive hosted.
+
 Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 
 ## Run locally

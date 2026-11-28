@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-11-28 — Terminal 3 SDK discovery is not protected execution
+
+Use the officially documented standalone `@terminal3/t3n-client`0.8.0 for the
+actual three stateless reads, keeping the Python commercial policy independent.
+Accept org-owned opaque keys only; no tenant wallet key, invocation, grant writes,
+account creation or funding. Pin testnet, exact identity/version/function/scope
+and expiry. Positive discovery remains a point-in-time observation with explicit
+unverified ownership/attestation and no execution/payment authority. Bound fetch
+and body waits against SDK abort without awaiting hostile cancellation. Record
+synthetic transport honestly and use an explicit private operator CLI, no public
+route. [Setup and remaining protected-workflow gates](TERMINAL3_SDK_READS.md).
+
 ## 2026-11-28 — Reactive inference is a separate durable, explicitly governed workflow
 
 Use the existing approved merchant catalog and grounded shopping service; keep

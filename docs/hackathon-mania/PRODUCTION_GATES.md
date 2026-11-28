@@ -1,5 +1,10 @@
 # Production and submission gates
 
+The [Terminal3 SDK inspector](TERMINAL3_SDK_READS.md) is a locally reviewed
+read-only component, inactive hosted. Actual SDK execution with synthetic HTTP
+does not verify account access, TEE attestation, target ownership, protected
+invocation or adoption. It never authorizes payments or replaces website sessions.
+
 The new optional [Reactive advice worker](REACTIVE_WORKFLOW.md) is locally tested
 and independently reviewed, including an actual disposable database restore.
 It is inactive hosted. Do not treat local schema/restore/guard validation or

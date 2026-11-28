@@ -1,0 +1,193 @@
+// Actual pinned SDK encoding/transport, synthetic fetch only. No remote account.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp,writeFile,readFile,stat,rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { ReadOnlyT3Boundary, T3BoundaryError } from '../../integrations/terminal3/sdk_boundary.mjs';
+import { main } from '../../scripts/terminal3_inspect.mjs';
+
+const did = character => `did:t3n:${character.repeat(40)}`;
+const AGENT = did('a'), ORG = did('b'), SUBJECT = did('c');
+const KEY = 't3n_key_synthetic.not-a-real-credential';
+const policy = () => ({ expected_agent_did: AGENT, organization_did: ORG, subject_did: SUBJECT,
+  contract_id: 'z:synthetic:procurement-policy', contract_version: '1.0.0',
+  function_name: 'check', scopes: ['procurement.budget'], expires_at: 2000000100 });
+const whoami = () => ({did: AGENT, organisations: [ORG], owner: did('d')});
+const descriptor = () => ({ contract: policy().contract_id, version: '1.0.0', descriptor: {name:'check', mutates:false} });
+const verdict = () => ({ authorised:true, disclosed:true, missing:[], satisfied:
+  ['member_delegation','org_delegation'].map(grant => ({grant, contract:policy().contract_id,
+    functions:['check'], scopes:['procurement.budget']})) });
+
+function setup(changes={}) {
+  const calls = [];
+  const replies = {whoami:whoami(), 'describe.function':descriptor(), 'delegation.check':verdict(), ...changes};
+  const fetchImpl = async (url, options) => {
+    const request=JSON.parse(options.body);
+    calls.push({url,options,request});
+    return new Response(JSON.stringify(replies[request.method]), {status:200});
+  };
+  const client = new ReadOnlyT3Boundary({apiKey:KEY, policy:policy()}, {fetchImpl, now:()=>2000000000});
+  return {client,calls,replies};
+}
+
+test('actual SDK resolves identity, versioned read-only descriptor and both delegation edges', async () => {
+  const {client,calls}=setup();
+  const result=await client.inspect();
+  assert.equal(result.sdk_called,true);
+  assert.equal(result.sdk_package,'@terminal3/t3n-client');
+  assert.equal(result.observed_authorised,true);
+  assert.equal(result.transport,'injected-fetch');
+  assert.equal(result.payment_authorized,false);
+  assert.equal(result.invocation_authorized,false);
+  assert.equal(result.hardware_attestation_verified,false);
+  assert.equal(calls.length,3);
+  assert.deepEqual(calls.map(c=>c.request.method), ['whoami','describe.function','delegation.check']);
+  assert.deepEqual(calls[2].request.params, {contract:policy().contract_id, pii_did:SUBJECT,
+    functions:['check'],scopes:['procurement.budget']});
+  assert.equal(calls[1].request.params.version,'1.0.0');
+  for (const call of calls) {
+    assert.equal(call.url,'https://cn-api.sg.testnet.t3n.terminal3.io/api/discover');
+    assert.equal(call.options.redirect,'manual');
+    assert.equal(call.options.headers['X-T3N-Api-Key'],KEY);
+    assert.equal(call.options.method,'POST');
+  }
+  assert.equal(JSON.stringify(result).includes(KEY),false);
+});
+
+test('identity discovery can record the actual DID without deriving it or trusting owner link', async () => {
+  const {client,calls}=setup();
+  const result=await client.identity();
+  assert.equal(result.did,AGENT);
+  assert.equal(result.credential_organization_did,ORG);
+  assert.equal('owner' in result,false);
+  assert.equal(calls.length,1);
+});
+
+for (const change of ['wrong_agent','wrong_org','empty_orgs','malformed_did','owner_only']) {
+  test(`identity ${change} fails before delegation inspection`, async () => {
+    const identity=whoami();
+    if(change==='wrong_agent') identity.did=did('e');
+    if(change==='wrong_org') identity.organisations=[did('e')];
+    if(change==='empty_orgs') identity.organisations=[];
+    if(change==='malformed_did') identity.did='made-up-agent';
+    if(change==='owner_only') {identity.organisations=[];identity.owner=ORG;}
+    const {client,calls}=setup({whoami:identity});
+    await assert.rejects(client.inspect(),T3BoundaryError);
+    assert.equal(calls.length,1);
+  });
+}
+
+for (const change of ['mutates','unknown_mutability','contract','version','function']) {
+  test(`descriptor ${change} cannot authorize inspection`, async () => {
+    const description=descriptor();
+    if(change==='mutates') description.descriptor.mutates=true;
+    if(change==='unknown_mutability') delete description.descriptor.mutates;
+    if(change==='contract') description.contract='z:other:procurement-policy';
+    if(change==='version') description.version='2.0.0';
+    if(change==='function') description.descriptor.name='transfer';
+    const {client,calls}=setup({'describe.function':description});
+    await assert.rejects(client.inspect(),T3BoundaryError);
+    assert.equal(calls.length,2);
+  });
+}
+
+for (const change of ['denied','undisclosed','missing','missing_edge','wrong_scope','wrong_function',
+  'wrong_contract','string_boolean','unknown_grant']) {
+  test(`delegation ${change} fails closed`, async () => {
+    const response=verdict();
+    if(change==='denied') response.authorised=false;
+    if(change==='undisclosed') response.disclosed=false;
+    if(change==='missing') response.missing=[response.satisfied[0]];
+    if(change==='missing_edge') response.satisfied.pop();
+    if(change==='wrong_scope') response.satisfied[0].scopes=[];
+    if(change==='wrong_function') response.satisfied[0].functions=['transfer'];
+    if(change==='wrong_contract') response.satisfied[0].contract='z:other:procurement-policy';
+    if(change==='string_boolean') response.authorised='true';
+    if(change==='unknown_grant') response.satisfied[0].grant='legacy_grant';
+    const {client}=setup({'delegation.check':response});
+    await assert.rejects(client.inspect(),T3BoundaryError);
+  });
+}
+
+for(const status of [301,401,403,429,500]) {
+  test(`HTTP ${status} never exposes echoed credential or retries`, async()=>{
+    let calls=0;
+    const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:policy()}, {now:()=>2000000000,
+      fetchImpl:async()=>{calls++;return new Response(KEY,{status});}});
+    await assert.rejects(client.inspect(), error=>error instanceof T3BoundaryError && !String(error).includes(KEY));
+    assert.equal(calls,1);
+  });
+}
+
+test('bounded response and generic transport failure protect credentials', async()=>{
+  for(const mode of ['oversized','invalid_json','network']) {
+    const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:policy()}, {now:()=>2000000000,
+      fetchImpl:async()=>{
+        if(mode==='network') throw Error(KEY);
+        return new Response(mode==='oversized'?' '.repeat(65537):KEY);
+      }});
+    await assert.rejects(client.identity(),error=>error instanceof T3BoundaryError && !String(error).includes(KEY));
+  }
+});
+
+test('expiry and mutable caller configuration cannot expand the read scope', async()=>{
+  const current=policy();
+  const responses={whoami:whoami(),'describe.function':descriptor(),'delegation.check':verdict()};
+  const calls=[];
+  const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:current},{now:()=>2000000000,
+    fetchImpl:async(url,options)=>{const body=JSON.parse(options.body);calls.push(body);
+      return new Response(JSON.stringify(responses[body.method]));}});
+  current.function_name='transfer';current.scopes.push('profile.private');
+  assert.equal((await client.inspect()).observed_authorised,true);
+  assert.deepEqual(calls[2].params.functions,['check']);
+  assert.deepEqual(calls[2].params.scopes,['procurement.budget']);
+  const expired=new ReadOnlyT3Boundary({apiKey:KEY,policy:policy()}, {now:()=>2000000100,
+    fetchImpl:async()=>{throw Error('must not call');}});
+  await assert.rejects(expired.identity(),T3BoundaryError);
+});
+
+test('financial functions, wrong endpoint, bad shape and missing credential are refused',()=>{
+  for(const patch of [{function_name:'capture'}, {function_name:'wallet_transfer'},
+    {contract_version:'*'}, {subject_did:'not-a-did'}, {scopes:['*']}, {expires_at:true},
+    {baseUrl:'https://attacker.invalid'}, {unexpected:'value'}]) {
+    assert.throws(()=>new ReadOnlyT3Boundary({apiKey:KEY,policy:{...policy(),...patch}}),T3BoundaryError);
+  }
+  assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'',policy:policy()}),T3BoundaryError);
+  assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'0x'+'a'.repeat(64),policy:policy()}),T3BoundaryError);
+});
+
+test('operator CLI requires explicit remote flag, writes new private evidence and never stores credential',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'dealpilot-t3-test-'));
+  try {
+    const file=path.join(directory,'policy.json'), output=path.join(directory,'observation.json');
+    await writeFile(file,JSON.stringify(policy()),{mode:0o600});
+    const {client,calls}=setup();
+    const args=['inspect','--policy',file,'--output',output];
+    assert.equal(await main(args,{T3N_AGENT_API_KEY:KEY},()=>client),1);
+    assert.equal(calls.length,0);
+    assert.equal(await main([...args,'--allow-remote'],{T3N_AGENT_API_KEY:KEY},()=>client),0);
+    assert.equal((await stat(output)).mode&0o777,0o600);
+    const raw=await readFile(output,'utf8'), record=JSON.parse(raw);
+    assert.equal(record.result.transport,'injected-fetch');
+    assert.equal(record.remote_contract_executed,false);
+    assert.equal(record.funds_moved,false);
+    assert.ok(Array.isArray(record.source.untracked_runtime_paths));
+    assert.equal(record.source.source_files.length,3);
+    assert.equal(raw.includes(KEY),false);
+    assert.equal(await main([...args,'--allow-remote'],{T3N_AGENT_API_KEY:KEY},()=>client),1);
+    assert.equal(calls.length,3);
+  } finally {await rm(directory,{recursive:true,force:true});}
+});
+
+test('SDK abort ends ignored-signal fetch and body reads without waiting for cancellation',async(t)=>{
+  const timer=globalThis.setTimeout;
+  t.mock.method(globalThis,'setTimeout',(fn,ms,...args)=>timer(fn,ms===5000?5:ms,...args));
+  for(const mode of ['fetch','body']) {
+    const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:policy()},{now:()=>2000000000,
+      fetchImpl:async()=>mode==='fetch'?new Promise(()=>{}):new Response(new ReadableStream({
+        pull(){return new Promise(()=>{});},cancel(){return new Promise(()=>{});},
+      }))});
+    await assert.rejects(client.identity(),T3BoundaryError);
+  }
+});

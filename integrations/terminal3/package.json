@@ -1,0 +1,12 @@
+{
+  "name": "dealpilot-terminal3-read-boundary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional official Terminal 3 stateless SDK identity and delegation inspection; no execution or funds",
+  "scripts": {
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='**/sdk_boundary.mjs' --test-coverage-include='**/terminal3_inspect.mjs' ../../tests/commerce/terminal3_sdk.test.mjs"
+  },
+  "engines": { "node": ">=22 <23" },
+  "dependencies": { "@terminal3/t3n-client": "0.8.0" }
+}

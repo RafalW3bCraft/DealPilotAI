@@ -1,6 +1,25 @@
+# 2026-11-28 — Official Terminal 3 SDK discovery
+
+Branch hackathon-mania, parentddcca3d. Added pinned official stateless SDK
+identity/descriptor/delegation reads, strict immutable policy, fixed bounded
+testnet transport, opaque agent keys, generic errors and private evidence CLI.
+No protected invocation, permission write, wallet operation or account creation.
+Applied ECC security/verification/production guidance and independent review.
+Preserved ignored.env, user note, main and hosted source7878875/00038-kow.
+
+31 tests pass95.73%; actual SDK, synthetic HTTP only. Independent31 plus a
+real-timer stalled-body probe pass. Review repaired abort/cancellation behavior
+and org-membership versus contract-ownership ambiguity. Final provenance change
+records untracked runtime files. Pinned install/npm audit0/Node syntax/Ruff/
+compile/pipcheck/diff checks pass. Source hashes, exact-source CI and staged scan
+in [evidence](evidence/terminal3_sdk_reads_2026-11-28.json). No real T3 call,
+credit consumption, adoption or qualifying sponsor evidence claimed. Remaining:
+actual account/DIDs/grants, reviewed TEE protected workflow, attestation,
+merchant identity mapping, durable execution/recovery and real adoption.
+
 # 2026-11-28 — Governed Reactive commerce advice
 
-Branch hackathon-mania, parent10df5c0. Exact source commit and CI are retained by
+Branch hackathon-mania, sourceddcca3d, parent10df5c0. Exact source commit and CI are retained by
 the following verification record in [evidence](evidence/reactive_advice_2026-11-28.json).
 Applied project-local ECC security-review/verification-loop/production-audit and
 independent scoped code/security review. Preserved.env/operator note/main.
@@ -16,6 +35,8 @@ Full frozen runtime1507 passed/5 skipped/38 warnings,87.92%; final focused122
 passed,93.03%, includes restore added after full collection. Independent121+8
 probes+restore passed. Compile/lint/dependency/lock/npm audits, local EVM and
 fresh pinned install pass; exact-source CI/secret scan tracked separately.
+CI46139262359 passed all5 jobs: core1383/14 skipped,82.80%; focused122/0,92.64%;
+optional QDay175/0,92.56%; local EVM/SDK jobs green. Counts overlap.
 Genuine public RPC chain IDs match three testnets; no genuine loop/model run.
 
 Review repaired schema/body checks, retained-evidence/configuration mutation,

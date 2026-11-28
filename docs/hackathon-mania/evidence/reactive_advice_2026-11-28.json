@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-11-28T11:16:41.584596+00:00",
+  "updated_utc": "2026-11-28T11:30:43.949305+00:00",
   "branch": "hackathon-mania",
-  "source_commit": null,
+  "source_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
   "source_parent": "10df5c022193a37add2d30406259f1ead6d81567",
   "source_files": [
     {
@@ -165,12 +165,83 @@
     {
       "path": "/tmp/dealpilot-reactive-staged-gitleaks.log",
       "sha256": "1bf517890c566308fac1a30214d35b73c44baf49781f7690485801b85ba52e9c"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-46139262359/reactive-workflow-coverage.xml",
+      "sha256": "28307e1432ad82f2781bbf80c43d5db0891152c6cf6dc78444f7b57a0244ade1"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-46139262359/reactive-workflow-junit.xml",
+      "sha256": "fc4d9a58b15d2e804489c02005d27fa5ce720f5e3657f38088c49ed418156af0"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-core-46139262359/coverage.xml",
+      "sha256": "73f46298eaac4d8dca0451d77e117e3d4eeafb2442f851858ea1e2f0050b2dc4"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-core-46139262359/junit.xml",
+      "sha256": "e87c81c5060963ff53ba7c0ed8f707ff886aa6bdb6c310d33b419e0c675758e3"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-wallet-46139262359/wallet-proof-coverage.xml",
+      "sha256": "0c04617c7470930bb3e8608812d81097ca946e3149130dd09eac7589505e6369"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-wallet-46139262359/wallet-proof-junit.xml",
+      "sha256": "072f37b5af114315622010ae97bb6f4cc71efbd878ec82d4117ed2f359139c2d"
     }
   ],
   "ci": {
-    "source_commit": null,
-    "run_url": null,
-    "status": "PENDING: will verify exact candidate"
+    "source_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46139262359",
+    "status": "PASS: all five exact-source jobs",
+    "jobs": [
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success"
+      }
+    ],
+    "python_3_14_core": {
+      "passed": 1383,
+      "skipped": 14,
+      "seconds": 198.136,
+      "covered_lines": 8195,
+      "total_lines": 9897,
+      "line_coverage_percent": 82.8
+    },
+    "reactive_focused": {
+      "passed": 122,
+      "skipped": 0,
+      "seconds": 10.522,
+      "covered_lines": 478,
+      "total_lines": 516,
+      "line_coverage_percent": 92.64
+    },
+    "qday_optional": {
+      "passed": 175,
+      "skipped": 0,
+      "seconds": 49.63,
+      "covered_lines": 672,
+      "total_lines": 726,
+      "line_coverage_percent": 92.56
+    },
+    "notes": "Job counts overlap. Python 3.14 and 3.13 line counts differ; do not sum or compare them as identical denominators."
   },
   "hosted": {
     "source_commit": "7878875",

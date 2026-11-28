@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T11:16:41.584596+00:00",
+  "updated_utc": "2026-11-28T11:30:43.949305+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -186,17 +186,25 @@
       "source_url": "https://terminal3.io/products/agent-developer-kit",
       "status": "BLOCKED",
       "implementation_files": [
-        "integrations/terminal3/policy.py"
+        "integrations/terminal3/policy.py",
+        "integrations/terminal3/sdk_boundary.mjs",
+        "integrations/terminal3/package.json",
+        "integrations/terminal3/package-lock.json",
+        "scripts/terminal3_inspect.mjs"
       ],
-      "test_files": [],
-      "test_command": "",
-      "observed_result": "Local policy exists; no real ADK session evidenced.",
+      "test_files": [
+        "tests/commerce/terminal3_sdk.test.mjs"
+      ],
+      "test_command": "npm test --prefix integrations/terminal3",
+      "observed_result": "Actual pinned SDK identity/descriptor/delegation reads run with synthetic HTTP;31 tests pass95.73%, independent31+real-timer abort probe. No credentialed remote account or protected invocation.",
       "evidence_paths": [
-        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
+        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
+        "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json"
       ],
       "verified_commit": "",
-      "blocker": "Account/SDK access and current grant requirements unresolved.",
-      "next_action": "Verify official API access and relevant grant terms."
+      "blocker": "Actual account/DIDs/grants, reviewed protected-data contract/attestation, merchant principal binding, durable invocation/recovery and genuine adoption remain.",
+      "next_action": "Follow documented org/agent setup, save opaque agent credential privately; verify actual identity/permissions, then implement reviewed useful protected workflow. No wallet key or invented SDK."
     },
     {
       "id": "REACTIVE-LOOP-001",
@@ -856,14 +864,39 @@
         "tests/security/test_reactive_runtime.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "122 passed; 93.03% scoped line coverage; independent 121 focused +8 adversarial +1 restore pass. All event/model inputs synthetic; actual disposable PG17.6/backup/restore. Full frozen runtime 1507 passed/5 opt-in live skips, 87.92%.",
+      "observed_result": "122 passed; 93.03% scoped line coverage; independent 121 focused +8 adversarial +1 restore pass. All event/model inputs synthetic; actual disposable PG17.6/backup/restore. Full frozen runtime 1507 passed/5 opt-in live skips, 87.92%. Exact-source CI46139262359: all5 jobs pass; focused122/0 at92.64% onPython3.14.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
       "blocker": "Not activated hosted; no genuine deployed loop or associated real model run. Internal caller authentication, coordinated grants/policy, single authoritative retained database and operational acceptance required.",
       "next_action": "Keep internal and opt-in; complete reviewed deployment/history cutover and authorized real workflow before claiming live completion."
+    },
+    {
+      "id": "TERMINAL3-SDK-READ-001",
+      "integration": "terminal3",
+      "requirement": "Use official pinned stateless SDK to inspect exact identity, readonly descriptor and both delegation edges without granting execution authority",
+      "source_url": "https://docs.terminal3.io/developers/adk/reference",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/terminal3/sdk_boundary.mjs",
+        "integrations/terminal3/package.json",
+        "integrations/terminal3/package-lock.json",
+        "scripts/terminal3_inspect.mjs"
+      ],
+      "test_files": [
+        "tests/commerce/terminal3_sdk.test.mjs"
+      ],
+      "test_command": "npm test --prefix integrations/terminal3",
+      "observed_result": "31 passed/0 skipped;95.73% scoped line coverage. Actual SDK with synthetic fetch; no remote account or protected data. Independent31+real-timer stalled-body probe.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
+        "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json"
+      ],
+      "verified_commit": "",
+      "blocker": "No real account/DIDs/delegation evidence. Observations do not prove ownership, attestation or authorize invocation.",
+      "next_action": "Verify operator-provided account setup and explicit permission for bounded authenticated discovery; preserve separate protected-workflow/adoption gates."
     }
   ]
 }

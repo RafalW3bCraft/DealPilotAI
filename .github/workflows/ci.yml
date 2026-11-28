@@ -244,6 +244,32 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  terminal3-sdk:
+    name: Terminal 3 official stateless SDK (synthetic fetch, no account or credits)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/terminal3/package-lock.json
+      - name: Install and audit the pinned official client without install scripts
+        run: |
+          npm ci --prefix integrations/terminal3 --ignore-scripts
+          npm audit --prefix integrations/terminal3 --audit-level=low
+      - name: Exercise actual SDK wire signatures and fail-closed discovery
+        run: npm test --prefix integrations/terminal3 > terminal3-sdk-test.log 2>&1
+      - name: Retain synthetic SDK and coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: terminal3-sdk-evidence
+          path: terminal3-sdk-test.log
+          if-no-files-found: warn
+          retention-days: 14
+
   cortensor-contract:
     name: Pinned OpenMinion SDK contracts (no external inference)
     runs-on: ubuntu-latest

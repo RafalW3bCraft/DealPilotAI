@@ -1,6 +1,28 @@
 # Test evidence
 
-## Current candidate — Reactive correlation and governed inference
+## Current candidate — Terminal 3 stateless SDK discovery
+
+Pinned Node22/official `@terminal3/t3n-client`0.8.0: **31 passed/0 failed/0 skipped
+in0.389s**,95.73% line,88.00% branch,84.62% function coverage over the SDK boundary
+and CLI;85% line gate. The real SDK runs against injected synthetic HTTP. No
+credentialed account call, protected invocation, adoption or TEE proof occurred.
+Independent31 tests at95.65% before the provenance-only CLI change and a separate
+real-timer abort probe passed. Fixed stalled reads/cancellation and org ownership
+ambiguity. Final rerun includes untracked runtime source reporting.
+
+`npm ci --prefix integrations/terminal3 --ignore-scripts`, npm audit (zero known
+vulnerabilities), both Node syntax checks, Ruff, compileall, pipcheck and diff
+checks pass. Python runtime is unchanged from ddcca3d; its full results below
+are carried, not represented as a fresh full run. New six-job exact-source CI
+and staged scan are tracked in [SDK evidence](evidence/terminal3_sdk_reads_2026-11-28.json).
+
+## Verified ddcca3d — Reactive correlation and governed inference
+
+[Exact-source CI46139262359](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46139262359)
+passed all5 jobs: Python3.14 core1383 passed/14 skipped,198.136s,82.80%
+(8195/9897); focused Reactive122/0,10.522s,92.64% (478/516); optional QDay175/0,
+49.630s,92.56% (672/726); both local EVMs and pinned OpenMinion contracts pass.
+Counts overlap; interpreter-specific coverage denominators differ from local3.13.
 
 Python3.13.5 frozen runtime: **1,507 passed /5 skipped /38 warnings in362.32s**;
 **87.92% line coverage** (8,759/9,963). Actual local PostgreSQL17.6/Chromium and

@@ -7,7 +7,7 @@ genuine sponsor execution is missing. Next code: reviewed deployment artifacts/
 unsigned testnet plan, coherent policy/grant rollout and authoritative-history
 operation; then monitored pending claims and authorized review resolution. These
 remain engineering work, separate from funding/deployment/model approval and
-merchant data. Continue documented Terminal3 SDK and event-specific Algorand x402
+merchant data. Continue Terminal3 protected execution (official SDK discovery now tested) and event-specific Algorand x402
 when their actual protocol/access requirements are established; invent neither SDK.
 
 1. Publish operator-supplied authentic offerings through the now-enabled merchant
@@ -56,7 +56,7 @@ real authenticated merchant use. Follow the user's platform-first priorities.
 | 5 | Telegraph paid intelligence | Independently authenticated account/network/asset/consumption mapping and bounded spending authorization; do not fake escrow receipts |
 | 6 | Reactive runtime loop | Current Omni contracts plus authorized funded testnet origin/reactive/callback transactions and actual AI response |
 | 7 | QDay invoice payment | Exact invoice/token/network/recipient binding, authorized buyer transaction and genuine recovery evidence |
-| 8 | Terminal3 and Algorand x402 | Actual SDK/account/protected operation and truthful adoption; named qualifying event/access plus official protocol implementation |
+| 8 | Terminal3 and Algorand x402 | Actual account/protected operation and truthful adoption (SDK discovery tested); named qualifying event/access plus official protocol implementation |
 | 9 | CMC submission package | Campaign/originality ruling, genuine useful feature demo, real submission-linked social draft approved before posting |
 
 Before public account activation: hosted managed migrations 003–009, reviewed
