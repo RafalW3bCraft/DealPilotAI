@@ -23,6 +23,13 @@ Do not fabricate an offer, expiry, discount or permission to fulfill an item.
 
 ## Prepare the test wallet
 
+**Funding confirmed:** on 2026-11-28, the operator supplied a dedicated public
+buyer address; read-only RPC at block 4,326,196 confirmed **1 tQDAY and 5 tUSD8**.
+[Evidence](evidence/qday_wallet_funding_2026-11-28.json). No signature or invoice
+payment was performed. The next operator input is an authentic approved offering,
+its explicit token price and a distinct merchant recipient, not another faucet
+claim. A connected or funded address is not proof of wallet control.
+
 The public endpoint needs no API credential. Local ignored `.env` uses the
 existing supported variable only:
 
@@ -54,6 +61,13 @@ Use a dedicated externally owned test wallet; never paste a private key or seed
 into the website, terminal arguments, repository or chat. Follow the organizer's
 [Aevum setup](https://qday.io/builder-challenge): add chain 44005, then claim test
 gas and tUSD8 through the linked [official faucet](https://faucet.qday.info).
+If that web faucet rejects a new address for lacking Ethereum mainnet holdings,
+the organizer FAQ documents an alternative: verified members of its linked
+official Discord can use `/faucet` with their public address in `#faucet` once
+for 1 tQDAY and 5 tUSD8. This operator used that route successfully. The FAQ says
+mainnet holdings are unnecessary; do not purchase mainnet assets to work around
+the discrepancy. The wiki's on-chain faucet requires initial gas and cannot
+bootstrap an entirely empty wallet.
 The organizer publishes tUSD8 at
 `0x456569838f1d43009A91ebA4263147Afd7233483`, six decimals. A testnet balance is
 not real revenue. Share only the public address and whether funding succeeded.
@@ -66,8 +80,8 @@ Let the wallet retrieve its metadata;
 the independently checked precision is six decimals. Keep the buyer wallet and
 merchant recipient distinct: the invoice contract rejects self-payments. Copy the
 buyer account's public `0x...` address using the wallet's account-copy button.
-The next operator input is this public address and the result of the faucet claim,
-not a password, API key or signature. Wallet connection/signing is not yet exposed
+For a new operator, provide the public address and result of the faucet claim,
+not a password or API key. Wallet connection/signing is not yet exposed
 by the public application.
 
 The new wallet-proof verifier does not support Anjoman-style smart wallets.
@@ -77,15 +91,20 @@ allowance and payment transactions.
 
 ## Complete before public QDay activation
 
-1. Atomically bind a canonical platform order, merchant recipient, approved token
-   amount, buyer wallet, consent and inventory claim across all payment rails.
+The [internal goods boundary](QDAY_GOODS_ORDERS.md) now implements atomic
+cross-rail conversion, exact token consent, settlement/stock accounting and
+manual fulfillment under local PostgreSQL tests. It is not publicly wired or
+hosted-migrated, and does not settle the existing experimental invoice journals.
+
+1. Supply authentic offerings and merchant-approved recipient/token terms;
+   wire the tested canonical order/rail/stock boundary to authenticated routes.
 2. Review the token implementation and original router build; deploy only after
    an explicit deployment plan and authorization. Record the actual address and
    code hash; no address is currently fabricated or configured.
 3. Provision reviewed PostgreSQL journal/proof grants, migration and legacy cutover;
    run an isolated hosted restore/restart drill without overwriting current data.
-4. Implement settlement/reorg/review state, reconciliation and public wallet UI.
-   Keep uncertain outcomes retained; observations never mean PAID.
+4. Complete public wallet UI, operational reconciliation and reorg review/resolution.
+   Keep uncertain outcomes retained; connectivity/observation probes never mean PAID.
 5. Execute the authorized capped TestNet journey below and independently review
    its correlated evidence and negative cases before promoting activation.
 

@@ -5,10 +5,14 @@
    is still missing. Select PRIMARY_STORE_SLUG after the intended store exists.
 2. QDay PostgreSQL policy/reservation/observation foundation is implemented and
    tested internally. EOA proofs and canonical held-quote scope now pass local crypto/PG tests.
-   Resolve the atomic canonical platform order/rail/inventory transition, approved
-   token pricing/recipient, wallet-payer binding and buyer consent; implement settlement and single-authority legacy cutover, reviewed
+   The new optional goods adapter implements canonical atomic order/rail/stock,
+   explicit token terms, wallet binding/consent, receipt/stock settlement and manual
+   fulfillment internally. Finish authenticated wallet HTTP/UI and merchant
+   token-term approval, review monitoring/resolution and single-authority legacy cutover, reviewed
    hosted grants/recovery, buyer UI and authorized deployment/payment. Preserve
    all review states and ambiguous holds.
+   Buyer faucet funding is confirmed; obtain the authentic offering, approved
+   token price and distinct merchant recipient instead of repeating faucet setup.
 3. Complete remaining sponsor protocol/runtime work and refund/dispute/shipping
    operations. Obtain the required account, event, network and financial approvals
    before genuine external execution; do not describe all code work as externally

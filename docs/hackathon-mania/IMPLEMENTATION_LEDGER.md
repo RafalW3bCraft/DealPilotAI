@@ -1,3 +1,35 @@
+# 2026-11-28 — QDay goods order/consent/settlement checkpoint
+
+Branch hackathon-mania; source **d3f1499**; initial b2dac56 matching origin.
+Preserved the operator's untracked task note and ignored environment values.
+Applied existing ECC security-review/verification-loop/production-audit with
+independent scoped review; no new adapter installation.
+
+Confirmed supplied buyer wallet funding read-only:1 tQDAY/5 tUSD8, chain44005.
+Implemented atomic cross-rail goods conversion, distinct integer token terms,
+scoped EOA/session validation, explicit durable consent before calldata release,
+fresh router verification and exactly-once stock/receipt accounting, recovery
+reads, manual fulfillment and monotonic canonical-review fencing. PayPal actions
+and cleanup reject QDay rows. Added explicit optional PostgreSQL migration and
+47 regression cases; extended the optional CI job with PostgreSQL17 container
+clients for restore. [Boundary/limits](QDAY_GOODS_ORDERS.md).
+
+Review repaired receipt tampering detection, same-TX reorg contradiction,
+fulfillment/review races, final consent expiry and nullable-review/schema drift.
+Actual dump/restore exposed PostgreSQL equivalent array-cast rewriting; repaired
+narrow normalization without weakening CHECK validation. Independent47 tests+
+5 extra probes pass. Frozen full1318 passed/6 skipped/38 warnings,397.14s,
+87.44% line coverage. One unset evidence-ledger test variable resolved with a
+separate1-pass PostgreSQL run. Static checks/audits/staged secret scan pass;
+exact-source CI46122723087 passed all five jobs: Python3.14 core1213/12,
+82.71%; optional wallet/goods102/0,91.10%; both EVMs/SDK. [Evidence](evidence/qday_goods_orders_2026-11-28.json).
+
+Hosted7878875/00038 and payment flags unchanged. No hosted optional migration,
+wallet signature, deployment or transfer. Next executable engineering: protected
+wallet HTTP/UI, merchant token-term approval and review operations, hosted/legacy
+cutover and canonicality resolution. External inputs: authentic offering, token
+price/distinct merchant payee and reviewed bounded network execution.
+
 # 2026-11-28 — QDay local environment and wallet setup
 
 The operator supplied official network parameters. Verified the ignored `.env`

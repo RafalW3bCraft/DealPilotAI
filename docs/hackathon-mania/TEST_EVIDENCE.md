@@ -1,5 +1,33 @@
 # Test evidence
 
+## Current source — d3f1499, optional QDay goods financial boundary
+
+Frozen full Python 3.13.5 run: **1,318 passed /6 skipped /38 warnings in397.14s**;
+**87.44% line coverage** (8,141/9,310), actual isolated PostgreSQL and Chromium.
+All47 new goods cases ran. Five skips require opt-in external provider probes;
+the separate `EVIDENCE_TEST_POSTGRES_URL` was unset for one existing ledger case.
+That case then passed in1.01s against the same disposable local database; this
+does not turn the full run into1319/5. Branch coverage/types not claimed.
+
+Independent47 focused cases passed130.93s, plus5 adversarial probes31.38s.
+Tests include local EOA signatures, real PostgreSQL concurrency and actual local
+pg_dump/restore; RPC settlement data/identities/offerings are synthetic. New
+goods-module full-run line coverage is89% (261/293). Compilation, Ruff, pipcheck,
+core/optional dependency audits and staged redacted secret scan pass. The earlier
+153-case affected run overlapped final test additions and is supplementary only.
+Source [CI46122723087](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087)
+passed all five jobs. Python 3.14 core:1,213 passed/12 skipped,176.412s,82.71%
+coverage; separate optional wallet/goods job:102 passed/0 skipped,21.043s,91.10%
+critical coverage (85% gate). Both EVM jobs and SDK pass. Existing action runtime
+deprecation annotations remain; warning-free CI is not claimed. Hosted source
+remains7878875/00038 with financial controls off.
+
+Genuine bounded read-only funding observation:1 tQDAY/5 tUSD8 on chain44005,
+block4326196, six decimals and canonical block-hash recheck. No actual operator
+signature, router deployment, transfer or commerce settlement was performed.
+[Exact scope, repairs and artifacts](evidence/qday_goods_orders_2026-11-28.json) ·
+[Funding evidence](evidence/qday_wallet_funding_2026-11-28.json).
+
 ## Current source — 7878875, scoped wallet proofs and owner operations
 
 Frozen local full run: **1,272 passed / 5 skipped / 38 warnings in 312.16 seconds**,

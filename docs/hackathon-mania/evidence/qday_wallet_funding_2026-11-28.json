@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-11-28T07:24:26.175842+00:00",
+  "rpc_url": "https://rpc-test.qday.info",
+  "chain_id": 44005,
+  "public_address": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+  "block_number": 4326196,
+  "block_hash": "0x88ce0589e99b4eb4adfe7dc79807a7bea33a9077076367b923914870a733a9cc",
+  "canonical_rechecked": true,
+  "account_code": "0x",
+  "native_units": 1000000000000000000,
+  "native_tqday": "1",
+  "asset_contract_address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "asset_decimals": 6,
+  "asset_units": 5000000,
+  "tusd8": "5",
+  "scope": "Read-only balance observation, not wallet ownership or commerce settlement",
+  "transactions_sent": false,
+  "source_commit": "b2dac56d0fed1cdf8e86ef0935d96cccb516fa9f",
+  "official_configuration_source": "https://qday.io/builder-challenge",
+  "limitation": "No faucet transaction hashes were supplied or independently correlated. Balance observed via one RPC with same-block canonical hash recheck. This does not prove control, buyer consent or invoice payment."
+}

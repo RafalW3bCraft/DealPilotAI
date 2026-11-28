@@ -3,6 +3,44 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
+## Current source checkpoint — d3f1499, optional QDay goods rail
+
+The supplied buyer wallet is funded: read-only chain 44005 verification at
+2026-11-28 07:24:26 UTC confirmed **1 tQDAY / 5 tUSD8** with a same-block hash
+recheck. [Funding evidence](evidence/qday_wallet_funding_2026-11-28.json).
+This is neither control proof nor a purchase; no transaction was requested/sent.
+
+Implemented [internal goods orders](QDAY_GOODS_ORDERS.md): atomic exclusive
+PayPal/QDay quote conversion, separately approved integer token prices, scoped
+EOA/session binding, durable exact consent before calldata release, independent
+router receipt verification, one stock debit, replay/restart handling and manual
+fulfillment permissions. Canonical contradictions persist a review flag that
+blocks concurrent fulfillment without counting consumed stock twice. Historical
+reads revalidate retained evidence but do not attest fresh chain canonicality.
+Optional explicit PostgreSQL schema; no hosted migration or public registration.
+
+Independent review passed **47 focused PostgreSQL/signature/restore tests** and
+**5 adversarial probes**, synthetic RPC only. It found and verified repairs for
+retained-receipt integrity, canonical contradictions/fulfillment races, final
+consent expiry and nullable-review/schema drift. Local restore initially exposed
+equivalent PostgreSQL cast rewriting; narrow normalization repaired it while
+altered CHECKs remain rejected. Frozen full run: **1,318 passed / 6 skipped /
+38 warnings in 397.14 seconds**, **87.44% line coverage** (8,141/9,310).
+Five skips are opt-in provider probes. A separate PostgreSQL evidence-ledger
+variable was unset; that sixth skipped case subsequently passed independently
+against the same disposable database (1 passed,1.01s), not counted into the full
+run. Compile, Ruff, pipcheck, both dependency audits and staged secret scan pass.
+[Source CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087)
+passed all five jobs: Python 3.14 core **1,213 passed /12 skipped**,82.71% coverage;
+optional financial job **102 passed /0 skipped**,91.10% coverage. [Checkpoint evidence](evidence/qday_goods_orders_2026-11-28.json).
+
+**Hosted source remains 7878875 / 00038-kow. Public payments remain off.**
+Next code: authenticated/rate-limited wallet HTTP/UI and review operations,
+merchant token-term approval, legacy/hosted cutover and full reorg resolution.
+External inputs: authentic offering and distinct merchant recipient/token price,
+reviewed token/router deployment and genuine buyer-approved transaction. Wallet
+funding is resolved; do not ask the operator to claim it again.
+
 ## Operator setup follow-up — public Aevum RPC
 
 Confirmed the ignored local `.env` already contains the official `AEVUM_RPC_URL`;

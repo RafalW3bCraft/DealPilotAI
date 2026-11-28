@@ -11,12 +11,22 @@ The new protocol is implemented and tested on a local EVM. It has **not** been
 deployed to Aevum, connected to a public wallet workflow or used for a genuine
 tUSD8 payment. The live staging site is not a working QDay payment demonstration.
 
+The internal PostgreSQL goods adapter now supports atomic PayPal/QDay quote
+exclusion, separately approved integer token terms, session-bound wallet proof,
+durable buyer consent, receipt/stock settlement and manual fulfillment permissions.
+Independent review ran **47 local signature/PostgreSQL/restore tests plus 5
+adversarial probes**, with synthetic RPC only. [Implementation and activation
+limits](../../QDAY_GOODS_ORDERS.md). A genuine read-only balance check confirmed
+the operator's buyer wallet has **1 tQDAY and 5 tUSD8**; this is not a purchase.
+[Funding evidence](../../evidence/qday_wallet_funding_2026-11-28.json).
+
 ## Source and reproduction
 
 - Contract: [QDayInvoicePayments.sol](../../../../integrations/aevum/contracts/QDayInvoicePayments.sol).
 - Durable internal reservation: [router_dispatch.py](../../../../integrations/aevum/router_dispatch.py),
   tested locally with same-ID concurrency/restart guards; no broadcast/settlement.
 - Wallet plan and verifier: [invoice_protocol.py](../../../../integrations/aevum/invoice_protocol.py).
+- Internal goods financial boundary: [qday_orders.py](../../../../commerce/qday_orders.py).
 - Exact architecture, safeguards, local setup, dependency notices and remaining
   activation gates: [protocol guide](../../QDAY_INVOICE_PROTOCOL.md).
 - Python adversarial tests: [protocol cases](../../../../tests/commerce/test_aevum_invoice_protocol.py).

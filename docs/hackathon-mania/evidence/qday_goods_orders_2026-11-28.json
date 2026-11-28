@@ -1,0 +1,135 @@
+{
+  "recorded_at": "2026-11-28T07:47:05.889977+00:00",
+  "initial_commit": "b2dac56d0fed1cdf8e86ef0935d96cccb516fa9f",
+  "source_commit": "d3f14990481c7f855be7913383e986ac89958a22",
+  "branch": "hackathon-mania",
+  "scope": "Optional internal PostgreSQL goods rail; public activation is not complete",
+  "source_files": {
+    ".github/workflows/ci.yml": "ce0627d5d5332e210d1c09c09d3a6ba8b35d6785153872baf7f5fc82152dbc0f",
+    "commerce/qday_orders.py": "e1b29d3f62683dd00e0c776d20346b7173612693b00bed25760be3191dc0d7bb",
+    "commerce/quote_wallet_proofs.py": "0799644a7412a1ced96c38dae3ccf9505f73cf87f1e48796e20b919a222e9ccd",
+    "commerce/tenant_orders.py": "a07b35edf6124326a1b43484009794457f3f968ef54f6e34a8c6b103f790d91d",
+    "commerce/tenant_reservations.py": "d8de0f1743c9ae3aca94584f40c61208a89163d56d2466095118489744cc186f",
+    "integrations/aevum/wallet_proofs.py": "0523cdc38e1637aefe7e35b2f4077d620c2d2bfc0b4dbddb2321539078750dd1",
+    "migrations/013_qday_goods_orders.sql": "f1a553cf859ceb62be2abef15336892583fa90890cf3cc90fd8c3a3d70d322fd",
+    "tests/integration/test_qday_goods_orders_postgres.py": "a2e4549e9e1a256c713d54a3505f3c4c7f4e130b5ed05c761f1ee197dd82c771"
+  },
+  "wallet_funding_evidence": "qday_wallet_funding_2026-11-28.json",
+  "full_tests": {
+    "command": "TEST_POSTGRES_URL=<disposable dealpilot_test> COVERAGE_FILE=/tmp/dealpilot-qday-goods-final.coverage python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing --cov-report=xml:/tmp/dealpilot-qday-goods-final-coverage.xml --junitxml=/tmp/dealpilot-qday-goods-final-junit.xml",
+    "python": "3.13.5",
+    "passed": 1318,
+    "skipped": 6,
+    "warnings": 38,
+    "seconds": 397.14,
+    "lines_covered": 8141,
+    "lines_valid": 9310,
+    "line_coverage": "0.8744",
+    "artifacts": [
+      "/tmp/dealpilot-qday-goods-final.log",
+      "/tmp/dealpilot-qday-goods-final-junit.xml",
+      "/tmp/dealpilot-qday-goods-final-coverage.xml"
+    ],
+    "provider_rpc": "synthetic",
+    "real_local_services": [
+      "PostgreSQL 17",
+      "Chromium",
+      "local EOA cryptography",
+      "isolated PostgreSQL dump/restore"
+    ]
+  },
+  "additional_postgres": {
+    "command": "EVIDENCE_TEST_POSTGRES_URL=<same disposable dealpilot_test> python -m pytest -q tests/commerce/test_evidence_ledger.py::test_postgres_roundtrip_in_isolated_schema",
+    "passed": 1,
+    "seconds": 1.01,
+    "note": "Separate successful run resolves one full-run skip; do not relabel full run as 1319/5"
+  },
+  "independent_review": {
+    "agent": "independent_platform_review",
+    "focused_passed": 47,
+    "focused_seconds": 130.93,
+    "adversarial_passed": 5,
+    "adversarial_seconds": 31.38,
+    "remaining_material_findings": 0,
+    "scope": "Internal optional boundary only, synthetic RPC; no public activation or production certification"
+  },
+  "checks": {
+    "compilation": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "core_dependency_audit": "No known vulnerabilities found",
+    "optional_dependency_audit": "No known vulnerabilities found",
+    "staged_redacted_secret_scan": "No findings",
+    "projectwide_type_check": "NOT RUN; not claimed",
+    "branch_coverage": "NOT RUN; not claimed"
+  },
+  "debug_history": [
+    "Expected initial red: missing commerce.qday_orders module",
+    "Fixture dependency import repaired without relaxing assertions",
+    "Independent review repaired missing offline receipt validation and exact PAID bindings",
+    "Repaired same-transaction canonical contradiction detection, durable monotonic review and fulfillment race",
+    "Repaired post-proof final consent timestamp and nullable-review/schema drift",
+    "Dump/restore exposed equivalent PostgreSQL array casts; literal-only normalization preserves logic/check validation",
+    "Earlier focused runs overlapped code additions; 153-case regression run is supplementary, not frozen final acceptance"
+  ],
+  "ci": {
+    "run_id": 46122723087,
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087",
+    "head_sha": "d3f14990481c7f855be7913383e986ac89958a22",
+    "status": "PASS",
+    "optional_job": {
+      "status": "PASS",
+      "python": "3.14",
+      "passed": 102,
+      "skipped": 0,
+      "seconds": 21.043,
+      "line_coverage": "91.10%",
+      "covered_lines": 430,
+      "valid_lines": 472,
+      "coverage_gate": "85%",
+      "artifacts": "/tmp/dealpilot-qday-orders-ci-optional"
+    },
+    "all_five_jobs_passed": true,
+    "core_job": {
+      "python": "3.14",
+      "passed": 1213,
+      "skipped": 12,
+      "seconds": 176.412,
+      "line_coverage": "82.71%",
+      "covered_lines": 7662,
+      "valid_lines": 9264,
+      "coverage_gate": "80%",
+      "artifacts": "/tmp/dealpilot-qday-orders-ci-core"
+    },
+    "annotations": "Existing actions use deprecated Node20 targets; runner forces Node24. All jobs passed; warning-free CI not claimed."
+  },
+  "hosted": {
+    "source_commit": "7878875",
+    "revision": "dealpilotai-staging-00038-kow",
+    "changed_this_checkpoint": false,
+    "public_payments_enabled": false,
+    "optional_goods_migration_applied": false,
+    "catalog_readonly_check": {
+      "observed_at": "2026-11-28T07:51:43.667198+00:00",
+      "url": "https://ifdeal.tech/api/catalog",
+      "item_count": 0,
+      "method": "GET"
+    }
+  },
+  "financial_actions": {
+    "operator_wallet_signature": false,
+    "deployment": false,
+    "broadcast": false,
+    "transfer": false,
+    "genuine_invoice_settlement": false
+  },
+  "remaining_gates": [
+    "Authentic offering, distinct merchant recipient and approved integer token prices",
+    "Authenticated nonrevoked-session/CSRF/rate-limited public wallet routes and UI",
+    "Merchant token-term approval and owner review/monitoring surface",
+    "Reviewed token implementation and reproducible router deployment/runtime policy",
+    "Managed migration/grants, legacy replay cutover, old-worker exclusion and hosted restore",
+    "Operational canonicality monitoring and authorized review/negative-outcome resolution",
+    "Genuine buyer-approved testnet settlement, recovery and submission evidence"
+  ]
+}

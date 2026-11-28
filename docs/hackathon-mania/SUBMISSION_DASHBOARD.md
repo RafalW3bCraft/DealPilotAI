@@ -21,3 +21,11 @@ technology in any entry. Judge demonstrations must identify genuine evidence,
 reused code and limitations. No public post, video or submission form was sent.
 
 Latest limited staging is 7878875 / 00038-kow, including owner operational views; financial controls remain off. See [evidence](evidence/qday_wallet_proofs_2026-11-28.json). Local contract execution and read-only metadata never replace a track's actual network evidence.
+# 2026-11-28 QDay engineering update — not submission-ready
+
+New source d3f1499 adds internally reviewed goods order/consent/settlement and
+fulfillment accounting. Independent47 focused tests+5 probes, synthetic RPC;
+full1,318 passed/6 skipped. A funded buyer balance is independently observed,
+not an invoice payment. [QDay boundary](QDAY_GOODS_ORDERS.md). Public wallet UI,
+merchant terms, hosted/legacy cutover, reviewed network deployment and genuine
+settlement/demo evidence remain; no event becomes READY_TO_SUBMIT.

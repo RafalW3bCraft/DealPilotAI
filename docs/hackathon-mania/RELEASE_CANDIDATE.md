@@ -138,3 +138,15 @@ still gates. No production or hackathon submission readiness is claimed.
 [Checkpoint evidence](evidence/qday_dispatch_2026-11-27.json) ·
 [Account activation history](HOSTED_ACCOUNTS_2026-11-27.md) ·
 [Protocol and activation gates](QDAY_INVOICE_PROTOCOL.md).
+# Optional financial source candidate — d3f1499 (not deployed)
+
+Local full1,318 passed/6 skipped/38 warnings,87.44% line coverage; one omitted
+PostgreSQL ledger case passed separately. Independent47 goods tests+5 probes;
+compile/lint/dependency consistency/audits/staged secret scan pass.
+[Evidence](evidence/qday_goods_orders_2026-11-28.json). Exact-source CI46122723087
+passed all five jobs (core1213/12; optional wallet/goods102/0). No new hosted
+image/revision/migration or payment switch. Hosted
+release below remains7878875/00038-kow. The optional QDay schema has not been
+applied; if later applied, older PayPal-only binaries are not safe rollback
+candidates while QDay rows exist. Operator-approved coordinated recovery is
+required before that cutover. Public activation and submission gates remain open.

@@ -60,3 +60,13 @@ There is no automatic destructive downgrade. Preserve previous tables, session
 cutover consumption records and financial history. After tenant payment activation,
 an older hold-only image is not a compatible availability calculator; see
 [payment recovery](PAYMENT_RECONCILIATION.md).
+# Optional QDay goods migration13 — not automatic platform schema13
+
+`migrations/013_qday_goods_orders.sql` is independent schema v1, applied only by
+`commerce.qday_orders.migrate_qday_orders(engine)` after platform schema9,
+wallet proofs and policy registry exist. It widens recipient/provider constraints
+and adds immutable terms/receipt/review metadata; no hosted application occurred.
+Tests preserve existing PayPal orders and demonstrate local PostgreSQL dump/restore
+without a second stock debit. Hosted restore/grants and old-worker/legacy cutover
+are still gates. An old PayPal-only binary must not run after QDay rows exist.
+See [exact procedure and limits](hackathon-mania/QDAY_GOODS_ORDERS.md).

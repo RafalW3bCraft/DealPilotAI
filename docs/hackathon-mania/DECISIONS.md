@@ -284,3 +284,20 @@ cannot substitute for authorized merchant offerings. Owner operational counts ar
 private read-only observations, never a release/payment approval or automated
 reconciliation action. Keep current hosted financial switches off until reviewed
 engineering and genuine evidence gates pass.
+# 2026-11-28 — Optional QDay financial authority and historical evidence
+
+Use the shared goods-order unique quote and inventory accounting for QDay/PayPal
+rail exclusion. Keep explicit integer token prices separate from USD catalog
+quotes and control proofs separate from buyer transfer consent. Persist pending
+authority before calldata release. Reuse the existing PostgreSQL journal's policy
+registry only; do not pretend its separately committed invoice methods are atomic
+with financial orders. The new terms/receipt ledger commits with stock/order.
+
+Revalidate retained receipt evidence offline for historical reads, and label it
+`fresh_chain_check:false`. Persist a monotonic canonical-contradiction review
+flag, deny fulfillment under shared stock locks, and leave already-consumed stock
+consumed. No automatic resolution or fresh-canonicality monitoring is claimed.
+Optional migration13 is independent v1, not auto platform schema13. Stop old
+workers before cutover; an old PayPal-only binary is not a rollback once QDay rows
+exist. Keep public activation off pending HTTP/UI/merchant approval, hosted
+grants/recovery/legacy cutover and genuine reviewed network evidence.

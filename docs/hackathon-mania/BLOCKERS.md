@@ -2,12 +2,20 @@
 
 ## Engineering still required
 
-- QDay now also has internally tested EOA proofs and canonical held-quote scoping;
-  this is not financial-order conversion or transfer consent. See
+- The optional internal QDay goods order/consent/settlement/stock and manual
+  fulfillment boundary is implemented and independently tested (47 focused
+  cases +5 adversarial probes). See [exact scope](QDAY_GOODS_ORDERS.md).
+  Public authenticated wallet HTTP/UI, merchant token-term approval, surfacing
+  paid-but-review-required records in owner operations, legacy cutover, hosted
+  migration/grants/restore and broader reorg resolution remain. This is a new
+  candidate, not a public payment activation.
+
+- Historical foundation: QDay has internally tested EOA proofs and canonical held-quote scoping;
+  these proof-only modules are not financial-order conversion or transfer consent. See
   [proof scope](QDAY_WALLET_PROOFS.md). The internal PostgreSQL journal has shared policy epochs,
   immutable reservations/observations, unique business-reference and transaction
   slots. 42 actual DB cases pass independently. It is not wired to canonical
-  platform order/quote/inventory/wallet authority, settlement or legacy cross-rail
+  the new goods adapter's order/quote/inventory/wallet authority, settlement or legacy cross-rail
   consumption. Hosted cutover/grants/recovery, buyer UI and genuine payments
   remain. Existing SQLite adapters retain their limits. Never promote an
   observation or legacy transfer to paid.
@@ -26,6 +34,9 @@
   for the separate referral lane. Scraped offers are not merchant inventory.
 - QDay token implementation review and explicit testnet deployment/payment
   authorization; no payment contract address, wallet signature or genuine transfer.
+- Dedicated buyer wallet funding is resolved: 1 tQDAY and 5 tUSD8 independently
+  observed on chain 44005. Recipient and real merchant token terms are still
+  required; do not use the buyer address as its own payee.
 - Sponsor account/eligibility/originality and submission destinations, genuine
   transaction/runtime evidence, video approval/publication and submission actions.
   BCH deadline passed; no late acceptance. No entry is ready to submit.

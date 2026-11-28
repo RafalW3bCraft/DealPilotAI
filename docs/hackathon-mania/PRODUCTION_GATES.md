@@ -17,3 +17,13 @@ Limited account staging is available. Merchant-pilot, live-money production and
 hackathon submission readiness remain separate and incomplete. Runtime readiness
 200 does not prove any of those levels. No adoption/revenue/payment is fabricated.
 See [release candidate](RELEASE_CANDIDATE.md) and [current status](STATUS.md).
+# 2026-11-28 optional QDay goods boundary
+
+Source d3f1499 implements internally reviewed quote/rail/stock conversion,
+separate token consent, receipt settlement and manual fulfillment. Frozen full
+1,318 passed/6 skipped; independent47 goods tests and5 adversarial probes.
+The operator wallet is funded, not paid. [Evidence and remaining
+gates](QDAY_GOODS_ORDERS.md). No public activation, hosted optional migration,
+review dashboard integration, broad reorg recovery, router deployment or actual
+settlement is certified. Hosted release remains7878875/00038; this checkpoint
+does not close merchant-pilot, live-money or sponsor-submission gates.
