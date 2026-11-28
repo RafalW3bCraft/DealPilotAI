@@ -36,8 +36,8 @@ class TenantOrders:
     def _row(connection, identifier):
         if not isinstance(identifier, str) or re.fullmatch(r'[a-f0-9]{32}', identifier) is None:
             raise PermissionError('Order unavailable')
-        row = connection.execute(select(tenant_orders).where(tenant_orders.c.id == identifier)).mappings().first()
-        if row is None:
+        row = connection.execute(select(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier)).mappings().first()
+        if row is None or row['provider'] != 'paypal_sandbox':
             raise PermissionError('Order unavailable')
         return row
 
@@ -59,6 +59,8 @@ class TenantOrders:
         return set()
 
     def _view(self, row, actor):
+        if row['provider'] != 'paypal_sandbox':
+            raise PermissionError('Order unavailable')
         role = self._role(actor, row)
         expired = row['state'] == 'PREPARED' and row['expires_at'] <= int(self.reservations.clock())
         return {**row['snapshot'], 'id': row['id'], 'quote_id': row['quote_id'],
@@ -85,7 +87,8 @@ class TenantOrders:
                 if m['status'] not in {'suspended', 'rejected'}]
         with self.engine.connect() as connection:
             rows = connection.execute(select(tenant_orders).where(
-                (tenant_orders.c.shopper_actor == actor) | tenant_orders.c.organization_id.in_(orgs))
+                ((tenant_orders.c.shopper_actor == actor) | tenant_orders.c.organization_id.in_(orgs)),
+                tenant_orders.c.provider == 'paypal_sandbox')
                 .order_by(tenant_orders.c.created_at.desc(), tenant_orders.c.id).limit(100)).mappings().all()
         return [self._view(row, actor) for row in rows]
 
@@ -101,6 +104,8 @@ class TenantOrders:
             product = self.reservations._product(connection, quote['organization_id'], quote['snapshot']['sku'])
             existing = connection.execute(select(tenant_orders).where(tenant_orders.c.quote_id == quote_id)).mappings().first()
             if existing is not None:
+                if existing['provider'] != 'paypal_sandbox':
+                    raise ValueError('Quote already belongs to another payment workflow')
                 return self._view(existing, actor)
             hold = connection.execute(select(inventory_holds).where(
                 inventory_holds.c.quote_id == quote_id).with_for_update()).mappings().first()
@@ -141,11 +146,11 @@ class TenantOrders:
             if row['state'] != expected:
                 return None
             if expected == 'PREPARED' and row['expires_at'] <= int(self.reservations.clock()):
-                connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier).values(
+                connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier).values(
                     state='CANCELED', version=row['version'] + 1))
                 self.directory._audit(connection, actor, row['organization_id'], 'prepared_order_expired', identifier)
                 return None
-            connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier).values(
+            connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier).values(
                 state=target, version=row['version'] + 1))
             self.directory._audit(connection, actor, row['organization_id'], 'payment_' + target.lower(), identifier)
             return dict(row)
@@ -154,7 +159,7 @@ class TenantOrders:
         with self.engine.begin() as connection:
             row = self._row(connection, identifier)
             if row['state'] not in {'PAID', 'CANCELED', 'REQUIRES_REVIEW'}:
-                connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier,
+                connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier,
                     tenant_orders.c.state == row['state']).values(state='REQUIRES_REVIEW', version=row['version'] + 1))
                 self.directory._audit(connection, 'payment-verifier', row['organization_id'],
                                       'payment_requires_review', identifier)
@@ -228,7 +233,7 @@ class TenantOrders:
                 raise ValueError('Unexpected created-order state')
             approval = self._approval_url(payload)
             with self.engine.begin() as connection:
-                changed = connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier,
+                changed = connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier,
                     tenant_orders.c.state == 'CREATE_PENDING').values(provider_order_id=provider_id,
                     approval_url=approval, state='AWAITING_APPROVAL', version=tenant_orders.c.version + 1))
                 if changed.rowcount != 1:
@@ -269,7 +274,7 @@ class TenantOrders:
             connection.execute(update(tenant_products).where(
                 tenant_products.c.organization_id == current['organization_id'],
                 tenant_products.c.sku == current['sku']).values(stock=after, version=version))
-            connection.execute(update(tenant_orders).where(tenant_orders.c.id == current['id']).values(
+            connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == current['id']).values(
                 state='PAID', capture_id=capture_id, approval_url=None, version=current['version'] + 1))
             MerchantCatalog._audit(connection, {'organization_id': current['organization_id'],
                 'user_id': 'payment-verifier'}, current['sku'], before, after, version,
@@ -293,7 +298,7 @@ class TenantOrders:
                 self._settle(row, self.gateway.get_order(row['provider_order_id']))
             elif observed.get('status') in {'CREATED', 'PAYER_ACTION_REQUIRED'}:
                 with self.engine.begin() as connection:
-                    connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier,
+                    connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier,
                         tenant_orders.c.state == 'CAPTURE_PENDING').values(state='AWAITING_APPROVAL',
                         version=tenant_orders.c.version + 1))
             else:
@@ -338,7 +343,7 @@ class TenantOrders:
             if row['state'] not in {'PREPARED', 'CANCELED'}:
                 raise ValueError('Remote payment may exist; reconcile instead of releasing inventory')
             if row['state'] == 'PREPARED':
-                connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier).values(
+                connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier).values(
                     state='CANCELED', version=row['version'] + 1))
                 self.directory._audit(connection, actor, row['organization_id'], 'prepared_order_canceled', identifier)
         return self.get(actor, identifier)
@@ -348,6 +353,7 @@ class TenantOrders:
         now, count = int(self.reservations.clock()), 0
         with self.engine.connect() as connection:
             candidates = connection.execute(select(tenant_orders.c.id).where(
+                tenant_orders.c.provider == 'paypal_sandbox',
                 tenant_orders.c.state == 'PREPARED', tenant_orders.c.expires_at <= now)
                 .order_by(tenant_orders.c.expires_at, tenant_orders.c.id).limit(1000)).scalars().all()
         for identifier in candidates:
@@ -356,7 +362,7 @@ class TenantOrders:
                 connection.execute(select(tenant_products.c.sku).where(
                     tenant_products.c.organization_id == row['organization_id'],
                     tenant_products.c.sku == row['sku']).with_for_update()).first()
-                changed = connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier,
+                changed = connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier,
                     tenant_orders.c.state == 'PREPARED', tenant_orders.c.expires_at <= now).values(
                     state='CANCELED', version=tenant_orders.c.version + 1))
                 if changed.rowcount == 1:
@@ -374,7 +380,7 @@ class TenantOrders:
             role = self._role(actor, row)
             if state not in self._allowed(role, row):
                 raise PermissionError('Fulfillment transition denied')
-            changed = connection.execute(update(tenant_orders).where(tenant_orders.c.id == identifier,
+            changed = connection.execute(update(tenant_orders).where(tenant_orders.c.provider == 'paypal_sandbox', tenant_orders.c.id == identifier,
                 tenant_orders.c.version == version, tenant_orders.c.state == 'PAID',
                 tenant_orders.c.fulfillment_state == row['fulfillment_state']).values(
                 fulfillment_state=state, version=version + 1))

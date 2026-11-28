@@ -8,6 +8,7 @@ Contract/delegated wallets require a separate ERC-1271 implementation and are
 rejected here. The RPC code check is an observation, not settlement evidence.
 """
 from datetime import UTC, datetime
+from contextlib import nullcontext
 import hashlib
 import json
 from pathlib import Path
@@ -184,14 +185,14 @@ class WalletProofs:
                          {'id': identifier, 'consumed_at': current['consumed_at'], 'signature': signature})
         return self._view(current)
 
-    def require(self, identifier, *, actor, session_hash, order_reference, terms_hash):
+    def require(self, identifier, *, actor, session_hash, order_reference, terms_hash, connection=None):
         """Short-lived scope check; does not authenticate a platform session."""
         scope = _scope(actor, session_hash, order_reference, terms_hash)
-        with self.engine.connect() as conn:
-            row = self._row(conn, identifier, scope)
-        if (row['consumed_at'] is None or not row['issued_at'] <= row['consumed_at'] < row['expires_at']
-                or _recover(row['message'], row['signature']) != row['address']):
-            raise PaymentUnverified('Wallet proof is invalid or unavailable')
+        with (nullcontext(connection) if connection is not None else self.engine.connect()) as conn:
+            row = self._row(conn, identifier, scope, lock=connection is not None)
+            if (row['consumed_at'] is None or not row['issued_at'] <= row['consumed_at'] < row['expires_at']
+                    or _recover(row['message'], row['signature']) != row['address']):
+                raise PaymentUnverified('Wallet proof is invalid or unavailable')
         return self._view(row)
 
     def revoke(self, identifier, *, actor):

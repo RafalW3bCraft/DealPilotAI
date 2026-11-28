@@ -73,7 +73,7 @@ tenant_orders = Table(
     Column('sku', String(64), nullable=False),
     Column('quantity', BigInteger, nullable=False),
     Column('snapshot', JSON, nullable=False),
-    Column('recipient', String(13), nullable=False),
+    Column('recipient', String(42), nullable=False),
     Column('provider', String(32), nullable=False),
     Column('provider_order_id', String(64), unique=True),
     Column('capture_id', String(64), unique=True),
@@ -88,7 +88,10 @@ tenant_orders = Table(
     ForeignKeyConstraint(['organization_id', 'sku'],
                          [tenant_products.c.organization_id, tenant_products.c.sku]),
     CheckConstraint('quantity BETWEEN 1 AND 10'),
-    CheckConstraint("provider = 'paypal_sandbox'"),
+    CheckConstraint("provider IN ('paypal_sandbox','qday_testnet')"),
+    CheckConstraint("(provider = 'paypal_sandbox' AND length(recipient) = 13) OR "
+                    "(provider = 'qday_testnet' AND length(recipient) = 42 AND approval_url IS NULL "
+                    "AND state IN ('PREPARED','CAPTURE_PENDING','REQUIRES_REVIEW','PAID','CANCELED'))"),
     CheckConstraint("state IN ('PREPARED','CREATE_PENDING','AWAITING_APPROVAL','CAPTURE_PENDING','REQUIRES_REVIEW','PAID','CANCELED')"),
     CheckConstraint("fulfillment_state IN ('UNFULFILLED','PROCESSING','READY','DELIVERED','COMPLETED')"),
     CheckConstraint("state = 'PAID' OR fulfillment_state = 'UNFULFILLED'"),

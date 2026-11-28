@@ -66,7 +66,7 @@ jobs:
           retention-days: 14
 
   qday-wallet-proofs:
-    name: QDay EOA ownership (local signatures and PostgreSQL only)
+    name: QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -96,10 +96,13 @@ jobs:
           python -m pip check
           python -m pip_audit -r requirements-qday.txt
       - name: Exercise real local signatures and database replay boundaries
+        env:
+          QDAY_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
         run: >-
           python -m pytest tests/integration/test_aevum_wallet_proofs_postgres.py
           tests/integration/test_quote_wallet_proofs_postgres.py
-          --cov=integrations.aevum.wallet_proofs --cov=commerce.quote_wallet_proofs
+          tests/integration/test_qday_goods_orders_postgres.py
+          --cov=integrations.aevum.wallet_proofs --cov=commerce.quote_wallet_proofs --cov=commerce.qday_orders
           --cov-fail-under=85 --cov-report=term-missing --cov-report=xml:wallet-proof-coverage.xml
           --junitxml=wallet-proof-junit.xml -q
       - uses: actions/upload-artifact@v4

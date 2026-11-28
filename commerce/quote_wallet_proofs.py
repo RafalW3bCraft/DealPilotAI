@@ -6,6 +6,7 @@ Callers must authenticate and check session revocation on each operation.
 """
 import hashlib
 import json
+from contextlib import nullcontext
 
 from sqlalchemy import select
 
@@ -20,10 +21,28 @@ class QuoteWalletProofs:
             raise ValueError('Quote and wallet authority must use the same PostgreSQL engine')
         self.reservations, self.proofs = reservations, proofs
 
-    def _scope(self, actor, quote_id):
+    def _scope_for_order_quote(self, conn, row):
+        """Recover immutable pre-conversion proof scope under the order's lock.
+
+        Does not authorize a new hold or ignore an existing order. Used only by
+        the trusted order adapter to recheck the original EOA proof at consent.
+        """
+        quote = self.reservations._row(conn, row['quote_id'])
+        if (quote['organization_id'] != row['organization_id']
+                or quote['shopper_actor'] != row['shopper_actor']
+                or quote['snapshot'] != row['snapshot']):
+            raise PaymentUnverified('Original quote differs from order terms')
+        canonical = dict(quote_id=quote['id'], organization_id=quote['organization_id'],
+                         buyer=quote['shopper_actor'], created_at=quote['created_at'],
+                         expires_at=quote['expires_at'], snapshot=quote['snapshot'])
+        digest = hashlib.sha256(json.dumps(canonical, sort_keys=True,
+            separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+        return {'order_reference': 'goods-quote/' + quote['id'], 'terms_hash': digest}
+
+    def _scope(self, actor, quote_id, *, connection=None):
         service = self.reservations
         actor = service._actor(actor)
-        with inventory_transaction(service.engine) as conn:
+        with (nullcontext(connection) if connection is not None else inventory_transaction(service.engine)) as conn:
             quote = service._row(conn, quote_id)
             if actor != quote['shopper_actor']:
                 raise PermissionError('Only the quoted buyer may bind a wallet')
@@ -67,6 +86,6 @@ class QuoteWalletProofs:
             raise PaymentUnverified('Quote changed while verifying wallet')
         return result
 
-    def require(self, actor, session_hash, quote_id, proof_id):
+    def require(self, actor, session_hash, quote_id, proof_id, *, connection=None):
         return self.proofs.require(proof_id, actor=actor, session_hash=session_hash,
-                                   **self._scope(actor, quote_id))
+                                   connection=connection, **self._scope(actor, quote_id, connection=connection))
