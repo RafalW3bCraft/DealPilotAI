@@ -301,3 +301,46 @@ Optional migration13 is independent v1, not auto platform schema13. Stop old
 workers before cutover; an old PayPal-only binary is not a rollback once QDay rows
 exist. Keep public activation off pending HTTP/UI/merchant approval, hosted
 grants/recovery/legacy cutover and genuine reviewed network evidence.
+
+
+## 2026-11-28 — Opt-in wallet transport and visible review state (384d688)
+
+Use the existing verified Firebase principal and opaque PostgreSQL session for
+all QDay routes. Derive the proof session hash server-side. Exact buyer consent
+commits pending authority before unsigned calldata is returned; the browser
+requests separate explicit wallet approvals. There is no server signing or
+broadcast. First/same selected account permission events are compatible; real
+account/network changes invalidate plans. A local in-flight mutex, attempt
+guards, invoice/protocol/calldata comparison and final expiry rechecks prevent
+observed duplicate/late browser requests. Released calldata remains irrevocable.
+
+Check merchant SKU/version/token-total/recipient eligibility before displaying
+checkout or requesting control signatures, then recheck transactionally at
+conversion. Render the QDay link only for supported held quotes. Do not pretend
+catalog USD is an executable test-token conversion. Trusted operator manifests
+are bounded and strict; actual merchant approval is an independent prerequisite.
+
+Keep testnet checkout default off, require the master merchant-checkout switch,
+managed accounts/schema and HTTPS, verify shared policy at startup, and use only
+the official RPC. Independent proof/reconciliation quotas and response/call/soft
+time budgets limit availability exposure; socket timeouts are not hard wall-time
+bounds. Optional image builds explicitly install the pinned verifier.
+
+Expose minimal current-member/buyer fulfillment lists, deny review-flagged
+fulfillment and separately count QDay flags in owner operations even when the
+historical payment remains PAID. This is visibility, not a background monitor,
+automatic shipment/refund or authorized reorg-resolution workflow. Keep hosted
+activation and genuine settlement separate from deterministic browser tests.
+
+
+## 2026-11-28 — Consistent order/receipt snapshot (efdc841)
+
+Exact-source CI384d688 exposed a spurious verification failure when parallel
+settlement committed between the separate order and receipt SELECTs under
+PostgreSQL READ COMMITTED. Preserve atomic accounting and retained evidence
+validation; do not loosen those checks or retry the same failed CI without a fix.
+A deterministic read pause reproduced the failure. Read order and terms through
+one parameterized JOIN snapshot, and project list state/version from that
+validated row. Avoid historical-read locks across network activity. The repair
+passed 66 affected tests, independent 7 race cases plus 1 listing probe, and the
+exact-source optional CI job175/0. No double debit or funds loss was observed.

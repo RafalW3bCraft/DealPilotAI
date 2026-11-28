@@ -1,8 +1,9 @@
-# QDay goods order boundary — internal, inactive
+# QDay goods order boundary — optional, not hosted
 
 `commerce/qday_orders.py` implements an optional PostgreSQL-only goods rail.
-It is not registered with Flask, installed in the hosted database, or enabled
-for public payments. No operator wallet signature, deployment or payment has
+An opt-in protected Flask/browser adapter is now implemented in source
+384d688; see [wallet workflow](QDAY_WALLET_CHECKOUT.md). It is not installed in
+the hosted database or enabled for public payments. No operator wallet signature, deployment or payment has
 been executed. Local settlement evidence uses synthetic RPC responses.
 
 ## Implemented authority and accounting
@@ -66,10 +67,11 @@ Local isolated dump/restore is tested and is not a hosted restore drill.
    approved tUSD8 prices. Constructor terms alone are not a merchant UI.
 2. Reviewed token implementation/proxy behavior, reproducible router build,
    bounded operator-approved testnet deployment and pinned runtime policy.
-3. Authenticated/rate-limited/CSRF-protected HTTP actions deriving actor and
-   current nonrevoked server-session hash. No browser-supplied actor/role scope.
-4. Buyer wallet UI for chain/account changes, exact consent, signing control
-   proof, approval/payment, rejection, lost response and reconciliation.
+3. Protected HTTP and wallet UI are locally implemented/tested, deriving actor
+   and current nonrevoked server-session hash, with explicit consent, wallet
+   changes, rejection and recovery handling. Hosted validation remains.
+4. Merchant approval of actual token terms and hosted wallet compatibility;
+   local browser/provider doubles do not establish actual wallet execution.
 5. Legacy invoice/SQLite/journal cutover and replay ownership, managed schema
    integration, old-worker exclusion, grants and hosted restore/recovery.
 6. Background canonicality checks, negative-outcome/reorg review and authorized

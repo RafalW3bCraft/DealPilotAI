@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T07:47:05.889977+00:00",
+  "updated_utc": "2026-11-28T09:33:47.844916+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -103,8 +103,8 @@
         "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json"
       ],
       "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
-      "blocker": "Atomic canonical platform order/rail/stock conversion, approved tUSD8 amount/recipient, verified payer/consent, settlement/cross-rail cutover, reviewed token/router, approved deployment and genuine buyer payment remain incomplete.",
-      "next_action": "Finish authenticated wallet HTTP/UI and merchant term approval, reviewed hosted/legacy cutover and router deployment; execute bounded wallet-approved invoice after authentic offering and distinct recipient are supplied."
+      "blocker": "Optional atomic goods/stock/consent/settlement and protected wallet UI are implemented locally; authentic approved merchant terms, reviewed asset/router deployment, hosted migration/grants/legacy cutover/operations and genuine buyer-approved settlement remain.",
+      "next_action": "Prepare reviewed hosted rollout after authentic merchant offering/recipient/token terms and deployment policy are available; preserve explicit wallet approval."
     },
     {
       "id": "CMC-API-001",
@@ -622,8 +622,8 @@
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md"
       ],
       "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
-      "blocker": "No multi-file coordination, hosted cutover or genuine provider payment evidence. Invoice-specific on-chain proof remains a separate unmet requirement.",
-      "next_action": "Audit/consolidate any retained QDay files before activation; implement invoice-bound protocol and explicit buyer-authorized TestNet payment without weakening review states."
+      "blocker": "Retained experimental SQLite histories have no multi-file coordination or hosted cutover. No genuine provider settlement evidence; never promote an old observation into the new financial ledger.",
+      "next_action": "Inventory and reconcile retained legacy histories before selecting the canonical PostgreSQL goods authority; execute an approved invoice-specific TestNet payment afterward."
     },
     {
       "id": "QDAY-ROUTER-OBSERVATION-001",
@@ -646,8 +646,8 @@
         "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
       ],
       "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
-      "blocker": "Not wired to an authoritative settlement/dispatch journal or public wallet flow; router undeployed; token implementation not independently reviewed.",
-      "next_action": "Connect the tested internal PostgreSQL journal to authoritative order/wallet/reconciliation boundaries; independently reviewed token/router and authorized real deployment/payment remain required."
+      "blocker": "Verifier now serves the optional goods settlement boundary, with protected wallet UI tested locally; actual router deployment, asset/proxy review and hosted/genuine transaction evidence remain.",
+      "next_action": "Review and deploy the original router with approved wallet action, configure independent runtime pins and use the protected canonical goods workflow after hosted gates pass."
     },
     {
       "id": "QDAY-DISPATCH-RESERVATION-001",
@@ -669,8 +669,8 @@
         "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
       ],
       "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
-      "blocker": "This adapter remains internal SQLite with per-process policy and no hosted settlement/order/wallet authority. A separate tested PostgreSQL foundation now exists but is not wired to platform orders, legacy consumption, signing, broadcast or settlement.",
-      "next_action": "The independent PostgreSQL foundation now supplies a shared epoch/reference/observation boundary inside one DB. Wire trusted order/wallet authority and reconcile legacy files before replacing this local adapter publicly."
+      "blocker": "Legacy experimental SQLite adapter remains per-process/internal. The new optional PostgreSQL goods authority is implemented separately; legacy replay ownership and hosted cutover are not complete.",
+      "next_action": "Reconcile retained local histories before canonical hosted cutover; do not run independent financial authorities for the same quote/transaction."
     },
     {
       "id": "QDAY-PG-JOURNAL-001",
@@ -692,8 +692,8 @@
         "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md"
       ],
       "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
-      "blocker": "Not connected to authenticated platform order/wallet/quote authority, inventory, settlement or legacy rail consumption; no hosted migration, database privilege rollout or genuine provider payment.",
-      "next_action": "Implement server-owned business identity and wallet authorization, then reviewed single-authority hosted cutover/settlement and approved actual TestNet evidence."
+      "blocker": "Shared policy registry is reused by the new atomic goods adapter. Experimental journal invoice/observation methods remain separate and are not falsely treated as atomic order/stock transactions. Hosted migration/grants, legacy cutover and genuine settlement remain.",
+      "next_action": "Use the optional goods ledger as the reviewed canonical order boundary; resolve retained journal/SQLite ownership and hosted recovery before activation."
     },
     {
       "id": "QDAY-WALLET-CONTROL-001",
@@ -718,8 +718,8 @@
         "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
       ],
       "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
-      "blocker": "Financial order/rail/stock conversion, explicit token pricing/recipient, verified session/payer binding and consent; hosted grants/recovery, actual wallet/provider evidence.",
-      "next_action": "Implement the canonical atomic financial order and retain ambiguous inventory before exposing a public QDay plan."
+      "blocker": "EOA proof/session/quote binding and its integration into optional goods consent/stock/settlement are locally implemented; actual wallet/hosted/provider validation and deployment/grants/recovery remain.",
+      "next_action": "Validate the existing protected wallet flow with actual merchant terms and approved TestNet wallet prompts after hosted readiness gates pass."
     },
     {
       "id": "PLATFORM-OPS-001",
@@ -768,8 +768,8 @@
         "docs/hackathon-mania/evidence/qday_goods_orders_2026-11-28.json"
       ],
       "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
-      "blocker": "Public HTTP/UI/merchant approval, hosted grants/migration/legacy cutover, reviewed router and genuine settlement remain",
-      "next_action": "Wire protected wallet UX and operator-approved merchant terms; retain explicit activation gates"
+      "blocker": "Actual merchant token approval, hosted grants/migration/legacy cutover, monitored review resolution, reviewed router and genuine settlement remain",
+      "next_action": "Use the protected opt-in wallet workflow after all deployment and merchant gates pass; public activation remains off"
     },
     {
       "id": "QDAY-WALLET-FUNDING-001",
@@ -790,6 +790,38 @@
       "verified_commit": "b2dac56d0fed1cdf8e86ef0935d96cccb516fa9f",
       "blocker": "",
       "next_action": "Use the scoped proof and exact-consent workflow when hosted checkout is ready; never ask for a private key"
+    },
+    {
+      "id": "QDAY-WALLET-UI-001",
+      "integration": "aevum",
+      "requirement": "Protected quote-to-wallet consent, reconciliation and scoped fulfillment UI",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/qday_checkout.py",
+        "integrations/aevum/checkout_config.py",
+        "static/js/qday_checkout.js",
+        "commerce/qday_orders.py",
+        "templates/qday_checkout.html",
+        "templates/qday_orders.html"
+      ],
+      "test_files": [
+        "tests/integration/test_qday_checkout_http.py",
+        "tests/e2e/test_qday_checkout.py",
+        "tests/e2e/test_qday_wallet_connection.py",
+        "tests/e2e/test_qday_wallet_controls.py",
+        "tests/security/test_qday_checkout_config.py",
+        "tests/security/test_qday_rpc_budget.py"
+      ],
+      "test_command": "python -m pytest -q tests/integration/test_qday_checkout_http.py tests/e2e/test_qday_checkout.py tests/e2e/test_qday_wallet_connection.py tests/e2e/test_qday_wallet_controls.py tests/security/test_qday_checkout_config.py tests/security/test_qday_rpc_budget.py",
+      "observed_result": "Source efdc841: full1392 passed/5 opt-in live skips/38 warnings;87.65% line coverage. Actual local PG/TLS Chromium/ECDSA; identity, wallet and RPC are synthetic. Exact CI all5 jobs passed: optional175/0 at92.56%; core1267/14 at82.42%. No hosted activation/payment.",
+      "evidence_paths": [
+        "docs/hackathon-mania/QDAY_WALLET_CHECKOUT.md",
+        "docs/hackathon-mania/evidence/qday_wallet_checkout_2026-11-28.json"
+      ],
+      "verified_commit": "efdc841f4dbe8362b0777f60bdf4abe25e7c9504",
+      "blocker": "Authentic merchant/token approval, reviewed deployment/runtime policy, hosted migrations/grants/cutover/operations and actual wallet-approved transfer",
+      "next_action": "Complete hosted/operator gates; record genuine wallet workflow separately from deterministic tests"
     }
   ]
 }

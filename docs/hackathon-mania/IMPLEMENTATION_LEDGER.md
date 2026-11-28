@@ -1,3 +1,34 @@
+# 2026-11-28 — Protected QDay wallet workflow and MVCC repair
+
+Branch hackathon-mania; implementation384d688, verified repair/source efdc841.
+Preserved the operator's untracked note and ignored.env; main untouched.
+Applied existing ECC security-review/verification-loop/production-audit and
+independent scoped financial/authorization review.
+
+Implemented strict opt-in manifests/profile gating, protected quote → wallet
+control proof → prepared invoice → explicit durable consent → unsigned exact
+wallet prompts → independent receipt/stock settlement. Browser guards handle
+first/same account events, network changes, concurrent/repeated requests,
+substituted plans, expiry and uncertain outcomes. Unsupported merchant terms
+are rejected before signing. Added current-member/buyer fulfillment pages and
+separate owner QDay review-flag counts; no private proof/session projection.
+
+CI384d688 exposed the split-snapshot concurrent settlement failure. Wrote a
+failing deterministic overlap regression, repaired a single-statement financial
+JOIN and validated listing projection, independently rechecked7 races plus 1
+listing probe. Final66 affected tests pass. Frozen full **1,392 passed/5 live
+skips/38 warnings,329.82s,87.65% line coverage**. Exact code CI 46130534505 all 5
+jobs pass: core 1267/14,82.42%; optional 175/0,92.56%. Static/dependency/security
+checks pass. Built and checked a nonroot216-file optional SDK image; no network
+or credentials used inside it. [Exact evidence](evidence/qday_wallet_checkout_2026-11-28.json).
+
+Hosted observation 09:23:20 UTC confirms HTTPS health/readiness 200, catalog 0,
+QDay404. No deployment, database migration, policy publication, wallet signature
+or transfer occurred. Funding is historically verified separately, not settlement.
+Remaining actual merchant terms, reviewed contract/token deployment, hosted
+cutover/grants/restore, monitored review resolution and genuine wallet evidence
+remain gates. Next: prepare that rollout using authentic merchant inputs.
+
 # 2026-11-28 — QDay goods order/consent/settlement checkpoint
 
 Branch hackathon-mania; source **d3f1499**; initial b2dac56 matching origin.
@@ -21,7 +52,7 @@ narrow normalization without weakening CHECK validation. Independent47 tests+
 5 extra probes pass. Frozen full1318 passed/6 skipped/38 warnings,397.14s,
 87.44% line coverage. One unset evidence-ledger test variable resolved with a
 separate1-pass PostgreSQL run. Static checks/audits/staged secret scan pass;
-exact-source CI46122723087 passed all five jobs: Python3.14 core1213/12,
+exact-source CI 46122723087 passed all five jobs: Python 3.14 core1213/12,
 82.71%; optional wallet/goods102/0,91.10%; both EVMs/SDK. [Evidence](evidence/qday_goods_orders_2026-11-28.json).
 
 Hosted7878875/00038 and payment flags unchanged. No hosted optional migration,

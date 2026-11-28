@@ -15,6 +15,13 @@ limited hosted account activation is recorded separately.
 
 Verified accounts apply for a merchant store at `/workspace`. The platform owner reviews applications at `/owner`. Approved merchants publish their own catalog; the same database records feed the storefront and AI. Shoppers can request a service, ask public questions at `/community`, and contact the merchant privately through `/messenger`. Service fulfillment is independent of payment settlement.
 
+An optional [QDay Testnet invoice workflow](docs/hackathon-mania/QDAY_WALLET_CHECKOUT.md)
+connects held goods quotes to wallet-control proof, exact buyer consent, separate
+wallet approvals and server-verified settlement. It defaults off and is not
+enabled on the hosted site. Local signature/PostgreSQL/browser tests use synthetic
+wallet transactions; reviewed deployment, real merchant terms and genuine payment
+evidence remain activation requirements.
+
 Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 
 ## Run locally

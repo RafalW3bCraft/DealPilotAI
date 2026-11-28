@@ -5,19 +5,21 @@
 - The optional internal QDay goods order/consent/settlement/stock and manual
   fulfillment boundary is implemented and independently tested (47 focused
   cases +5 adversarial probes). See [exact scope](QDAY_GOODS_ORDERS.md).
-  Public authenticated wallet HTTP/UI, merchant token-term approval, surfacing
-  paid-but-review-required records in owner operations, legacy cutover, hosted
-  migration/grants/restore and broader reorg resolution remain. This is a new
+  Protected wallet HTTP/UI, scoped manual fulfillment and separate owner review
+  flag counts are now implemented in source `efdc841` and tested locally. Actual
+  merchant token-term approval, legacy cutover, hosted migration/grants/restore,
+  monitored reconciliation and broader reorg resolution remain. This is a new
   candidate, not a public payment activation.
 
 - Historical foundation: QDay has internally tested EOA proofs and canonical held-quote scoping;
   these proof-only modules are not financial-order conversion or transfer consent. See
   [proof scope](QDAY_WALLET_PROOFS.md). The internal PostgreSQL journal has shared policy epochs,
   immutable reservations/observations, unique business-reference and transaction
-  slots. 42 actual DB cases pass independently. It is not wired to canonical
-  the new goods adapter's order/quote/inventory/wallet authority, settlement or legacy cross-rail
-  consumption. Hosted cutover/grants/recovery, buyer UI and genuine payments
-  remain. Existing SQLite adapters retain their limits. Never promote an
+  slots. 42 actual DB cases pass independently. The new goods adapter reuses
+  only its policy registry, keeping financial terms/receipt/stock in one atomic
+  authority. Legacy journal/SQLite consumption and hosted cutover/grants/recovery
+  remain; buyer UI is locally implemented, with genuine wallet validation pending.
+  Existing SQLite adapters retain their limits. Never promote an
   observation or legacy transfer to paid.
 - Telegraph escrow mapping and independently trustworthy paid receipt; deployed
   Reactive origin/event/callback plus real AI; Terminal3 actual SDK; event-specific

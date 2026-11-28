@@ -7,9 +7,10 @@
    tested internally. EOA proofs and canonical held-quote scope now pass local crypto/PG tests.
    The new optional goods adapter implements canonical atomic order/rail/stock,
    explicit token terms, wallet binding/consent, receipt/stock settlement and manual
-   fulfillment internally. Finish authenticated wallet HTTP/UI and merchant
-   token-term approval, review monitoring/resolution and single-authority legacy cutover, reviewed
-   hosted grants/recovery, buyer UI and authorized deployment/payment. Preserve
+   fulfillment. Protected HTTP/wallet UI and review visibility are implemented
+   locally in `efdc841`. Finish actual merchant token-term approval, review
+   monitoring/resolution and single-authority legacy cutover, reviewed hosted
+   grants/recovery, and authorized deployment/payment. Preserve
    all review states and ambiguous holds.
    Buyer faucet funding is confirmed; obtain the authentic offering, approved
    token price and distinct merchant recipient instead of repeating faucet setup.

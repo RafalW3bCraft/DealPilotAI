@@ -3,7 +3,50 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current source checkpoint — d3f1499, optional QDay goods rail
+## Current source checkpoint — efdc841, protected QDay wallet workflow
+
+Implemented the opt-in [wallet checkout](QDAY_WALLET_CHECKOUT.md), scoped merchant
+fulfillment list/actions and separate owner QDay review counts. Default off;
+strict operator manifest, managed schema/HTTPS/accounts and the master merchant
+checkout gate are required. Unsupported SKUs/versions/token totals and self-pay
+are rejected before a control signature. The browser checks account/network,
+invoice/protocol/calldata/expiry and separates control proof, consent, allowance,
+payment submission and authoritative reconciliation. No keys or automatic sends.
+
+Independent review repaired initial permission events, duplicate/late wallet
+requests, plan substitution checks, honest activation wording and unsupported
+quote eligibility. CI 46130068657 then exposed a READ COMMITTED order/receipt
+read race. A deterministic regression reproduced the failure; efdc841 joins both
+financial rows in one MVCC snapshot and uses validated listing state/version.
+**66 final affected tests pass**, plus independent 7 race cases and 1 listing probe.
+The frozen source `efdc841` full run passed **1,392 tests /5 live skips /38 warnings
+in 329.82s**, **87.65% line coverage**. Exact-source
+[CI 46130534505](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505)
+passed all five jobs: Python 3.14 core 1,267/14 skipped at 82.42%; optional wallet/
+goods/HTTP/browser 175/0 at 92.56%. Earlier 125 affected checks are supplementary.
+[Current evidence](evidence/qday_wallet_checkout_2026-11-28.json).
+
+Optional nonroot container built from 216 allowlisted runtime files; dependencies
+and source hashes checked without network. No hosted deployment/migration or
+wallet operation occurred. Anonymous HTTPS check 09:23:20 UTC: health 200,
+readiness 200, catalog 0, `/qday/orders`404. Hosted source remains7878875/00038-kow;
+accounts remain available, all payment controls remain disabled.
+
+Remaining: authentic merchant goods and approved distinct recipient/token terms;
+reviewed token/router deployment and shared policy; legacy ownership/cutover,
+hosted role/grants/migrations/restore; monitored canonicality and authorized review
+resolution; actual wallet-approved settlement and hosted journey. These include
+engineering and operator gates, not only missing credentials. Buyer funding is
+resolved; a public address is neither control proof nor transaction consent.
+
+Tracked registry: 31 criteria, 17 TESTED_MOCK, 7 TESTED_LIVE, 7 BLOCKED and 0
+VERIFIED_COMPLETE. It is not an exhaustive submission completion denominator.
+
+Next executable task: prepare reviewed deployment/cutover using actual merchant
+inputs and reviewed runtime policy. Preserve all
+legacy history and never free an uncertain payment's stock by age.
+
+## Previous source checkpoint — d3f1499, optional QDay goods rail
 
 The supplied buyer wallet is funded: read-only chain 44005 verification at
 2026-11-28 07:24:26 UTC confirmed **1 tQDAY / 5 tUSD8** with a same-block hash

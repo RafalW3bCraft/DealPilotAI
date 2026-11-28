@@ -6,6 +6,12 @@ wallet, deploy an unreviewed contract or enable live-money payments. The current
 public checkout controls remain off while the financial engineering gates below
 are unresolved. PayPal's existing adapter supports sandbox only.
 
+The opt-in protected QDay [wallet workflow](QDAY_WALLET_CHECKOUT.md) is now
+implemented in source `efdc841`. Its control proof, exact consent, browser prompts,
+settlement and manual fulfillment pass local tests with synthetic wallet/RPC
+data. Public activation, real merchant token terms and genuine payment remain
+separate gates; no hosted switch or environment was changed.
+
 ## Prepare a useful, authentic invoice
 
 An approved merchant must publish authorized goods or manually delivered services
@@ -93,17 +99,19 @@ allowance and payment transactions.
 
 The [internal goods boundary](QDAY_GOODS_ORDERS.md) now implements atomic
 cross-rail conversion, exact token consent, settlement/stock accounting and
-manual fulfillment under local PostgreSQL tests. It is not publicly wired or
-hosted-migrated, and does not settle the existing experimental invoice journals.
+manual fulfillment under local PostgreSQL tests. The protected HTTP/wallet
+adapter is implemented locally but not hosted-migrated or enabled. It does not
+settle the existing experimental invoice journals.
 
 1. Supply authentic offerings and merchant-approved recipient/token terms;
-   wire the tested canonical order/rail/stock boundary to authenticated routes.
+   validate the existing protected routes with that actual configuration.
 2. Review the token implementation and original router build; deploy only after
    an explicit deployment plan and authorization. Record the actual address and
    code hash; no address is currently fabricated or configured.
 3. Provision reviewed PostgreSQL journal/proof grants, migration and legacy cutover;
    run an isolated hosted restore/restart drill without overwriting current data.
-4. Complete public wallet UI, operational reconciliation and reorg review/resolution.
+4. Validate the implemented wallet UI on the hosted candidate and complete
+   operational reconciliation and reorg review/resolution.
    Keep uncertain outcomes retained; connectivity/observation probes never mean PAID.
 5. Execute the authorized capped TestNet journey below and independently review
    its correlated evidence and negative cases before promoting activation.

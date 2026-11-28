@@ -1,6 +1,43 @@
 # Test evidence
 
-## Current source — d3f1499, optional QDay goods financial boundary
+## Current source — efdc841, protected QDay wallet workflow
+
+Frozen Python 3.13.5 run: **1,392 passed /5 skipped /38 warnings in 329.82s**,
+**87.65% line coverage** (8,364/9,542). Actual isolated PostgreSQL 17.6, local TLS
+Chromium and real local ECDSA; identities, offerings, wallet transactions and
+settlement RPC are synthetic. All optional wallet/goods/HTTP/browser cases ran.
+The five skips are explicitly opt-in Aevum/BCH/Cortensor/Reactive/Telegraph live
+probes. Existing resource warnings remain; types/branch coverage not claimed.
+
+Final [exact-source CI 46130534505](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505)
+passed all five jobs. Python 3.14 core: **1,267 passed /14 skipped**,149.116s,
+**82.42%** (7,827/9,496); optional wallet/goods/HTTP/browser: **175 passed /0 skipped**,
+34.525s, **92.56%** (672/726), above its85% gate. Counts overlap across jobs;
+never sum them. Local EVM/SDK jobs also pass. Existing Node20-target action
+runtime deprecation annotations are not suppressed.
+
+The initial384d688 optional CI job failed1/174 (173 passed) on concurrent
+settlement: separate READ COMMITTED order/receipt reads mixed snapshots. A
+forced-overlap regression failed locally 2.46s; efdc841 uses one JOIN snapshot
+and validated listing fields. The final affected goods/HTTP/TLS suite passed
+**66 cases in 62.02s**, independently 7 race cases plus 1 listing probe. Earlier 125
+pre-repair affected cases and pre-repair full runs are supplementary, not final
+candidate evidence. Other review repairs cover first permission events,
+concurrent/late wallet requests, invoice/protocol substitution, unsupported
+merchant terms before signing, member revocation and truthful activation copy.
+
+Compilation, Ruff, dependency consistency, core/optional pip-audit and redacted
+staged secret scans pass. The optional nonroot image builds from 216 allowlisted
+runtime files; SDK imports and every source hash match efdc841 with network off.
+It contains no `.env`/docs/tests and was not published/deployed. Anonymous hosted
+HTTPS check 09:23:20 UTC returns health 200/readiness 200/catalog 0/QDay404; it is
+not this new candidate or a wallet/sign-in/payment test.
+
+[Machine evidence, hashes and limits](evidence/qday_wallet_checkout_2026-11-28.json) ·
+[Wallet reproduction](QDAY_WALLET_CHECKOUT.md). No genuine QDay payment, router
+deployment, hosted migration or public activation is claimed.
+
+## Previous source — d3f1499, optional QDay goods financial boundary
 
 Frozen full Python 3.13.5 run: **1,318 passed /6 skipped /38 warnings in397.14s**;
 **87.44% line coverage** (8,141/9,310), actual isolated PostgreSQL and Chromium.
@@ -15,7 +52,7 @@ pg_dump/restore; RPC settlement data/identities/offerings are synthetic. New
 goods-module full-run line coverage is89% (261/293). Compilation, Ruff, pipcheck,
 core/optional dependency audits and staged redacted secret scan pass. The earlier
 153-case affected run overlapped final test additions and is supplementary only.
-Source [CI46122723087](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087)
+Source [CI 46122723087](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087)
 passed all five jobs. Python 3.14 core:1,213 passed/12 skipped,176.412s,82.71%
 coverage; separate optional wallet/goods job:102 passed/0 skipped,21.043s,91.10%
 critical coverage (85% gate). Both EVM jobs and SDK pass. Existing action runtime

@@ -7,6 +7,9 @@ work adds invoice-specific token-payment commitments and independent server
 observations, keeping catalog prices and financial authority outside the model.
 The pre-existing Flask application, identity and catalog are disclosed dependencies.
 
+Use the [recording and evidence walkthrough](DEMO_SCRIPT.md) after activation
+gates pass. It is a plan for a genuine run, not a completed demonstration.
+
 The new protocol is implemented and tested on a local EVM. It has **not** been
 deployed to Aevum, connected to a public wallet workflow or used for a genuine
 tUSD8 payment. The live staging site is not a working QDay payment demonstration.
@@ -19,6 +22,16 @@ adversarial probes**, with synthetic RPC only. [Implementation and activation
 limits](../../QDAY_GOODS_ORDERS.md). A genuine read-only balance check confirmed
 the operator's buyer wallet has **1 tQDAY and 5 tUSD8**; this is not a purchase.
 [Funding evidence](../../evidence/qday_wallet_funding_2026-11-28.json).
+
+The optional protected browser workflow is implemented in source **efdc841**:
+canonical held quote → readable wallet-control proof → exact persisted consent →
+separate unsigned allowance/payment prompts → independent server reconciliation →
+scoped manual fulfillment. **175 tests pass in the optional exact-source CI job**, with real
+PostgreSQL/signatures/TLS Chromium and synthetic identity/wallet/RPC data.
+The final MVCC repair additionally passed 66 affected local tests and independent
+race probes. [Code CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505).
+Unsupported merchant terms are rejected before signing. This is not a genuine
+wallet purchase or hosted activation. See [wallet guide](../../QDAY_WALLET_CHECKOUT.md).
 
 ## Source and reproduction
 

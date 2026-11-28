@@ -1,4 +1,17 @@
-# Current limited staging candidate — 2026-11-28 wallet preparation and operations
+# Release candidates and deployed staging — 2026-11-28
+
+## Unpromoted optional wallet candidate
+
+- Code: `efdc841f4dbe8362b0777f60bdf4abe25e7c9504`, implementation384d688 plus reviewed MVCC repair.
+- [Exact-source CI 46130534505](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505): all 5 jobs pass; core 1267/14 skipped,82.42%; optional 175/0,92.56%.
+- Frozen local1,392 passed/5 skipped/38 warnings,329.82s,87.65% line coverage.
+- Local optional image ID `sha256:3037dedcc8af45cb78d6b47e7aa3f4b803683b72530b82ce4ad4665b0d7e41d6`; this is not a registry/deployed digest.
+- Actual nonroot SDK import and216 runtime source hashes checked with network disabled, no `.env`/docs/tests in bundle.
+- Default QDay flag remains false. No new public revision, traffic change, schema migration, policy publication or wallet transaction.
+- Hosted health/readiness 200, catalog 0, QDay404 at 09:23:20 UTC. Existing public deployment below remains authoritative.
+- [Activation gates](QDAY_WALLET_CHECKOUT.md) and [machine evidence](evidence/qday_wallet_checkout_2026-11-28.json).
+
+## Current hosted limited staging
 
 - Source: `7878875e7a637c67e13b27716c36a40128bbfd29`, `hackathon-mania`.
 - Revision: `dealpilotai-staging-00038-kow`, 100% at https://ifdeal.tech.
@@ -143,7 +156,7 @@ still gates. No production or hackathon submission readiness is claimed.
 Local full1,318 passed/6 skipped/38 warnings,87.44% line coverage; one omitted
 PostgreSQL ledger case passed separately. Independent47 goods tests+5 probes;
 compile/lint/dependency consistency/audits/staged secret scan pass.
-[Evidence](evidence/qday_goods_orders_2026-11-28.json). Exact-source CI46122723087
+[Evidence](evidence/qday_goods_orders_2026-11-28.json). Exact-source CI 46122723087
 passed all five jobs (core1213/12; optional wallet/goods102/0). No new hosted
 image/revision/migration or payment switch. Hosted
 release below remains7878875/00038-kow. The optional QDay schema has not been
