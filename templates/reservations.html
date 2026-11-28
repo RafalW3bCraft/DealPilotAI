@@ -3,6 +3,7 @@
 {% block content %}
 <main class="dp-page dp-platform-page" id="main-content">
   <h1>Quotes and inventory reservations</h1>
+  {% if qday_checkout_enabled %}<p><a href="{{ url_for('qday_checkout.order_list') }}">Your QDay Testnet orders and fulfillment</a></p>{% endif %}
   <p>Quotes use the merchant's recorded prices. A quote alone does not hold stock.</p>
   <p>Inventory holds expire within ten minutes of the quote. No payment is taken and no shipment is arranged.</p>
   {% for quote in quotes %}
@@ -12,7 +13,8 @@
     <p>Unit price: {{ quote.currency }} {{ quote.unit_price }}</p>
     <p>Total: {{ quote.currency }} {{ quote.total }}</p>
     <p>Status: <strong>{{ quote.status }}</strong> · Payment: {{ quote.payment_status }}</p>
-    {% if quote.order_id %}<p><a href="{{ url_for('platform.goods_order_page', identifier=quote.order_id) }}">View order and payment recovery</a></p>{% endif %}
+    {% if quote.order_id %}<p><a href="{{ url_for('qday_checkout.order_page', identifier=quote.order_id) if qday_checkout_enabled and quote.payment_provider == 'qday_testnet' else url_for('platform.goods_order_page', identifier=quote.order_id) }}">View order and payment recovery</a></p>{% endif %}
+    {% if qday_checkout_enabled and qday_quote_supported(quote) %}<p><a class="dp-btn dp-btn-secondary" href="{{ url_for('qday_checkout.quote_page', identifier=quote.id) }}">Review QDay Testnet wallet checkout</a></p>{% endif %}
     {% if payment_enabled and quote.can_prepare %}
     <form class="goods-order-prepare" data-endpoint="{{ url_for('platform.prepare_order', identifier=quote.id) }}">
       <label><input type="checkbox" name="consent" required> I want to prepare my sandbox order for {{ quote.currency }} {{ quote.total }}.</label>

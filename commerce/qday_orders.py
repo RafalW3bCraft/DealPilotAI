@@ -1,4 +1,4 @@
-"""Internal PostgreSQL QDay goods orders. No HTTP routes, signing or broadcasting.
+"""PostgreSQL QDay goods orders. No signing or broadcasting in this module.
 
 Trusted callers authenticate/recheck sessions and CSRF before every action.
 Merchant token terms are separately approved integer prices, never USD rates.
@@ -235,6 +235,64 @@ class QDayOrders:
             row, terms, invoice, plan = self._row(conn, actor, identifier)
             return self._view(row, terms, invoice, plan)
 
+    def fulfillment_orders(self, actor):
+        """Bounded current-member/buyer projection, without wallet proof or consent.
+
+        Historical receipts are validated, but listing never queries the chain.
+        A review flag remains visible while denying fulfillment transitions.
+        """
+        actor = self.reservations._actor(actor)
+        orgs = [m['organization_id'] for m in self.directory.memberships(actor)
+                if m['status'] not in {'suspended', 'rejected'}]
+        with self.engine.connect() as conn:
+            rows = conn.execute(select(tenant_orders).where(tenant_orders.c.provider == 'qday_testnet',
+                (tenant_orders.c.shopper_actor == actor) | tenant_orders.c.organization_id.in_(orgs))
+                .order_by(tenant_orders.c.created_at.desc(), tenant_orders.c.id).limit(100)).mappings().all()
+            result = []
+            for row in rows:
+                role = 'shopper' if row['shopper_actor'] == actor else self.directory.identity(actor, row['organization_id'])['role']
+                validated, terms, invoice, _ = self._row(conn, row['shopper_actor'], row['id'])
+                result.append(dict(id=row['id'], title=row['snapshot']['title'], sku=row['sku'], quantity=row['quantity'],
+                    payment_status=row['state'], fulfillment_state=row['fulfillment_state'], version=row['version'],
+                    amount_atomic=str(invoice.amount), review_required=terms['review_required'],
+                    buyer_view=row['shopper_actor'] == actor,
+                    allowed_fulfillment=[] if terms['review_required'] else sorted(TenantOrders._allowed(role, validated))))
+            return result
+
+    def review_count(self, actor):
+        if not self.directory.is_platform_owner(actor):
+            raise PermissionError('Platform owner access required')
+        with self.engine.connect() as conn:
+            return conn.execute(text('SELECT count(*) FROM qday_goods_terms WHERE review_required IS TRUE')).scalar_one()
+
+    def _approved_terms(self, organization, snapshot):
+        approved = self.merchant_terms.get(organization, {}).get(snapshot['sku'])
+        if approved is None or approved.product_version != snapshot['product_version']:
+            raise ValueError('Explicit current merchant token price and recipient required')
+        amount = approved.unit_amount * snapshot['quantity']
+        if amount >= 2**256 or approved.recipient == self.policy.router:
+            raise ValueError('Invalid token invoice terms')
+        return approved, amount
+
+    def quote_supported(self, quote):
+        """Display hint only; preview and preparation independently recheck authority."""
+        try:
+            self._approved_terms(quote['organization_id'], quote)
+            return bool(quote['can_prepare'])
+        except (KeyError, ValueError):
+            return False
+
+    def preview(self, actor, quote_id, *, payer=None):
+        """Reject unsupported quotes before requesting a readable wallet signature."""
+        with inventory_transaction(self.engine) as conn:
+            self._policy(conn)
+            self.proofs._scope(actor, quote_id, connection=conn)
+            quote = self.reservations._row(conn, quote_id)
+            approved, amount = self._approved_terms(quote['organization_id'], quote['snapshot'])
+            if payer is not None and _address(payer) in {approved.recipient, self.policy.router}:
+                raise ValueError('Payer must differ from recipient and router')
+            return dict(amount_atomic=str(amount), recipient=approved.recipient)
+
     def prepare(self, actor, session_hash, quote_id, proof_id):
         """One transaction transfers an unpaid hold to a unique cross-rail order."""
         with inventory_transaction(self.engine) as conn:
@@ -251,12 +309,7 @@ class QDayOrders:
                     raise PaymentUnverified('Order binding differs')
                 return self._view(row, terms, invoice, plan)
             wallet = self.proofs.require(actor, session_hash, quote_id, proof_id, connection=conn)
-            approved = self.merchant_terms.get(quote['organization_id'], {}).get(product.sku)
-            if approved is None or approved.product_version != product.version:
-                raise ValueError('Explicit current merchant token price and recipient required')
-            amount = approved.unit_amount * quote['snapshot']['quantity']
-            if amount >= 2**256:
-                raise ValueError('Token total exceeds supported precision')
+            approved, amount = self._approved_terms(quote['organization_id'], quote['snapshot'])
             now = int(self.reservations.clock())
             invoice = Invoice(uuid4().hex, approved.recipient, wallet['wallet_address'], actor,
                 amount, AEVUM_CHAIN_ID, now, quote['expires_at'], 'pending', None)

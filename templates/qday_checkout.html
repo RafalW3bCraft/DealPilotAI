@@ -1,0 +1,66 @@
+{% extends 'commerce_base.html' %}
+{% block title %}QDay Testnet checkout · DealPilotAI{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/qday_checkout.css') }}">{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page dp-qday" id="main-content"
+      data-qday-checkout data-origin="{{ wallet_origin }}"
+      {% if quote %}data-quote="{{ quote.id }}"{% else %}data-order="{{ order.id }}" data-payer="{{ order.payer }}" data-router="{{ order.router }}" data-recipient="{{ order.recipient }}" data-amount="{{ order.amount_atomic }}" data-state="{{ order.payment_status }}" data-deadline="{{ order.expires_at }}"{% endif %}>
+  <p><a href="/reservations">Back to stock holds</a> · <a href="{{ url_for('qday_checkout.order_list') }}">QDay orders and fulfillment</a></p>
+  <h1>QDay Testnet checkout</h1>
+  <p class="dp-qday-note">Test tokens only on Aevum, chain 44005. No private key or recovery phrase is collected. Your wallet approves each transaction.</p>
+  {% if quote %}
+  <section class="dp-card" aria-labelledby="qday-quote-title">
+    <h2 id="qday-quote-title">{{ quote.title }}</h2>
+    <p>{{ quote.sku }} · Quantity {{ quote.quantity }} · Catalog total {{ quote.currency }} {{ quote.total }}</p>
+    <p>The catalog total does not define a tUSD8 exchange rate. The merchant's separately approved test-token amount appears before payment consent.</p>
+    <button type="button" class="dp-btn dp-btn-primary" id="qday-connect">Connect wallet and verify control</button>
+    <p>First, your wallet signs a readable control message. This is not payment consent. You will then review the exact token invoice.</p>
+  </section>
+  {% else %}
+  <section class="dp-card" aria-labelledby="qday-terms-title">
+    <h2 id="qday-terms-title">Review the immutable invoice</h2>
+    <dl class="dp-qday-terms">
+      <dt>Order</dt><dd>{{ order.id }}</dd>
+      <dt>Catalog total</dt><dd>{{ order.catalog_currency }} {{ order.catalog_total }}</dd>
+      <dt>Test-token total</dt><dd>{{ order.amount_atomic }} atomic tUSD8 units (6 decimals)</dd>
+      <dt>Network</dt><dd>Aevum Testnet · 44005</dd>
+      <dt>Asset contract</dt><dd>{{ order.asset_contract_address }}</dd>
+      <dt>Payer</dt><dd>{{ order.payer }}</dd>
+      <dt>Merchant recipient</dt><dd>{{ order.recipient }}</dd>
+      <dt>Allowance spender / router</dt><dd>{{ order.router }}</dd>
+      <dt>Policy epoch</dt><dd>{{ order.policy_epoch }}</dd>
+      <dt>Payment deadline</dt><dd><time data-unix-seconds="{{ order.expires_at }}">{{ order.expires_at }} (Unix seconds, UTC)</time></dd>
+      <dt>Recorded payment state</dt><dd id="qday-state">{{ order.payment_status }}</dd>
+      <dt>Fulfillment state</dt><dd>{{ order.fulfillment_state }}</dd>
+    </dl>
+    {% if order.requires_manual_review %}
+    <p role="alert">Settlement requires manual review. Fulfillment is blocked; the first recorded evidence is preserved.</p>
+    {% elif order.payment_status in ['PREPARED','CAPTURE_PENDING'] %}
+    {% if order.payment_status == 'CAPTURE_PENDING' %}<p role="note">Wallet instructions were already released. Check your wallet and reconcile any submitted payment before considering a retry.</p>{% endif %}
+    <form id="qday-consent" data-digest="{{ order.consent_digest }}">
+      <label><input type="checkbox" name="consent" required> I approve these exact test-token invoice terms and want to review the wallet instructions.</label>
+      <button class="dp-btn dp-btn-primary" type="submit">Review wallet instructions</button>
+    </form>
+    <div id="qday-wallet-actions" hidden>
+      <p>These are two separate wallet approvals. A submitted transaction is not proof that the order is paid.</p>
+      <button class="dp-btn dp-btn-secondary" id="qday-approve" type="button">1. Approve exact tUSD8 allowance</button>
+      <button class="dp-btn dp-btn-primary" id="qday-pay" type="button">2. Pay this test invoice</button>
+      <p id="qday-submitted" role="status"></p>
+    </div>
+    {% endif %}
+    {% if order.payment_status == 'PREPARED' %}<button class="dp-btn dp-btn-secondary" type="button" id="qday-cancel">Cancel unsent order</button>{% endif %}
+    {% if order.payment_status in ['PREPARED','CAPTURE_PENDING','REQUIRES_REVIEW','PAID'] %}
+    <form id="qday-reconcile" {% if order.payment_status == 'PREPARED' %}hidden{% endif %}>
+      <label for="qday-tx">Payment transaction hash</label>
+      <input id="qday-tx" name="tx_hash" type="text" autocomplete="off" spellcheck="false" maxlength="66" pattern="0x[0-9a-fA-F]{64}" required value="{{ order.transaction_hash or '' }}">
+      <button class="dp-btn dp-btn-secondary" type="submit">Verify payment on the server</button>
+    </form>
+    {% endif %}
+    <p>Recorded receipts are historical. Only a new server reconciliation checks current chain evidence. An uncertain payment keeps its stock claim; contact the merchant for review.</p>
+  </section>
+  {% endif %}
+  <p id="qday-status" role="status" aria-live="polite"></p>
+  <noscript>JavaScript and an EIP-1193 wallet are needed for wallet actions. No payment has been sent by loading this page.</noscript>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/qday_checkout.js') }}" defer></script>{% endblock %}

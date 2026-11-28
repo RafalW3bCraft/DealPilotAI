@@ -24,6 +24,9 @@ def register_platform(app, directory, config):
         recipients[config.TENANT_PAYPAL_ORGANIZATION_ID] = config.TENANT_PAYPAL_MERCHANT_ID
     orders = TenantOrders(reservations, gateway=gateway, recipients=recipients)
     app.extensions['tenant_orders'] = orders
+    if getattr(config, 'ENABLE_QDAY_TESTNET_CHECKOUT', False):
+        from integrations.aevum.checkout_config import configure_qday_checkout
+        configure_qday_checkout(app, reservations, config)
     bp = Blueprint('platform', __name__)
 
     authenticated = verified_account
@@ -193,14 +196,14 @@ def register_platform(app, directory, config):
     @authenticated
     def operations_page():
         from commerce.operations import owner_operations
-        report = owner_operations(directory, g.platform_actor, app.extensions['tenant_orders'])
+        report = owner_operations(directory, g.platform_actor, app.extensions['tenant_orders'], qday=app.extensions.get('qday_orders'))
         return render_template('platform_operations.html', report=report)
 
     @bp.get('/api/owner/operations')
     @authenticated
     def operations_report():
         from commerce.operations import owner_operations
-        return jsonify(owner_operations(directory, g.platform_actor, app.extensions['tenant_orders']))
+        return jsonify(owner_operations(directory, g.platform_actor, app.extensions['tenant_orders'], qday=app.extensions.get('qday_orders')))
 
     @bp.post('/api/merchant/applications')
     @authenticated

@@ -12,6 +12,7 @@
 <p>Sandbox dispatch configuration: <strong>{{ 'Configured' if report.payments.sandbox_dispatch_configured else 'Disabled' }}</strong>. Live-money processing is not supported by this adapter.</p>
 <p>Configuration alone does not prove an authorized completed payment. Sponsor wallet workflows have separate activation and evidence requirements.</p>
 <p><strong>{{ report.payments.requires_review }} orders require review.</strong> Never release uncertain payment inventory by age. Verify provider outcomes and reconcile through the existing order workflow.</p>
+{% if report.payments.qday_manual_review is not none %}<p><strong>{{ report.payments.qday_manual_review }} QDay settlements require manual review.</strong> These may retain a historical PAID state. Fulfillment remains blocked. <a href="{{ url_for('qday_checkout.order_list') }}">Your organization’s QDay orders</a></p>{% endif %}
 <ul>{% for state, count in report.payments.states.items() %}<li>{{ state }}: {{ count }}</li>{% else %}<li>No goods orders recorded.</li>{% endfor %}</ul>
 </section>
 <section class="dp-panel"><h2>Cleanup backlog</h2>

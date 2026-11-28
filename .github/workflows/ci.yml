@@ -95,6 +95,8 @@ jobs:
         run: |
           python -m pip check
           python -m pip_audit -r requirements-qday.txt
+      - name: Install Chromium for the optional wallet journeys
+        run: python -m playwright install --with-deps chromium
       - name: Exercise real local signatures and database replay boundaries
         env:
           QDAY_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
@@ -102,7 +104,11 @@ jobs:
           python -m pytest tests/integration/test_aevum_wallet_proofs_postgres.py
           tests/integration/test_quote_wallet_proofs_postgres.py
           tests/integration/test_qday_goods_orders_postgres.py
+          tests/integration/test_qday_checkout_http.py tests/e2e/test_qday_checkout.py
+          tests/e2e/test_qday_wallet_controls.py tests/e2e/test_qday_wallet_connection.py
+          tests/security/test_qday_checkout_config.py tests/security/test_qday_rpc_budget.py
           --cov=integrations.aevum.wallet_proofs --cov=commerce.quote_wallet_proofs --cov=commerce.qday_orders
+          --cov=web.qday_checkout --cov=integrations.aevum.checkout_config --cov=integrations.aevum.rpc
           --cov-fail-under=85 --cov-report=term-missing --cov-report=xml:wallet-proof-coverage.xml
           --junitxml=wallet-proof-junit.xml -q
       - uses: actions/upload-artifact@v4

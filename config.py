@@ -152,6 +152,13 @@ class Config:
             raise RuntimeError('Tenant sandbox checkout requires the platform, non-demo mode, sandbox credentials and an explicit merchant/organization binding.')
         self.ENABLE_PUBLIC_ACCOUNTS = os.getenv('ENABLE_PUBLIC_ACCOUNTS', 'false').lower() == 'true'
         self.PLATFORM_SCHEMA_MANAGED = os.getenv('PLATFORM_SCHEMA_MANAGED', 'false').lower() == 'true'
+        self.ENABLE_QDAY_TESTNET_CHECKOUT = os.getenv('ENABLE_QDAY_TESTNET_CHECKOUT', 'false').lower() == 'true'
+        self.QDAY_CHECKOUT_MANIFEST = os.getenv('QDAY_CHECKOUT_MANIFEST', '').strip()
+        if self.ENABLE_QDAY_TESTNET_CHECKOUT and (
+                self.DEMO_MODE or not self.ENABLE_PLATFORM or not self.ENABLE_SHOPPER_ACCOUNTS or not self.ENABLE_MERCHANT_CHECKOUT
+                or not self.PLATFORM_SCHEMA_MANAGED or not self.APP_BASE_URL.startswith('https://')
+                or not self.QDAY_CHECKOUT_MANIFEST):
+            raise RuntimeError('QDay checkout requires managed platform accounts, merchant checkout, HTTPS, non-demo mode and an approved manifest.')
         try:
             self.LEGACY_GUEST_CUTOVER_UNTIL = int(os.getenv('LEGACY_GUEST_CUTOVER_UNTIL', '0'))
         except ValueError as error:

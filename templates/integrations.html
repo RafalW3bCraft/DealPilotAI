@@ -25,13 +25,16 @@
     </article>
   </section>
   <section class="dp-panel dp-payment-notice" aria-labelledby="crypto-heading">
-    <p class="dp-eyebrow">CRYPTO & CHECKOUT</p><h2 id="crypto-heading">No crypto transfers are enabled</h2>
-    <p>There is no wallet connection, deposit address or automatic token purchase on this site. Do not send funds to a development address. PayPal checkout remains sandbox-only and requires a configured, approved merchant.</p>
+    <p class="dp-eyebrow">CRYPTO & CHECKOUT</p><h2 id="crypto-heading">{% if qday_checkout_enabled %}QDay Testnet invoice checkout{% else %}No crypto transfers are enabled{% endif %}</h2>
+    {% if qday_checkout_enabled %}<p>Verified shoppers can connect a wallet to a held merchant quote and review its separately approved tUSD8 terms. Each transaction needs your wallet approval. Test tokens only; no automatic purchase or private-key collection.</p>
+    <p><a href="{{ url_for('platform.reservations_page') }}">Your quotes and stock holds</a> · <a href="{{ url_for('qday_checkout.order_list') }}">QDay orders and recovery</a></p>
+    {% else %}<p>There is no active wallet checkout on this site. Do not send funds to a development address.</p>{% endif %}
+    <p>PayPal checkout remains sandbox-only and requires a configured, approved merchant.</p>
     <p>Market quotes are reference data, not executable exchange rates. Sponsor adapters require their own authorization, network validation and verified receipts before payment controls can become available.</p>
     <p class="dp-muted">Configuration is not transaction evidence. A pending or unverified payment must never be shown as paid.</p>
     <details class="dp-network-guide">
       <summary>Prepare an Aevum test wallet for invoice payments</summary>
-      <p>The invoice protocol is undergoing verification. Wallet payment controls are not active here yet.</p>
+      <p>{% if qday_checkout_enabled %}Start from your approved inventory hold and review the exact invoice. Loading a page never sends tokens.{% else %}The invoice protocol is undergoing verification. Wallet payment controls are not active here yet.{% endif %}</p>
       <dl><dt>Network</dt><dd>Aevum Testnet · chain {{ qday.chain_id }}</dd>
         <dt>Test asset</dt><dd>tUSD8 · {{ qday.decimals }} decimal places</dd>
         <dt>Token contract — not a payment address</dt><dd><code>{{ qday.token }}</code></dd></dl>
@@ -39,7 +42,7 @@
         <li>Claim test gas and tUSD8 from the official faucet. No existing ETH or stablecoin balance is required.</li>
         <li>Once invoice payments are activated, review the exact merchant, amount, network and expiry before approving any wallet action.</li></ol>
       <p><a href="https://qday.io/builder-challenge">Official network and token instructions</a> · <a href="https://faucet.qday.info">Official testnet faucet</a></p>
-      <p>Do not send tokens to the token contract. A future invoice will specify the approved payment contract and merchant recipient.</p>
+      <p>Do not send tokens to the token contract. Only a verified invoice specifies the approved payment contract and merchant recipient.</p>
     </details>
   </section>
 </main>

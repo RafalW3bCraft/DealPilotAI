@@ -1,0 +1,26 @@
+{% extends 'commerce_base.html' %}
+{% block title %}QDay orders · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page" id="main-content">
+  <h1>QDay Testnet orders</h1>
+  <p>Test-token settlement and manual fulfillment are independent. These records do not represent real-money revenue.</p>
+  {% for order in orders %}
+  <article class="dp-card">
+    <h2>{{ order.title }}</h2>
+    <p>{{ order.sku }} · Quantity {{ order.quantity }} · {{ order.amount_atomic }} atomic tUSD8 units (6 decimals)</p>
+    <p>Recorded payment: {{ order.payment_status }} · Fulfillment: {{ order.fulfillment_state }}</p>
+    {% if order.buyer_view %}<p><a href="{{ url_for('qday_checkout.order_page', identifier=order.id) }}">View invoice and payment recovery</a></p>{% endif %}
+    {% if order.review_required %}<p role="alert">Settlement requires manual review; fulfillment is blocked.</p>{% endif %}
+    {% if order.allowed_fulfillment %}
+    <form class="goods-fulfillment-form" data-version="{{ order.version }}" data-endpoint="{{ url_for('qday_checkout.fulfillment', identifier=order.id) }}">
+      <label>Manual fulfillment update <select name="state">{% for state in order.allowed_fulfillment %}<option value="{{ state }}">{{ state|lower }}</option>{% endfor %}</select></label>
+      <label>Non-sensitive action note <input name="reason" required minlength="1" maxlength="500"></label>
+      <p>Record only work actually completed. Do not enter private customer data.</p>
+      <button type="submit" class="dp-btn dp-btn-secondary">Record fulfillment update</button><p role="status"></p>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}<p>No QDay orders are available to your account.</p>{% endfor %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

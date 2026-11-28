@@ -10,9 +10,10 @@ from commerce.request_limits import request_windows
 from commerce.tenant_reservations import inventory_holds, tenant_orders
 
 
-def owner_operations(directory, actor, orders, *, clock=time):
+def owner_operations(directory, actor, orders, *, clock=time, qday=None):
     if not directory.is_platform_owner(actor):
         raise PermissionError('Platform owner access required')
+    qday_review = qday.review_count(actor) if qday is not None else None
     now = int(clock())
     with directory.engine.connect() as conn:
         def count(table, *conditions):
@@ -28,6 +29,7 @@ def owner_operations(directory, actor, orders, *, clock=time):
                         'pending_stores': count(storefronts, storefronts.c.status == 'pending'),
                         'published_offerings': published},
             'payments': {'states': states, 'requires_review': states.get('REQUIRES_REVIEW', 0),
+                         'qday_manual_review': qday_review,
                          'sandbox_dispatch_configured': orders.gateway is not None and bool(orders.recipients),
                          'live_money_supported': False,
                          'expired_unsent_orders': count(tenant_orders, tenant_orders.c.state == 'PREPARED',

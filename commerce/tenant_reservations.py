@@ -189,7 +189,7 @@ class TenantReservations:
             raise PermissionError('Write access denied')
 
     def _view(self, connection, row, actor):
-        order = connection.execute(select(tenant_orders.c.id, tenant_orders.c.state, tenant_orders.c.expires_at).where(
+        order = connection.execute(select(tenant_orders.c.id, tenant_orders.c.state, tenant_orders.c.expires_at, tenant_orders.c.provider).where(
             tenant_orders.c.quote_id == row['id'])).mappings().first()
         payment = ('EXPIRED' if order and order['state'] == 'PREPARED'
                    and order['expires_at'] <= int(self.clock()) else order['state'] if order else 'UNPAID')
@@ -204,6 +204,7 @@ class TenantReservations:
                 'expires_at': row['expires_at'], 'status': 'ORDERED' if order else state,
                 'order_id': order['id'] if order else None,
                 'payment_status': payment,
+                'payment_provider': order['provider'] if order else None,
                 'can_prepare': buyer and state == 'HELD' and order is None,
                 'can_reserve': buyer and state == 'QUOTED' and order is None,
                 'can_cancel': can_cancel and state in {'QUOTED', 'HELD'} and order is None}
