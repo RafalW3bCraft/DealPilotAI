@@ -33,6 +33,23 @@ Runtime configuration is unchanged, traffic 100%, rollback 00033-juc.
 [Evidence](evidence/qday_postgres_journal_2026-11-28.json) ·
 [Journal guide](QDAY_POSTGRES_JOURNAL.md).
 
+## Test-only follow-up — deterministic affiliate expiry
+
+[Documentation CI46109468905](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109468905)
+failed one existing browser case: **1 failed / 1,206 passed / 9 skipped**,
+177.01 seconds. The five-second synthetic offer had legitimately expired before
+browser navigation. No product or journal source had changed.
+
+The test now shares a fixed server/browser clock, proves the valid external
+referral, then advances exactly to expiry and verifies both automatic browser
+removal and server API denial. No longer depends on Chromium starting in five
+seconds. Production clock/expiry code and all original safety assertions remain.
+**3 focused cases pass in3.59s**, independently **1 browser case in3.36s**;
+Ruff and compilation pass. Independent review found no material issue.
+Official [Playwright Clock guidance](https://playwright.dev/python/docs/clock)
+supports fixed Date while leaving interval timers running. The failed run is
+retained in checkpoint evidence, not relabeled as green.
+
 ## Previous hosted application — 45d30c7, internal QDay dispatch reservation
 
 Full frozen source: **1,168 passed / 5 skipped / 39 warnings in 216.09 seconds**,

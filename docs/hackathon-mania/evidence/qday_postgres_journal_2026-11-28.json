@@ -231,5 +231,28 @@
   "test_environment": {
     "model_provider_and_credentials": "explicitly empty; no .env loaded",
     "provider_or_chain_network_actions": 0
+  },
+  "test_only_followup": {
+    "base_documentation_commit": "dd6f0d07f543057a11d8c9bbb5f3b51f003fb95f",
+    "failed_ci_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109468905",
+    "failed_result": {
+      "passed": 1206,
+      "failed": 1,
+      "skipped": 9,
+      "seconds": 177.01
+    },
+    "failure": "Existing synthetic affiliate offer TTL5s elapsed before Chromium navigation; server correctly rendered no current offers.",
+    "test_file": "tests/e2e/test_affiliate_offers_ui.py",
+    "test_file_sha256": "101a0a257a135431415752a137860697f0330e646cfd6e8fecee70a7c6ff0d78",
+    "repair": "Inject fixed server clock and browser Date, prove valid external referral, advance exactly to expiry, require real timer cleanup and API empty list. No runtime expiry or timeout relaxation.",
+    "focused_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/e2e/test_affiliate_offers_ui.py tests/test_affiliate_offer_routes.py -q",
+    "focused_passed": 3,
+    "focused_seconds": 3.59,
+    "independent_browser_passed": 1,
+    "independent_browser_seconds": 3.36,
+    "review_remaining_material_findings": 0,
+    "runtime_unchanged": true,
+    "redeployment_required": false,
+    "official_clock_docs": "https://playwright.dev/python/docs/clock"
   }
 }

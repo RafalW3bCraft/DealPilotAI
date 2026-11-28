@@ -1,3 +1,15 @@
+# 2026-11-28 — Deterministic affiliate browser expiry
+
+The final documentation CI failed one pre-existing browser race (1,206 passed,
+1 failed,9 skipped). Its synthetic five-second offer expired during cold Chromium
+startup; the server's empty page was correct. Fixed only the test's server and
+browser clocks. It still requires automatic interval cleanup exactly at expiry
+and now also asserts server API exclusion.3 focused tests and an independent
+browser repeat pass; no assertion/expiry behavior was weakened. Runtime39cb235,
+hosted image/revision and financial settings remain unchanged. Exact failure,
+repair/source hash and review results are in
+[evidence](evidence/qday_postgres_journal_2026-11-28.json).
+
 # 2026-11-28 — Internal PostgreSQL QDay journal
 
 Branch: hackathon-mania. Source: 39cb235. Initial checkout: cf41937, matching

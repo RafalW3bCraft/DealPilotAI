@@ -26,6 +26,18 @@ legacy cutover and real provider evidence remain engineering/activation gates.
 See [journal boundaries](QDAY_POSTGRES_JOURNAL.md) and
 [evidence](evidence/qday_postgres_journal_2026-11-28.json).
 
+## Test-only CI follow-up
+
+Documentation commit dd6f0d0's CI46109468905 exposed an existing browser fixture
+race: its synthetic offer expired five seconds after setup, before Chromium
+navigation on that runner. The server correctly hid it. The fixture now pins
+server/browser Date, proves a valid referral, then advances exactly to expiry;
+the real interval must remove it and the API must return an empty list.
+**3 focused tests passed**, independently **1 browser case passed**. Independent
+review found no weakened assertion or product change. Full application/CI numbers
+above remain exact evidence for runtime 39cb235; this follow-up changes only a
+test and documentation, so the deployed application does not require rebuilding.
+
 ## Current hosted checkpoint
 
 https://ifdeal.tech runs application **39cb235**, revision
