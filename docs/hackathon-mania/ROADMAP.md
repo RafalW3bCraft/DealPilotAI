@@ -4,8 +4,9 @@
    application/owner approval workflow. Keep referrals separate; Creators access
    is still missing. Select PRIMARY_STORE_SLUG after the intended store exists.
 2. QDay PostgreSQL policy/reservation/observation foundation is implemented and
-   tested internally. Resolve canonical platform order/quote/inventory and wallet
-   authority; implement settlement and single-authority legacy cutover, reviewed
+   tested internally. EOA proofs and canonical held-quote scope now pass local crypto/PG tests.
+   Resolve the atomic canonical platform order/rail/inventory transition, approved
+   token pricing/recipient, wallet-payer binding and buyer consent; implement settlement and single-authority legacy cutover, reviewed
    hosted grants/recovery, buyer UI and authorized deployment/payment. Preserve
    all review states and ambiguous holds.
 3. Complete remaining sponsor protocol/runtime work and refund/dispute/shipping

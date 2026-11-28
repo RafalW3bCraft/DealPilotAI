@@ -1,3 +1,19 @@
+# Current staging — 7878875 / revision 00038-kow
+
+https://ifdeal.tech serves revision `dealpilotai-staging-00038-kow` at 100%, verified
+2026-11-28 06:33 UTC. Source-only 224-file image/local startup/no-traffic probes and
+all five exact-source CI jobs passed. Owner operational views are added; wallet
+proofs remain internal and inactive. Financial/affiliate flags, secrets references,
+managed schema 9, service identity/resources, concurrency 4 and max 1 are unchanged.
+No journal/proof migration or optional wallet SDK installation. Rollback 00036-pob;
+review tag removed. No new paid database/service was created; existing authorized staging usage applies. No wallet/payment action occurred.
+
+[Release candidate](RELEASE_CANDIDATE.md) · [evidence](evidence/qday_wallet_proofs_2026-11-28.json).
+Real password/owner checks from the earlier account activation are historical;
+this rollout tested anonymous session continuity and protected denial only.
+
+## Previous staging checkpoints — historical
+
 # Current limited staging — 2026-11-28
 
 Source **39cb235**, revision **00036-pob**, runs at https://ifdeal.tech with

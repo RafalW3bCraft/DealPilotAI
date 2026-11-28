@@ -1,3 +1,33 @@
+# 2026-11-28 — Scoped wallet proofs and owner operations
+
+Branch hackathon-mania; source 7878875; initial2fd249d, matching origin. Preserved
+operator untracked task notes. Applied ECC security-review, verification-loop and
+production-audit guidance with independent read-only reviews.
+
+Implemented independent EOA/nonce PostgreSQL schema and pinned optional crypto,
+canonical buyer-held catalog quote scope, and owner-only operational aggregates.
+No transfer authority, atomic financial-order conversion, hosted migration or
+payment activation. Operator selected QDay TestNet; scraped referrals are not
+merchant inventory. See [wallet scope](QDAY_WALLET_PROOFS.md) and
+[operator/activation steps](PAYMENT_ACTIVATION.md).
+
+55 local crypto/PG plus6 operations SQLite/PG/browser cases pass, independently
+43+12 and6. Fixed malformed signature handling and fixture clock/auth expectations
+without weakening financial controls. Frozen full1272 passed/5 skipped/38 warnings,
+312.16 seconds,87.33% coverage. Compile, lint, dependency checks/audits and secret scan pass.
+All five [exact-source CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853)
+passed: core 1,213/11, optional wallet 55, both EVMs and SDK. Revision 00038 passed source-only image/no-traffic probes and was promoted to
+100%; domain HTTPS/mobile/session/CSRF/protected-denial checks passed at 06:33 UTC.
+Environment/resources unchanged, max 1, schema 9, review tag removed, rollback 00036.
+No hosted proof/journal migration or optional SDK/public-wallet activation. Fresh sandbox OAuth and
+Aevum chain/token metadata are genuine read-only results, not settlement.
+
+Remaining: authentic authorized offerings, canonical atomic QDay order/rail/stock
+and approved token terms, verified payer/consent, settlement/reorg/recovery/legacy
+cutover, token/router review, hosted privileges/restore, buyer UI and actual
+network payment. Production/sponsor/eligibility gates remain open. Evidence:
+[evidence/qday_wallet_proofs_2026-11-28.json](evidence/qday_wallet_proofs_2026-11-28.json).
+
 # 2026-11-28 — Deterministic affiliate browser expiry
 
 The final documentation CI failed one pre-existing browser race (1,206 passed,
@@ -248,8 +278,8 @@ Application code/deployment remains 85fa789/00021-lir; documentation-only update
 ### 2026-11-27 — real local session and bounded OpenMinion workflow
 
 Branch hackathon-mania; code47bb512 then87dddde, independently reviewed/pushed.
-Known local helper recorded real Firebase session POST200 at15:07:13 and
-authenticated GET200 at15:07:14 following operator-led recovery. No password,
+Known local helper recorded real Firebase session POST200 at 15:07:13 and
+authenticated GET200 at 15:07:14 following operator-led recovery. No password,
 link or browser cookie was accessed; public accounts remain disabled.
 
 Implemented explicit catalog-task/strict-output request, documented Qwen transport
@@ -362,7 +392,7 @@ Configured floors remain per process, not a shared policy epoch; unrelated IDs/
 files and hosted durable journal, wallet ownership and settlement remain gates.
 
 Full frozen source: 1,168 passed/5 skipped/39 warnings, 216.09 seconds, 87.01% line
-coverage. CI46051802129 all four jobs pass: core 1,164/9 skipped, SDK 94, both local
+coverage. CI 46051802129 all four jobs pass: core 1,164/9 skipped, SDK 94, both local
 EVMs, audits/secret scan. Follow-up closes one fixture connection; 32 tests pass.
 No new paid provider call or transaction. See evidence/qday_dispatch_2026-11-27.json.
 
@@ -379,7 +409,7 @@ Actual merchant publication/Creators access, sponsor evidence/eligibility and
 production operations remain unmet. No submission or production-ready claim.
 
 
-Final follow-up verification: 41aee98 CI46052535686 passed all four jobs. The
+Final follow-up verification: 41aee98 CI 46052535686 passed all four jobs. The
 isolated abrupt-exit probe is now a reproducible test-only regression; 33 cases
 pass independently in 0.95s and 206 combined QDay cases pass in 2.26s. It covers
 post-commit lost-response recovery, not mid-commit crash or hosted settlement.

@@ -2,7 +2,9 @@
 
 ## Engineering still required
 
-- QDay now has an internal PostgreSQL journal with shared policy epochs,
+- QDay now also has internally tested EOA proofs and canonical held-quote scoping;
+  this is not financial-order conversion or transfer consent. See
+  [proof scope](QDAY_WALLET_PROOFS.md). The internal PostgreSQL journal has shared policy epochs,
   immutable reservations/observations, unique business-reference and transaction
   slots. 42 actual DB cases pass independently. It is not wired to canonical
   platform order/quote/inventory/wallet authority, settlement or legacy cross-rail
@@ -12,6 +14,8 @@
 - Telegraph escrow mapping and independently trustworthy paid receipt; deployed
   Reactive origin/event/callback plus real AI; Terminal3 actual SDK; event-specific
   Algorand x402 remain incomplete code plus external access/authorization.
+- Owner-only aggregate operations views are implemented and locally reviewed;
+  actual scheduling/alerts and operational acceptance remain.
 - Core refunds/disputes/shipping, authoritative negative-outcome inventory release,
   hosted backup restore, cleanup scheduling and operational/privacy/abuse procedures.
 
@@ -30,11 +34,11 @@
 ## Resolved / limited staging only
 
 Public accounts and platform routes are enabled. Real hosted sign-in/owner/logout
-passed on 75b1eb7; current 00036 preserves that account implementation and configuration.
-Current application 39cb235 passes exact-source CI and runs at ifdeal.tech; no new
-password-login repetition is claimed. Runtime readiness200 is not catalog,
+passed on 75b1eb7; current 00038 preserves that account implementation and configuration.
+Current application 7878875 passes all five exact-source CI jobs and runs at ifdeal.tech; no new
+password-login repetition is claimed. Runtime readiness 200 is not catalog,
 settlement or business readiness. Reviewed QDay prototype and inactive PostgreSQL journal code are deployed, along
-with merchant guidance and mobile fixes. The hosted journal schema is absent;
+with internal EOA/quote proofs and protected read-only owner operations. The hosted journal schema is absent;
 payment controls remain off. Old Reactive optional test-tool
 vulnerabilities are repaired in fe39fed (included in the current source-only image). Both current local package audits report 0.
 

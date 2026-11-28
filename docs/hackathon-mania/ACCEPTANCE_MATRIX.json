@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T04:49:52.622672+00:00",
+  "updated_utc": "2026-11-28T06:33:57.923955+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -67,7 +67,10 @@
         "integrations/aevum/contracts/QDayInvoicePayments.sol",
         "integrations/aevum/router_dispatch.py",
         "integrations/aevum/journal.py",
-        "migrations/011_aevum_journal.sql"
+        "migrations/011_aevum_journal.sql",
+        "integrations/aevum/wallet_proofs.py",
+        "commerce/quote_wallet_proofs.py",
+        "migrations/012_aevum_wallet_proofs.sql"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
@@ -77,21 +80,25 @@
         "tests/commerce/test_aevum_invoice_protocol.py",
         "tests/commerce/qday_contracts.cjs",
         "tests/commerce/test_aevum_router_dispatch.py",
-        "tests/integration/test_aevum_journal_postgres.py"
+        "tests/integration/test_aevum_journal_postgres.py",
+        "tests/integration/test_aevum_wallet_proofs_postgres.py",
+        "tests/integration/test_quote_wallet_proofs_postgres.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
         "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
         "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md",
-        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json"
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/QDAY_WALLET_PROOFS.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
       ],
-      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
-      "blocker": "Canonical platform order/quote/inventory and wallet authority, settlement/cross-rail cutover, reviewed real token/router, approved deployment and genuine buyer payment remain incomplete.",
-      "next_action": "Implement trusted order and wallet ownership boundaries without activating public payments; then reviewed hosted journal cutover and explicitly authorized network evidence."
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Atomic canonical platform order/rail/stock conversion, approved tUSD8 amount/recipient, verified payer/consent, settlement/cross-rail cutover, reviewed token/router, approved deployment and genuine buyer payment remain incomplete.",
+      "next_action": "Complete canonical atomic order/rail/stock transition, merchant-approved tUSD8 amount/recipient and verified payer/consent. Operator selected QDay TestNet; await dedicated funded public wallet, reviewed router/token and explicit bounded deployment/payment execution."
     },
     {
       "id": "CMC-API-001",
@@ -404,7 +411,7 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on75b1eb7/00024. Current39cb235/00036 preserves that account implementation/configuration. Actual no-traffic and promoted-domain HTTPS/public-route/mobile/popup and pre-rollout anonymous session/CSRF continuity passed. Current full local and exact-source CI pass; expiry/guest/order/provider claims remain deterministic unless separately evidenced.",
+      "observed_result": "Source 7878875, revision 00038-kow at 100% ifdeal.tech; all five exact-source CI jobs, source-only 224-file local image, no-traffic and final-domain probes passed. Actual anonymous TLS/mobile/session/CSRF/protected-denial checks; unchanged config/secrets references/schema 9/max 1. Real password sign-in/owner/logout remain historical 75b1eb7 evidence; not repeated on 00038. Catalog 0, financial controls off; no proof/journal migration or optional wallet SDK.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -413,10 +420,11 @@
         "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json",
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
         "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json",
-        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json"
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
       ],
-      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
-      "blocker": "Authentic merchant publication, real merchant/community/support/order journeys, fresh-user hosted email/recovery and production operating gates remain. Password login was not repeated on00036; account code/config are unchanged.",
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Authentic merchant publication, real merchant/community/support/order journeys, fresh-user hosted email/recovery and production operating gates remain. Password login was not repeated on 00038; account code/config are unchanged.",
       "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
     },
     {
@@ -680,6 +688,58 @@
       "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
       "blocker": "Not connected to authenticated platform order/wallet/quote authority, inventory, settlement or legacy rail consumption; no hosted migration, database privilege rollout or genuine provider payment.",
       "next_action": "Implement server-owned business identity and wallet authorization, then reviewed single-authority hosted cutover/settlement and approved actual TestNet evidence."
+    },
+    {
+      "id": "QDAY-WALLET-CONTROL-001",
+      "integration": "aevum",
+      "requirement": "Short-lived order-scoped EOA proof and canonical buyer-held quote preparation; no transfer authorization",
+      "source_url": "https://eips.ethereum.org/EIPS/eip-4361",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/wallet_proofs.py",
+        "commerce/quote_wallet_proofs.py",
+        "migrations/012_aevum_wallet_proofs.sql",
+        "requirements-qday.txt"
+      ],
+      "test_files": [
+        "tests/integration/test_aevum_wallet_proofs_postgres.py",
+        "tests/integration/test_quote_wallet_proofs_postgres.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/integration/test_aevum_wallet_proofs_postgres.py tests/integration/test_quote_wallet_proofs_postgres.py -q",
+      "observed_result": "55 actual local PostgreSQL/signature cases passed; RPC/account/catalog data synthetic. Critical-module line coverage95.38%. Independent43 wallet +12 quote cases and adversarial probes passed. No public endpoint, hosted schema or financial order/settlement activation.",
+      "evidence_paths": [
+        "docs/hackathon-mania/QDAY_WALLET_PROOFS.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+      ],
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Financial order/rail/stock conversion, explicit token pricing/recipient, verified session/payer binding and consent; hosted grants/recovery, actual wallet/provider evidence.",
+      "next_action": "Implement the canonical atomic financial order and retain ambiguous inventory before exposing a public QDay plan."
+    },
+    {
+      "id": "PLATFORM-OPS-001",
+      "integration": "platform",
+      "requirement": "Owner-only read-only aggregate catalog/payment-review/cleanup visibility",
+      "source_url": "internal:platform-operations",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/operations.py",
+        "web/platform.py",
+        "templates/platform_operations.html"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_operations.py",
+        "tests/integration/test_operations_postgres.py",
+        "tests/e2e/test_platform_operations.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_platform_operations.py tests/integration/test_operations_postgres.py tests/e2e/test_platform_operations.py -q",
+      "observed_result": "6 local SQLite/PostgreSQL/browser cases passed, independently6;320/1280 keyboard/mobile, authenticated owner role, denial/no-store, retained ambiguous stock. Trusted identity/provider doubles; not hosted owner evidence. Deployed on00038; genuine anonymous HTTPS route denial verified. Fresh authenticated owner inspection not repeated.",
+      "evidence_paths": [
+        "docs/hackathon-mania/PAYMENT_ACTIVATION.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+      ],
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Fresh authenticated owner inspection; actual monitoring/scheduling/alerts, hosted restore and production operating procedures remain.",
+      "next_action": "Operator may inspect /owner/operations; complete monitored operations without treating counts as payment/release authorization."
     }
   ]
 }

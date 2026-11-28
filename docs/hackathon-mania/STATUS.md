@@ -3,7 +3,58 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current source checkpoint — 39cb235, journal inactive
+## Current source checkpoint — 7878875, financial adapters inactive
+
+The operator selected QDay TestNet checkout. New internal EOA wallet-control
+proofs bind short-lived signatures to actor/session/domain/chain/order terms;
+a canonical PostgreSQL held-quote wrapper derives terms from merchant records.
+No public wallet route, order conversion, payment dispatch or settlement is
+activated. See [wallet boundary](QDAY_WALLET_PROOFS.md) and
+[activation/evidence steps](PAYMENT_ACTIVATION.md).
+
+55 real local-signature/PostgreSQL cases pass (synthetic RPC), with 95.38% line
+coverage of the two new proof modules. Independent review repeated 43 wallet and
+12 quote cases plus adversarial probes; malformed-signature error handling was
+repaired. The new owner-only operations page/API show aggregate catalog, payment
+review and cleanup counts without mutation. Six focused SQLite/PostgreSQL/browser
+cases pass, independently six. Frozen full source: **1,272 passed / 5 skipped /
+38 warnings in 312.16 seconds**, Python 3.13.5, **87.33% line coverage**; actual
+local PostgreSQL/Chromium. Compile, Ruff, pipcheck, both lock audits and staged
+secret scan pass. All five [exact-source CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853)
+passed: Python 3.14 core **1,213 passed / 11 skipped**, 85.46% coverage; dedicated
+wallet job **55 passed**, 94.80% proof-module coverage; both EVMs and SDK.
+Source-only image/local boot and no-traffic probes passed before promotion.
+
+Fresh ifdeal.tech HTTPS health/readiness checks pass, catalog remains empty;
+sandbox OAuth succeeds. Fresh Aevum read-only metadata confirms chain 44005,
+published token code and six decimals. None is genuine settlement evidence.
+Creators credential fields remain 0/3. Scraped referrals cannot create merchant
+inventory or permission to invoice an Amazon purchase.
+
+## Current hosted checkpoint — 7878875 / 00038-kow
+
+https://ifdeal.tech serves **dealpilotai-staging-00038-kow**, source **7878875**,
+at 100% traffic. Image digest:
+`sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351`.
+Only 224 allowlisted committed runtime files entered the image. Public
+`/api/health` and `/api/ready` return 200; protected owner operations redirect/deny
+anonymous access. The new `/owner/operations` view is available to the verified
+platform owner. No real password login or authenticated owner inspection was
+repeated in this rollout; local identity-double browser checks do not substitute.
+
+At **2026-11-28 06:33 UTC**, HTTPS, public pages, mobile 320 layout, popup guidance,
+anonymous session/CSRF continuity and missing-CSRF rejection passed after promotion.
+Environment/secrets references, resources, account identity, managed schema 9,
+concurrency 4 and max 1 are unchanged. Financial controls and affiliate fetching
+remain off. Optional proof SDK is not installed, no wallet/journal schema was
+created, and no public wallet endpoint is enabled. Review tag removed. Compatible
+rollback: **00036-pob**, source 39cb235; older 00033 remains historical fallback.
+
+[Checkpoint evidence](evidence/qday_wallet_proofs_2026-11-28.json). Limited staging,
+merchant pilot, live-money production and sponsor submission readiness remain
+separate; none of the latter three is declared complete.
+
+## Previous verified source checkpoint — 39cb235, journal inactive
 
 Implemented the independent PostgreSQL QDay policy/reservation/observation
 journal. Shared epoch/CAS fences stale workers; canonical business references and
@@ -16,7 +67,7 @@ canonical-evidence and schema/trigger drift gaps. Frozen full source: **1,211
 passed / 5 skipped / 38 warnings in 229.12 seconds**, Python 3.13.5, **87.07% line
 coverage**; actual local PostgreSQL/Chromium. Compilation, Ruff, dependency
 consistency/audit and staged secret scan pass. Provider/chain evidence is
-synthetic. [Exact-source CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+synthetic. [Exact-source CI 46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
 passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, SDK **94 passed**,
 both local EVMs, audits and secret scan. Source-only image preflight passed.
 
@@ -28,7 +79,7 @@ See [journal boundaries](QDAY_POSTGRES_JOURNAL.md) and
 
 ## Test-only CI follow-up
 
-Documentation commit dd6f0d0's CI46109468905 exposed an existing browser fixture
+Documentation commit dd6f0d0's CI 46109468905 exposed an existing browser fixture
 race: its synthetic offer expired five seconds after setup, before Chromium
 navigation on that runner. The server correctly hid it. The fixture now pins
 server/browser Date, proves a valid referral, then advances exactly to expiry;
@@ -41,7 +92,7 @@ Correction **a0a6291** passed [all four CI jobs](https://github.com/RafalW3bCraf
 Python 3.14 **1,207 passed / 9 skipped**, 87.12% coverage, SDK, both local EVMs,
 audits and secret scan. All 218 runtime-image source files match that commit.
 
-## Current hosted checkpoint
+## Previous hosted checkpoint — superseded by 00038
 
 https://ifdeal.tech runs application **39cb235**, revision
 **dealpilotai-staging-00036-pob**, at 100% traffic. Source-only image, local isolated
@@ -80,7 +131,7 @@ tenant sandbox payments, affiliate fetching and sponsor financial controls remai
 
 Full source 45d30c7: **1,168 passed / 5 skipped / 39 warnings**, 216.09 seconds,
 Python 3.13.5, **87.01% line coverage**; actual disposable PostgreSQL/Chromium.
-Exact-source [CI46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+Exact-source [CI 46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
 passed all four jobs: Python 3.14 core **1,164 passed / 9 skipped**, SDK **94 passed**,
 both local EVMs, audits and secret scan. Follow-up 41aee98 closes one test fixture
 connection and clarifies durability docs; runtime unchanged, 32 focused tests pass and all four follow-up CI jobs pass.

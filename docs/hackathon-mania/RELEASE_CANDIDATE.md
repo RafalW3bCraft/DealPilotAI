@@ -1,3 +1,35 @@
+# Current limited staging candidate — 2026-11-28 wallet preparation and operations
+
+- Source: `7878875e7a637c67e13b27716c36a40128bbfd29`, `hackathon-mania`.
+- Revision: `dealpilotai-staging-00038-kow`, 100% at https://ifdeal.tech.
+- Image: `us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351`.
+- Runtime source: 224 committed allowlisted files; no secrets/docs/tests in image.
+- Schema: platform 9 unchanged; independent journal/proof schemas absent/inactive.
+- Resources: existing service identity/env/secrets references/resources preserved;
+  concurrency 4, max 1. No new paid database/service or live financial feature; existing authorized staging usage applies.
+- Local: 1,272 passed/5 skipped/38 warnings,312.16 seconds,87.33% line coverage; actual disposable
+  PostgreSQL 17.6 and Chromium. Independent scoped crypto/quote/operations review.
+- [Implementation CI 46116602853](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853):
+  all five jobs passed; Python 3.14 core 1,213 passed/11 skipped,85.46%; dedicated
+  optional crypto 55 passed,94.80%; both local EVMs, SDK, lint/audits/secret scan.
+- No-traffic/source-only local image and promoted-domain checks pass. Final domain
+  observation 06:33 UTC: HTTPS, health/readiness, anonymous protected denial,
+  session/CSRF continuity, mobile and popup empty-catalog guidance. Catalog 0.
+- Optional wallet SDK is not installed in public image; no public payment endpoint
+  or journal/proof migration. Operator chose QDay TestNet as next target, not
+  live-money processing. No fresh password sign-in/owner inspection was repeated.
+- Rollback: `dealpilotai-staging-00036-pob`, source 39cb235, existing image digest
+  `sha256:1841b8b14f4adf92f36af16b1fc4e88b238508978801c5f3c39415d0a6823d50`.
+  No incompatible hosted schema changes. Review tag removed.
+
+Readiness: limited account staging; **not merchant-pilot/live-money production or
+submission ready**. Authentic offerings, atomic QDay financial-order/stock/rail
+mapping, approved token terms/recipient, payer/consent, settlement/recovery and
+actual sponsor evidence remain. See [checkpoint evidence](evidence/qday_wallet_proofs_2026-11-28.json),
+[activation steps](PAYMENT_ACTIVATION.md) and [current blockers](BLOCKERS.md).
+
+## Prior candidates — historical
+
 # Verified limited staging candidate — 2026-11-28
 
 - Application source: `39cb235484e7b4ac701978057126349410dc855b`, hackathon-mania.
@@ -19,7 +51,7 @@
   Python 3.13.5, **87.07% line coverage**; actual disposable PostgreSQL/Chromium.
   Focused journal cases: **42 passed**, independently **42**. Actual local
   PostgreSQL dump/restore recovered immutable history; hosted restore is pending.
-- [Exact-source CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+- [Exact-source CI 46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
   passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, 87.12%
   coverage; pinned SDK **94 passed**; QDay/Reactive local EVMs, audits and secret
   scan. Project-wide types, branch coverage and warning-free release not claimed.
@@ -35,7 +67,7 @@
   its journal. Historical credential revocation still needs operator confirmation.
 
 A test-only follow-up fixed a five-second affiliate fixture race found by the
-final documentation CI. Correction a0a6291 passes all four CI jobs (run46109965919),
+final documentation CI. Correction a0a6291 passes all four CI jobs (run 46109965919),
 including 1,207 Python 3.14 cases/9 skips and 87.12% coverage. All 218 runtime
 image source files are unchanged; the same promoted image remains the candidate.
 The failed run and deterministic-clock repair are preserved in checkpoint evidence.
@@ -71,7 +103,7 @@ claimed. No funded transaction, public post or submission was performed.
 - Source 45d30c7 full local result: **1,168 passed / 5 skipped / 39 warnings**,
   216.09 seconds, Python 3.13.5, **87.01% line coverage**. Actual disposable
   PostgreSQL/Chromium; identity/finance doubled except named historical probes.
-- Exact-source [CI46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+- Exact-source [CI 46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
   passed all four jobs: Python 3.14 core 1,164/9 skipped, 87.01% coverage; optional
   SDK 94; QDay/Reactive local EVMs, audits and secret scan.
 - Original invoice protocol plus internal same-ID router reservation are present.

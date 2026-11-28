@@ -268,3 +268,19 @@ Local postcommit worker-exit and PostgreSQL dump/restore evidence are separate
 from hosted recovery and genuine sponsor payment. Preserve first observations
 and reservations through failures, expiry, pause and rollback. Future settlement
 must also journal durable review/reorganization decisions before fulfillment.
+
+## 2026-11-28 — Wallet control does not authorize settlement
+
+Use server-generated ERC-4361 messages, ERC-191 verification and a one-use
+PostgreSQL challenge bound to the current authenticated actor/session and canonical
+terms. Support EOAs only in this increment; contract/delegated wallets fail closed.
+Derive quote scope from approved merchant catalog and buyer-owned held quotes.
+Neither the proof nor its read-only EOA code observation authorizes a transfer or
+converts a quote into an order. Atomic cross-rail stock/order authority, explicit
+merchant token pricing/recipient and buyer consent are the next financial boundary.
+
+The operator selected QDay TestNet, not live-money processing. Affiliate referrals
+cannot substitute for authorized merchant offerings. Owner operational counts are
+private read-only observations, never a release/payment approval or automated
+reconciliation action. Keep current hosted financial switches off until reviewed
+engineering and genuine evidence gates pass.

@@ -98,7 +98,9 @@ No hosted restore or live financial recovery is claimed.
 
 - Resolve actor, tenant, canonical order identity, quote and merchant recipient
   from authoritative platform records; coordinate inventory and all payment rails.
-- Implement payer-wallet ownership proof and buyer-visible consent/recovery.
+- Internal EOA proof and canonical held-quote preparation are now locally tested
+  ([boundary](QDAY_WALLET_PROOFS.md)); bind them to the atomic financial order,
+  verified session and payer before implementing buyer-visible consent/recovery.
 - Complete an authoritative settlement/reconciliation workflow with durable
   review decisions and controlled reorganization handling. Observations are not paid.
 - Reconcile legacy claims, provision reviewed grants and perform a hosted

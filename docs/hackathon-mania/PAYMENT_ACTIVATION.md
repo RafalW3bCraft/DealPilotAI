@@ -1,0 +1,118 @@
+# Payment activation and genuine evidence
+
+The operator selected **QDay TestNet wallet checkout** on 2026-11-28. This is the
+next activation target, not an authorization to invent merchandise, fund a
+wallet, deploy an unreviewed contract or enable live-money payments. The current
+public checkout controls remain off while the financial engineering gates below
+are unresolved. PayPal's existing adapter supports sandbox only.
+
+## Prepare a useful, authentic invoice
+
+An approved merchant must publish authorized goods or manually delivered services
+through `/workspace`; the platform owner reviews the merchant at `/owner`.
+Supply a description/scope, price/currency, stock for goods and delivery terms.
+For tUSD8, approve an explicit token-denominated amount and recipient; an external
+USD market reference is not an executable settlement rate.
+
+Amazon affiliate listings are external referrals. They cannot become merchant
+stock or a QDay invoice for an Amazon purchase. `scraper.py` remains disabled by
+the execution policy. Amazon's [official Creators onboarding](https://affiliate-program.amazon.com/creatorsapi/docs/en-us/onboarding)
+requires API registration/credentials in addition to an Associates account. All
+three configured Creators credential fields were absent at this checkpoint.
+Do not fabricate an offer, expiry, discount or permission to fulfill an item.
+
+## Prepare the test wallet
+
+Use a dedicated externally owned test wallet; never paste a private key or seed
+into the website, terminal arguments, repository or chat. Follow the organizer's
+[Aevum setup](https://qday.io/builder-challenge): add chain 44005, then claim test
+gas and tUSD8 through the linked [official faucet](https://faucet.qday.info).
+The organizer publishes tUSD8 at
+`0x456569838f1d43009A91ebA4263147Afd7233483`, six decimals. A testnet balance is
+not real revenue. Share only the public address and whether funding succeeded.
+
+The new wallet-proof verifier does not support Anjoman-style smart wallets.
+Its short-lived signature proves control for specified terms, not permission to
+transfer funds. The actual wallet must separately show and approve exact token
+allowance and payment transactions.
+
+## Complete before public QDay activation
+
+1. Atomically bind a canonical platform order, merchant recipient, approved token
+   amount, buyer wallet, consent and inventory claim across all payment rails.
+2. Review the token implementation and original router build; deploy only after
+   an explicit deployment plan and authorization. Record the actual address and
+   code hash; no address is currently fabricated or configured.
+3. Provision reviewed PostgreSQL journal/proof grants, migration and legacy cutover;
+   run an isolated hosted restore/restart drill without overwriting current data.
+4. Implement settlement/reorg/review state, reconciliation and public wallet UI.
+   Keep uncertain outcomes retained; observations never mean PAID.
+5. Execute the authorized capped TestNet journey below and independently review
+   its correlated evidence and negative cases before promoting activation.
+
+## Genuine evidence checklist
+
+- Record exact source SHA, environment, UTC time, sanitized command, network,
+  token/router code identity and canonical platform invoice/quote relationship.
+- Shopper signs a scoped wallet-control message and separately approves the
+  exact test token allowance/payment. Record genuine transaction identifiers.
+- Server independently checks canonical transaction/receipt/block, sender,
+  recipient, token, atomic amount, invoice event/calldata and confirmation policy.
+- Persist settlement and immutable evidence exactly once. Repeat/replay must not
+  consume stock twice. Restart and reconcile; test interrupted responses and
+  reorganization handling. Record failures as failures.
+- Demonstrate an actual merchant outcome without claiming automatic shipment or
+  services delivered. Publish only sanitized proof, never signatures/cookies/keys.
+
+Fresh PayPal sandbox OAuth succeeded, and real Aevum RPC returned the expected
+chain/token metadata. These are connectivity/metadata results only: no transfer,
+capture, verified settlement or genuine paid sponsor workflow occurred.
+
+## Reproduce read-only chain metadata
+
+This bounded command performs no signing, approval, deployment or transfer:
+
+```bash
+PYTHON_DOTENV_DISABLED=1 python - <<'PYCODE'
+import hashlib
+from integrations.aevum.config import DEFAULT_RPC, TUSD8
+from integrations.aevum.rpc import JsonRpc, require_aevum_chain
+rpc = JsonRpc(DEFAULT_RPC, timeout=10)
+print("chain:", require_aevum_chain(rpc))
+block = rpc.call("eth_getBlockByNumber", ["latest", False])
+code = rpc.call("eth_getCode", [TUSD8, block["number"]])
+print("token runtime SHA256:", hashlib.sha256(bytes.fromhex(code[2:])).hexdigest())
+print("decimals:", int(rpc.call("eth_call", [{"to": TUSD8, "data": "0x313ce567"}, block["number"]]), 16))
+print("block still canonical:", rpc.call("eth_getBlockByNumber", [block["number"], False])["hash"] == block["hash"])
+PYCODE
+```
+
+Retain the exact UTC time, revision and output. This demonstrates network/token
+metadata only. Code hashes and zero standard proxy slots do not establish token
+source safety or completed settlement. The explorer source page was inaccessible
+through the web tool at this checkpoint; implementation review remains open.
+
+## Owner operational review
+
+`/owner/operations` and `/api/owner/operations` show approved/pending stores,
+published offerings, payment-state counts, requires-review orders and expired
+session/quota/unpaid-hold/unsent-order backlogs. Both require the verified
+platform-owner role and return `Cache-Control: no-store`. Reports use SELECTs
+only, contain aggregate counts and do not certify readiness or authorize payments.
+Do not infer authentic inventory, provider settlement or active monitoring from
+a count. Reloaded counts can differ as concurrent requests complete.
+
+Existing internal commands require an explicitly selected `COMMERCE_DATABASE_URL`:
+
+```bash
+python scripts/platform_admin.py cleanup-expired
+python scripts/platform_admin.py expire-inventory-holds
+python scripts/platform_admin.py expire-prepared-orders
+```
+
+The latter two are bounded to 1,000 eligible records per run. Cleanup removes
+expired session/quota records; inventory commands address unpaid holds/unsent
+prepared orders only. None retries a payment. Never release uncertain payment
+inventory by age or delete guest-cutover/financial history. Scheduling, alerts,
+hosted restore, refunds/disputes/shipping, incident/privacy/support procedures and
+historical credential-revocation confirmation still require completion.

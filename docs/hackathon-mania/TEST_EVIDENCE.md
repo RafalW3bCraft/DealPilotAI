@@ -1,6 +1,34 @@
 # Test evidence
 
-## Current source — 39cb235, internal PostgreSQL journal
+## Current source — 7878875, scoped wallet proofs and owner operations
+
+Frozen local full run: **1,272 passed / 5 skipped / 38 warnings in 312.16 seconds**,
+Python 3.13.5, **87.33% line coverage** (7,863/9,004 lines), actual disposable
+PostgreSQL 17.6 and Chromium. Five skips are explicit opt-in network/provider probes;
+all other provider/identity/RPC data in this run are synthetic. No funds moved.
+Project-wide type/branch coverage and warning-free operation are not claimed.
+
+55 focused real-local-signature/PostgreSQL proof cases pass; scoped coverage
+95.38%. Independent review repeated 43 wallet and 12 quote cases plus adversarial
+checks. Repaired malformed-signature exception conversion. Six owner operations
+SQLite/PostgreSQL/browser cases pass, independently 6, including 320/1280 keyboard
+navigation and denial/no-store. Initial implementation/fixture failures and their
+root causes are preserved in [evidence](evidence/qday_wallet_proofs_2026-11-28.json).
+The earlier 1266-case run preceded operations and is superseded for final acceptance.
+
+Compilation, Ruff, pipcheck, core/optional pip-audit and staged redacted secret scan
+pass. Exact-source [CI 46116602853](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853)
+passed all five jobs. Python 3.14 core: **1,213 passed / 11 skipped**, 180.854s,
+85.46% line coverage. Optional wallet job: **55 passed**, 6.793s, **94.80%**
+critical-module coverage (85% gate); both EVM and SDK jobs passed. Core excludes
+the optional verifier SDK; the dedicated job installs and tests it explicitly. Source-only
+224-file image and no-traffic 00038 probes passed; promoted-domain probes passed
+at 06:33 UTC. Financial configuration remains off; rollback 00036 retained.
+No wallet/journal hosted migration, genuine operator-wallet signature/network transaction, fresh password
+login or merchant product is claimed. New read-only PayPal OAuth and Aevum token
+metadata are connectivity observations, not settlement or verified token source.
+
+## Previous source — 39cb235, internal PostgreSQL journal
 
 **1,211 passed / 5 skipped / 38 warnings in 229.12 seconds**, Python 3.13.5,
 **87.07% line coverage**. Real isolated local PostgreSQL 17.6 and Chromium ran.
@@ -19,7 +47,7 @@ The earlier in-progress full run was stopped at 1,022 passed / 3 skipped after
 review changed code. It is excluded from final acceptance. The new full run
 above used frozen source. Remaining ResourceWarnings/deprecations are not hidden.
 
-Exact-source [CI46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+Exact-source [CI 46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
 passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, 87.12% line
 coverage; SDK **94 passed**; QDay/Reactive local EVMs, audits and secret scan.
 Source-only container preflight passed with actual disposable PostgreSQL,
@@ -35,7 +63,7 @@ Runtime configuration is unchanged, traffic 100%, rollback 00033-juc.
 
 ## Test-only follow-up — deterministic affiliate expiry
 
-[Documentation CI46109468905](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109468905)
+[Documentation CI 46109468905](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109468905)
 failed one existing browser case: **1 failed / 1,206 passed / 9 skipped**,
 177.01 seconds. The five-second synthetic offer had legitimately expired before
 browser navigation. No product or journal source had changed.
@@ -50,7 +78,7 @@ Official [Playwright Clock guidance](https://playwright.dev/python/docs/clock)
 supports fixed Date while leaving interval timers running. The failed run is
 retained in checkpoint evidence, not relabeled as green.
 
-Correction **a0a6291** passed [CI46109965919](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919)
+Correction **a0a6291** passed [CI 46109965919](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919)
 in all four jobs. Actual Python 3.14 artifact: **1,207 passed / 9 skipped**,
 160.175 seconds, **87.12% line coverage**; SDK, both local EVMs, audits and
 secret scan pass. All 218 source-only runtime-image files match the deployed
@@ -64,7 +92,7 @@ Identity/finance/provider results use doubles except separately named historical
 probes. No new funded provider workflow is claimed. New reservation module has
 94.85% line coverage; types/branch coverage and warning-free release not claimed.
 
-Exact-source [CI46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+Exact-source [CI 46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
 passed all four jobs: Python 3.14 **1,164 passed / 9 skipped** in 167.574 seconds,
 87.01% line coverage; pinned SDK **94 passed**; QDay and Reactive local EVMs;
 compile/Ruff/pipcheck/core+optional audits/available-history secret scan. Downloaded
@@ -92,7 +120,7 @@ anonymous access. Real password sign-in remains historical on 75b1eb7.
 
 Follow-up 41aee98 closes the new malformed-schema test's SQLite connection and
 clarifies hosted durability docs; runtime/image unchanged. **32 focused tests
-passed** afterward. [Follow-up CI46052535686](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46052535686)
+passed** afterward. [Follow-up CI 46052535686](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46052535686)
 passed all four jobs. A final test-only abrupt-exit regression is now codified: 33 reservation cases
 pass (independently 33 in 0.95 seconds), and 206 combined QDay cases pass in 2.26s.
 No application runtime change. The full source 45d30c7 run's 39 warnings
@@ -111,7 +139,7 @@ separately named genuine probes. bbc2d97 changes only the local EVM clock;
 production expiry checks remain unchanged. Existing ResourceWarnings remain.
 Project-wide types and branch coverage were not run or claimed.
 
-Exact-source [CI46049627079](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46049627079)
+Exact-source [CI 46049627079](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46049627079)
 passed: Python 3.14 **1,132 passed / 9 skipped** in 174.087 seconds, 86.91% line
 coverage; pinned SDK **94 passed** in 15.270 seconds. QDay local EVM, compile,
 Ruff, pipcheck, core/optional audits and available-history secret scan passed.
@@ -132,7 +160,7 @@ The agent and root independently reran both suites on fe39fed; both passed.
 Both package audits report **zero known vulnerabilities**. No public transaction
 or operator wallet is involved. The new dedicated Reactive CI job pins the
 reviewed official Omni library revision; see
-[CI46050707784](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784).
+[CI 46050707784](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784).
 All four jobs passed: core 1,132/9 skipped in162.247 seconds,86.85% coverage,
 optional SDK 94 and both EVM jobs. Nonblocking action Node20 deprecation annotations
 remain; the runner forced those actions to Node24.
@@ -1225,7 +1253,7 @@ overflow. No user password was entered; actual email delivery and password-to-
 website-session verification remain open.
 
 Final source is 85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c, coverage 86.68%.
-[CI46000463857](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857)
+[CI 46000463857](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857)
 passed at that exact SHA: Python 3.14 core 1,017 passed/7 skipped; separate pinned SDK
 job 73 passed. JUnit artifacts were read to confirm zero failures. Available-history
 Gitleaks passed at this source with no new exclusions. The registry image was

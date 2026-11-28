@@ -29,6 +29,11 @@ platform registry. It has only been applied to isolated disposable PostgreSQL
 schemas; application startup and the platform command do not run it. See the
 [journal's explicit migration and activation boundaries](hackathon-mania/QDAY_POSTGRES_JOURNAL.md).
 
+The optional `012_aevum_wallet_proofs.sql` is likewise independent wallet-proof
+schema version 1, not platform migration 12. Only an explicitly selected PostgreSQL
+engine may be migrated; the hosted schema remains unchanged. See
+[wallet-proof installation and boundaries](hackathon-mania/QDAY_WALLET_PROOFS.md).
+
 The actual migration, repeated/concurrent upgrade, foreign-key and retained-stock
 tests are reproducible with the pinned development environment:
 
