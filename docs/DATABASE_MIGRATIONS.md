@@ -19,8 +19,15 @@ startup when required tables/checksums are missing. Checksums do not replace a
 database privilege review or detect every possible manual schema alteration.
 
 Before a hosted upgrade, capture and verify a backup and identify a compatible
-rollback image. Hosted migrations 003–009 have not been applied at this checkpoint.
-Do not treat local test-database upgrades as hosted migration evidence.
+rollback image. Hosted migrations 003–009 were applied during the reviewed
+[account activation](hackathon-mania/HOSTED_ACCOUNTS_2026-11-27.md), after backup.
+Hosted restore remains unverified. Local test-database upgrades are not hosted
+migration evidence.
+
+The independent `011_aevum_journal.sql` is journal version 1, outside that
+platform registry. It has only been applied to isolated disposable PostgreSQL
+schemas; application startup and the platform command do not run it. See the
+[journal's explicit migration and activation boundaries](hackathon-mania/QDAY_POSTGRES_JOURNAL.md).
 
 The actual migration, repeated/concurrent upgrade, foreign-key and retained-stock
 tests are reproducible with the pinned development environment:

@@ -119,6 +119,16 @@ authoritative journal to durable storage and verify recovery before any hosted
 payment activation. Raw `payment_plan` remains a pure helper, so a
 future public route must not expose it while bypassing reservation.
 
+## PostgreSQL journal — implemented internally, not activated
+
+The new [independent PostgreSQL journal](QDAY_POSTGRES_JOURNAL.md) provides a
+shared policy epoch, unique canonical business-reference slot, immutable plan
+reservation and retained receipt observations. It passes isolated database,
+concurrency and process-exit tests with synthetic chain responses. This repairs
+those limitations inside one PostgreSQL journal; it does not migrate or unify
+legacy SQLite history, resolve platform ownership or grant settlement authority.
+No public route or hosted schema uses it yet.
+
 ## Activation gates — still unfinished
 
 1. Obtain and review the real tUSD8 implementation/source and whether it can
@@ -128,11 +138,12 @@ future public route must not expose it while bypassing reservation.
 2. Review the contract independently, approve a testnet deployment, record exact
    build/creation receipt/address and confirm published runtime code. No payment
    contract address is currently configured or invented.
-3. Integrate the internal reservation into an authoritative server workflow and
-   versioned dispatch/receipt/settlement journal with cross-store transaction
-   consumption and business-order mapping. The new local same-ID reservation
-   does not record signing/broadcast, coordinate independent files or enforce a
-   shared policy epoch. Never bypass it or rewrite old review states.
+3. Connect the PostgreSQL policy/reservation/observation journal to authoritative
+   server order identity, a complete settlement workflow and cross-store/rail
+   transaction consumption. Perform a reviewed durable hosted cutover rather
+   than running independent SQLite/PostgreSQL authorities. The local SQLite
+   adapter remains per-process-policy scoped; no journal currently records
+   signing/broadcast or authorizes settlement. Never rewrite old review states.
 4. Bind actor/merchant/quote and payer wallet ownership, trusted RPC and router
    version server-side. Resolve ambiguous dispatch before offering a fresh plan.
 5. Build buyer-visible network/account/amount/expiry review. Handle rejected
