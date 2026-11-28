@@ -1,5 +1,25 @@
 # Decisions
 
+## 2026-11-28 — Access cleanup is bounded and separate from financial recovery
+
+Replace blanket access deletion with a default-dry-run batch, max1000 rows/table,
+at least1h expired grace, paired quota keys, skip-locked PostgreSQL and atomic
+aggregate audit. Check managed schema after timeouts in the same transaction;
+bound CLI connection establishment. No public endpoint, automatic schedule or
+financial/guest/evidence deletion. Restricted hosted grants/retention/restore/
+alerts require operating acceptance. [Maintenance guide](../pilot/ACCESS_RETENTION.md).
+
+## 2026-11-28 — T3 setup separates identity, verified session and TLS attestation
+
+Initial identity policy uses only actual agent/org DIDs and expiry. It cannot
+inspect a contract. Do not invent subjects/scopes just to verify setup. The
+official public Testnet's optional TLS-key quote currently fails behind its ALB;
+SDK5.44.1 explicitly documents this rollout state. Standard admin sessions retain
+signed-manifest and enclave-DKG encryption, independently reviewed and keylessly
+tested; never use unsafe trust, OAuth-token bypass, custom anchor or production
+for this setup correction. This does not certify opaque-key/protected-data
+transport. Replace exposed credentials before establishing new ownership.
+
 ## 2026-11-28 — Terminal 3 SDK discovery is not protected execution
 
 Use the officially documented standalone `@terminal3/t3n-client`0.8.0 for the

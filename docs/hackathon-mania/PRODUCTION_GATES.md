@@ -1,5 +1,16 @@
 # Production and submission gates
 
+Bounded access retention now passes26 checks and independent PostgreSQL/SQLite
+contention review, including audit rollback and financial-history preservation.
+[Dry-run operator guide](../pilot/ACCESS_RETENTION.md); no hosted execution,
+restricted maintenance role, schedule/alerts or restore acceptance yet. This
+cannot reconcile payments or release ambiguous inventory holds.
+
+T3 keyless signed-manifest/encrypted session diagnostics are genuine but not an
+authenticated protected workflow. Optional TLS-to-enclave binding fails on the
+public endpoint; do not claim that protection or use an exposed developer key
+for new ownership. Standard reviewed admin Testnet sessions retain DKG checks.
+
 The [Terminal3 SDK inspector](TERMINAL3_SDK_READS.md) is a locally reviewed
 read-only component, inactive hosted. Actual SDK execution with synthetic HTTP
 does not verify account access, TEE attestation, target ownership, protected

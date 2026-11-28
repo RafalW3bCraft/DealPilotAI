@@ -1,6 +1,39 @@
 # Test evidence
 
-## Current candidate — Terminal 3 stateless SDK discovery
+## Current candidate — bounded retention and T3 identity setup
+
+Frozen Python3.13.5 runtime: **1534 passed/5 skipped/37 warnings in765.01s**,
+**87.97%** line coverage (8802/10006). Actual disposable PostgreSQL17.6/Chromium;
+synthetic catalog, identities, wallets and settlement/model inputs. Full-project
+types/branch coverage not claimed. Five opt-in genuine-provider probes skipped.
+Focused retention26 pass8.38s; new module41/41 lines and18/18 branches,100%,85% gate.
+Independent26 in7.01s, two real CLI/SQLite contention probes and one separate
+audit-lock rollback probe pass. Public order status is a projection; preservation
+tests compare actual financial rows. An earlier full run was stopped after the
+preflight repair; its partial result is not used as final evidence.
+
+T3 exact minimal identity policy and no-escalation checks:34 passed,95.87% line /
+88.64% branch over boundary/CLI, actual0.8.0 SDK and synthetic HTTP. Independent33
+before final test-only additions pass. Previous39816f8 exact-source
+[CI46140334766](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46140334766)
+passes all6 jobs: SDK31/0,95.73%; Python3.14 core1383/14 skips,181.386s,82.87%.
+No old CI result is substituted for the new candidate.
+
+Ruff, compileall, pipcheck, core pip audit, SDK npm audit and syntax/diff checks
+pass. New exact-source CI and staged secret scan follow commit;
+[source/commands/artifact hashes](evidence/access_cleanup_2026-11-28.json).
+One exploratory migration command used nonexistent paths and ran no tests;
+actual migration regressions ran in the final full suite.
+
+Separate **genuine unauthenticated** T3 diagnostics: SDK5.44.1 signed trust
+manifest verification and encrypted keyless handshake passed, no unsafe trust.
+Optional TLS-key attestation returned400 over HTTPS; it is not verified. No key,
+authenticated DID, organization, protected operation, grant/funding or adoption
+is claimed. [Evidence](evidence/terminal3_public_trust_2026-11-28.json). Algorand's
+public capability GET200 is [metadata only](evidence/algorand_protocol_metadata_2026-11-28.json),
+not x402 implementation or payment. No hosted deletion/deployment occurred.
+
+## Verified39816f8 — initial Terminal 3 stateless SDK discovery
 
 Pinned Node22/official `@terminal3/t3n-client`0.8.0: **31 passed/0 failed/0 skipped
 in0.389s**,95.73% line,88.00% branch,84.62% function coverage over the SDK boundary

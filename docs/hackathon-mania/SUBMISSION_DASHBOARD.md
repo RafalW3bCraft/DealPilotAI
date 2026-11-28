@@ -4,6 +4,13 @@ No entry is ready to submit. Limited public account/platform routes are now depl
 does not satisfy a sponsor's mandatory runtime or transaction evidence.
 Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 
+Latest local work adds bounded access maintenance and a minimal T3 identity
+policy,26/34 focused checks respectively. Genuine T3 signed-manifest/keyless
+encrypted handshake diagnostics pass; authenticated identity, protected execution
+and adoption are still missing. Optional TLS-key attestation is unavailable at
+the public endpoint. Replace the exposed developer credential before provisioning.
+No new hosted feature, organization, payment or submission was created.
+
 | Entry | Intended track | Outstanding qualifying evidence |
 |---|---|---|
 | Telegraph | Apps & Agents / Consumer Automation | Authorized capped purchase, trustworthy consumption/settlement receipt, useful paid result and recovery |

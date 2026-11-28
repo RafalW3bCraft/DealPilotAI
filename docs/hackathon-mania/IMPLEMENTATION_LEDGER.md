@@ -1,3 +1,29 @@
+# 2026-11-28 — Bounded access retention and new-account T3 identity
+
+Branch hackathon-mania, parent39816f8. Default-dry-run bounded sessions/quota
+cleanup with paired keys, grace, PostgreSQL locks and atomic audit; timed managed
+preflight and finite CLI connection settings. No financial/guest/evidence purge.
+Extracted equivalent read-only platform connection verifier; schema9 unchanged.
+Added26 tests, independent26+contention/audit probes. Review repaired preflight
+outside timeout boundary; financial preservation fixture corrected to stored
+state. Final full1534/5 live skips/37 warnings,765.01s,87.97%; focused100% new
+module lines/branches. [Guide](../pilot/ACCESS_RETENTION.md), [evidence](evidence/access_cleanup_2026-11-28.json).
+
+T3 exact identity-only policy eliminates invented contract/subject prerequisites;
+inspect rejects before HTTP, frozen caller mutation cannot grant authority.
+34 Node checks pass95.87%; independent33 before final test-only cases. Prior
+39816f8 all6 CI jobs green. Genuine no-key signed-manifest/keyless encrypted
+handshake passes; optional TLS-key attestation400. Corrected admin Testnet setup
+guidance after SDK/independent static review; required manifest/DKG checks remain.
+No organization/agent/contract, funding or protected operation performed.
+An exposed developer credential must be replaced privately before provisioning.
+
+Applied ECC security/verification/production guidance. Source/CI/checks retained
+in evidence. Preserved main, ignored.env and user note. Hosted7878875/00038-kow,
+financial controls unchanged; no maintenance schedule/roles/deployment. Remaining:
+fresh credential and actual setup, useful scoped T3 contract/attestation/identity
+mapping, monitored hosted operations and other sponsor/merchant/evidence gates.
+
 # 2026-11-28 — Official Terminal 3 SDK discovery
 
 Branch hackathon-mania, parentddcca3d. Added pinned official stateless SDK

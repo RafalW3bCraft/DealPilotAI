@@ -8,6 +8,7 @@ import { discoverWhoami, discoverDescribeFunction, discoverCheckDelegation, NODE
 const DID = /^did:t3n:[0-9a-f]{40}$/;
 const FIELDS = ['expected_agent_did','organization_did','subject_did','contract_id',
   'contract_version','function_name','scopes','expires_at'];
+const IDENTITY_FIELDS = ['expected_agent_did','organization_did','expires_at'];
 const METHODS = new Set(['whoami','describe.function','delegation.check']);
 const BASE = 'https://cn-api.sg.testnet.t3n.terminal3.io';
 
@@ -30,13 +31,19 @@ export class T3BoundaryError extends Error {
 }
 
 function validatePolicy(policy) {
-  if (!policy || Object.keys(policy).sort().join() !== [...FIELDS].sort().join()
-      || !['expected_agent_did','organization_did','subject_did'].every(key=>typeof policy[key]==='string' && DID.test(policy[key]))
+  const keys=policy?Object.keys(policy).sort().join():'';
+  const identityOnly=keys===[...IDENTITY_FIELDS].sort().join();
+  if (!policy || (!identityOnly && keys!==[...FIELDS].sort().join())
+      || !['expected_agent_did','organization_did'].every(key=>typeof policy[key]==='string' && DID.test(policy[key]))
+      || !Number.isSafeInteger(policy.expires_at) || policy.expires_at<=0) {
+    throw new T3BoundaryError('CONFIG_INVALID');
+  }
+  if(identityOnly) return Object.freeze({...policy});
+  if (typeof policy.subject_did!=='string' || !DID.test(policy.subject_did)
       || typeof policy.contract_id!=='string' || !/^z:[a-zA-Z0-9_-]{1,64}:[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(policy.contract_id)
       || typeof policy.contract_version!=='string' || !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(policy.contract_version)
       || typeof policy.function_name!=='string' || !/^[a-z][a-z0-9_-]{0,63}$/.test(policy.function_name)
       || /pay|capture|transfer|checkout|refund|delete|grant|revoke/i.test(policy.function_name)
-      || !Number.isSafeInteger(policy.expires_at) || policy.expires_at <= 0
       || !Array.isArray(policy.scopes) || policy.scopes.length < 1 || policy.scopes.length > 20
       || policy.scopes.some(scope=>typeof scope!=='string' || !/^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$/.test(scope))
       || new Set(policy.scopes).size !== policy.scopes.length) {
@@ -132,6 +139,7 @@ export class ReadOnlyT3Boundary {
   async inspect() {
     try {
       this.#active();
+      if(!Object.hasOwn(this.#policy,'contract_id')) throw new T3BoundaryError('CONFIG_INVALID');
       const options=this.#reader(), p=this.#policy;
       const identity=await this.#identity(options);
       const description=await discoverDescribeFunction(options,

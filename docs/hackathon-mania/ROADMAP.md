@@ -1,5 +1,14 @@
 # Current execution queue — 2026-11-28
 
+Latest checkpoint implements bounded/audited access cleanup and exact minimal
+T3 identity setup.26 retention checks and34 actual-SDK/synthetic-HTTP checks pass,
+with scoped independent review. [Current source/evidence](STATUS.md). Hosted
+cleanup/grants/scheduling remain unapplied. The T3 operator received credits;
+replace the exposed developer key privately before one-time authorized Testnet
+organization/agent provisioning. Verified keyless enclave handshake does not
+grant protected-data or payment authority. Complete real scoped contract flow
+and deployment/operating gates after actual identities/permissions are available.
+
 Current Reactive increment: three-leg pinned receipt correlation → durable scoped
 AI advice, explicit operator commands and local restore/replay are implemented
 and independently reviewed. [Scope and gates](REACTIVE_WORKFLOW.md). Not deployed;

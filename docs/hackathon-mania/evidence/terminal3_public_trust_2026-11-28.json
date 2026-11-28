@@ -1,0 +1,52 @@
+{
+  "updated_utc": "2026-11-28T11:53:42.945788+00:00",
+  "sdk": "@terminal3/t3n-sdk@5.44.1",
+  "installation": "Isolated temporary pinned SDK, not installed as hosted runtime or claimed as actual account integration",
+  "public_tls_attestation": {
+    "observed_at_utc": "2026-11-28T11:45:42.011061+00:00",
+    "method": "GET",
+    "url": "https://cn-api.sg.testnet.t3n.terminal3.io/status?tls-attestation&nonce=EN1pWJzalsQyF9DWusf26ULvj5btQ9ZTOYtAfVyMyps",
+    "http_status": 400,
+    "body": "{\"error\":\"tls-attestation is answered only over TLS\",\"code\":\"bad_request\",\"request_id\":\"f77c742e-6e3e-4474-b9bf-0ef3daeba0d8\"}",
+    "credentials_sent": false,
+    "org_created": false
+  },
+  "signed_manifest_probe": {
+    "timestamp_utc": "2026-11-28T11:46:36.752Z",
+    "method": "fetchTrustedManifest",
+    "sdk": "5.44.1",
+    "calls": 1,
+    "verified": true,
+    "unsafe_trust_server": false,
+    "fields": [
+      "expected_peer_ids",
+      "rtmr3_allowlist",
+      "rtmr1_allowlist",
+      "sev_snp_measurement_allowlist",
+      "source"
+    ],
+    "rtmr1_entries": 1,
+    "credentials_used": false
+  },
+  "keyless_encrypted_handshake": {
+    "observed_at_utc": "2026-11-28T11:47:21.716Z",
+    "sdk": "5.44.1",
+    "encrypted_handshake": true,
+    "authenticated": false,
+    "unsafe_trust_server": false,
+    "attested_tls": false,
+    "credentials_used": false,
+    "contract_calls": 0,
+    "orgs_created": 0,
+    "manifest_version": 1795750395
+  },
+  "sdk_lock_sha256": "50ce49e2b1cec2ca26f30fee287e4f7a1b7507e2a63e89202599b1c8f899fbe4",
+  "reproduction_script_sha256": "e14342e988e610d56c6fd4eb6502829e9c06fee753bd9b93b241f44d7e0c1822",
+  "reproduction_script": "import {T3nClient,fetchTrustedManifest,loadWasmComponent} from '@terminal3/t3n-sdk';\nconst fetchImpl=globalThis.fetch;globalThis.fetch=(url,opts={})=>fetchImpl(url,{...opts,signal:AbortSignal.timeout(15000)});\ntry {const anchor=await fetchTrustedManifest('testnet');\nif(anchor.unsafe_trust_server===true)throw Error('Unsafe anchor refused');\nconst client=new T3nClient({baseUrl:'https://cn-api.sg.testnet.t3n.terminal3.io',trustAnchor:anchor,\nwasmComponent:await loadWasmComponent(),timeout:15000});\nconst result=await client.handshake();\nconsole.log(JSON.stringify({observed_at_utc:new Date().toISOString(),sdk:'5.44.1',encrypted_handshake:true,\nauthenticated:result.authenticated===true,unsafe_trust_server:false,attested_tls:false,credentials_used:false,\ncontract_calls:0,orgs_created:0,manifest_version:anchor.source?.manifest_version}));}\ncatch(error){console.log(JSON.stringify({observed_at_utc:new Date().toISOString(),sdk:'5.44.1',encrypted_handshake:false,\nerror:String(error),credentials_used:false,contract_calls:0,orgs_created:0}));process.exitCode=1;}\n",
+  "credentials_used": false,
+  "orgs_created": 0,
+  "agents_created": 0,
+  "contract_invocations": 0,
+  "funds_or_credits_transferred": false,
+  "limitations": "Signed manifest and keyless encrypted session only. No authenticated DID, protected operation, TLS-to-enclave binding, adoption or submission completion. Operator must replace exposed credential before provisioning. Testnet admin session only; no unsafe/custom trust or OAuth-token bypass."
+}

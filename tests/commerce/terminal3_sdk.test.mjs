@@ -64,6 +64,26 @@ test('identity discovery can record the actual DID without deriving it or trusti
   assert.equal(calls.length,1);
 });
 
+test('new-account identity needs no invented subject, contract or delegation',async()=>{
+  let calls=0;
+  const minimal={expected_agent_did:AGENT,organization_did:ORG,expires_at:2000000100};
+  const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:minimal}, {now:()=>2000000000,
+    fetchImpl:async()=>{calls++;return new Response(JSON.stringify(whoami()));}});
+  assert.equal((await client.identity()).did,AGENT);
+  assert.equal(calls,1);
+  Object.assign(minimal,policy()); // Caller mutation cannot add operation authority.
+  await assert.rejects(client.inspect(),T3BoundaryError);
+  assert.equal(calls,1); // No descriptor/delegation reads from incomplete policy.
+});
+
+test('identity-only policy cannot smuggle partial operation or unknown fields',()=>{
+  const base={expected_agent_did:AGENT,organization_did:ORG,expires_at:2000000100};
+  for(const patch of [{subject_did:SUBJECT},{scopes:['*']},{unexpected:'value'},
+    {expected_agent_did:'made-up'},{expires_at:true}]) {
+    assert.throws(()=>new ReadOnlyT3Boundary({apiKey:KEY,policy:{...base,...patch}}),T3BoundaryError);
+  }
+});
+
 for (const change of ['wrong_agent','wrong_org','empty_orgs','malformed_did','owner_only']) {
   test(`identity ${change} fails before delegation inspection`, async () => {
     const identity=whoami();
@@ -190,4 +210,24 @@ test('SDK abort ends ignored-signal fetch and body reads without waiting for can
       }))});
     await assert.rejects(client.identity(),T3BoundaryError);
   }
+});
+
+test('CLI verifies a newly provisioned identity using only actual agent and org DIDs',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'dealpilot-t3-identity-'));
+  try {
+    const file=path.join(directory,'identity.json'), output=path.join(directory,'evidence.json');
+    await writeFile(file,JSON.stringify({expected_agent_did:AGENT,organization_did:ORG,
+      expires_at:2000000100}),{mode:0o600});
+    let calls=0;
+    const factory=config=>new ReadOnlyT3Boundary(config,{now:()=>2000000000,
+      fetchImpl:async()=>{calls++;return new Response(JSON.stringify(whoami()));}});
+    assert.equal(await main(['identity','--policy',file,'--output',output,'--allow-remote'],
+      {T3N_AGENT_API_KEY:KEY},factory),0);
+    const record=JSON.parse(await readFile(output,'utf8'));
+    assert.equal(calls,1);
+    assert.equal(record.result.did,AGENT);
+    assert.equal(record.result.invocation_authorized,false);
+    assert.equal('subject_did' in record.result,false);
+    assert.equal(record.result.contract_ownership_verified,false);
+  } finally {await rm(directory,{recursive:true,force:true});}
 });

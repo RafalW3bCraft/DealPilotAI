@@ -2,6 +2,18 @@
 
 ## Engineering still required
 
+- Internal access cleanup now has default dry run, bounded batches/grace, atomic
+  audit and timed managed preflight;26 checks plus independent contention probes
+  pass. [Operating prerequisites](../pilot/ACCESS_RETENTION.md) still require
+  hosted restricted grants, backup/restore, approved schedule and alerts. No
+  hosted cleanup was performed. Financial/guest history is never purged here.
+- T3 operator received developer credits. Optional TLS-key attestation fails
+  behind the public Testnet ALB; signed-manifest/keyless enclave session checks
+  succeed. Standard admin session setup guidance is corrected and reviewed;
+  no unsafe trust. Replace the exposed developer credential before authorized
+  organization creation. Actual DIDs/grants, useful protected workflow and
+  accepted attested transport/adoption remain separate gates.
+
 - Terminal3 now uses the official pinned stateless SDK for identity, read-only
   descriptor and delegation inspection,31 synthetic-transport tests and
   independent review. [Setup](TERMINAL3_SDK_READS.md) explains org/agent access.

@@ -84,12 +84,66 @@ private new-only CLI output. They contact no account and consume no real credits
    local `.env` (or private process environment). Never paste it in chat, the
    manifest, `.env.example`, public evidence or a browser bundle.
 
-The private policy JSON contains **exactly** these keys: `expected_agent_did`,
+The initial **identity-only** policy contains exactly `expected_agent_did`,
+`organization_did` and `expires_at`. This permits `identity` only; `inspect`
+rejects it before HTTP. Use actual DIDs returned during provisioning. Do not
+invent a subject, contract or permission just to inspect a newly created account.
+
+The full `inspect` policy JSON contains **exactly** these keys: `expected_agent_did`,
 `organization_did` (credential membership), `subject_did`, `contract_id`,
 `contract_version`, `function_name`, `scopes` (1–20 explicit paths), `expires_at`
 (Unix seconds). No default/example DID or contract is provided as a real value.
 The CLI reads a bounded operator file; it is not an untrusted public JSON endpoint.
 Review its effective requested scope and retain the file hash. Use a short expiry.
+
+### Operator terminal steps for a new account
+
+First complete the official [claim page](https://terminal3.io/claim-page) yourself.
+Its developer key is a private admin signing key, **not** `T3N_AGENT_API_KEY`.
+Use Node22 and the reviewed CLI5.44.1. These commands are instructions for the
+operator, not automatically executed provisioning. Creation writes consume
+credits; create each organization once and retain its actual DID.
+
+```sh
+unset T3N_CLIENT_ID T3N_REDIRECT_URI
+read -r -s -p 'T3 developer key (hidden): ' T3N_API_KEY
+export T3N_API_KEY
+T3N_ATTESTED_TLS=0 npx --yes @terminal3/t3n-sdk@5.44.1 org create --name 'DealPilotAI' --env testnet --json
+```
+
+The standard **admin session on Testnet only** above keeps required signed
+trust-manifest and enclave DKG/ML-KEM session verification. This is not a
+credential-free stateless/token flow: OAuth client/redirect variables are unset.
+It explicitly omits optional TLS-key attestation because the public endpoint
+currently rejects it with HTTP400 even over HTTPS. SDK5.44.1 documents that its
+public DNS still terminates TLS at an ALB. A credential-free signed-manifest
+lookup and encrypted, unauthenticated handshake both succeeded at11:46–11:47UTC;
+no org, agent, authentication or contract call was performed by those diagnostics.
+Independent static review confirmed local developer-key signing and the separate
+required verified-handshake path. No unsafe/custom anchor/host override is used.
+
+This does **not** verify TLS termination inside an enclave, approve production,
+or permit confidential stateless agent-key/token/protected-data operation. Never
+substitute `unsafe_trust_server`, use this advice for production, or silently
+retry through a weaker transport. An independently accepted attested transport
+remains a separate protected-workflow gate. The initial suggested optional flag
+was premature for this endpoint's rollout; this standard-path correction is
+explicit, not a claim that TLS attestation was fixed.
+
+Copy the returned organization DID into `ORG_DID` yourself, then run:
+
+```sh
+read -r -p 'Organization DID: ' ORG_DID
+T3N_ATTESTED_TLS=0 npx --yes @terminal3/t3n-sdk@5.44.1 agent create --org "$ORG_DID" --name 'DealPilotAI Procurement' --env testnet
+unset T3N_API_KEY
+```
+
+Save the one-time **opaque agent key** to ignored `.env` as `T3N_AGENT_API_KEY`.
+Keep the developer key elsewhere privately. Record both public DIDs. This creates
+a private identity/card, not data permissions. Agent credits initially remain0;
+funding and delegation are separate operator-reviewed steps. Do not publish,
+grant broad scopes or fund automatically. If setup fails, report only the error; never select unsafe trust or send a
+private key. If any key was exposed, replace it before provisioning ownership.
 
 Only after approving these read-only authenticated requests:
 

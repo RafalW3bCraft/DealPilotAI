@@ -227,6 +227,17 @@ jobs:
           --cov-fail-under=80
           --cov-report=term-missing --cov-report=xml --junitxml=junit.xml -q
 
+      - name: Bounded access-retention invariants and coverage
+        env:
+          COVERAGE_FILE: .coverage-access-retention
+        run: >-
+          python -m pytest -q tests/commerce/test_access_cleanup.py
+          tests/integration/test_access_cleanup_postgres.py
+          tests/security/test_access_cleanup_cli.py
+          --cov=commerce.access_cleanup --cov-branch --cov-fail-under=85
+          --cov-report=term-missing --cov-report=xml:access-retention-coverage.xml
+          --junitxml=access-retention-junit.xml
+
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements.lock
 
@@ -241,6 +252,8 @@ jobs:
           path: |
             junit.xml
             coverage.xml
+            access-retention-junit.xml
+            access-retention-coverage.xml
           if-no-files-found: warn
           retention-days: 14
 

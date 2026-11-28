@@ -41,6 +41,10 @@ See [testing](docs/TESTING.md), [migrations](docs/DATABASE_MIGRATIONS.md) and
 [tenant payment recovery](docs/PAYMENT_RECONCILIATION.md) for exact verification
 commands and operational limits.
 
+[Access retention](docs/pilot/ACCESS_RETENTION.md) documents the internal bounded
+session/quota cleanup, dry-run default, atomic audit and operational prerequisites.
+It is not scheduled or executed against hosted data by this checkpoint.
+
 CI targets Python 3.14. The deployed platform and a fresh container install were verified with Python 3.13.5; [deployed-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857), with a separate pinned SDK contract job. Newer source checks are recorded in the test evidence above. The repository license is [MIT](LICENSE).
 
 ```bash

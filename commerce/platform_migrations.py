@@ -20,24 +20,29 @@ def verify_platform_schema(db_url):
     engine = create_engine(db_url, hide_parameters=True)
     try:
         with engine.connect() as connection:
-            tables = set(inspect(connection).get_table_names())
-            required = {'browser_sessions', 'legacy_guest_cutovers', 'request_windows', 'shopper_identities',
-                        'guest_order_claims', 'merchant_storefronts', 'merchant_identity_links',
-                        'platform_memberships', 'platform_roles', 'platform_audit_events',
-                        'tenant_products', 'tenant_goods_quotes', 'tenant_inventory_holds', 'tenant_goods_orders',
-                        'service_requests', 'community_threads', 'community_replies',
-                        'community_reports', 'support_conversations', 'support_messages',
-                        'support_read_positions', 'support_message_reports', 'platform_migration_checksums'}
-            if not required <= tables:
-                raise RuntimeError('Platform schema is incomplete; run the explicit migration command')
-            for version, name in _files(engine.dialect.name):
-                expected = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                saved = connection.execute(text('SELECT checksum FROM platform_migration_checksums WHERE version=:version'),
-                                           {'version': version}).scalar_one_or_none()
-                if saved != expected:
-                    raise RuntimeError('Platform migration verification failed')
+            verify_platform_connection(connection)
     finally:
         engine.dispose()
+
+
+def verify_platform_connection(connection):
+    """Same read-only gate for callers that own the transaction/timeouts."""
+    tables = set(inspect(connection).get_table_names())
+    required = {'browser_sessions', 'legacy_guest_cutovers', 'request_windows', 'shopper_identities',
+                'guest_order_claims', 'merchant_storefronts', 'merchant_identity_links',
+                'platform_memberships', 'platform_roles', 'platform_audit_events',
+                'tenant_products', 'tenant_goods_quotes', 'tenant_inventory_holds', 'tenant_goods_orders',
+                'service_requests', 'community_threads', 'community_replies',
+                'community_reports', 'support_conversations', 'support_messages',
+                'support_read_positions', 'support_message_reports', 'platform_migration_checksums'}
+    if not required <= tables:
+        raise RuntimeError('Platform schema is incomplete; run the explicit migration command')
+    for version, name in _files(connection.dialect.name):
+        expected = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        saved = connection.execute(text('SELECT checksum FROM platform_migration_checksums WHERE version=:version'),
+                                   {'version': version}).scalar_one_or_none()
+        if saved != expected:
+            raise RuntimeError('Platform migration verification failed')
 
 
 def migrate_platform(db_url):

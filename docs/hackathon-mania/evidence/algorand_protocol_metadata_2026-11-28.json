@@ -1,0 +1,56 @@
+{
+  "observed_at_utc": "2026-11-28T11:32:59.955466+00:00",
+  "endpoint": "https://facilitator.goplausible.xyz/supported",
+  "method": "GET",
+  "http_status": 200,
+  "official_guide": "https://dev.algorand.co/resources/x402-on-algorand/",
+  "temporary_sdk_inspected": {
+    "packages": [
+      "@x402/core@2.32.0",
+      "@x402/avm@2.32.0"
+    ],
+    "adopted_in_application": false
+  },
+  "algorand_advertised_kinds": [
+    {
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73k",
+      "extra": {
+        "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+      }
+    },
+    {
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDe",
+      "extra": {
+        "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+      }
+    },
+    {
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "algorand:wGHE2Pwdvd7S12BL5FaOP20EGYesN73ktiC1qzkkit8=",
+      "extra": {
+        "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+      }
+    },
+    {
+      "x402Version": 2,
+      "scheme": "exact",
+      "network": "algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDexi9/cOUJOiI=",
+      "extra": {
+        "feePayer": "ZMFK2OI7ZBD2U27ISERZC4S6LKM6WMFJPZQ4MYNJDZ2VNBNMBA67RA22AA"
+      }
+    }
+  ],
+  "raw_observation_sha256": "22d2a695117973168c6ae9d4ccd21a00019c4e68d4f9c5abc47b80e7988f5022",
+  "credentials_used": false,
+  "verify_calls": 0,
+  "settle_calls": 0,
+  "transactions": 0,
+  "eligible_event_verified": false,
+  "paid_endpoint_implemented": false,
+  "limitations": "Public capability advertisement only; not transaction validation, payment authorization, SDK end-to-end evidence or hackathon eligibility."
+}

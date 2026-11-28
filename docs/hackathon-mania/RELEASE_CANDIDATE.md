@@ -1,5 +1,23 @@
 # Release candidates and deployed staging — 2026-11-28
 
+## Unpromoted access-retention and T3 identity candidate
+
+Parent39816f8; [source hashes, tests and exact-source CI](evidence/access_cleanup_2026-11-28.json).
+Local frozen full1534 passed/5 opt-in skips/37 warnings,765.01s,87.97% line
+coverage; actual PostgreSQL17.6/Chromium and synthetic business/provider inputs.
+Retention26 cases100% new-module lines/branches; independent26+contention probes.
+New T3 identity34 synthetic-HTTP SDK cases95.87%; runtime independently reviewed.
+CI adds an85% scoped retention branch/line coverage gate. Previous39816f8 all6
+jobs pass; no substitution for new-candidate CI. Platform schema9 unchanged.
+
+No image, hosted migration/deletion/schedule or traffic change. Public data and
+financial controls remain as hosted7878875/00038-kow. A real no-key T3 verified
+manifest/encrypted handshake succeeded; optional TLS-key attestation did not.
+No authenticated account/contract, credit transfer or organization was created.
+Replace the exposed developer credential before authorized provisioning. Fresh
+key/account, actual merchant/sponsor workflows, deployment/operations and event
+gates remain. This is not production or submission acceptance.
+
 ## Unpromoted optional Terminal 3 inspector candidate
 
 Parentddcca3d; [selected source hashes and SDK evidence](evidence/terminal3_sdk_reads_2026-11-28.json).

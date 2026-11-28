@@ -3,7 +3,50 @@
 Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Current candidate — official Terminal 3 SDK discovery boundary
+## Current candidate — bounded access retention and initial T3 identity
+
+Replaced the internal unbounded cleanup with one default-dry-run batch:
+500 rows/table by default,1000 maximum, at least1h expired grace, paired quota
+keys, PostgreSQL skip-locked partitioning and atomic aggregate audit. Schema
+preflight is inside the same timed transaction; CLI connection establishment
+is bounded. No financial, guest-claim or existing audit history is removed.
+[Operations](../pilot/ACCESS_RETENTION.md). No hosted cleanup/schedule/deploy.
+
+Frozen Python runtime: **1534 passed/5 skipped/37 warnings in765.01s**, **87.97%**
+line coverage (8802/10006), real disposable PostgreSQL17.6/Chromium and synthetic
+business/provider inputs. Focused26 pass; new cleanup41/41 lines and18/18 branches.
+Independent26 plus real CLI/SQLite/audit contention probes pass. Review repaired
+the initial preflight timeout gap. A fixture mixed persisted order state with an
+expired presentation field; corrected without changing financial behavior.
+
+T3 identity now accepts exactly agent DID/org DID/expiry; operation inspection
+rejects this minimal policy before HTTP. Final34 SDK/CLI checks pass95.87%;
+independent33 before final test-only additions, runtime reviewed. The prior
+39816f8 checkpoint passed all6 [CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46140334766).
+Exact-source new CI, source hashes and final checks are tracked in
+[evidence](evidence/access_cleanup_2026-11-28.json).
+
+The operator obtained T3 developer credits but optional TLS-key attestation
+failed before the credentialed organization request. Reproduced without keys:
+public HTTPS endpoint returns400 saying TLS is required. Official SDK documents
+its ALB rollout limitation. Genuine pinned signed-manifest and keyless encrypted
+enclave handshake succeeded, unsafe trust false; no identity/auth/contract/org
+created. [Evidence](evidence/terminal3_public_trust_2026-11-28.json). Reviewed
+standard **Testnet admin session** guidance retains required manifest/DKG checks;
+it makes no protected-data/token/opaque-key production claim. An exposed developer
+credential must be replaced privately before the authorized organization creation.
+Never record its value in this repository or reuse it for new ownership.
+
+Registry34:20 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,0 VERIFIED_COMPLETE; not an
+exhaustive completion denominator. Hosted7878875/00038-kow, catalog and financial
+controls unchanged. Main/.env/operator notes preserved. No entry is ready.
+
+Next: fresh credential → one-time authorized T3 organization/agent setup with
+retained actual DIDs; then scoped reviewed protected workflow. Continue monitored
+operations and sponsor code; authentic merchant terms, deployment approvals,
+genuine transactions/runtime/adoption and event eligibility remain separate gates.
+
+## Verified source39816f8 — initial official Terminal 3 SDK discovery boundary
 
 Added the optional [SDK inspector](TERMINAL3_SDK_READS.md), pinned official
 `@terminal3/t3n-client`0.8.0. Actual identity, versioned read-only descriptor and
@@ -20,7 +63,7 @@ Pinned npm install/audit (zero vulnerabilities), Node syntax, Ruff, compile,
 pipcheck and diff checks pass. Exact-source CI/secret scan are recorded in the
 [checkpoint evidence](evidence/terminal3_sdk_reads_2026-11-28.json).
 
-Registry now tracks33 criteria:19 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+That checkpoint tracked33 criteria:19 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
 0 VERIFIED_COMPLETE; not an exhaustive submission denominator. Full T3 protected
 operation and adoption remain blocked by engineering plus real account/delegation
 access. Setup instructions explain how to obtain prerequisites before supplying

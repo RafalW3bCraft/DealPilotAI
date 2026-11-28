@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-11-28T11:30:43.949305+00:00",
+  "updated_utc": "2026-11-28T11:40:00.057676+00:00",
   "branch": "hackathon-mania",
-  "source_commit": null,
+  "source_commit": "39816f8b91033734420bb15d1c6b9ae011e0414a",
   "source_parent": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
   "implementation": "Optional official Terminal 3 stateless SDK identity and delegation inspection; no protected invocation",
   "source_files": [
@@ -93,12 +93,66 @@
     {
       "path": "/tmp/dealpilot-terminal3-secret-scan.log",
       "sha256": "e10154fe1d36d2f91cbe8a29497f7afffb47cf1d0be7a2ae497ff931b6571037"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-46140334766/terminal3-sdk-test.log",
+      "sha256": "ae8cc76c637ad4d1889c9e0f4376f45f9f71a81d6221ed1f6516175ed745041a"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-core-46140334766/coverage.xml",
+      "sha256": "09c0df4bcab3076c2ed01a32efd6e63ca53ebf0eb69ada316ed9b10610d35e25"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-core-46140334766/junit.xml",
+      "sha256": "1dd43cf50bcfa480e5e1b69cdc2eb89375e8c8c54cf3bf0cf447d3be918265c5"
     }
   ],
   "ci": {
-    "source_commit": null,
-    "run_url": null,
-    "status": "PENDING: exact-source sixth SDK job plus five existing checks"
+    "source_commit": "39816f8b91033734420bb15d1c6b9ae011e0414a",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46140334766",
+    "status": "PASS: all six exact-source jobs",
+    "jobs": [
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Terminal 3 official stateless SDK (synthetic fetch, no account or credits)",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      }
+    ],
+    "terminal3": {
+      "passed": 31,
+      "skipped": 0,
+      "seconds": 0.220159629,
+      "line_coverage_percent": 95.73,
+      "transport": "Actual official SDK, synthetic fetch only"
+    },
+    "python_3_14_core": {
+      "passed": 1383,
+      "skipped": 14,
+      "seconds": 181.386,
+      "covered_lines": 8202,
+      "total_lines": 9897,
+      "line_coverage_percent": 82.87
+    },
+    "notes": "Counts overlap; no remote account, protected contract, funds or adoption."
   },
   "hosted": {
     "source_commit": "7878875",

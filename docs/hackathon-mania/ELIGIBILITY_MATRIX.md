@@ -11,8 +11,8 @@ SDK access or completion. Dates below are targets, not authorization to publish.
 | AlgoBharat | Dec 31, 18:29 (user-supplied event page) | Agentic Commerce track identified. Official AVM x402 stack required; entry/reuse restrictions and TestNet settlement unresolved. | Blocked |
 | BCH BLAZE | Nov 22, 14:00 | Resolve mandatory wallet, network/tooling, track/reuse and attendance rules before implementation. No guessed rules. No completed payment workflow. | Not an active submission package |
 | QDay/Aevum | Dec 11, 08:00 | Distinct new invoice core, invoice-specific binding, wallet authorization and genuine testnet flow required. Adding a token is insufficient. Faucet page no longer requires existing ETH holdings. | Blocked |
-| Reactive | Reverify exact deadline | Supported Omni contract integration, compilation, deployment and correlated execution missing. Automation track unless runtime AI is meaningful. | Blocked |
-| Terminal 3 | Reverify official deadline | Actual ADK/T3N session, protected operation and truthful usage evidence missing. | Blocked |
+| Reactive | Dec 5,20:00 (user-supplied page) | Reviewed local contracts/correlated governed AI worker pass tests. Genuine deployed loop/runtime AI and recording missing; Reactive Meets AI selected, not qualified yet. | Blocked |
+| Terminal 3 | Dec 24,15:59 (user-supplied page) | Official SDK discovery implemented with synthetic HTTP; actual identity/delegation/protected operation, attestation and truthful adoption missing. | Blocked |
 | Anna | Mar 31, 2027 qualification target | Native app, platform approval and independently measured qualified usage. Node 22 available. | Adoption grant, not hackathon completion |
 | Gensyn | Unresolved | Current evidence-mining eligibility and meaningful commerce fit unproven. Avoid unrelated forecasting work. | Excluded from implementation |
 
@@ -58,3 +58,18 @@ The supplied Terminal 3 rules weight actual adoption at 80% and visibility at
 20%; local policy alone is insufficient. The supplied AlgoBharat page lists the
 x402 agentic commerce track, but regional access and any password remain unverified.
 None of these facts establishes submission readiness or individual eligibility.
+
+## 2026-11-28 — Algorand protocol compatibility check
+
+The [official tutorial](https://dev.algorand.co/resources/x402-on-algorand/)
+and its [Foundation repository](https://github.com/algorandfoundation/x402-demo)
+identify the AVM SDK path. Inspected current published `@x402/core`/`@x402/avm`
+2.32.0 in an isolated temporary directory; the SDK uses canonical shortened
+CAIP-2 TestNet `algorand:SGO1GKSzyE7IEPItTxCByw9x8FmnrCDe`, while the tutorial
+still shows the full genesis hash. At11:32:59UTC a bounded unauthenticated GET
+to its documented facilitator's `/supported` returned HTTP200 and advertised
+exact/x402v2 with both forms. The SDK's TestNet USDC ASA is10458941. This is
+compatibility metadata only, not an SDK payment, verified settlement, usable
+paid endpoint or regional eligibility. No wallet seed, signing, facilitator
+verify/settle call or app activation occurred. Named event/access, recipient,
+wallet approval, durable protected workflow and genuine evidence remain gates.

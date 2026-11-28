@@ -11,7 +11,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('migrate')
-    sub.add_parser('cleanup-expired')
+    cleanup = sub.add_parser('cleanup-expired', help='Preview one bounded access-record batch; --apply writes')
+    cleanup.add_argument('--apply', action='store_true', help='Delete only old expired sessions/quotas and record audit')
+    cleanup.add_argument('--batch-size', type=int, default=500, help='Maximum rows per table, 1–1000')
+    cleanup.add_argument('--grace-seconds', type=int, default=3600, help='Expired retention margin, 3600–604800')
     sub.add_parser('expire-inventory-holds')
     sub.add_parser('expire-prepared-orders')
     owner = sub.add_parser('bootstrap-owner')
@@ -36,21 +39,23 @@ def main():
         print('Core and platform migrations applied. No catalog data was seeded.')
         return
     if args.command == 'cleanup-expired':
-        import time
-        from sqlalchemy import create_engine, delete
-        from commerce.platform_migrations import verify_platform_schema
-        from commerce.browser_sessions import browser_sessions
-        from commerce.request_limits import request_windows
-        verify_platform_schema(url)
-        engine = create_engine(url, hide_parameters=True)
+        import json
+        from sqlalchemy import create_engine
+        from sqlalchemy.engine import make_url
+        from commerce.access_cleanup import cleanup_expired_access
+        engine = None
         try:
-            with engine.begin() as connection:
-                cutoff = int(time.time())
-                connection.execute(delete(browser_sessions).where(browser_sessions.c.expires_at <= cutoff))
-                connection.execute(delete(request_windows).where(request_windows.c.expires_at <= cutoff))
-            print('Expired browser-session and request-quota records removed.')
+            parsed = make_url(url)
+            connect_args = {'connect_timeout':5} if parsed.get_backend_name() == 'postgresql' else {'timeout':1}
+            engine = create_engine(url, hide_parameters=True, connect_args=connect_args)
+            report = cleanup_expired_access(engine, apply=args.apply,
+                batch_size=args.batch_size, grace_seconds=args.grace_seconds, require_managed_schema=True)
+            print(json.dumps(report, sort_keys=True))
+        except Exception:
+            raise SystemExit('Access cleanup did not complete; check private policy/database configuration.') from None
         finally:
-            engine.dispose()
+            if engine is not None:
+                engine.dispose()
         return
     if args.command in {'expire-inventory-holds', 'expire-prepared-orders'}:
         from commerce.merchant_directory import MerchantDirectory
