@@ -8,7 +8,7 @@ import pytest
 import requests
 
 from integrations.telegraph.client import HttpResponse, RequestsTransport, TelegraphClient, parse_offerings
-from integrations.telegraph.errors import InvalidQuote, InvalidResponse, ProviderTimeout, UnsupportedIntent
+from integrations.telegraph.errors import InvalidQuote, InvalidResponse, ProviderTimeout, TelegraphError, UnsupportedIntent
 from integrations.telegraph.purchasing import _challenge_document
 
 
@@ -36,7 +36,8 @@ def test_stream_failure_is_redacted_and_closed(monkeypatch):
     response.close.assert_called_once()
 
 
-@pytest.mark.parametrize('raw', [b'{"amount":1,"amount":2}', b'{"amount":NaN}', b'{"amount":Infinity}', b'\xff', b'x' * 1048577])
+@pytest.mark.parametrize('raw', [b'{"amount":1,"amount":2}', b'{"amount":NaN}', b'{"amount":Infinity}',
+    b'{"amount":1e999999999999999999999999}', b'\xff', b'x' * 1048577])
 def test_ambiguous_nonfinite_or_unbounded_json_rejected(raw):
     with pytest.raises(InvalidResponse):
         HttpResponse(200, {}, raw).json()
@@ -45,6 +46,81 @@ def test_ambiguous_nonfinite_or_unbounded_json_rejected(raw):
 def test_decimal_precision_preserved():
     body = HttpResponse(200, {}, b'{"price":0.12345678901234567890123456789}').json()
     assert body['price'] == Decimal('0.12345678901234567890123456789')
+
+
+def test_valid_response_is_closed_and_allows_empty_keepalive_chunks(monkeypatch):
+    response = Mock(status_code=200, headers={'Content-Type': 'application/json'})
+    response.iter_content.return_value = iter([b'', b'{"ok":', b'true}'])
+    monkeypatch.setattr(requests, 'request', Mock(return_value=response))
+    result = RequestsTransport().request('GET', 'https://devnode.telegraphprotocol.com/api/miners', {}, None, 10)
+    assert result.json() == {'ok': True}
+    response.close.assert_called_once()
+
+
+def test_trickled_stream_exceeding_elapsed_budget_is_closed(monkeypatch):
+    from integrations.telegraph import client
+    response = Mock(status_code=200, headers={})
+    response.iter_content.return_value = iter([b'{', b'}'])
+    monkeypatch.setattr(requests, 'request', Mock(return_value=response))
+    monkeypatch.setattr(client.time, 'monotonic', Mock(side_effect=[100, 101, 111]))
+    with pytest.raises(ProviderTimeout, match='streaming deadline'):
+        RequestsTransport().request('GET', 'https://devnode.telegraphprotocol.com/api/miners', {}, None, 10)
+    response.close.assert_called_once()
+
+
+@pytest.mark.parametrize('timeout', [True, 0, -1, float('inf'), float('nan'), '10'])
+def test_invalid_deadline_rejected_before_network(monkeypatch, timeout):
+    network = Mock()
+    monkeypatch.setattr(requests, 'request', network)
+    with pytest.raises(TelegraphError):
+        RequestsTransport().request('GET', 'https://devnode.telegraphprotocol.com/api/miners', {}, None, timeout)
+    network.assert_not_called()
+
+
+def test_invalid_url_port_fails_with_domain_error(monkeypatch):
+    network = Mock()
+    monkeypatch.setattr(requests, 'request', network)
+    with pytest.raises(TelegraphError):
+        RequestsTransport().request('GET', 'https://devnode.telegraphprotocol.com:invalid/api/miners', {}, None, 10)
+    network.assert_not_called()
+
+
+def test_fractional_expiry_remains_compatible_with_payment_snapshot(tmp_path):
+    import time
+    from tests.commerce.test_telegraph import (
+        CHALLENGE, ScriptedTransport, _buy, _json_response, _miner, _paid_body, _purchaser,
+    )
+    from integrations.telegraph.receipts import ReceiptStore
+    transport = ScriptedTransport([
+        _json_response(200, [_miner()]),
+        _json_response(402, dict(CHALLENGE, expiresAt=time.time() + 20.25)),
+        _json_response(200, _paid_body()),
+    ])
+    assert _buy(_purchaser(transport, ReceiptStore(tmp_path / 'receipt.sqlite'), signer=lambda _: 'sig')).paid
+
+
+def test_unknown_decimal_payment_extension_rejected_before_signing(tmp_path):
+    from tests.commerce.test_telegraph import (
+        CHALLENGE, ScriptedTransport, _buy, _json_response, _miner, _purchaser,
+    )
+    from integrations.telegraph.receipts import ReceiptStore
+    requirement = dict(CHALLENGE['accepts'][0], extra={'fraction': 0.1})
+    transport = ScriptedTransport([
+        _json_response(200, [_miner()]),
+        _json_response(402, dict(CHALLENGE, accepts=[requirement])),
+    ])
+    signed = []
+    purchaser = _purchaser(transport, ReceiptStore(tmp_path / 'r.sqlite'),
+                           signer=lambda _: signed.append(True) or 'sig')
+    with pytest.raises(InvalidQuote, match='unsupported numeric extensions'):
+        _buy(purchaser)
+    assert signed == []
+    assert len(transport.calls) == 2
+
+
+def test_deep_json_rejected_as_invalid_response():
+    with pytest.raises(InvalidResponse):
+        HttpResponse(200, {}, b'[' * 2000 + b'0' + b']' * 2000).json()
 
 
 @pytest.mark.parametrize('raw', [b'{"accepts":[],"accepts":[1]}', b'{"expiresAt":NaN}', b'{"expiresAt":Infinity}'])
@@ -92,3 +168,27 @@ def test_intent_path_injection_never_calls_network(name):
     with pytest.raises(UnsupportedIntent):
         TelegraphClient('https://devnode.telegraphprotocol.com', transport).require_published_intent(name)
     transport.request.assert_not_called()
+
+
+def test_ambiguous_catalog_and_unpublished_fields_rejected():
+    for body in [
+        {'intents': [{'intent_name': 'URL_SCAN_VERDICT', 'canonical': True, 'miner_count': 1}] * 2},
+        {'intents': 'not an array'},
+    ]:
+        transport = Mock(request=Mock(return_value=HttpResponse(200, {}, json.dumps(body).encode())))
+        with pytest.raises((UnsupportedIntent, InvalidResponse)):
+            TelegraphClient('https://devnode.telegraphprotocol.com', transport).require_published_intent('URL_SCAN_VERDICT')
+        assert transport.request.call_count == 1
+
+
+@pytest.mark.parametrize('field', [[], [None], [{'name': '../url', 'type': 'string'}],
+    [{'name': 'url', 'type': 'string', 'required': 1}], [{'name': 'url', 'type': None}],
+    [{'name': 'url', 'type': 'string'}] * 2])
+def test_malformed_schema_never_establishes_contract(field):
+    transport = schema_transport()
+    catalog, schema = transport.request.side_effect
+    body = schema.json()
+    body['request']['params'] = field
+    transport.request.side_effect = [catalog, HttpResponse(200, {}, json.dumps(body).encode())]
+    with pytest.raises(InvalidResponse):
+        TelegraphClient('https://devnode.telegraphprotocol.com', transport).require_published_intent('URL_SCAN_VERDICT')

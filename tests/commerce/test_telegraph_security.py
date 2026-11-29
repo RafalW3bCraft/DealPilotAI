@@ -82,7 +82,7 @@ def test_redirect_not_followed(monkeypatch):
     from types import SimpleNamespace
     options={}
     def request(*args,**kwargs):
-        options.update(kwargs);return SimpleNamespace(status_code=302,headers={'Location':'https://attacker.invalid'},content=b'')
+        options.update(kwargs);return SimpleNamespace(status_code=302,headers={'Location':'https://attacker.invalid'},content=b'',close=lambda: None)
     monkeypatch.setattr('requests.request',request)
     with pytest.raises(TelegraphError):RequestsTransport().request('POST','https://devnode.telegraphprotocol.com/engine/v1/ask',{'PAYMENT-SIGNATURE':'private'},b'',5)
     assert options['allow_redirects'] is False
