@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-11-29T09:02:12.045887+00:00",
+  "source": "Authenticated actual local Flagsmith dashboard, installed2.295.2; screenshot captured during read-only navigation",
+  "experiment_id": 1,
+  "status": "running",
+  "allocation_percent": {
+    "control": 50,
+    "transparent_budget": 50
+  },
+  "total_identities_displayed": 205,
+  "variant_exposures": {
+    "control": 112,
+    "transparent_budget": 93
+  },
+  "occurrence_rate_displayed_percent": {
+    "control": 50.9,
+    "transparent_budget": 48.4
+  },
+  "dashboard_label": "Control is the winner",
+  "dashboard_control_win_probability_displayed_percent": 64,
+  "interpretation": "Synthetic behavior and interval crossing zero do not establish human preference or justify a rollout. The provider label is retained, not adopted as a business claim.",
+  "separate_enrollment_over_time_panel": "No exposure data computed yet; Compute now not clicked under read-only scope. Primary metric exposure totals and analysis are present.",
+  "known_error": {
+    "method": "GET",
+    "path": "/api/v1/organisations/1/usage-data/?period=current_billing_period",
+    "status": 404,
+    "source_reason": "No billing periods found for this organisation.",
+    "source_location": "/app/app_analytics/analytics_db_service.py:395 in installed official image",
+    "response": "Stopped and disclosed; operator approved read-only resumption; no billing or provider code change"
+  },
+  "automation_repairs": [
+    "Navigation networkidle wait timed out; changed to actual page-content readiness.",
+    "Authenticated Account link used before selecting an environment; Experiments link exists only after that selection."
+  ],
+  "mutation_buttons_clicked": [],
+  "credential_disclosure": "Known credentials/environment keys redacted if displayed; no values in this record"
+}

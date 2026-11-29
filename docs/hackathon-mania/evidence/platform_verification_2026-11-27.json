@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-11-27",
+  "branch": "hackathon-mania",
+  "source_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+  "environment": "Python 3.13, isolated local PostgreSQL 17, Chromium; synthetic inventory and identity/provider doubles except explicitly stated real SDK load and previous bounded Featherless inference",
+  "command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+  "passed": 851,
+  "skipped": 6,
+  "failed": 0,
+  "warnings": 24,
+  "coverage_percent": 85.94905505341002,
+  "postgres_database": "disposable local dealpilot_test",
+  "browser_anonymous_check": {
+    "url": "http://127.0.0.1:5057/shopper/account",
+    "page_status": 200,
+    "firebase_modules_status": [
+      200,
+      200
+    ],
+    "page_errors": 0,
+    "failed_requests": 0,
+    "csrf_stable": true,
+    "opaque_cookie_name": "__session",
+    "authenticated": false
+  },
+  "post_run_change": "Shared new-session admission cap; focused server-session/shopper-route tests: 11 passed, Ruff passed. Not part of the full-suite source revision.",
+  "limitations": [
+    "No real Firebase user login on changed shared-session flow",
+    "No hosted platform migration or activation",
+    "No payment, sponsor settlement, adoption or submission proof",
+    "Independent review and exact-candidate CI pending",
+    "Existing ResourceWarning and datetime deprecations remain"
+  ]
+}

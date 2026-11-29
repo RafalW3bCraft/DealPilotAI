@@ -1,0 +1,50 @@
+{
+  "verified": true,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": true,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "openminion turn completed",
+  "catalog_tool_observed": true,
+  "output_format": "json-object",
+  "output_characters": 167,
+  "sdk_diagnostics": {
+    "run_state": "completed",
+    "termination_reason": "unknown",
+    "finalization_status": "final_answer"
+  },
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 3,
+  "maximum_provider_requests": 6,
+  "provider_response_shapes": [
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "contains-json",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    }
+  ],
+  "recorded_utc": "2026-11-27T15:37:07.172335+00:00",
+  "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "exit_code": 0,
+  "optional_requirements_sha256": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71",
+  "limits": [
+    "Real Featherless model and OpenMinion SDK; isolated sample catalog only",
+    "No production merchant data, publication or financial authority",
+    "One successful execution, not evidence of repeatability or a submission",
+    "No Portal/Gemma4 access claimed"
+  ]
+}

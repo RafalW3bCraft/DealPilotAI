@@ -330,18 +330,25 @@ def _populate_services(config, app, ext):
 
     # Catalog lane
     catalog = None
-    try:
-        from commerce.catalog import Catalog  # type: ignore
-        catalog = Catalog(CATALOG_PATH)
-        logger.info('DealPilot: commerce.catalog.Catalog loaded')
-    except Exception as e:
-        logger.warning(f'DealPilot: commerce.catalog unavailable ({e}); using offline catalog')
+    if 'merchant_directory' in app.extensions:
+        from commerce.published_catalog import PublishedCatalog
+        catalog = PublishedCatalog(app.extensions['merchant_directory'],
+                                   getattr(config, 'PRIMARY_STORE_SLUG', ''))
+    if catalog is None and not getattr(config, 'DEMO_MODE', False):
+        from commerce.catalog import EmptyCatalog
+        catalog = EmptyCatalog()
+    elif catalog is None:
         try:
-            from web.catalog_data import SimpleCatalog
-            catalog = SimpleCatalog(CATALOG_PATH)
-        except Exception as e2:
-            logger.error(f'DealPilot: offline catalog also failed: {e2}')
-            catalog = None
+            from commerce.catalog import Catalog  # type: ignore
+            catalog = Catalog(CATALOG_PATH)
+        except Exception as e:
+            logger.warning(f'DealPilot: offline catalog unavailable ({e}); using offline fallback')
+            try:
+                from web.catalog_data import SimpleCatalog
+                catalog = SimpleCatalog(CATALOG_PATH)
+            except Exception as e2:
+                logger.error(f'DealPilot: offline catalog also failed: {e2}')
+                catalog = None
     ext['catalog'] = catalog
 
     # Storage lane. Payment records must be durable: when checkout is possible
@@ -396,7 +403,8 @@ def _populate_services(config, app, ext):
     else:
         ext['storage_durable'] = False
 
-    if catalog is not None and storage is not None:
+    if (getattr(config, 'DEMO_MODE', False) and catalog is not None
+            and storage is not None and 'merchant_directory' not in app.extensions):
         try:
             storage.upsert_products(catalog.list_products(active_only=False))
         except Exception as e:
@@ -482,6 +490,8 @@ def _populate_services(config, app, ext):
     ext['checkout_service'] = checkout_service
 
     ext['rate_bucket'] = _RateBucket(limit_per_minute=20)
+    from web.experimentation import configure_experiment
+    ext['experiment_workflow'] = configure_experiment(config, storage)
     ext['services_built'] = True
     return ext
 
@@ -604,10 +614,17 @@ def create_commerce_blueprint(config):
             'demo_mode': bool(getattr(config, 'DEMO_MODE', False)),
             'merchant_name': MERCHANT_NAME,
             'merchant_demo_open': bool(getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')),
+            'merchant_accounts_enabled': bool(getattr(config, 'ENABLE_MERCHANT_ACCOUNTS', False)),
+            'ai_provider_configured': bool(getattr(config, 'AI_PROVIDER', '')),
             'affiliate_enabled': bool(getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)),
+            'platform_enabled': 'merchant_directory' in current_app.extensions,
         }
 
     # -- public pages ------------------------------------------------------
+
+    @bp.route('/platform')
+    def platform_info():
+        return render_template('platform.html')
 
     @bp.route('/shop')
     def shop():
@@ -625,7 +642,8 @@ def create_commerce_blueprint(config):
             'shop.html', products=products, labels=labels, lang=lang,
             ai_enabled=svc.get('ai_service') is not None,
             checkout_enabled=svc.get('checkout_service') is not None,
-            cart_enabled=bool(getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True) and svc.get('cart_service')),
+            cart_enabled=bool(getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True) and svc.get('cart_service')
+                              and not getattr(config, 'ENABLE_PLATFORM', False)),
             affiliate_enabled=bool(getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)),
         )
 
@@ -652,6 +670,12 @@ def create_commerce_blueprint(config):
             return jsonify({'error': 'invalid or missing CSRF token'}), 403
         svc = _services()
         actor = ensure_actor()
+        shared = current_app.extensions.get('shared_request_limits')
+        if shared is not None and (
+            not shared.allow('inference-global', 'all', limit=10, window=60)
+            or not shared.allow('inference', actor, limit=5, window=60)
+        ):
+            return jsonify(error='AI request limit reached. Please try later.'), 429
         if not svc.get('rate_bucket', _RateBucket()).allow(actor + ':ai'):
             return jsonify({'error': 'rate limit exceeded'}), 429
         ai = svc.get('ai_service')
@@ -671,14 +695,19 @@ def create_commerce_blueprint(config):
         if budget is not None:
             from decimal import Decimal, InvalidOperation
             try:
-                if isinstance(budget, bool) or not isinstance(budget, (int, float, str)):
+                if (isinstance(budget, bool) or not isinstance(budget, (int, float, str))
+                        or len(str(budget)) > 32):
                     raise ValueError('invalid budget')
                 budget = Decimal(str(budget))
-                if not budget.is_finite() or budget < 0:
+                if (not budget.is_finite() or budget < 0 or budget > Decimal('1000000000')
+                        or budget.as_tuple().exponent < -2):
                     raise ValueError('invalid budget')
             except (ValueError, InvalidOperation):
-                return jsonify({'error': 'budget must be a finite nonnegative amount'}), 400
+                return jsonify({'error': 'budget must be a finite nonnegative amount up to 1000000000 with at most two decimal places'}), 400
         try:
+            if (not getattr(config, 'DEMO_MODE', False)
+                    and not svc['catalog'].list_products()):
+                return jsonify(error='No verified merchant catalog is published yet.'), 409
             rec = ai.recommend(query, locale=locale, budget_hint=budget, actor_id=actor)
         except Exception as e:
             logger.error(f'AI recommend failed: {e}')
@@ -687,6 +716,8 @@ def create_commerce_blueprint(config):
             rec = rec.model_dump()
         rec = dict(rec or {})
         fallback = bool(rec.get('fallback'))
+        if fallback and getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='AI assistance is temporarily unavailable'), 503
         out = {
             'items': [
                 {
@@ -709,6 +740,8 @@ def create_commerce_blueprint(config):
         }
         if fallback:
             out['ai_disclaimer'] = 'deterministic ranking, not AI'
+        from web.experimentation import recommendation_experiment
+        recommendation_experiment(actor, out, svc.get('catalog'), budget)
         # Redacted agent session record (input hash only, no raw query).
         storage = svc.get('storage')
         if storage is not None and hasattr(storage, 'record_agent_session'):
@@ -723,9 +756,31 @@ def create_commerce_blueprint(config):
                 logger.debug(f'agent session record failed: {e}')
         return jsonify(out)
 
+    @bp.route('/api/shop/experiment/exposure', methods=['POST'])
+    def experiment_exposure():
+        if not verify_csrf():
+            return jsonify(error='invalid or missing CSRF token'), 403
+        workflow = _services().get('experiment_workflow')
+        if workflow is None:
+            return jsonify(status='not_recorded')
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or set(data) != {'token'}:
+            return jsonify(error='An exposure token is required'), 400
+        try:
+            status = workflow.expose(current_actor_id(), data['token'])
+        except Exception:
+            return jsonify(status='delivery_unconfirmed'), 503
+        return jsonify(status=status)
+
     @bp.route('/api/intelligence/telegraph', methods=['POST'])
     def telegraph_intelligence():
-        """Buyer-authorized Telegraph reference price. Catalog prices stay authoritative."""
+        """Persisted merchant authorization required; experimental spending defaults off."""
+        if not getattr(config, 'ENABLE_TELEGRAPH', False):
+            return jsonify({'error':'Telegraph spending is disabled'}), 503
+        from web.merchant_identity import current_identity
+        identity = current_identity()
+        if not identity or identity['role'] not in ('owner','operator'):
+            return jsonify({'error':'individual merchant authorization required'}), 403
         if not verify_csrf():
             return jsonify({'error': 'invalid or missing CSRF token'}), 403
         data = request.get_json(silent=True)
@@ -734,8 +789,8 @@ def create_commerce_blueprint(config):
         query = data.get('query')
         if not isinstance(query, str) or not query.strip() or len(query) > 500:
             return jsonify({'error': 'query must be a non-empty string of at most 500 characters'}), 400
-        if data.get('buyer_authorized') is not True:
-            return jsonify({'error': 'explicit buyer authorization is required'}), 403
+        if not all(isinstance(data.get(k),str) and data[k] for k in ('authorization_id','workflow_id','idempotency_key')):
+            return jsonify({'error':'persisted authorization and request identifiers required'}), 403
         budget = data.get('budget_usdc')
         if not isinstance(budget, str) or not budget.strip():
             return jsonify({'error': 'budget_usdc must be a decimal string'}), 400
@@ -748,6 +803,7 @@ def create_commerce_blueprint(config):
             return _lane_unavailable('catalog')
         from integrations.telegraph.errors import (
             AuthorizationDenied,
+            AttemptRequiresReview,
             BudgetExceeded,
             InvalidQuote,
             InvalidResponse,
@@ -761,11 +817,18 @@ def create_commerce_blueprint(config):
             workflow = build_workflow(config, catalog)
             result = workflow.advise(
                 query.strip(),
-                actor_id=ensure_actor(),
+                actor_id=identity["user_id"],
+                merchant_id=identity["organization_id"],
+                authorization_id=data["authorization_id"],
+                workflow_id=data["workflow_id"],
+                idempotency_key=data["idempotency_key"],
+                asset_budget=data.get("asset_budget"),
                 budget_usdc=budget.strip(),
-                buyer_authorized=True,
                 symbol=symbol,
             )
+        except AttemptRequiresReview as exc:
+            return jsonify({'error': str(exc), 'attempt_id': exc.attempt_id,
+                            'payment_status': exc.payment_status}), 202
         except AuthorizationDenied as exc:
             return jsonify({'error': str(exc)}), 403
         except BudgetExceeded as exc:
@@ -787,13 +850,15 @@ def create_commerce_blueprint(config):
             return jsonify({'error': str(exc), 'paid': False}), 502
         except Exception as exc:
             logger.error('Telegraph intelligence failed: %s', type(exc).__name__)
-            return jsonify({'error': 'intelligence unavailable', 'paid': False}), 503
+            return jsonify({'error': 'intelligence unavailable; check attempt status before retrying'}), 503
         return jsonify(result)
 
     # -- cart / quote -------------------------------------------------------
 
     @bp.route('/cart/quote', methods=['POST'])
     def cart_quote():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='Merchant quote isolation is not enabled yet'), 503
         if not getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True):
             return jsonify({'error': 'merchant cart is disabled'}), 503
         if not verify_csrf():
@@ -857,6 +922,8 @@ def create_commerce_blueprint(config):
             quote_id = quote.get('quote_id')
         else:
             quote_id = getattr(quote, 'quote_id', None)
+        from web.experimentation import quote_conversion
+        quote_conversion(actor, quote_id)
         if _wants_json():
             return jsonify({'quote_id': quote_id, 'redirect': url_for('commerce.cart', quote_id=quote_id)})
         return redirect(url_for('commerce.cart', quote_id=quote_id))
@@ -903,6 +970,10 @@ def create_commerce_blueprint(config):
 
     @bp.route('/checkout/start', methods=['POST'])
     def checkout_start():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return jsonify(error='Merchant payment isolation is not enabled yet'), 503
+        if not getattr(config, 'DEMO_MODE', False):
+            return jsonify({'error': 'checkout unavailable until merchant inventory is isolated'}), 503
         if not getattr(config, 'ENABLE_MERCHANT_CHECKOUT', True):
             return jsonify({'error': 'merchant checkout is disabled'}), 503
         if not verify_csrf():
@@ -1022,7 +1093,7 @@ def create_commerce_blueprint(config):
                     checkout.cancel_before_capture(actor, attempt['attempt_id'], token)
             except Exception:
                 logger.warning('/paypal/cancel could not verify checkout state')
-        return redirect(url_for('commerce.cart', message='Checkout canceled.'))
+        return redirect(url_for('commerce.cart', message='You left checkout. Payment status may require review.'))
 
     # -- orders ----------------------------------------------------------------
 
@@ -1038,11 +1109,26 @@ def create_commerce_blueprint(config):
                 capture = attempt.get('capture')
         return attempt, capture
 
-    def _can_view(attempt):
+    def _is_original_owner(attempt):
         if is_merchant(config):
             return True
         owner = str(attempt.get('buyer_id', ''))
         return bool(owner) and hmac.compare_digest(owner, str(current_actor_id()))
+
+    def _can_view(attempt):
+        if _is_original_owner(attempt):
+            return True
+        sessions = current_app.extensions.get('shopper_sessions')
+        claims = current_app.extensions.get('shopper_claims')
+        if sessions is None or claims is None:
+            return False
+        from commerce.firebase_shopper_session import ShopperAuthenticationError
+        from web.shopper_session import current_shopper
+        try:
+            shopper = current_shopper()
+            return claims.has_access(int(attempt['attempt_id']), shopper)
+        except (ShopperAuthenticationError, KeyError, TypeError, ValueError):
+            return False
 
     @bp.route('/orders/<attempt_id>')
     def order_status(attempt_id):
@@ -1065,7 +1151,7 @@ def create_commerce_blueprint(config):
             return jsonify({'error': 'order not found'}), 404
         if not _can_view(attempt):
             return jsonify({'error': 'order not found'}), 404
-        if attempt.get('status') not in ('PAID', 'FAILED', 'CANCELED'):
+        if _is_original_owner(attempt) and attempt.get('status') not in ('PAID', 'FAILED', 'CANCELED'):
             checkout = svc.get('checkout_service')
             if checkout is not None:
                 try:
@@ -1104,6 +1190,8 @@ def create_commerce_blueprint(config):
 
     @bp.route('/merchant/login', methods=['GET', 'POST'])
     def merchant_login():
+        if not getattr(config, 'DEMO_MODE', False):
+            return jsonify({'error': 'legacy merchant login unavailable'}), 403
         if (getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')) or is_merchant(config):
             return redirect(url_for('commerce.merchant'))
 
@@ -1230,9 +1318,12 @@ def create_commerce_blueprint(config):
             event = json.loads(raw_body.decode('utf-8'))
         except Exception:
             return jsonify({'error': 'invalid JSON body'}), 400
-        event_id = str(event.get('id', ''))[:128]
-        event_type = str(event.get('event_type', ''))[:64]
-        if not event_id or not event_type:
+        if not isinstance(event, dict):
+            return jsonify({'error': 'JSON object required'}), 400
+        event_id = event.get('id')
+        event_type = event.get('event_type')
+        if (not isinstance(event_id, str) or not event_id.strip() or len(event_id) > 128
+                or not isinstance(event_type, str) or not event_type.strip() or len(event_type) > 64):
             return jsonify({'error': 'event id and type are required'}), 400
         # SSRF guard runs before any outbound call.
         try:

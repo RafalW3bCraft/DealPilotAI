@@ -54,3 +54,17 @@ def test_invalid_ai_provider_is_rejected(monkeypatch):
 
     with pytest.raises(RuntimeError, match="AI_PROVIDER"):
         Config()
+
+
+def test_legacy_guest_cutover_requires_bounded_explicit_deadline(monkeypatch):
+    import time
+    import pytest
+    _set_safe_config(monkeypatch, LEGACY_GUEST_CUTOVER_UNTIL='0')
+    assert Config().LEGACY_GUEST_CUTOVER_UNTIL == 0
+    valid = int(time.time()) + 600
+    monkeypatch.setenv('LEGACY_GUEST_CUTOVER_UNTIL', str(valid))
+    assert Config().LEGACY_GUEST_CUTOVER_UNTIL == valid
+    for invalid in ['-1', 'not-a-timestamp', str(int(time.time()) + 8 * 86400)]:
+        monkeypatch.setenv('LEGACY_GUEST_CUTOVER_UNTIL', invalid)
+        with pytest.raises(RuntimeError, match='Legacy guest cutover'):
+            Config()

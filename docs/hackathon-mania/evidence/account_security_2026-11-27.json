@@ -1,0 +1,141 @@
+{
+  "recorded_utc": "2026-11-27T09:27:33.500718+00:00",
+  "branch": "hackathon-mania",
+  "application_commit": "509719abcd8018354e209d988747796fceeecf24",
+  "python_version": "3.13.5",
+  "requirements_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "full_suite": {
+    "passed": 889,
+    "failed": 0,
+    "skipped": 5,
+    "warnings": 25,
+    "coverage_percent": 86.36178585968246,
+    "command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same disposable database> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>",
+    "skips": [
+      {
+        "test": "test_aevum_chain_id_is_44005",
+        "reason": "set AEVUM_LIVE=1"
+      },
+      {
+        "test": "test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+        "reason": "set BCH_LIVE=1"
+      },
+      {
+        "test": "test_openminion_echo_turn_stays_catalog_priced",
+        "reason": "set CORTENSOR_LIVE=1"
+      },
+      {
+        "test": "test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+        "reason": "set REACTIVE_LIVE=1"
+      },
+      {
+        "test": "test_live_discovery_and_unpaid_ask_returns_402",
+        "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+      }
+    ]
+  },
+  "focused_account_tests": {
+    "passed": 39,
+    "provider_identity": "doubled",
+    "database_backends": [
+      "SQLite",
+      "disposable PostgreSQL"
+    ]
+  },
+  "additional_sdk_contract_tests": {
+    "passed": 62,
+    "sdk": "OpenMinion 0.1.22",
+    "provider": "local HTTP double, not real inference"
+  },
+  "static_checks": {
+    "compileall": "passed",
+    "ruff": "passed",
+    "pip_check": "passed",
+    "core_pip_audit": "no known vulnerabilities",
+    "optional_cortensor_pip_audit": "no known vulnerabilities",
+    "type_check": "not configured or run",
+    "secret_check": "No current ignored secret values matched tracked files; no full-history scan."
+  },
+  "local_image": {
+    "source_allowlisted": true,
+    "env_files_uploaded": false,
+    "existing_disposable_legacy_inventory_rows": 8,
+    "inventory_unchanged": true,
+    "catalog_count": 0,
+    "ai_status": 409,
+    "inference_calls": 0
+  },
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "revision": "dealpilotai-staging-00014-toz",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:b7916d76372a9e2d35e788559c55c98b1ba4b8976a02b0226f1a4d24a92e560a",
+    "traffic_percent": 100,
+    "service_maximum_instances": 1,
+    "revision_maximum_instances": 1,
+    "hosting_version": "ad2a47f09080f8f1",
+    "rollback_revision": "dealpilotai-staging-00011-zum",
+    "public_account_flags": false,
+    "live_payments": false,
+    "managed_platform_migrations_applied": false
+  },
+  "candidate_review": {
+    "revision": "dealpilotai-staging-00014-toz",
+    "source_commit": "509719abcd8018354e209d988747796fceeecf24",
+    "review_url": "https://review-509719a---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "observations": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/catalog": 200,
+      "/api/ready": 503,
+      "/api/users": 403,
+      "/shopper/account": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "ai_recommend": 409
+    },
+    "stable_csrf": true,
+    "catalog_count": 0,
+    "account_routes_enabled": false,
+    "paid_operations": false
+  },
+  "public_domain_check": {
+    "root_status": 200,
+    "shop_status": 200,
+    "ai_status": 409,
+    "catalog_count": 0,
+    "empty_catalog_guidance_visible": true,
+    "page_errors": [],
+    "mobile_overflow": false
+  },
+  "deployment_diagnostic": {
+    "initial_attempt": "Cloud Run rejected the local Podman manifest digest as image not found. No serving traffic moved.",
+    "incorrect_local_digest": "sha256:3d70ca6aa6c12910eb7fd7076654ce0a1583eddaf6254dbf7ade5b5eb2643231",
+    "resolution": "Resolved the tag using Artifact Registry image_summary.fully_qualified_digest, pulled that digest and confirmed the config image ID and source revision label match the locally verified image before no-traffic deployment.",
+    "promotion_verification": "The traffic command succeeded; a wrapper expected a dict instead of its returned list. A separate read-only service description confirmed 100% traffic on 00014-toz."
+  },
+  "hosted_backup_check": {
+    "instance": "dealpilot-staging-pg",
+    "backup_id": "1795748400000",
+    "status": "SUCCESSFUL",
+    "completed_utc": "2026-11-27T04:30:31.620Z",
+    "type": "AUTOMATED",
+    "point_in_time_recovery": false,
+    "restore_drill": "not executed on hosted resources"
+  },
+  "real_sign_in": {
+    "status": "unverified",
+    "local_url": "http://127.0.0.1:5057/shopper/account",
+    "fresh_browser_check": "200 page, 401 anonymous session, stable CSRF, opaque cookie, no mobile overflow or page errors",
+    "operator_session_access": "No signed-in browser or remote debugging session accessible; private password unknown. No password reset, privileged impersonation or account claim was performed."
+  },
+  "limitations": [
+    "Public accounts and platform remain gated; migration 007 and guest cutover disabled.",
+    "Independent authorization/ingress review, actual user/provider session exchange and exact candidate remote CI remain pending.",
+    "Authentic merchant data is absent; no production inventory was invented.",
+    "Legacy staging inventory needs audit; prior rejected candidate may have overwritten values.",
+    "Tenant financial lifecycle, operations, sponsor evidence and submission gates remain unfinished.",
+    "No sponsor purchase, settlement, adoption or submission is claimed."
+  ]
+}

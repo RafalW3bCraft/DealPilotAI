@@ -17,6 +17,7 @@ import html
 import logging
 import re
 import time
+import threading
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -68,16 +69,18 @@ class _TokenBucket:
         self.capacity = capacity
         self.window_s = window_s
         self._buckets: dict[str, tuple[float, float]] = {}
+        self._lock = threading.Lock()
 
     def allow(self, key: str) -> bool:
-        now = time.monotonic()
-        tokens, last = self._buckets.get(key, (float(self.capacity), now))
-        tokens = min(self.capacity, tokens + (now - last) * (self.capacity / self.window_s))
-        if tokens < 1.0:
-            self._buckets[key] = (tokens, now)
-            return False
-        self._buckets[key] = (tokens - 1.0, now)
-        return True
+        with self._lock:
+            now = time.monotonic()
+            tokens, last = self._buckets.get(key, (float(self.capacity), now))
+            tokens = min(self.capacity, tokens + (now - last) * (self.capacity / self.window_s))
+            if tokens < 1.0:
+                self._buckets[key] = (tokens, now)
+                return False
+            self._buckets[key] = (tokens - 1.0, now)
+            return True
 
 
 def _getattr(config: Any, name: str, default: Any = None) -> Any:
@@ -97,6 +100,9 @@ class AIShoppingService:
         self.catalog = catalog
         self.tools = CatalogTools(catalog)
         self._bucket = _TokenBucket(rate_limit_calls, rate_limit_window_s)
+        # A shared in-process ceiling limits provider calls across fresh sessions.
+        # It resets on restart and is not an account-wide spending cap.
+        self._provider_bucket = _TokenBucket(20, 60.0)
 
         self._provider_callable = provider
         self._client: Any = None
@@ -132,10 +138,15 @@ class AIShoppingService:
         locale: str = "en",
         budget_hint: Decimal | str | int | float | None = None,
         actor_id: str = "anon",
+        required_context_sku: str | None = None,
     ) -> AIRecommendation:
         # Validate before provider calls, rate limits, or fallback. Explicit zero
         # is a real budget. When both inputs exist, use the tighter constraint.
         budget_hint = self._validated_budget(budget_hint)
+        if required_context_sku is not None and (
+            not isinstance(required_context_sku, str) or not required_context_sku.strip()
+        ):
+            raise ValueError("required_context_sku must be a nonempty string")
         parsed_budget = self._parse_budget(query)
         budgets = [b for b in (budget_hint, parsed_budget) if b is not None]
         budget = min(budgets) if budgets else None
@@ -150,8 +161,14 @@ class AIShoppingService:
         if self._provider_callable is None and self._client is None:
             return self._deterministic_fallback(query, locale, budget)
 
+        if not self._provider_bucket.allow('all'):
+            rec = self._deterministic_fallback(query, locale, budget)
+            rec.provider = 'deterministic-fallback(rate-limited)'
+            rec.missing_info.append('rate limit exceeded')
+            return rec
+
         try:
-            messages = self._build_messages(query, locale, budget)
+            messages = self._build_messages(query, locale, budget, required_context_sku)
             raw = self._call_provider(messages)
             rec = self._parse_and_ground(raw, query, locale, budget)
             rec.provider = self.provider_name
@@ -171,7 +188,7 @@ class AIShoppingService:
     # -- provider plumbing ------------------------------------------------
 
     def _build_messages(
-        self, query: str, locale: str, budget: Decimal | None
+        self, query: str, locale: str, budget: Decimal | None, required_context_sku: str | None = None
     ) -> list[dict]:
         try:
             rows = self.tools.catalog_search(
@@ -181,12 +198,18 @@ class AIShoppingService:
             rows = []
         if not rows:  # Let the model consider semantic matches; never relax budget.
             rows = self.tools.catalog_search(query="", budget_max=budget, limit=8)
+        if required_context_sku is not None and not any(row['sku'] == required_context_sku for row in rows):
+            raise ToolError('Required product is not in the model catalog context')
         catalog_block = "\n".join(
             f"- sku={html.escape(str(r['sku']), quote=True)} "
             f"| title={html.escape(str(r['title']), quote=True)} "
             f"| price={r['price']} {html.escape(str(r['currency']), quote=True)} "
             f"| category={html.escape(str(r['category']), quote=True)} "
-            f"| stock={r['stock']} "
+            f"| offering_type={r.get('offering_type', 'physical')} "
+            f"| stock={r['stock'] if r.get('offering_type') != 'service' else 'not applicable'} "
+            f"| accepting_requests={r.get('accepting_orders', True)} "
+            f"| service_scope={html.escape(str(r.get('service_scope', '')), quote=True)} "
+            f"| delivery_terms={html.escape(str(r.get('delivery_terms', '')), quote=True)} "
             f"| description={html.escape(str(r['description']), quote=True)}"
             for r in rows
         ) or "(catalog empty)"
@@ -207,7 +230,7 @@ class AIShoppingService:
         if self._provider_callable is not None:
             return self._provider_callable(messages)
         from ai.providers import complete
-        return complete(self._client, self.model, messages, self.response_format) or ''
+        return complete(self._client, self.model, messages, self.response_format, provider=self.provider_name) or ''
 
     # -- grounding ---------------------------------------------------------
 
@@ -235,7 +258,7 @@ class AIShoppingService:
             if product is None:
                 rec.missing_info.append(f"dropped unknown sku: {item.sku}")
                 continue
-            if item.sku in seen or not product.active or product.stock < 1:
+            if item.sku in seen or not getattr(product, 'available', product.active and product.stock > 0):
                 continue
             seen.add(item.sku)
             if budget is not None and product.price > budget:
@@ -264,6 +287,7 @@ class AIShoppingService:
                 rec.missing_info.append(f"dropped unknown sku in cart: {entry.sku}")
                 continue
             if (entry.sku in cart_seen or not product.active
+                    or getattr(product, 'offering_type', 'physical') == 'service'
                     or product.stock < entry.quantity):
                 continue
             cart_seen.add(entry.sku)

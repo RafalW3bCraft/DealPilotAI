@@ -25,6 +25,8 @@ def require_dashboard_auth(config: Config):
         def wrapper(*args, **kwargs):
             token = getattr(config, 'DASHBOARD_TOKEN', '')
             demo = getattr(config, 'DEMO_MODE', False)
+            if not demo:
+                return jsonify({'error': 'legacy dashboard unavailable'}), 403
             if not token:
                 if demo:
                     return view(*args, **kwargs)  # demo mode: open, clearly labeled in UI
@@ -179,17 +181,60 @@ def sanitize_string(value, max_length=100, allowed_chars=None):
 
 def create_app(config: Config):
     app = Flask(__name__)
+    from web.observability import register_observability
+    register_observability(app)
     # Config validates FLASK_SECRET_KEY at construction (fail-closed); no insecure
     # fallback is permitted here.
     app.config['SECRET_KEY'] = config.FLASK_SECRET_KEY
+    app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
     app.config['PREFERRED_URL_SCHEME'] = config.PREFERRED_URL_SCHEME
 
     # Session cookie hardening (DealPilot web layer).
-    try:
-        from web.auth import apply_security
-        apply_security(app)
-    except Exception as e:
-        logger.warning(f"apply_security failed: {e}")
+    from web.auth import apply_security
+    apply_security(app)
+    from web.security_headers import register_response_protection
+    register_response_protection(app)
+
+    from web.merchant_identity import register_identity
+    register_identity(app,config)
+    from web.market_references import register_market
+    register_market(app,config)
+
+    if getattr(config, 'ENABLE_SHOPPER_ACCOUNTS', False):
+        from commerce.firebase_shopper_bootstrap import FirebaseShopperRuntime
+        from commerce.guest_order_claims import GuestOrderClaims
+        from commerce.storage import CommerceStorage
+        from web.shopper_session import register_shopper_session
+        from web.server_session import configure_browser_sessions
+        app.config['LEGACY_GUEST_CUTOVER_UNTIL'] = config.LEGACY_GUEST_CUTOVER_UNTIL
+        create_schema = not getattr(config, 'PLATFORM_SCHEMA_MANAGED', False)
+        if not create_schema:
+            from commerce.platform_migrations import verify_platform_schema
+            verify_platform_schema(config.COMMERCE_DATABASE_URL)
+        browser_store = configure_browser_sessions(app, config.COMMERCE_DATABASE_URL, create_schema=create_schema)
+        atexit.register(browser_store.close)
+        runtime = FirebaseShopperRuntime(config.FIREBASE_PROJECT_ID, config.COMMERCE_DATABASE_URL, create_schema=create_schema)
+        try:
+            storage = CommerceStorage(config.COMMERCE_DATABASE_URL, initialize_schema=create_schema)
+            claims = GuestOrderClaims(storage.engine, create_schema=create_schema)
+            register_shopper_session(app, runtime.sessions, claims, web_config={
+                'projectId': config.FIREBASE_PROJECT_ID,
+                'apiKey': config.FIREBASE_API_KEY,
+                'authDomain': config.FIREBASE_AUTH_DOMAIN,
+                'appId': config.FIREBASE_APP_ID,
+            })
+        except Exception:
+            runtime.close()
+            raise
+        app.commerce_storage = storage
+        app.extensions['shopper_runtime'] = runtime
+        atexit.register(runtime.close)
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            from commerce.merchant_directory import MerchantDirectory
+            from web.platform import register_platform
+            directory = MerchantDirectory(config.COMMERCE_DATABASE_URL, create_schema=create_schema)
+            register_platform(app, directory, config)
+            atexit.register(directory.close)
 
     data_manager = AsyncDataManager(config)
     data_manager.start()
@@ -200,7 +245,9 @@ def create_app(config: Config):
     auth = require_dashboard_auth(config)
 
     # Register the commerce blueprint (DealPilot two-lane shop) when enabled.
-    if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False) or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
+    if (getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False)
+            or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False)
+            or getattr(config, 'ENABLE_PLATFORM', False)):
         try:
             from web.commerce_routes import create_commerce_blueprint
             commerce_bp = create_commerce_blueprint(config)
@@ -211,17 +258,46 @@ def create_app(config: Config):
             if not getattr(config, 'DEMO_MODE', False):
                 raise
     
+    # The public web process only reads the referral cache; API/AI credentials stay in its worker.
+    from web.affiliate_offers import register_affiliate_offers
+    from web.capabilities import register_capabilities
+    register_capabilities(app)
+    offer_store = None
+    if getattr(config, 'ENABLE_AMAZON_CREATORS', False):
+        if not getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
+            raise ValueError('Amazon offers require the explicit external affiliate lane')
+        from sqlalchemy import create_engine
+        from commerce.affiliate_offers import AffiliateOffers
+        offer_engine = create_engine(config.COMMERCE_DATABASE_URL, hide_parameters=True)
+        try:
+            offer_store = AffiliateOffers(offer_engine)
+        except Exception:
+            offer_engine.dispose()
+            raise
+        atexit.register(offer_engine.dispose)
+    register_affiliate_offers(app, offer_store)
+
     @app.route('/')
     def landing():
+        if getattr(config, 'ENABLE_PLATFORM', False):
+            return render_template('platform_landing.html')
         if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False) or getattr(config, 'ENABLE_EXTERNAL_AFFILIATE', False):
             try:
                 return render_template('landing.html')
             except Exception:
                 pass
-        return render_template('dashboard.html')
+        if getattr(config, 'DEMO_MODE', False):
+            return render_template('dashboard.html')
+        response = redirect(url_for('capabilities.index'))
+        response.headers['Cache-Control'] = 'no-store'
+        return response
     
     @app.route('/deals')
     def deals_page():
+        if not getattr(config, 'DEMO_MODE', False):
+            response = redirect(url_for('affiliate_offers.index'))
+            response.headers['Cache-Control'] = 'no-store'
+            return response
         return render_template('deals.html')
     
     @app.route('/users')
@@ -230,6 +306,7 @@ def create_app(config: Config):
         return render_template('users.html')
     
     @app.route('/api/stats')
+    @auth
     def api_stats():
         try:
             data_manager = getattr(app, 'data_manager', None)
@@ -323,6 +400,7 @@ def create_app(config: Config):
             return jsonify({'error': 'Statistics temporarily unavailable'}), 503
     
     @app.route('/api/deals')
+    @auth
     def api_deals():
         try:
             hours = safe_int(request.args.get('hours', 24), 24)

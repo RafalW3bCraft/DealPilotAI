@@ -1,0 +1,11 @@
+# Optional Flagsmith Track 01 SDK; install after the core requirements.
+# Private event-processor compatibility hooks are verified against this version.
+-c requirements.lock
+flagsmith==6.3.0
+flagsmith-flag-engine==11.1.2
+iregexp-check==0.1.4
+jsonpath-rfc9535==0.2.0
+requests-futures==1.1.0
+semver==3.2.0
+sseclient-py==1.9.0
+typing-extensions==4.16.0

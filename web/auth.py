@@ -96,6 +96,8 @@ def _merchant_session_valid():
 
 def is_merchant(config):
     """True for a valid bearer request or a non-expired merchant session."""
+    if not getattr(config, 'DEMO_MODE', False):
+        return False
     return _merchant_token_valid(config) is True or _merchant_session_valid()
 
 
@@ -104,6 +106,8 @@ def require_merchant(view):
     @functools.wraps(view)
     def wrapper(*args, **kwargs):
         config = current_app.extensions['dealpilot']['config']
+        if not getattr(config, 'DEMO_MODE', False):
+            return jsonify({'error': 'legacy merchant portal unavailable'}), 403
         token_valid = _merchant_token_valid(config)
         if token_valid is True or _merchant_session_valid():
             return view(*args, **kwargs)

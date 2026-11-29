@@ -1,0 +1,53 @@
+{% extends "commerce_base.html" %}
+{% block title %}Merchant workspace · DealPilot{% endblock %}
+{% block content %}
+<main class="dp-page" id="main-content">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">MERCHANT ACCOUNT</p><h1>Merchant workspace</h1><p>Signed in as {{ identity.email }} · {{ identity.role }}</p></div></section>
+  <p class="dp-alert dp-alert-info">This account catalog is not connected to the public storefront or checkout yet. Changes here do not update shopper prices or inventory.</p>
+  <div class="dp-value-grid">
+    <article><h2>Account settings</h2><p>Organization ID: {{ identity.organization_id }}</p><p>Role: {{ identity.role }}</p><button type="button" class="dp-btn dp-btn-secondary" id="account-logout">Sign out</button><p id="account-message" role="status" aria-live="polite"></p></article>
+    <article><h2>Crypto market data</h2><p>View reference prices where the market integration is configured. References are not payment rates.</p><a href="{{ url_for('market_references.panel') }}">Market references</a></article>
+    <article><h2>Payments</h2><p>Crypto payments and live payment configuration are not available in this workspace.</p></article>
+  </div>
+  {% if identity.role == 'owner' %}
+  <section class="dp-panel" aria-labelledby="invite-title">
+    <h2 id="invite-title">Invite a team member</h2>
+    <p>Invite someone with the same email domain. Share the one-use code privately; it expires in 24 hours. DealPilot does not send email.</p>
+    <form id="invitation-form" class="dp-form-stack">
+      <label for="invite-email">Invite email</label><input id="invite-email" type="email" maxlength="254" required>
+      <label for="invite-role">Account role</label><select id="invite-role"><option value="viewer">Viewer</option><option value="operator">Operator</option><option value="owner">Owner</option></select>
+      <button class="dp-btn dp-btn-primary" type="submit">Create invitation</button>
+    </form>
+    <p id="invitation-message" role="status" aria-live="polite"></p>
+    <div id="invitation-result" hidden><label for="invitation-token">One-use invitation code</label><input id="invitation-token" readonly autocomplete="off"><p>Copy this code now and share it privately. It cannot be recovered after leaving this page.</p></div>
+  </section>
+  {% endif %}
+  <section class="dp-panel" aria-labelledby="account-catalog-title">
+    <h2 id="account-catalog-title">Organization catalog</h2>
+    {% if identity.role in ['owner', 'operator'] %}
+    <details><summary>Add a product</summary>
+      <form id="product-create-form" class="dp-form-stack">
+        <label for="product-sku">SKU</label><input id="product-sku" maxlength="64" required>
+        <label for="product-title">Product name</label><input id="product-title" maxlength="255" required>
+        <label for="product-description">Description</label><input id="product-description" maxlength="1000" required>
+        <label for="product-category">Category</label><input id="product-category" maxlength="100" required>
+        <label for="product-price">Price (USD)</label><input id="product-price" type="number" min="0.01" step="0.01" required>
+        <label for="product-stock">Initial stock</label><input id="product-stock" type="number" min="0" step="1" required>
+        <label for="product-rights">Inventory rights or ownership evidence</label><input id="product-rights" maxlength="1000" required>
+        <button type="submit" class="dp-btn dp-btn-primary">Create product</button>
+      </form><p id="product-message" role="status" aria-live="polite"></p>
+    </details>
+    {% endif %}
+    {% if products %}<div class="dp-table-wrap"><table class="dp-table"><thead><tr><th>SKU</th><th>Product</th><th>Price</th><th>Stock</th><th>Version</th></tr></thead><tbody>{% for p in products %}<tr><td>{{ p.sku }}</td><td>{{ p.title }}</td><td>{{ p.price }} {{ p.currency }}</td><td>{{ p.stock }}</td><td>{{ p.version }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No products have been added to this organization.</p>{% endif %}
+    {% if products and identity.role in ['owner', 'operator'] %}
+    <form id="stock-adjust-form" class="dp-form-stack">
+      <h3>Adjust stock</h3><label for="stock-sku">Product</label><select id="stock-sku" required>{% for p in products %}<option value="{{ p.sku }}" data-version="{{ p.version }}">{{ p.title }} ({{ p.sku }})</option>{% endfor %}</select>
+      <label for="stock-delta">Change in units</label><input id="stock-delta" type="number" step="1" required>
+      <label for="stock-reason">Reason</label><input id="stock-reason" maxlength="500" required>
+      <button type="submit" class="dp-btn dp-btn-primary">Save stock adjustment</button>
+    </form><p id="stock-message" role="status" aria-live="polite"></p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/merchant-workspace.js') }}" defer></script>{% endblock %}

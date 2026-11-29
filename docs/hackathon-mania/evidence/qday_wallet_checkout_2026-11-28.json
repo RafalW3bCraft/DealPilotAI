@@ -1,0 +1,1051 @@
+{
+  "recorded_at": "2026-11-28T09:33:47.844916+00:00",
+  "branch": "hackathon-mania",
+  "verified_source_commit": "efdc841f4dbe8362b0777f60bdf4abe25e7c9504",
+  "implementation_commit": "384d688ed340428ddc4f5b1e42f5c2c4465837c0",
+  "classification": "TESTED_MOCK",
+  "full_local": {
+    "tests": 1397,
+    "passed": 1392,
+    "skipped": 5,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 329.813,
+    "coverage": {
+      "covered": 8364,
+      "valid": 9542,
+      "percentage": 87.65
+    },
+    "warnings": 38,
+    "pytest_seconds": 329.82
+  },
+  "local_environment": "Python3.13.5, pinned core/dev/optional SDK; actual disposable PostgreSQL17.6 and local HTTPS Chromium; identities/offerings/wallet/RPC synthetic",
+  "full_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same isolated DB> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing --cov-report=xml --junitxml=<artifact>",
+  "skip_reason": "Five explicitly opt-in live Aevum/BCH/Cortensor/Reactive/Telegraph probes; no genuine wallet purchase attempted",
+  "warnings": "38 existing resource warnings; warning-free release not claimed",
+  "focused_post_repair": {
+    "passed": 66,
+    "seconds": 62.02,
+    "scope": "Goods boundary, HTTP routes, local TLS browser"
+  },
+  "independent_review": {
+    "workflow": "Existing local ECC security-review, verification-loop and production-audit; real independent reviewer",
+    "outcomes": [
+      "First connection and multi-account event handling repaired",
+      "Concurrent/repeated wallet requests guarded; expiry rechecked after awaited wallet reads",
+      "Invoice ID/protocol/parties/calldata binding checked",
+      "Unsupported merchant terms denied before signing",
+      "READ COMMITTED mixed-snapshot failure deterministically reproduced, repaired with a single JOIN; list uses validated state/version",
+      "Final7 race/rollback/fulfillment cases and1 additional concurrent-listing probe passed"
+    ],
+    "limits": "Scoped independent review, not third-party security certification"
+  },
+  "ci": {
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505",
+    "source_commit": "efdc841f4dbe8362b0777f60bdf4abe25e7c9504",
+    "all_five_jobs": "success",
+    "python314_core": {
+      "tests": 1281,
+      "passed": 1267,
+      "skipped": 14,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 149.116,
+      "coverage": {
+        "covered": 7827,
+        "valid": 9496,
+        "percentage": 82.42
+      }
+    },
+    "optional_wallet_goods_http_browser": {
+      "tests": 175,
+      "passed": 175,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0,
+      "seconds": 34.525,
+      "coverage": {
+        "covered": 672,
+        "valid": 726,
+        "percentage": 92.56
+      }
+    },
+    "other_jobs": [
+      "QDay local EVM",
+      "Reactive local EVM",
+      "OpenMinion SDK contracts, no external inference"
+    ],
+    "initial_failed_candidate": {
+      "source_commit": "384d688ed340428ddc4f5b1e42f5c2c4465837c0",
+      "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130068657",
+      "optional_result": "173 passed,1 failed due to concurrent split order/receipt read",
+      "repair_regression": "Forced a settlement commit between SELECT snapshot acquisition and read consumption; failed before repair2.46s, passed after repair"
+    },
+    "limitations": "Core/optional counts overlap; do not add them. Existing Node20-target action deprecation annotations are not suppressed."
+  },
+  "static_checks": {
+    "compileall": "pass",
+    "ruff": "pass",
+    "pip_check": "pass",
+    "core_pip_audit": "no known vulnerabilities",
+    "optional_pip_audit": "no known vulnerabilities",
+    "staged_gitleaks_redacted": "no leaks in implementation and repair scans",
+    "types_branch_coverage": "not claimed"
+  },
+  "container": {
+    "local_image_id": "sha256:3037dedcc8af45cb78d6b47e7aa3f4b803683b72530b82ce4ad4665b0d7e41d6",
+    "profile": "INSTALL_QDAY_VERIFIER=true",
+    "python": "3.13.5",
+    "optional_verifier": "eth-account0.14.0",
+    "runtime_files": 216,
+    "runtime_manifest_sha256": "2a58f24b0d00cb0d69c2f72af3e271aa3c2770b3bcfbd00139e16e1168c2857e",
+    "checks": "Actual nonroot container import/SDK and all216 source hashes checked with network disabled; .env/docs/tests absent",
+    "published_or_deployed": false,
+    "runtime_manifest_encoding": "SHA256 of UTF-8 json.dumps({entry[\"path\"]: entry[\"sha256\"] for entry in runtime_source_files}, sort_keys=True), default Python JSON separators; distinct from raw pretty-printed manifest bytes",
+    "runtime_manifest_file_sha256": "869304aaa8d20e8d4922d161e11817368936c6466564b82dc355459c13bca219",
+    "runtime_source_files": [
+      {
+        "sha256": "6b506f889770ea2252f9fa598279ffb3855d3cd559ec9e4fcf130f60b70279af",
+        "path": ".dockerignore"
+      },
+      {
+        "sha256": "92854fc37b1c84a92ae6c4052d092a762a6cbf9315d9d024953072409a88cad0",
+        "path": "LICENSE"
+      },
+      {
+        "sha256": "be25e1fb4e77d116693ad634be1f81ce35d4eafa84f9b31a3f49e3ac09764e50",
+        "path": "ai/__init__.py"
+      },
+      {
+        "sha256": "035d50442fa5b0f7f8cd08da25c738b4719cf8c9ba6423090ccc0232b144a060",
+        "path": "ai/agent.py"
+      },
+      {
+        "sha256": "90cce6dfa889416fc03d4276951fc9df1ce32b65185414bd7704b5d2d6f42c97",
+        "path": "ai/providers.py"
+      },
+      {
+        "sha256": "6e4de0b672250b2d7e4cd419357ffc416c1e2658aa3890882d9f55d5f55213c4",
+        "path": "ai/schemas.py"
+      },
+      {
+        "sha256": "4caf7b793cde9be4b83eb50d9b83d6eb66a6559968ea5cc577117be8d31ff835",
+        "path": "ai/search.py"
+      },
+      {
+        "sha256": "38ce3ad388e065e2da97c4a3eeb32d1b33511db7e23c0624ec928a4dfe784470",
+        "path": "ai/tools.py"
+      },
+      {
+        "sha256": "13f3d49d5d7198d22e698201fd98ff634ff61e44ef789912240ff78c8708e014",
+        "path": "commerce/__init__.py"
+      },
+      {
+        "sha256": "f5391db84160ac069867b9b8df875df24ec08a6ed2e999a39a4a055ea348885a",
+        "path": "commerce/affiliate_offers.py"
+      },
+      {
+        "sha256": "5789b4c1af19259781d65b14ca1fca9e5288d2119dff2867d7c82bc524327b37",
+        "path": "commerce/browser_sessions.py"
+      },
+      {
+        "sha256": "fa4cf30c133902196136a8509cb203b0a14445776a66855fcd92599e31d09333",
+        "path": "commerce/cart_service.py"
+      },
+      {
+        "sha256": "f5c2b7dcbd88f3dd975f7fc3b5f31981deb25233365d38cc5073d0ce19c5ce56",
+        "path": "commerce/catalog.py"
+      },
+      {
+        "sha256": "105a15e1833a56d08464646962040a12d02523880bb8f2e66e21cd365e3812b9",
+        "path": "commerce/checkout_service.py"
+      },
+      {
+        "sha256": "a5147956db2852aa401c43718bff2816b6442d439f126baea603dc23d29e6a69",
+        "path": "commerce/community.py"
+      },
+      {
+        "sha256": "65854295fe13f535a473e3585ce3f73a0e553dda7186145b69d090feffa7cf37",
+        "path": "commerce/evidence.py"
+      },
+      {
+        "sha256": "66ff9e9d781c79536c0afc36e1809c793d093343eb182cd87fa02da578f58a19",
+        "path": "commerce/exceptions.py"
+      },
+      {
+        "sha256": "db50240cb0a14617592fb50ff0869c6a1e5ff1deb4f86445183d7edec4df5d92",
+        "path": "commerce/firebase_shopper_bootstrap.py"
+      },
+      {
+        "sha256": "a18c9eca3df938a40f414f6597f867ecae0ac6193962b26caba211b58806da8a",
+        "path": "commerce/firebase_shopper_session.py"
+      },
+      {
+        "sha256": "a0d771080296dd12a792fb4552e304911b660b316aa0aaea8704b6a69aebbaf0",
+        "path": "commerce/guest_order_claims.py"
+      },
+      {
+        "sha256": "7710b4e5725bc0941405781360421d9ecca204785b8b4c76f618ca94ead44591",
+        "path": "commerce/interfaces.py"
+      },
+      {
+        "sha256": "7ce9d2c01fd54e5388cf5ded6e3eaccefbf04205f411a090d4239c7d510a69ae",
+        "path": "commerce/merchant_accounts.py"
+      },
+      {
+        "sha256": "dc99fbb4badd8d9059a709c369af32c93f706df37768d54b363b003a7ec8b782",
+        "path": "commerce/merchant_catalog.py"
+      },
+      {
+        "sha256": "4779dc1f1e4621abbe919e88b620985ab7442b0fee59b63f4be10ebbe9108f9c",
+        "path": "commerce/merchant_directory.py"
+      },
+      {
+        "sha256": "fe2ab180b02d4c37e3ed0d555fd27448b0de3334b7b4483706853c5a34dab93b",
+        "path": "commerce/operations.py"
+      },
+      {
+        "sha256": "d5ee1170fabb17ffcbb6356c7361e89c6463665f1874e54acf65a6d200aa4caa",
+        "path": "commerce/platform_migrations.py"
+      },
+      {
+        "sha256": "1854964f77fc91301e9862a07fb391487627407252fb8ce729380377b1c58c17",
+        "path": "commerce/policy.py"
+      },
+      {
+        "sha256": "deba42d7c6b1fc1de465cf0a2812786966f108fe07498a25566aeae5047d08e8",
+        "path": "commerce/published_catalog.py"
+      },
+      {
+        "sha256": "ca862385768111e23c9581770c2213258bb81e4bbb4b0b658bd7cc0a01a38dbd",
+        "path": "commerce/qday_orders.py"
+      },
+      {
+        "sha256": "0799644a7412a1ced96c38dae3ccf9505f73cf87f1e48796e20b919a222e9ccd",
+        "path": "commerce/quote_wallet_proofs.py"
+      },
+      {
+        "sha256": "3fff264ef37315b2bfd7c29a0fbc0ab915783ad48642aced494685431a8b39d9",
+        "path": "commerce/request_limits.py"
+      },
+      {
+        "sha256": "56c58a45dcbbea350f82f03786d44bd3049a0f3f8faa492c7d3a4148fac6eec3",
+        "path": "commerce/schemas.py"
+      },
+      {
+        "sha256": "393c62d5d118e7af9d35c341e65e1ae7874b9ab7dba43e06434ca20fd9a82fe7",
+        "path": "commerce/service_requests.py"
+      },
+      {
+        "sha256": "eefd7decfe5d75efe8a6583ae006f9de78b1d048a21f30c9edc6f44b9ab7d4bd",
+        "path": "commerce/shopper_identity.py"
+      },
+      {
+        "sha256": "b480e328a3dd86eb29036d5f4f61b104606b7e156693f4b61a86400b9701c037",
+        "path": "commerce/storage.py"
+      },
+      {
+        "sha256": "720a777552ee4c77e9a69cd0735994ba8ac5c4c443706b54b995cdd2869161ed",
+        "path": "commerce/support_messages.py"
+      },
+      {
+        "sha256": "a07b35edf6124326a1b43484009794457f3f968ef54f6e34a8c6b103f790d91d",
+        "path": "commerce/tenant_orders.py"
+      },
+      {
+        "sha256": "7730104440de6b51f15e431bfa8b4c08bf4a30645f53b4720c0d7cf71c2e90b4",
+        "path": "commerce/tenant_reservations.py"
+      },
+      {
+        "sha256": "22a8b200ffb4783335d763b49c981e8da17103660c868128353e02d8c277bbc5",
+        "path": "config.py"
+      },
+      {
+        "sha256": "fb654406a4f88f6c142754de669728ddabe5a7c4cb0cdef8fb4624ebe0beacf3",
+        "path": "config/merchant_catalog.json"
+      },
+      {
+        "sha256": "650238b7ccbb78668ea9cf97d8c0eff45752691cc213d005e6f4561685ef172f",
+        "path": "content_generator.py"
+      },
+      {
+        "sha256": "1a5ec662b8309191a3e0fe5b7f930447490a669a281a46d2a94c3e435565235c",
+        "path": "core/__init__.py"
+      },
+      {
+        "sha256": "5537e445bd6278192de0a20b1f8d600dc8744e5e375c6718e644a6b5a61bac12",
+        "path": "core/affiliate_policy.py"
+      },
+      {
+        "sha256": "6137bc38bc827d5c9130729e016cbfb50ad49e599b2863d2fefe7871f8a30189",
+        "path": "core/enums.py"
+      },
+      {
+        "sha256": "18c15a7c945c86cca5dff0ea6a340972e961f11e2adeb8a18a70adda1c1cd4d7",
+        "path": "core/errors.py"
+      },
+      {
+        "sha256": "e32d97384e1b2248b0da3bcff94fc47003ec992e3e6ac39f882c7a2960cbd433",
+        "path": "core/logging.py"
+      },
+      {
+        "sha256": "55ffcebb37f729e80c3a7b2fe42753e1b3154d083f3e9429ac592343ffcb4d6f",
+        "path": "core/telemetry.py"
+      },
+      {
+        "sha256": "76d61eb9994345d23d49158cdde6b71f15f43ee30435b14a59dd8ffd7cb36bc2",
+        "path": "database.py"
+      },
+      {
+        "sha256": "0771380128cd9dfbe5962ebbd8a67679b0f362385f5d8f6784ec5ee182b4cfea",
+        "path": "database_simple.py"
+      },
+      {
+        "sha256": "fc43372826910972523a6551949ec002d2d09960a587251c9992cf892f533944",
+        "path": "deployment/Dockerfile"
+      },
+      {
+        "sha256": "8c60d569c7e91a6cf66696a92e081eb2f7afe56db9bde71e57a41fa21aaee489",
+        "path": "deployment/staging_wsgi.py"
+      },
+      {
+        "sha256": "fc8883a0f5c7aacd3ff8e7d17cd0a41d2b883f0510d54fe2587ee99cff9b2ce7",
+        "path": "integrations/__init__.py"
+      },
+      {
+        "sha256": "dc49e09a019e324bd6b6feabc478b0f81933bb64dd7275d5380d57e00bd3c1b1",
+        "path": "integrations/aevum/__init__.py"
+      },
+      {
+        "sha256": "c29ffeff988742ec508578e0d328005c0f64873d9769c04b7439ac34c8a7dc87",
+        "path": "integrations/aevum/bound_invoices.py"
+      },
+      {
+        "sha256": "4b38297de5a71feebc78173bffb7a654d757be317108d45b0412b8d33dbf0a62",
+        "path": "integrations/aevum/checkout_config.py"
+      },
+      {
+        "sha256": "ad3d0cce9a4ee7e81074e1473b61767fba6c2ab993d7e2e47b58353d69d48adc",
+        "path": "integrations/aevum/config.py"
+      },
+      {
+        "sha256": "46197f8eb501571a0daa4ccabf2743743b5cf720f40edeab44e973b39ea07f0a",
+        "path": "integrations/aevum/errors.py"
+      },
+      {
+        "sha256": "e2fe6160f0c8c27276239a0563b51c18dc7a42594292031b2f1c648d1c337e22",
+        "path": "integrations/aevum/invoice_protocol.py"
+      },
+      {
+        "sha256": "3164eca610f15529de6e46c62c5cf9c3c246e82cc8ec1e544cee9c407c099b3b",
+        "path": "integrations/aevum/invoices.py"
+      },
+      {
+        "sha256": "b4b5355bec628949520ca2dec244178549815c80bd5c9da96052306ce31e28eb",
+        "path": "integrations/aevum/journal.py"
+      },
+      {
+        "sha256": "7d7b78c5537e40a5cca783a91949999b2594bd9f048788d212e4b80ddd6b4ebb",
+        "path": "integrations/aevum/replay.py"
+      },
+      {
+        "sha256": "0a081b84cd14d19e0fcda2733bb30c6c7632b8115beb81e1b411a8f0f07fdac2",
+        "path": "integrations/aevum/router_dispatch.py"
+      },
+      {
+        "sha256": "208ec437b149f9e4c171576dd987504eae5c7433a8de1f7b5d9ab23c6e4cd760",
+        "path": "integrations/aevum/rpc.py"
+      },
+      {
+        "sha256": "456567e5c0fcdd3cddd32152e080bb4f5a005be35fdc64af9cc53fdacf1ed5d6",
+        "path": "integrations/aevum/verification.py"
+      },
+      {
+        "sha256": "0523cdc38e1637aefe7e35b2f4077d620c2d2bfc0b4dbddb2321539078750dd1",
+        "path": "integrations/aevum/wallet_proofs.py"
+      },
+      {
+        "sha256": "44ddfe9cf4c471c056863d1c235a1470690528f3cf13cd0305b354aec5c82ecc",
+        "path": "integrations/amazon/__init__.py"
+      },
+      {
+        "sha256": "875b2ebde2718cc81ec1d39144d78031ba3e91e9921641ec26339c9838a970fa",
+        "path": "integrations/amazon/creators.py"
+      },
+      {
+        "sha256": "de029b550b7371e2edcc8c05d0a4bdcb76ec53aa8cca38a460b831e36cf3139b",
+        "path": "integrations/amazon/refresh.py"
+      },
+      {
+        "sha256": "7cff42314a489ba5cc236ed7ca4ccaf0d89f450a4aecc9f18b877985b0a44634",
+        "path": "integrations/bch/__init__.py"
+      },
+      {
+        "sha256": "6fcaa471a43e0fe2a615890467b05938fe6f2282bbbf64be104500a41976e21f",
+        "path": "integrations/bch/errors.py"
+      },
+      {
+        "sha256": "e4b183de01936ea19b22348e5e7397d7e0ea772b48f783472442479a62f6f7c8",
+        "path": "integrations/bch/verify.py"
+      },
+      {
+        "sha256": "5f8576105c885fa83fe4c3352c2ccb8ff5e5357098a93b46a5cd5e672b4e8485",
+        "path": "integrations/coinmarketcap/__init__.py"
+      },
+      {
+        "sha256": "012f3d3e30751ee0806e2421f8aa913f1eb3507bd61ca1a8189b40b16441010e",
+        "path": "integrations/coinmarketcap/client.py"
+      },
+      {
+        "sha256": "2b280f81435f1ae5339619c899b3d3c6f6e3628818099f5b36add164182b647d",
+        "path": "integrations/coinmarketcap/errors.py"
+      },
+      {
+        "sha256": "60368490866498a101881e4ffe6f1119f153a95efbff84fad2e4e8d7beabab6b",
+        "path": "integrations/coinmarketcap/market.py"
+      },
+      {
+        "sha256": "1c3925367157bbc7233bcb24f3925363d6a599e9146107a8fdd8f72ab7e1758d",
+        "path": "integrations/cortensor/__init__.py"
+      },
+      {
+        "sha256": "c73d1f703dfea8192b5c4ecf5079ee88f0bc2f1d6c84dfcd19909a71e8b25277",
+        "path": "integrations/cortensor/advisor.py"
+      },
+      {
+        "sha256": "f41eecf363b5e990fa3f58095fcc7b80862fe15b0492b2021f2468ae00b46550",
+        "path": "integrations/cortensor/output.py"
+      },
+      {
+        "sha256": "454a3c409a05dd728e1a6a1c79b70cb77653608ebc7e9009c6088c900fca788f",
+        "path": "integrations/reactive/__init__.py"
+      },
+      {
+        "sha256": "c95a2092a131e3f356d8fa2bf7392c9e71b531521e5cd6e517e418521be6763a",
+        "path": "integrations/reactive/advisor.py"
+      },
+      {
+        "sha256": "9f3e9d9cab72415f241048f091562cd8b35827b568646c0fc5110cb8f5a2edeb",
+        "path": "integrations/reactive/callback_evidence.py"
+      },
+      {
+        "sha256": "8aa8a664b3666c265fdb0f10cb714e9f327bea6260c88be281cae7d3db977ce0",
+        "path": "integrations/reactive/loop.py"
+      },
+      {
+        "sha256": "a51f9a44743da70aaa4dd1123453ca5ea5bb34d8a0736f7b1524004414fa5a62",
+        "path": "integrations/reactive/replay_journal.py"
+      },
+      {
+        "sha256": "00bb751cc8b799c2bc4459b88af320dab29a1ce9bfa9d04ded2d5bc7446d98c1",
+        "path": "integrations/telegraph/__init__.py"
+      },
+      {
+        "sha256": "c143bcd3d522c9a7cb40f06b46da428517cccabbe8aaace61c84bedfa2977a23",
+        "path": "integrations/telegraph/anjoman_balance.py"
+      },
+      {
+        "sha256": "3b1c915481fb0232c5d3101d65ccf55a99bd8b301b1c0b84d89d83cdda9052b8",
+        "path": "integrations/telegraph/anjoman_chat.py"
+      },
+      {
+        "sha256": "55baf9ad5add549d902c3ce316300cf0891d66879c3aceaffa868815a009b20f",
+        "path": "integrations/telegraph/anjoman_jobs.py"
+      },
+      {
+        "sha256": "3a347b3f57b8598eefc8a0ef79d13aeb175eccd737aebe6c2eb017ced5454b27",
+        "path": "integrations/telegraph/anjoman_transport.py"
+      },
+      {
+        "sha256": "1082e52c8a0877ad4e3e6f875ccd00422767df04f748502d3915b479a951f48f",
+        "path": "integrations/telegraph/chain_evidence.py"
+      },
+      {
+        "sha256": "aa6543b62f803e27676732775f1564275d80ed4ed3e6f8a9cfe0e354bb4bff1a",
+        "path": "integrations/telegraph/client.py"
+      },
+      {
+        "sha256": "be687c7335377f70d94b3730aa121f93d617e1f832cff04504ea06159c5f89c9",
+        "path": "integrations/telegraph/discovery.py"
+      },
+      {
+        "sha256": "0f8b2ca0cd122d41089d1ea1e5cf5d77d6e86518dade26e7a154a0ca2777930c",
+        "path": "integrations/telegraph/errors.py"
+      },
+      {
+        "sha256": "8da213e5bacf7b6675a2b1dce13e84d2e44f43c3052483f47bb7d915d2f83d61",
+        "path": "integrations/telegraph/escrow_ledger.py"
+      },
+      {
+        "sha256": "5f8edaf8aa5bc29c6f21b36262fe3964ff4429337a623c52d2ab905d7f18ba68",
+        "path": "integrations/telegraph/ledger.py"
+      },
+      {
+        "sha256": "2a17663bef80e4bc9355680f3a382dec07eccaea79e980a6e55d31992452c68b",
+        "path": "integrations/telegraph/network_check.py"
+      },
+      {
+        "sha256": "6cc6dfb250933527e0935dec02a0bb1b4aecbd563858d5ee9e4dd4bfdd1f909f",
+        "path": "integrations/telegraph/policy.py"
+      },
+      {
+        "sha256": "ade448a6dccfcbda894372e113608be41661bea4d6cb5b628b08d8bf90e0afae",
+        "path": "integrations/telegraph/purchasing.py"
+      },
+      {
+        "sha256": "9fdc5eddeec50de3d77134cb332862ced0fdada6dcd538fcaefb24a3e0dafaa4",
+        "path": "integrations/telegraph/receipts.py"
+      },
+      {
+        "sha256": "7311abeeebcf2f291fa27679b736f214ec6e01ead6dceccb89c1fc409a28a7bb",
+        "path": "integrations/telegraph/schemas.py"
+      },
+      {
+        "sha256": "5d0e2cf9db3dfb2d06b1636a59727401e99c5c3148fe6e4bb66991a74eb8669b",
+        "path": "integrations/telegraph/settlement.py"
+      },
+      {
+        "sha256": "bba49c8ee36d95601283daf9e174275105de96a7cd929fcb54ed83d5910e913b",
+        "path": "integrations/telegraph/signing.py"
+      },
+      {
+        "sha256": "036dee103ebc24fb16f87669b6e59bdd035e6facdab58c775a4d99b8acc103bc",
+        "path": "integrations/telegraph/verification.py"
+      },
+      {
+        "sha256": "3d2442c64b8d5f8178c13abeae87f9a318a5af16d516e0c217efcbd20f0a1fbf",
+        "path": "integrations/telegraph/workflow.py"
+      },
+      {
+        "sha256": "3cda694d2dffd09892c19ad732ce27b7fa42dc0675d86d27ae1863690381c0ae",
+        "path": "integrations/terminal3/__init__.py"
+      },
+      {
+        "sha256": "3e07dd74ed7c2769ec13e75221e2e964dbfae6fce57846e8e31ab66dcccecc60",
+        "path": "integrations/terminal3/policy.py"
+      },
+      {
+        "sha256": "2002af68429a53dcd0c455f92e0280ab966a767fd99200252ae6f2731416b9b2",
+        "path": "link_validator.py"
+      },
+      {
+        "sha256": "2751c6bce3d45d72119ec61bb3e893488eb3f7f57b935e3408e550242e983d7a",
+        "path": "main.py"
+      },
+      {
+        "sha256": "c061293ca3db227805e02b157526ce37de9bfa4639f5eeb33806fa55dbc4487b",
+        "path": "migrations/001_commerce.sql"
+      },
+      {
+        "sha256": "8106b9e0b9e9454898a1fe3f89f9005968e1c1542e4c1d0564611d1662ff4692",
+        "path": "migrations/002_inventory_fulfillment.sql"
+      },
+      {
+        "sha256": "4a288ce7aaf62b663c805b3459f8d7ab409c5b3d25e6ea62b989f842297b4dea",
+        "path": "migrations/003_browser_sessions.sql"
+      },
+      {
+        "sha256": "86f0b53e23f176a0491a8e24c297be7cd8c757dbbf6a1d03b2eb1506d0016873",
+        "path": "migrations/004_shared_request_limits.sql"
+      },
+      {
+        "sha256": "98ad1e6c15d717d0f23467c73bbcbb52e1c8086b8570cb7ad90728dc3ffd79b8",
+        "path": "migrations/005_platform.sql"
+      },
+      {
+        "sha256": "6a93d276fa26e1510b2bef1f61b516ddfe0a7ad3b0950600dfb8602ba5b98319",
+        "path": "migrations/005_platform.sqlite.sql"
+      },
+      {
+        "sha256": "f98ed5998ee6cdc4a2eb9834432b2891e97cacd3967e81cb4536a41a3157ddd1",
+        "path": "migrations/006_legacy_identity_links.sql"
+      },
+      {
+        "sha256": "90e058613a834aed060f8255b5095c34768864e9bd341a6677c60f73c81256f6",
+        "path": "migrations/007_legacy_guest_cutovers.sql"
+      },
+      {
+        "sha256": "995710c6e775b9294f4e70b366f34a343e816f3a0e9d72af56fa3859eaacc4e4",
+        "path": "migrations/008_tenant_inventory_holds.sql"
+      },
+      {
+        "sha256": "855c41e23fe89b209a1f1f49e74d79ea07bbe0d0d055e1a38d8b66354ba37927",
+        "path": "migrations/009_tenant_goods_orders.sql"
+      },
+      {
+        "sha256": "28f88e5763943dc3fe6c6bfcdf3fadbbc9dca831a5a557b109a35e5cbd8346e2",
+        "path": "migrations/010_affiliate_offers.sql"
+      },
+      {
+        "sha256": "02dec99cb133af3ab960f1375310f4a71a499a6d1d2e639f35fc04bbecd6d6b1",
+        "path": "migrations/011_aevum_journal.sql"
+      },
+      {
+        "sha256": "34d6d594da0b5c8ce8f6a77666d32b8d2d45dbf83b95ffcf7acd2d5b90c545af",
+        "path": "migrations/012_aevum_wallet_proofs.sql"
+      },
+      {
+        "sha256": "f1a553cf859ceb62be2abef15336892583fa90890cf3cc90fd8c3a3d70d322fd",
+        "path": "migrations/013_qday_goods_orders.sql"
+      },
+      {
+        "sha256": "849d8483da993fed9ca42d6e698178bdb67a5c4391dd6ef21fbee2d09e926df3",
+        "path": "models.py"
+      },
+      {
+        "sha256": "bfe96c5e673a0b3f6ef27a93c8e62bceb6b5823ddebecef93ab0e99205d03f48",
+        "path": "paypal_checkout/__init__.py"
+      },
+      {
+        "sha256": "3472dafee3b3560645278b14563e097b39b85557a086d150f2076e9497bfcf8e",
+        "path": "paypal_checkout/client.py"
+      },
+      {
+        "sha256": "6c191bc2371597f28b7d4fdf76f004379212d969f70ab88ffc17d863a7a3d62f",
+        "path": "paypal_checkout/errors.py"
+      },
+      {
+        "sha256": "48ff20b1872b61f800dda1e183c87f924726d6e27f08348f41e77c74261776a3",
+        "path": "ports/__init__.py"
+      },
+      {
+        "sha256": "b21a94d6f30c3bc6c83284e9d3ba0dc3c12e9bd6c93d46eb066f46d20cff0f5c",
+        "path": "ports/repository.py"
+      },
+      {
+        "sha256": "8e9441a998318a294468504054986a0824acb4b8bdc6178e31f6ab6db148e41b",
+        "path": "requirements-qday.txt"
+      },
+      {
+        "sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+        "path": "requirements.lock"
+      },
+      {
+        "sha256": "91d57bbe759ccdaa3474a1abc3255e4039a8899cc7feaad12e3c74550d6b5e6e",
+        "path": "scheduler.py"
+      },
+      {
+        "sha256": "b021750b2b1da64e3d05fdcf09dae7694b2f459af194af04f3794dd31fa20afc",
+        "path": "scraper.py"
+      },
+      {
+        "sha256": "9e95e717fdb23abedd6a83ad7f926204e79e97646f580e1e500645899e12caf3",
+        "path": "scripts/ai_release_smoke.py"
+      },
+      {
+        "sha256": "c79eceb7db06b639270fb8396754c24c9c2ffb5e78c6a10dacf9dec94deaa1a9",
+        "path": "scripts/ai_smoke.py"
+      },
+      {
+        "sha256": "b0af41962f0d492e8493beec691a8bbd6d28958b8fb67dd417d756d995d50c06",
+        "path": "scripts/check_anjoman_balance.py"
+      },
+      {
+        "sha256": "4d682faedd68b704dafe87eb0b6a809e966ad486482bcc27d0474924a1aa7252",
+        "path": "scripts/check_telegraph_testnet.py"
+      },
+      {
+        "sha256": "12f94e457f928de981b763440c75045933ab7693ba2dbbbf0863292251eff0b1",
+        "path": "scripts/config_check.py"
+      },
+      {
+        "sha256": "346c87325503b5f0cbdc7813fc0c4bdd882130778489b62944cee31d8e8ece4b",
+        "path": "scripts/cortensor_model_smoke.py"
+      },
+      {
+        "sha256": "c36d1e87b3235a81b0d04c247fa124e4bfd6465ecd12d2b1003910b0baa2a60b",
+        "path": "scripts/paypal_release_smoke.py"
+      },
+      {
+        "sha256": "1eb75e6236a0a5c8fd59dabf627b010e88e451c38833a46f5f3b58c2c1b2557c",
+        "path": "scripts/platform_admin.py"
+      },
+      {
+        "sha256": "a52322c8c0f8e7886a4780ed15e5f9e720da3540c0dc237fc90d4ef1b41c5e43",
+        "path": "scripts/platform_ai_smoke.py"
+      },
+      {
+        "sha256": "47aad9485385c914392949400a2dc6dc4886199564b3bad2e74ca3343127bde0",
+        "path": "scripts/provision_merchant.py"
+      },
+      {
+        "sha256": "71b4e8b06cb35948477743dc10c772d57af6d6147d7282221caafa29bcfd5f34",
+        "path": "scripts/refresh_affiliate_offers.py"
+      },
+      {
+        "sha256": "9948e272723053004a5e223c5eb46e19748be9ed7c8ddbcf5de29a986de0a765",
+        "path": "scripts/retry_paypal_webhooks.py"
+      },
+      {
+        "sha256": "a5797ba218e56e04f19455a7447ee3173c5dadc9acfd7684d67bd9b8bb4350e8",
+        "path": "scripts/run_shopper_auth_demo.py"
+      },
+      {
+        "sha256": "ed486d462027bc42054f450bb14dbd02ce123c311e3fe9074860bf00177c6647",
+        "path": "scripts/run_web.py"
+      },
+      {
+        "sha256": "802713e843cd687ef939eaf7e9b017b39d47e5697d0fa48656a097e215eec4ab",
+        "path": "services/__init__.py"
+      },
+      {
+        "sha256": "ad1f08ba6598255718b0e62be820536af4cbdb2ed3eb1c94fd4fa852f8294ac2",
+        "path": "services/deal_pipeline_service.py"
+      },
+      {
+        "sha256": "a7087ca6a084877ce6d70bd24c55258012ca4ca4e2dbefb12a1e52145f9fa6ed",
+        "path": "static/checkout/checkout.js"
+      },
+      {
+        "sha256": "dcd546a5d7dd117d1eea3b68af9e3740da3f308d8540d87a558eea18c630a586",
+        "path": "static/css/dashboard.css"
+      },
+      {
+        "sha256": "43e3d248c7085fa120c62edd17f6c377de60890b46c696c59d043cc3ad798a68",
+        "path": "static/css/dealpilot.css"
+      },
+      {
+        "sha256": "c6fabf1ef30b4d47312f508c35f7e4abb1b06762fecb1c2b5084fd2cc04d2fc4",
+        "path": "static/css/qday_checkout.css"
+      },
+      {
+        "sha256": "194633e1a2377de428e9de2211208bde7ee92150c1612e5c9fcf5d6ccb165d81",
+        "path": "static/js/affiliate-offers.js"
+      },
+      {
+        "sha256": "9b2b80d94adafa368ea52d6c37723476e0cfa9f885911c04806998d3c302d107",
+        "path": "static/js/community.js"
+      },
+      {
+        "sha256": "b94546a442b36692797dc13366493b41ff655b307c4ab84a4e9b6cbb8b724e1f",
+        "path": "static/js/dashboard.js"
+      },
+      {
+        "sha256": "c969f93b600d950b97f374f848a036ffe1eea2e5fb8676893591c64262de9382",
+        "path": "static/js/merchant-account-login.js"
+      },
+      {
+        "sha256": "5a1dc11a0419afaef80b92d8c200661b6bb9771a1b30660d55f2129f18cdea8e",
+        "path": "static/js/merchant-account-register.js"
+      },
+      {
+        "sha256": "fd3111491e76460466a7f79d3dcf6a55142a3b0aa40658e60be476608a011ba4",
+        "path": "static/js/merchant-workspace.js"
+      },
+      {
+        "sha256": "33221172f12a564bdc2d92883e7b4850718d7c71089d1bc9817e44f032b30725",
+        "path": "static/js/platform.js"
+      },
+      {
+        "sha256": "d2567f08b98f91e0d5915573c9d1236dbe65dcd7c5789b3de7aee048a2bcac53",
+        "path": "static/js/qday_checkout.js"
+      },
+      {
+        "sha256": "89088df703bf5691af20c0a982bcc667708120a3edd07c2ebe688a60d98d106e",
+        "path": "static/js/shopper-account.js"
+      },
+      {
+        "sha256": "6fff01382c2c85e467711863de2d43c11d5b7a469f440c5c920767aed85f7cb7",
+        "path": "telegram_bot.py"
+      },
+      {
+        "sha256": "f84c9522a279aa735f494c7240ffb714f9a4b0020ace87395c91a350ce2f9d92",
+        "path": "templates/_goods_quote_form.html"
+      },
+      {
+        "sha256": "24b9a4a658b00da24a1b646c85883c2dc054dce6325fa12ffe043c90d58c8a4b",
+        "path": "templates/affiliate_offers.html"
+      },
+      {
+        "sha256": "5f1498e8afdfc0feccb78252804a49cddb488c1c5ea48a8ac30cb4f867aa6d94",
+        "path": "templates/base.html"
+      },
+      {
+        "sha256": "ca6ff735a6b22df511d0e653845b8f5173d026154407b7aba775592928757d66",
+        "path": "templates/cart.html"
+      },
+      {
+        "sha256": "68d05b3c3ed00153892d13ca10c2e4a5ecf09b6bd88eb577129a4d76b28b68a9",
+        "path": "templates/checkout.html"
+      },
+      {
+        "sha256": "d84e72eb38ce153f85738f12b36a02a0aaf232e6bc94b97a42e74af998b1a88e",
+        "path": "templates/commerce_base.html"
+      },
+      {
+        "sha256": "e8992b5044db1a8180aab0941b2411a56655f995dd2352d50e123c371fbf4e49",
+        "path": "templates/community.html"
+      },
+      {
+        "sha256": "37e519e481de6d540c5abe89644f7460449e914935d42116e3a35abb2d560f8c",
+        "path": "templates/community_moderation.html"
+      },
+      {
+        "sha256": "2467e6b602113f5e2c3bcfc4a35ff7ba4184c6c1ad5dc738bc0b7ced671b1ae5",
+        "path": "templates/dashboard.html"
+      },
+      {
+        "sha256": "8736d77d0255af1483b5de5b95e7444ab0dbefd6d9bb86a322f19520a39045cc",
+        "path": "templates/deals.html"
+      },
+      {
+        "sha256": "14eda87601e113570ac7d59237c0ac9545eb51f1b397da77b6f698d2eee29c88",
+        "path": "templates/goods_orders.html"
+      },
+      {
+        "sha256": "5848e7b2dc03ea16d97ec53a62a923444fa1cdd3a96befb46101baf0a57dcddf",
+        "path": "templates/integrations.html"
+      },
+      {
+        "sha256": "7fc55ee7e7b382c35d60d6d63041f2e0b96d98783bb51ce35f237c30e5878b1f",
+        "path": "templates/landing.html"
+      },
+      {
+        "sha256": "1d031ede81211bac868ff6e987aefb4c57a72309973d27145115dc42ed270810",
+        "path": "templates/market_references.html"
+      },
+      {
+        "sha256": "9232f53f0501377486de0f3140418902538606d87a4b1abaf642eeb1cca9b54a",
+        "path": "templates/merchant.html"
+      },
+      {
+        "sha256": "fe56890663484f1e7c1750e61f14c3c4fe013f7d8176d30c0240b2c098fbc23c",
+        "path": "templates/merchant_account_login.html"
+      },
+      {
+        "sha256": "80a11ce1dbc8cb488eec94661f60deb9007ccf23965849203834729363ae4c9f",
+        "path": "templates/merchant_account_register.html"
+      },
+      {
+        "sha256": "90b21a024a8da933704f8875cb17b9986e8414b00b82e04665e378f4b3bfeea3",
+        "path": "templates/merchant_login.html"
+      },
+      {
+        "sha256": "19d0b873ee52e8cc1e9d970026f6dcc0c2e59d4608bab170ccdecd90268daad9",
+        "path": "templates/merchant_workspace.html"
+      },
+      {
+        "sha256": "2aaaddbe7d80239fb1573dd66ce1a29894fbc1803a6c5e5b6ac2e2b829445112",
+        "path": "templates/messenger.html"
+      },
+      {
+        "sha256": "f736b09a53ae2b6945e881c0018f07cbe29e72ae4d570180774dbb8c131eda3e",
+        "path": "templates/offering.html"
+      },
+      {
+        "sha256": "7fbebfa5cd2ae975a1b35dd6102d58965d2e02fe55f28511d17f9c1dc872b763",
+        "path": "templates/order_status.html"
+      },
+      {
+        "sha256": "eac41d22a454ed51ec53f76f2d44264c8039e8eb6662a0e1bc894c9b16c9f567",
+        "path": "templates/platform.html"
+      },
+      {
+        "sha256": "94df2c964c87d2450ff3c27f4203087e0b80691df276390f1906ee88c64f81d7",
+        "path": "templates/platform_landing.html"
+      },
+      {
+        "sha256": "526c7af40d2c81f0111df39d0f49052d28189f4a08402819d2beb23a82e4c85c",
+        "path": "templates/platform_operations.html"
+      },
+      {
+        "sha256": "378e1810517ee5b8c5c1600034d8fea184a0e7fdcdd9a3de56bad8aeed5a4e32",
+        "path": "templates/platform_owner.html"
+      },
+      {
+        "sha256": "8bca76487b7bba31986cde23666f898649ce7b437d725fb55db0e7141679a42a",
+        "path": "templates/platform_workspace.html"
+      },
+      {
+        "sha256": "cfc84ba2543045950cfb5473764a7c6425cdd8562045b5fdeb622d5d14b4a464",
+        "path": "templates/privacy.html"
+      },
+      {
+        "sha256": "f21c61f7b805f33c7c3eb288cebd75358871014dd3bb6340cf02a2a97403f408",
+        "path": "templates/qday_checkout.html"
+      },
+      {
+        "sha256": "063e93cc49383b710ecf769ea7999daf6269b4f38fac5bb09c46c6adcd02877b",
+        "path": "templates/qday_orders.html"
+      },
+      {
+        "sha256": "9ed51d1dda33459d30b13ef83cc8db0d6052a5e01038c5f086b38eeb53158cb9",
+        "path": "templates/reservations.html"
+      },
+      {
+        "sha256": "f9ae27fcb094f0b41358959b309f532278d7ec183a42ba66c3cd60c9d3efa49e",
+        "path": "templates/service_requests.html"
+      },
+      {
+        "sha256": "64f4ff4d99d6987e0b6fe4b0b970d15bc4e27448be52968692861c5f09355746",
+        "path": "templates/shop.html"
+      },
+      {
+        "sha256": "8db20f5ab5f3bbd1d0042a44c861f215edbb0aad099ce714b341179e44d744f4",
+        "path": "templates/shopper_account.html"
+      },
+      {
+        "sha256": "48993626f6b67fc251450d8d86a1d803135fb84ed7d346d057e7ccc2bdc89a64",
+        "path": "templates/storefront.html"
+      },
+      {
+        "sha256": "b1122d72d2d43a5178624cb5e150a045db22c0236c3d3501f6273b6ad2286f84",
+        "path": "templates/stores.html"
+      },
+      {
+        "sha256": "a1ab7e87d93939fe88b1161cf1fff3f0f006a1c5329d3c54fb9d8f1eb68551ea",
+        "path": "templates/users.html"
+      },
+      {
+        "sha256": "1a7db96596166179a3d944bfe2035f7040009515976a8a2878c7f27b21927baf",
+        "path": "web/__init__.py"
+      },
+      {
+        "sha256": "a601e2464afe83cbaf1cae5df65cdeeec3315297c873b1c72b228a1376d6a84b",
+        "path": "web/affiliate_offers.py"
+      },
+      {
+        "sha256": "5147567ac06db6434cb922ec96b0d67f12501ded62de0a7b8ccfc6ad878967b2",
+        "path": "web/auth.py"
+      },
+      {
+        "sha256": "9ea609fe0d6c85fde3179c77f30c7dbdd271dbd211a27bd5d5c7731ba6782a5b",
+        "path": "web/capabilities.py"
+      },
+      {
+        "sha256": "7ae08cdbd91ea2a5c2a42d66ecd984c3e5a6376be9d3986e434750e8d1558602",
+        "path": "web/catalog_data.py"
+      },
+      {
+        "sha256": "469bd6cbfa52f4a21ad2abd3f5712329dac8cebc63d18cdab51538cfb2e6a843",
+        "path": "web/commerce_routes.py"
+      },
+      {
+        "sha256": "b4fefe877d7f8dfddc3ea3a0b1150bc46c0c48fa8053b44c5c2213d8f56daee1",
+        "path": "web/community_routes.py"
+      },
+      {
+        "sha256": "9488e5f7b162c2f168dbdb6ac7e077ac6833acb4bd09caf747272c53b2c8c5c4",
+        "path": "web/market_references.py"
+      },
+      {
+        "sha256": "b82188381d0c6ec71067cf338469020b31fd1aa65c36c6498b5eee263e81c533",
+        "path": "web/merchant_identity.py"
+      },
+      {
+        "sha256": "52907b7272db39820ccae0b7c4e3536f255fbefcd44013b4a13dbc4790b4e016",
+        "path": "web/observability.py"
+      },
+      {
+        "sha256": "16b4809f87c114b3453fa96dd9796ce77eb7b8d6eb98cf225103647134736f9f",
+        "path": "web/platform.py"
+      },
+      {
+        "sha256": "b750cac48626ebb03e2be5ab475d375ed64350c42ca87dfc4c7f8d294a924686",
+        "path": "web/platform_auth.py"
+      },
+      {
+        "sha256": "fc2000d7eeb20e0a8d7000ddd86cb65c50768b0d37a789893a6d172ee53bfc9a",
+        "path": "web/qday_checkout.py"
+      },
+      {
+        "sha256": "d3cb44e589577fbbeeb8ad2a770bdf49790245b0867710bf38b058a4e960e7ab",
+        "path": "web/security_headers.py"
+      },
+      {
+        "sha256": "68ae91e05c20170255dbd83dca4820c071cbf0fb5b2752da344072f436ef5cda",
+        "path": "web/server_session.py"
+      },
+      {
+        "sha256": "adcd66e9063101a537aefd9812defa217a2234f3537c0b8af21b786685fee3fa",
+        "path": "web/shopper_session.py"
+      },
+      {
+        "sha256": "03f6136f2beed0b0d95952f877610994c7489f60f8ed621f31547d3037b0a5d1",
+        "path": "web/views.py"
+      },
+      {
+        "sha256": "9830700da86ac2a98d2e0becc3ee019d886e73210fd1ca82ec2e4266b476668b",
+        "path": "web_dashboard_clean.py"
+      }
+    ]
+  },
+  "source_sha256": {
+    ".env.example": "d25221124d18dbe05bac56a90e635e05831dc54e624319dc70b5b2fa4929f1b1",
+    ".github/workflows/ci.yml": "659f25f3498c260810cc36cf908f243a482ec1ca4bf2ee0a4e8cb81e16ca2968",
+    "commerce/operations.py": "fe2ab180b02d4c37e3ed0d555fd27448b0de3334b7b4483706853c5a34dab93b",
+    "commerce/qday_orders.py": "ca862385768111e23c9581770c2213258bb81e4bbb4b0b658bd7cc0a01a38dbd",
+    "commerce/tenant_reservations.py": "7730104440de6b51f15e431bfa8b4c08bf4a30645f53b4720c0d7cf71c2e90b4",
+    "config.py": "22a8b200ffb4783335d763b49c981e8da17103660c868128353e02d8c277bbc5",
+    "deployment/Dockerfile": "fc43372826910972523a6551949ec002d2d09960a587251c9992cf892f533944",
+    "integrations/aevum/checkout_config.py": "4b38297de5a71feebc78173bffb7a654d757be317108d45b0412b8d33dbf0a62",
+    "integrations/aevum/rpc.py": "208ec437b149f9e4c171576dd987504eae5c7433a8de1f7b5d9ab23c6e4cd760",
+    "static/css/qday_checkout.css": "c6fabf1ef30b4d47312f508c35f7e4abb1b06762fecb1c2b5084fd2cc04d2fc4",
+    "static/js/qday_checkout.js": "d2567f08b98f91e0d5915573c9d1236dbe65dcd7c5789b3de7aee048a2bcac53",
+    "templates/integrations.html": "5848e7b2dc03ea16d97ec53a62a923444fa1cdd3a96befb46101baf0a57dcddf",
+    "templates/platform_operations.html": "526c7af40d2c81f0111df39d0f49052d28189f4a08402819d2beb23a82e4c85c",
+    "templates/qday_checkout.html": "f21c61f7b805f33c7c3eb288cebd75358871014dd3bb6340cf02a2a97403f408",
+    "templates/qday_orders.html": "063e93cc49383b710ecf769ea7999daf6269b4f38fac5bb09c46c6adcd02877b",
+    "templates/reservations.html": "9ed51d1dda33459d30b13ef83cc8db0d6052a5e01038c5f086b38eeb53158cb9",
+    "tests/e2e/test_qday_checkout.py": "d24dc831856733668bc217d213bbb8214d8683d5e959451e3479a82ae8d5fa6c",
+    "tests/e2e/test_qday_wallet_connection.py": "d4bb94817915bc135145ad8010b2e80faba1ad22aff95ba9cc7e57798d4a42e5",
+    "tests/e2e/test_qday_wallet_controls.py": "6b412f2482c8fcece26308869ab785c766f1df7f6dc27a6be9eba51f50a6c3c5",
+    "tests/integration/test_qday_checkout_http.py": "59bae3a03244628ba79ee4219363b981a0f9de71404e7ec8857a528a9e568d51",
+    "tests/integration/test_qday_goods_orders_postgres.py": "89453a50f66596b3122d91c2574dc9c9c8769131df98844cb39e351a0570e666",
+    "tests/security/test_qday_checkout_config.py": "fb6beb0ce99ce61afb244c17d884db2feba603d77b53520d3cdae8e593f88ea8",
+    "tests/security/test_qday_rpc_budget.py": "a70777f83d3a57d749a18d7326a35f9c428500ec3124f062a60056e4babe350c",
+    "web/platform.py": "16b4809f87c114b3453fa96dd9796ce77eb7b8d6eb98cf225103647134736f9f",
+    "web/qday_checkout.py": "fc2000d7eeb20e0a8d7000ddd86cb65c50768b0d37a789893a6d172ee53bfc9a"
+  },
+  "local_artifact_sha256": {
+    "/tmp/dealpilot-qday-wallet-efdc841-junit.xml": "1848108dfadae909d54b2244514936aa08e750b75db5e9601b1621949b31a40b",
+    "/tmp/dealpilot-qday-wallet-efdc841-coverage.xml": "eab48f813ee5b111eb35a66fe9a19392ccdaa4c5a8012cd43bb2f2fb84ee3108",
+    "/tmp/dealpilot-qday-wallet-ci-core/junit.xml": "2690916b06a0c77f746e2160935b13dfd0be38cd154c87fad62689310145851a",
+    "/tmp/dealpilot-qday-wallet-ci-core/coverage.xml": "4ef9bb841dae0e132ce17ea1500c55d0f715ee467dd3bf7ff593d2f3f2ff7f33",
+    "/tmp/dealpilot-qday-wallet-ci-optional/wallet-proof-junit.xml": "d37878a5471bfe3aaaef1c390b158f14913c7a6a67619d89095cb4d522b94a7f",
+    "/tmp/dealpilot-qday-wallet-ci-optional/wallet-proof-coverage.xml": "6ff7d90dacef5e1256ea4d3bf8a5c44baabea63b07aa47864a8f022505d9bb7f"
+  },
+  "hosted_observation": {
+    "observed_at": "2026-11-28T09:23:20.668500+00:00",
+    "method": "Anonymous HTTPS GET; default system certificate verification",
+    "observations": [
+      {
+        "path": "/api/health",
+        "status": 200
+      },
+      {
+        "path": "/api/ready",
+        "status": 200
+      },
+      {
+        "path": "/api/catalog",
+        "status": 200,
+        "published_items": 0
+      },
+      {
+        "path": "/qday/orders",
+        "status": 404
+      }
+    ],
+    "limitations": "No credentials, sign-in, wallet action, configuration change or deployment"
+  },
+  "genuine_funding_evidence": "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json",
+  "genuine_payment": false,
+  "hosted_changes": false,
+  "environment_changes": false,
+  "operator_signing": false,
+  "remaining_gates": [
+    "Authentic merchant goods, distinct recipient and approved integer token terms",
+    "Reviewed actual asset/proxy behavior and router deployment/runtime policy",
+    "Managed optional schema/grants/legacy cutover, old-worker exclusion and hosted restore",
+    "Operational canonicality monitoring and authorized review/negative-outcome resolution",
+    "Actual buyer-approved wallet transfer, correlated evidence and hosted journey",
+    "Event eligibility, demo/video and actual submission actions"
+  ],
+  "access_limitations": [
+    "Official explorer asset page was inaccessible via web tool; published asset address is not an implementation audit"
+  ],
+  "dependency_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "optional_dependencies_sha256": "8e9441a998318a294468504054986a0824acb4b8bdc6178e31f6ab6db148e41b",
+  "hosted_schema": "Managed platform9; optional QDay journal/proof/goods migrations not applied to hosting"
+}

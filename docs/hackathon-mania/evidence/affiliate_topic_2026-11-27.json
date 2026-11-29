@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-27T12:34:46.163560+00:00",
+  "source_base": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+  "source_sha256": {
+    "integrations/amazon/refresh.py": "de029b550b7371e2edcc8c05d0a4bdcb76ec53aa8cca38a460b831e36cf3139b"
+  },
+  "provider": "featherless",
+  "model": "Qwen/Qwen3.8-27B",
+  "max_requests": 1,
+  "max_output_tokens": 256,
+  "timeout_seconds": 15,
+  "input": "Operator-owned topic strings only; no Amazon/customer data",
+  "amazon_api_called": false,
+  "merchant_products_created": 0,
+  "financial_actions": 0,
+  "live_catalog_verified": false,
+  "verified_topic_selection": true,
+  "selected_topic": "desk lighting",
+  "verified_source_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c"
+}

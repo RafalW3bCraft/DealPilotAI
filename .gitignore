@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 .venv/
+**/target/
 venv/
 *.db
 *.sqlite
@@ -22,5 +23,13 @@ htmlcov/
 playwright-report/
 test-results/
 .hmem/
+.firebase/
 
 .config/.semgrep/
+# Optional JavaScript integration dependencies; commit lockfiles, not packages.
+node_modules/
+
+# Local Flagsmith credentials and private bootstrap evidence.
+/flagsmith/.env
+/flagsmith/flagsmith.env
+/flagsmith/private/

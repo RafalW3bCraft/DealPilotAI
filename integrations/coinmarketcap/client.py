@@ -12,7 +12,7 @@ import os
 from decimal import Decimal, InvalidOperation
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .errors import MissingApiKey, QuoteUnavailable, RateLimited
 
@@ -67,6 +67,21 @@ def from_env(transport=None):
     return CmcClient(key, transport or UrllibTransport())
 
 
+class _NoRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        # Never forward the API key to an untrusted redirect destination.
+        return None
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON object key")
+        result[key] = value
+    return result
+
+
 class UrllibTransport:
     """Used only when a real campaign key is present. Tests inject their own transport."""
 
@@ -79,7 +94,7 @@ class UrllibTransport:
             headers={**headers, "User-Agent": "DealPilotAI/coinmarketcap"},
         )
         try:
-            with urlopen(request, timeout=self.timeout) as response:
+            with build_opener(_NoRedirects()).open(request, timeout=self.timeout) as response:
                 raw = response.read()
                 status = response.status
         except HTTPError as exc:
@@ -88,8 +103,10 @@ class UrllibTransport:
         except (URLError, TimeoutError) as exc:
             raise QuoteUnavailable("CoinMarketCap did not return a quote") from exc
         try:
-            body = json.loads(raw.decode(), parse_float=Decimal, parse_int=Decimal)
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            body = json.loads(raw.decode(), parse_float=Decimal, parse_int=int, object_pairs_hook=_unique_pairs)
+        except (UnicodeDecodeError, ValueError) as exc:
+            if status == 429:
+                return status, {}
             raise QuoteUnavailable("CoinMarketCap did not return a quote") from exc
         return status, body
 

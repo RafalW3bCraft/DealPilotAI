@@ -33,12 +33,8 @@
     </article>
     <article class="dp-lane-card dp-lane-affiliate">
       <span class="dp-lane-icon" aria-hidden="true">02</span>
-      {% if affiliate_enabled %}
-      <div><h2>Explore community deals</h2><p>{{ labels.lane2 }}</p></div>
-      <a class="dp-lane-arrow" href="{{ url_for('deals_page') }}" aria-label="Explore community deals">↗</a>
-      {% else %}
-      <div><h2>Community deals</h2><p>External affiliate checkout is off in this demo. Prices and payment stay on the merchant catalog.</p></div>
-      {% endif %}
+      <div><h2>Amazon referrals</h2><p>Explore current listings when available. You buy from the original seller on Amazon.</p>{% if not affiliate_enabled %}<p>External affiliate checkout is off. No offers are fetched until the provider is configured.</p>{% endif %}</div>
+      <a class="dp-lane-arrow" href="/offers" aria-label="Check Amazon referral offers">↗</a>
     </article>
   </section>
 
@@ -51,9 +47,15 @@
       <label class="dp-visually-hidden" for="dp-ai-query">{{ labels.search }}</label>
       <input type="text" id="dp-ai-query" name="query" maxlength="500" required
              placeholder="Try “a compact desk lamp under $30”" autocomplete="off">
+      <label class="dp-assistant-budget" for="dp-ai-budget">Budget (optional)
+        <input type="number" id="dp-ai-budget" name="budget" min="0" step="0.01" inputmode="decimal"
+               aria-describedby="dp-ai-budget-hint" placeholder="30.00">
+      </label>
       <button type="submit" class="dp-btn dp-btn-primary">{{ labels.ask_ai }} <span aria-hidden="true">→</span></button>
     </form>
+    <p id="dp-ai-budget-hint" class="dp-assistant-hint">Optional budget uses the merchant catalog currency. No currency conversion is applied.</p>
     <p class="dp-assistant-hint">Recommendations are suggestions, not a purchase. Prices and availability are confirmed by the merchant catalog.</p>
+    {% if not ai_provider_configured %}<p class="dp-assistant-hint" role="status">AI is not configured yet. Catalog-only suggestions remain available.</p>{% endif %}
     <div id="dp-ai-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
   </section>
 
@@ -103,7 +105,9 @@
           </div>
         </article>
         {% else %}
-        <p class="dp-empty-state">The catalog is temporarily unavailable. Please try again later.</p>
+        <div class="dp-empty-state dp-catalog-empty"><span class="dp-eyebrow">READY FOR REAL OFFERINGS</span><h3>The next good find starts with a merchant.</h3><p>No merchant products are published yet. Recommendations become available when an approved store publishes its catalog.</p>
+          <div class="dp-inline-actions">{% if platform_enabled %}<a class="dp-btn dp-btn-primary" href="{{ url_for('platform.workspace') }}">Add your products or services</a><a class="dp-btn dp-btn-secondary" href="{{ url_for('platform.stores') }}">Browse merchant stores</a>{% else %}<a class="dp-btn dp-btn-secondary" href="{{ url_for('capabilities.index') }}">View setup and availability</a>{% endif %}</div>
+        </div>
         {% endfor %}
       </div>
       <div class="dp-catalog-actions">
@@ -114,6 +118,25 @@
     </form>
   </section>
 </main>
+<button type="button" class="dp-assistant-launch" id="dp-assistant-open" aria-haspopup="dialog" aria-controls="dp-assistant-dialog">✦ Shopping assistant</button>
+<dialog class="dp-assistant-dialog" id="dp-assistant-dialog" aria-labelledby="dp-popup-title" aria-describedby="dp-popup-description">
+  <div class="dp-popup-heading">
+    <div><p class="dp-eyebrow">SHOPPING ASSISTANT</p><h2 id="dp-popup-title">What are you looking for?</h2></div>
+    <button type="button" class="dp-popup-close" id="dp-assistant-close" aria-label="Close shopping assistant">×</button>
+  </div>
+  <p id="dp-popup-description">Ask about products or a budget. You stay in control of your cart and any payment.</p>
+  <form id="dp-popup-form" class="dp-assistant-form">
+    <label class="dp-visually-hidden" for="dp-popup-query">Describe what you need</label>
+    <input type="text" id="dp-popup-query" name="query" maxlength="500" required placeholder="A desk lamp under $30" autocomplete="off">
+    <label class="dp-assistant-budget" for="dp-popup-budget">Budget (optional)
+      <input type="number" id="dp-popup-budget" name="budget" min="0" step="0.01" inputmode="decimal"
+             aria-describedby="dp-popup-budget-hint" placeholder="30.00">
+    </label>
+    <button type="submit" class="dp-btn dp-btn-primary">Find options</button>
+  </form>
+  <p id="dp-popup-budget-hint" class="dp-assistant-hint">Optional budget uses the merchant catalog currency. No currency conversion is applied.</p>
+  <div id="dp-popup-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
+</dialog>
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='checkout/checkout.js') }}" defer></script>

@@ -73,3 +73,28 @@ def test_concurrent_capture_claim_and_finalize_are_atomic(pg_storage):
     assert pg_storage.get_quote(quote.quote_id).status == 'PAID'
     with pg_storage.engine.connect() as connection:
         assert connection.scalar(text('SELECT count(*) FROM payment_captures')) == 1
+
+
+def test_postgres_last_unit_reservation_has_one_winner(pg_storage):
+    from commerce.exceptions import CartError
+    from commerce.storage import InventoryBalance
+    with pg_storage.engine.begin() as connection:
+        connection.execute(text('DELETE FROM inventory_balances'))
+    quotes=[new_quote(pg_storage),new_quote(pg_storage)]
+    def reserve(i):
+        try:
+            return pg_storage.create_checkout_attempt(
+                pg_storage.get_quote(quotes[i].quote_id).id,'buyer',f'last-unit-{i}',
+                'ORDER_CREATED',stock_snapshot={'DP-LAMP-001':1})
+        except CartError:
+            return None
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes=list(pool.map(reserve,range(2)))
+    assert sum(o is not None for o in outcomes)==1
+    winner=next(o for o in outcomes if o)
+    pg_storage.set_attempt_status(winner.id,'REQUIRES_REVIEW',('ORDER_CREATED',))
+    with pg_storage.session() as session:
+        assert session.get(InventoryBalance,'DP-LAMP-001').available==0
+    pg_storage.set_attempt_status(winner.id,'CANCELED',('REQUIRES_REVIEW',))
+    with pg_storage.session() as session:
+        assert session.get(InventoryBalance,'DP-LAMP-001').available==1

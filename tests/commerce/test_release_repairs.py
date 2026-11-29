@@ -185,7 +185,7 @@ def test_payer_action_required_replay_and_cancel(env):
     replay = env.checkout.start_checkout('actor-1', quote.quote_id, BUYER)
     assert replay['approve_url'] == started['approve_url']
     assert env.checkout.cancel_before_capture(BUYER, started['attempt_id'], started['paypal_order_id'])
-    assert env.storage.get_attempt(attempt_id=started['attempt_id']).status == 'CANCELED'
+    assert env.storage.get_attempt(attempt_id=started['attempt_id']).status == 'REQUIRES_REVIEW'
 
 
 def test_demo_merchant_auth_refuses_public_session_key(monkeypatch):

@@ -2,7 +2,7 @@
 
 ## Mission and current system
 
-Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The current application is a single-merchant, USD, sandbox demonstration with a separate affiliate referral lane.
+Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The deployed image at source `5347144` includes the optional tenant platform but publicly serves only the gated anonymous storefront. The optional platform profile on this branch adds Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,20 @@ flowchart LR
 
 `ai` owns provider selection, typed output, catalog grounding, relevant fallback and read-only tools. The model proposes SKU ranking and quantities; unrestricted model commercial prose is not displayed. `commerce` owns immutable quote snapshots, pricing policy, checkout state and persistence. `paypal_checkout` owns sandbox-only OAuth and Orders HTTP transport. `web` owns sessions, CSRF, authorization, request validation and view models. The legacy scheduler/pipeline owns optional affiliate discovery; both its execution entrypoints and the scraper enforce configuration flags.
 
-The JSON merchant catalog is the current catalog source; its database copy supports reporting. Commerce records never use the legacy in-memory deals backend. Explicit offline fallback storage may support browsing/quotes, but cannot support payment capture. PostgreSQL uses its native UUID type; SQLite retains string quote IDs.
+The platform profile reads approved, published tenant catalog rows directly. Owner changes become visible without a restart and runtime seeding is skipped. Stable public offering IDs derive from organization ownership and SKU. The JSON catalog remains a legacy/offline fixture source. Commerce records never use the legacy in-memory deals backend. PostgreSQL uses its native UUID type; SQLite retains string quote IDs.
+
+Browser authentication uses an opaque `__session` token; only its digest is stored
+as the lookup key, and its server-side JSON payload is encrypted. Verified Firebase
+credentials stay inside that encrypted payload. Role checks derive from server
+membership tables. Login rotates the cookie and CSRF token; revocation prevents
+inflight requests from resurrecting old sessions. Database quotas are shared
+across workers. Account activation remains off on the deployed service.
+
+Community threads and replies are scoped by board, use plain-text rendering,
+and require verified-account ownership for writes. Merchant support conversations
+are scoped to one shopper and one merchant organization. Reporting shares only
+the selected message with the platform owner. Neither community content nor
+support messages are supplied to privileged AI/payment tools.
 
 ## Financial consistency
 
@@ -37,7 +50,7 @@ PayPal is authoritative for remote approval and capture. Ambiguous network outco
 
 ## Production requirements
 
-This repository does not implement a production merchant operation. Before real commerce: make PostgreSQL inventory authoritative; migrate catalog seed data without resetting stock; reserve stock atomically per order; release reservations only after resolving ambiguous payment outcomes; add managed/versioned migrations, a durable queue and monitored workers, operational user/role authentication, server-side revocation, shared rate limiting, HTTPS/trusted proxy configuration, encrypted backups and restore exercises, fulfillment, refunds, disputes, tax and accounting reconciliation, and an approved live-payment operating process.
+This repository does not yet pass production merchant gates. Identity, merchant catalog, versioned migrations, shared sessions/quotas and unpaid stock holds are implemented behind activation controls. Before real commerce, verify their hosted operation with authentic merchant data and reviewed access; bind quotes to payment recipients/orders; consume stock only after verified settlement; retain inventory for ambiguous payment outcomes; exercise hosted backups/restore and monitored workers; and complete fulfillment, refunds, disputes, tax/accounting and an approved live-payment operating process.
 
 Keep the existing service boundaries. Add those capabilities behind them rather than migrating the frontend framework or merging affiliate referrals into merchant checkout. Production readiness requires separate evidence for these gates; a successful sandbox capture is insufficient.
 
@@ -73,3 +86,42 @@ Checkout start accepts an owned quote ID and returns status, attempt_id, approve
 | POST | `/merchant/logout` |
 | GET | `/merchant` |
 | POST | `/webhooks/paypal` |
+
+## Tenant physical quotes and unpaid stock holds
+
+`commerce/tenant_reservations.py` owns a separate immutable merchant/buyer quote
+snapshot and inventory-hold ledger. These use 32-character UUID identifiers on
+both SQLite and PostgreSQL and never write legacy PayPal paid states. Public
+HTTP handlers obtain the actor from the verified server session, validate exact
+request fields and require separate consent before holding units.
+
+Physical on-hand stock stays in `tenant_products`. Availability is on-hand
+minus active, unexpired holds; services retain their accepting-orders semantics.
+Hold insertion and manual stock adjustment lock the same tenant product on
+PostgreSQL; SQLite uses immediate write transactions. Composite foreign keys and
+a partial unique index bind quote, buyer, organization and SKU, and prevent
+stacked active buyer holds. Expiry and cancellation release only unpaid holds
+without consuming physical stock. Migration 008 adds tables and indexes.
+
+The platform serves quote review and hold/release pages under `/reservations`.
+It does not implement a paid order, merchant payment recipient, capture/stock
+consumption, refund or fulfillment. Those operations require a separate reviewed
+authority/settlement state machine; uncertain payments cannot use unpaid expiry.
+Public platform activation remains gated. See PLATFORM_GUIDE.md for exact flows.
+
+## Tenant goods order lifecycle
+
+`TenantReservations` owns immutable merchant/buyer quotes and unpaid expiring
+stock holds. `TenantOrders` transfers an approved hold to an independent order
+reservation under the shared product lock. Unsent PREPARED orders retain the
+original quote deadline. CREATE_PENDING, AWAITING_APPROVAL, CAPTURE_PENDING and
+REQUIRES_REVIEW retain inventory independently of that deadline. No model can
+select a payee, override price, claim settlement or authorize a purchase.
+
+The server-injected PayPal sandbox gateway binds one explicitly configured
+merchant organization/recipient. Browser requests require verified buyer identity,
+CSRF and literal consent. A verified matching provider GET final capture permits
+one transactional stock decrement and sale audit. Manual fulfillment is separate
+and role/version controlled. Unique provider order/capture IDs prevent proof reuse.
+No live-money, refund, dispute or post-dispatch negative-outcome release adapter
+is enabled. [Recovery rules](PAYMENT_RECONCILIATION.md) apply before activation.

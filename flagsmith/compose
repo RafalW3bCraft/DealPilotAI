@@ -1,0 +1,8 @@
+#!/bin/sh
+# Explicit files prevent loading the merchant application's root .env.
+set -eu
+flagsmith_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec docker compose --project-name dealpilot-flagsmith \
+  --project-directory "$flagsmith_root" --env-file "$flagsmith_root/.env" \
+  -f "$flagsmith_root/docker-compose.yml" \
+  -f "$flagsmith_root/docker-compose.override.yml" "$@"

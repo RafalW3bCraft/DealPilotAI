@@ -67,7 +67,8 @@ def test_blockchair_payload_is_checked_before_it_can_match():
 
 
 def test_chipnet_address_is_separate_and_the_module_has_no_signing_path():
-    chipnet = "bchtest:qpm2qsznhks23z7629mms6s4cwef74vcwvy22gdx6a"
+    # The network prefix participates in the checksum; this is a published vector.
+    chipnet = "bchtest:pr6m7j9njldwwzlg9v7v53unlr4jkmx6eyvwc0uz5t"
     result = BchObserver(chipnet, network="chipnet").observe(TXID, 1, _document(value=1, address=chipnet))
     assert result["network"] == "chipnet"
     assert result["checkout_complete"] is False
@@ -76,3 +77,23 @@ def test_chipnet_address_is_separate_and_the_module_has_no_signing_path():
     source = Path("integrations/bch/verify.py").read_text().lower()
     for banned in ("seed", "mnemonic", "private_key", "wif", "paypal"):
         assert banned not in source
+
+
+@pytest.mark.parametrize("address", [
+    MERCHANT[:-1] + "q",  # one-character checksum corruption
+    "bitcoincash:q",
+    "bitcoincash:Qpm2qsznhks23z7629mms6s4cwef74vcwvy22gdx6a",
+    "bitcoincash:pr6m7j9njldwwzlg9v7v53unlr4jkmx6eyvwc0uz5t",
+    # Valid checksum but unsupported 24-byte P2PKH from the format test vectors.
+    "bitcoincash:q9adhakpwzztepkpwp5z0dq62m6u5v5xtyj7j3h2ws4mr9g0",
+])
+def test_rejects_invalid_cashaddr(address):
+    with pytest.raises(ValueError):
+        BchObserver(address)
+
+
+def test_accepts_specification_cashaddr_and_uniform_uppercase():
+    address = "bitcoincash:qqs3kax2g6r0s8ha54jpwelusnh3dkh7pvu23rzrru"
+    assert BchObserver(address.upper()).merchant == address
+    p2sh32 = "bchtest:pvch8mmxy0rtfrlarg7ucrxxfzds5pamg73h7370aa87d80gyhqxq7fqng6m6"
+    assert BchObserver(p2sh32, network="chipnet").merchant == p2sh32

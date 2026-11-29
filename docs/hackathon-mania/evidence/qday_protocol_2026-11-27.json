@@ -1,0 +1,189 @@
+{
+  "recorded_utc": "2026-11-27T18:37:35.975480+00:00",
+  "branch": "hackathon-mania",
+  "application_source": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+  "test_tools_source": "fe39fed70fbcca3876f5b40b8f7edb55c329386f",
+  "source_relationship": "a446bbb contains runtime/UI; bbc2d97 changes only the local contract test clock; fe39fed changes test tools, CI and their documentation. No runtime change in the latter two.",
+  "local_full_suite": {
+    "source": "a446bbb057ef0660533be8673957da6a653034bd",
+    "python": "3.13.5",
+    "passed": 1136,
+    "skipped": 5,
+    "warnings": 38,
+    "seconds": 333.78,
+    "line_coverage_percent": 86.85829193281288,
+    "postgres": "disposable local PostgreSQL",
+    "browser": "actual Chromium",
+    "financial_and_identity_providers": "test doubles except separately named genuine probes"
+  },
+  "focused_checks": {
+    "python_protocol_passed": 58,
+    "protocol_line_coverage_percent": 94.26229508196721,
+    "merchant_mobile_navigation_passed": 9,
+    "root_final_local_evm": [
+      "QDay Python/Solidity commitment and calldata agreement, actual local receipt validation, replay/failure atomicity",
+      "Reactive owner, authenticated caller, event identity and callback deduplication"
+    ],
+    "local_evm": "ephemeral EDR only; synthetic token/system fixtures; no public transaction",
+    "npm_audits": {
+      "aevum": 0,
+      "reactive": 0
+    }
+  },
+  "scoped_independent_review": {
+    "qday": "56 protocol tests plus source review; spending-plan guards repaired before final root58 checks",
+    "platform": "23 focused checks and manual negative cases; final9 browser checks after CSV overflow correction",
+    "remaining_material_findings_in_reviewed_scope": 0,
+    "not_a_global_security_certification": true
+  },
+  "ci": {
+    "application_source": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46049627079",
+    "status": "success",
+    "python_3_14_core_passed": 1132,
+    "core_skipped": 9,
+    "core_line_coverage_percent": 86.91,
+    "pinned_openminion_contracts_passed": 94,
+    "qday_local_evm": "passed",
+    "dependency_and_secret_scans": "passed",
+    "test_tools_source": "fe39fed70fbcca3876f5b40b8f7edb55c329386f",
+    "test_tools_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46050707784",
+    "test_tools_status": "success",
+    "test_tools_core_passed": 1132,
+    "test_tools_core_skipped": 9,
+    "test_tools_core_line_coverage_percent": 86.85,
+    "test_tools_sdk_passed": 94,
+    "test_tools_qday_local_evm": "passed",
+    "test_tools_reactive_local_evm": "passed"
+  },
+  "static_checks": [
+    "compileall",
+    "Ruff",
+    "pip check",
+    "JavaScript syntax",
+    "git diff --check"
+  ],
+  "types": "not configured or run project-wide",
+  "branch_coverage": "not claimed",
+  "genuine_read_only_network": {
+    "recorded_utc": "2026-11-27T18:25:12.977190+00:00",
+    "source": "a446bbb057ef0660533be8673957da6a653034bd",
+    "environment": "Aevum Testnet read-only",
+    "rpc": "https://rpc-test.qday.info",
+    "read_only": true,
+    "financial_transactions_executed": false,
+    "independent_token_implementation_review": false,
+    "chain_id": 44005,
+    "token_code_bytes": 1496,
+    "decimals": 6,
+    "result": "metadata_observed",
+    "asset_contract": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "observed_asset_runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8"
+  },
+  "deployment": {
+    "source": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+    "revision": "dealpilotai-staging-00030-wix",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:100336e03efbdda3558e8501c5939834dae53eeb9001f96328a9d67ec48a024b",
+    "traffic_percent": 100,
+    "domain": "https://ifdeal.tech",
+    "review_tag_removed": true,
+    "runtime_configuration_unchanged": true,
+    "service_max_instances": 1,
+    "revision_max_instances": 1,
+    "concurrency": 4,
+    "schema_version": 9,
+    "rollback_revision": "dealpilotai-staging-00027-zuq",
+    "guest_cutover_deadline_unchanged": "2026-11-28T17:29:59Z",
+    "source_only_image_preflight": "passed with disposable PostgreSQL and sentinel provider key",
+    "new_payments_enabled": false,
+    "no_traffic_checks": {
+      "revision": "dealpilotai-staging-00030-wix",
+      "preview_url": "https://qday-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+      "runtime_configuration_unchanged": true,
+      "service_max_instances": 1,
+      "current_traffic": "00027 at100%",
+      "source": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/shop": 200,
+        "/integrations": 200,
+        "/shopper/account": 200,
+        "/community": 200,
+        "/api/catalog": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "tls_verified": true,
+      "mobile_320_no_overflow": true,
+      "page_errors": [],
+      "opaque_csrf_stable": true,
+      "csrf_rejection": 403,
+      "empty_catalog_response": 409,
+      "new_payments_enabled": false,
+      "real_user_sign_in": false,
+      "model_invoked": false
+    },
+    "public_domain_checks": {
+      "checked_utc": "2026-11-27T18:36:03.924355+00:00",
+      "domain": "https://ifdeal.tech",
+      "application_source": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+      "revision": "dealpilotai-staging-00030-wix",
+      "tls_verified": true,
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/shop": 200,
+        "/integrations": 200,
+        "/shopper/account": 200,
+        "/community": 200,
+        "/stores": 200,
+        "/offers": 200,
+        "/api/catalog": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "catalog_count": 0,
+      "mobile_320_no_overflow": true,
+      "page_errors": [],
+      "anonymous_session_status": 401,
+      "real_password_sign_in_repeated": false,
+      "financial_operations_executed": false,
+      "model_invoked": false
+    }
+  },
+  "historical_real_accounts": {
+    "source": "75b1eb7",
+    "revision": "dealpilotai-staging-00024-xow",
+    "operator_reported": "hosted sign-in, authenticated read, owner access, reload and logout passed",
+    "fresh_real_password_sign_in_on_this_source": false,
+    "account_implementation_unchanged_in_this_checkpoint": true
+  },
+  "failures_and_repairs": [
+    "Missing protocol module and service field UI reproduced by acceptance tests before implementation.",
+    "CSV column list overflow at320/390 fixed by wrapping exact header text; mobile checks rerun.",
+    "Intermediate full run invalidated by concurrent old-route/new-template state:2 failed,982 passed,5 skipped. Frozen final run passed.",
+    "First QDay CI local EVM test clock differed from host wall time; pinned genesis and explicitly supplied test clock. Production expiry guard unchanged. Superseded CI46049252534 cancelled; bbc2d97 CI passed.",
+    "Old optional Reactive tools audited10 vulnerabilities including1 critical; replaced Ganache and old tool pins, both final local package audits0."
+  ],
+  "completion": {
+    "status": "implemented and locally tested prototype; not QDay submission-ready",
+    "genuine_sponsor_payment": false,
+    "settlement_journal_implemented": false,
+    "public_wallet_control": false,
+    "authentic_catalog_count": 0,
+    "model_invoked_for_empty_catalog": false,
+    "scraped_inventory_published": false,
+    "production_ready": false,
+    "submission_sent": false
+  },
+  "next_engineering": "Versioned authoritative router invoice/dispatch/evidence journal, actor/wallet ownership, atomic single workflow reservation, cross-store consumption and restart reconciliation; independently review before a buyer wallet UI.",
+  "external_gates": [
+    "Authentic authorized merchant offerings or approved Creators API credentials for separate referral listings",
+    "Reviewed tUSD8 implementation and authorized router deployment/testnet payment",
+    "Track-specific eligibility/access and genuine runtime/payment evidence",
+    "Historical credential revocation confirmation, hosted restore and operator procedures"
+  ]
+}

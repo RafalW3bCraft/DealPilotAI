@@ -1,0 +1,20 @@
+{
+  "name": "dealpilot-reactive-contract-tests",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Offline tests for DealPilotAI Reactive Omni contracts",
+  "scripts": {
+    "test": "cd ../.. && NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs"
+  },
+  "devDependencies": {
+    "@nomicfoundation/edr": "0.26.0",
+    "ethers": "6.17.0",
+    "solc": "0.8.39"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "overrides": {
+    "tmp": "0.2.7"
+  }
+}

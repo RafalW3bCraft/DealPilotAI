@@ -41,7 +41,7 @@ class Transport(Protocol):
 class RequestsTransport:
     def request(self, method: str, url: str, headers: dict, body: bytes | None, timeout: float) -> HttpResponse:
         parsed = urlsplit(url)
-        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
+        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS or parsed.username or parsed.password or parsed.port not in (None,443):
             raise TelegraphError("Telegraph URL is not the official dev node")
         try:
             response = requests.request(
@@ -50,11 +50,14 @@ class RequestsTransport:
                 headers=headers,
                 data=body,
                 timeout=timeout,
+                allow_redirects=False,
             )
         except requests.Timeout as exc:
             raise ProviderTimeout("Telegraph request timed out") from exc
         except requests.RequestException as exc:
             raise ProviderTimeout("Telegraph request failed before a response") from exc
+        if 300 <= response.status_code < 400:
+            raise TelegraphError("Telegraph redirects are forbidden")
         return HttpResponse(response.status_code, dict(response.headers), response.content)
 
 
@@ -96,6 +99,13 @@ def parse_payment_options(payload: object) -> list[PaymentOption]:
         if not isinstance(item, dict):
             continue
         amount = item.get("amount")
+        timeout = item.get("maxTimeoutSeconds",60)
+        if type(timeout) is not int or not 0 < timeout <= 300:
+            continue
+        if not isinstance(amount,(str,int)) or isinstance(amount,bool):
+            continue
+        if isinstance(amount,str) and (not amount.isascii() or not amount.isdigit()):
+            continue
         try:
             atomic = int(str(amount))
         except (TypeError, ValueError):
@@ -107,7 +117,7 @@ def parse_payment_options(payload: object) -> list[PaymentOption]:
                 amount_atomic=atomic,
                 asset=str(item.get("asset") or ""),
                 pay_to=str(item.get("payTo") or item.get("pay_to") or ""),
-                max_timeout_seconds=int(item.get("maxTimeoutSeconds") or 60),
+                max_timeout_seconds=timeout,
             )
         )
     return options

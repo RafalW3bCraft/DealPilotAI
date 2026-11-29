@@ -1,0 +1,19 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Community · DealPilotAI{% endblock %}
+{% block content %}<main class="dp-page dp-platform-page" id="main-content">
+<section class="dp-page-heading"><div><p class="dp-eyebrow">COMMUNITY</p><h1>Ask, compare, and learn before buying</h1><p>Public discussions about products and services. Keep account and payment details private.</p></div></section>
+<nav aria-label="Discussion boards">{% for key, label in boards.items() %}<a class="dp-btn dp-btn-secondary" href="{{ url_for('community.index', board=key) }}">{{ label }}</a> {% endfor %}</nav>
+{% if discussion %}
+<article class="dp-card"><h2>{{ discussion.title }}</h2><p class="dp-message-text">{{ discussion.text }}</p>
+{% if authenticated %}<button class="community-action dp-btn dp-btn-secondary" data-endpoint="{{ url_for('community.post_action', kind='thread', identifier=discussion.id, action='report') }}">Report thread</button>{% if discussion.own %}<button class="community-action dp-btn dp-btn-secondary" data-endpoint="{{ url_for('community.post_action', kind='thread', identifier=discussion.id, action='delete') }}">Delete your thread</button>{% endif %}{% endif %}</article>
+<section aria-label="Replies">{% for reply in discussion.replies %}<article class="dp-card"><p class="dp-message-text">{{ reply.text }}</p>{% if authenticated %}<button class="community-action dp-btn dp-btn-secondary" data-endpoint="{{ url_for('community.post_action', kind='reply', identifier=reply.id, action='report') }}">Report reply</button>{% if reply.own %}<button class="community-action dp-btn dp-btn-secondary" data-endpoint="{{ url_for('community.post_action', kind='reply', identifier=reply.id, action='delete') }}">Delete your reply</button>{% endif %}{% endif %}</article>{% else %}<p>No replies yet.</p>{% endfor %}</section>
+{% if authenticated %}<form class="community-form" data-endpoint="{{ url_for('community.reply', board=board, identifier=discussion.id) }}"><label>Your reply <textarea name="text" maxlength="2000" required></textarea></label><button class="dp-btn dp-btn-primary">Post reply</button><p role="status"></p></form>{% endif %}
+{% else %}
+<h2>{{ boards[board] }}</h2>
+{% for thread in threads %}<article class="dp-card"><h3><a href="{{ url_for('community.thread_page', board=board, identifier=thread.id) }}">{{ thread.title }}</a></h3><p class="dp-message-text">{{ thread.text }}</p></article>{% else %}<p>No discussions yet. Start with a useful question.</p>{% endfor %}
+<nav aria-label="Discussion pages">{% if page > 1 %}<a href="{{ url_for('community.index', board=board, page=page-1) }}">Previous page</a>{% endif %} {% if threads|length == 20 %}<a href="{{ url_for('community.index', board=board, page=page+1) }}">Next page</a>{% endif %}</nav>
+{% if authenticated %}<form class="community-form" data-endpoint="{{ url_for('community.create_thread', board=board) }}"><h2>Start a discussion</h2><label>Title <input name="title" required maxlength="160"></label><label>Your question or update <textarea name="text" required maxlength="2000"></textarea></label><button class="dp-btn dp-btn-primary">Post discussion</button><p role="status"></p></form>{% endif %}
+{% endif %}
+{% if not authenticated %}<p><a href="/shopper/account">Sign in or create an account</a> to contribute.</p>{% endif %}<p id="community-status" role="status"></p>
+</main>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script><script src="{{ url_for('static', filename='js/community.js') }}" defer></script>{% endblock %}

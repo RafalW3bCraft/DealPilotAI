@@ -1,0 +1,256 @@
+{
+  "started_at_utc": "2026-11-29T07:01:28.222694+00:00",
+  "source_commit": "1e1aaf0b04b7b1f9378094b58ca8aa80575e0f89",
+  "compose_project": "dealpilot-flagsmith",
+  "runtime": "Podman5.4.2 with Compose2.26.1",
+  "official_compose_url": "https://raw.githubusercontent.com/Flagsmith/flagsmith/main/docker-compose.yml",
+  "official_compose_revision": "fe9b4cd9a1e28fea0cc18af4331f35f02bf12823",
+  "official_compose_sha256": "2f09eddfeaa9437b39048679654a1e4c80e17e201118cdbc9c409206df12b879",
+  "prerequisites": {
+    "runtime_available": true,
+    "compose_v2": true,
+    "ports_8000_8001_free": true,
+    "existing_project_resources": false,
+    "api_socket_active": true
+  },
+  "secrets_generated": true,
+  "secrets_printed": false,
+  "status": "VERIFIED_LOCAL_SETUP",
+  "compose_configuration": {
+    "valid": true,
+    "loopback_ports_only": true,
+    "postgres_public_port": false,
+    "secrets_mode": "0600",
+    "experiment_enabled_in_three_services": true,
+    "application_root_env_loaded": false
+  },
+  "updated_at_utc": "2026-11-29T07:22:33.548836+00:00",
+  "blocked_step": null,
+  "image_pull": {
+    "command": "./flagsmith/compose pull",
+    "exit_code": 0,
+    "api_socket_verified_active": true
+  },
+  "runtime_created": {
+    "containers": 4,
+    "admin_accounts": 1,
+    "organizations": 1,
+    "environments": 2,
+    "warehouse_connections": 2,
+    "cli_keys": 1,
+    "projects": 1
+  },
+  "checks": {
+    "compose_config_valid": true,
+    "secret_file_mode_0600": true,
+    "secret_files_git_ignored": true,
+    "git_diff_check": "PASS",
+    "health_liveness": 200,
+    "migration_exit": 0,
+    "application_running": true,
+    "processor_running": true,
+    "bootstrap_regressions": "17 passed",
+    "ruff": "PASS",
+    "independent_review": "No material findings for admin/warehouse bootstrap after repair",
+    "dashboard_html": 200,
+    "processor_health": 200,
+    "private_cli_key_mode_0600": true,
+    "compilation": "PASS",
+    "independent_export_review": "Source-only rereview: no material finding",
+    "cli_key_mode_0600": true,
+    "private_handoff_mode_0600": true,
+    "cli_export_reused_saved_key": true,
+    "cli_duplicate_keys_created_on_recovery": 0
+  },
+  "configuration_files": [
+    {
+      "path": "flagsmith/docker-compose.yml",
+      "sha256": "2f09eddfeaa9437b39048679654a1e4c80e17e201118cdbc9c409206df12b879"
+    },
+    {
+      "path": "flagsmith/docker-compose.override.yml",
+      "sha256": "b5ceb1b85ba8337b46e0692811c3554bb0ccd91023b30bf80e177b5de381f141"
+    },
+    {
+      "path": "flagsmith/compose",
+      "sha256": "5ac7fd168e1fd6bde765d8ad61521466e9200f3e32d4dc01d0fa2300dfbdce83"
+    },
+    {
+      "path": "flagsmith/bootstrap.py",
+      "sha256": "a8f2ac84c1e9d51d500f9e73de18a844b64f6799c30e452fff3b30089b4c0667"
+    },
+    {
+      "path": "flagsmith/test_bootstrap.py",
+      "sha256": "ee4334e3d9a67e3dc5fe9a519816b89f42d0b499691185eb3d105682fa65ca74"
+    }
+  ],
+  "attempt_history": [
+    {
+      "step": "IMAGE_PULL",
+      "result": {
+        "command": "./flagsmith/compose pull",
+        "exit_code": 1,
+        "error": "Cannot connect to the Docker daemon at unix:///run/user/1001/podman/podman.sock. Is the docker daemon running?",
+        "diagnosis": "systemctl --user status podman.socket reports inactive (dead); unit installed",
+        "next_action": "systemctl --user start podman.socket, verify active, then resume the unchanged image pull",
+        "api_socket_started": false
+      }
+    },
+    {
+      "step": "CLI credential export file creation",
+      "result": {
+        "command": "python flagsmith/bootstrap.py cli-key",
+        "exit_code": 1,
+        "error": "TypeError: Path.open() got an unexpected keyword argument 'opener'",
+        "key_created_and_saved_privately": true,
+        "flagsmith_env_created": false,
+        "dependent_work_stopped": true,
+        "next_action": "Repair secure export-file writer and recover the already-saved organization key; do not create another key. Then verify CLI authentication/project listing and complete private handoff."
+      },
+      "resolved_at_utc": "2026-11-29T07:21:41.177707+00:00",
+      "resolution": "Separate cli-export stage recovered saved key with exclusive built-in open; no additional remote key created; auth/project checks pass"
+    }
+  ],
+  "images": {
+    "LOCAL_FLAGSMITH_IMAGE": {
+      "requested": "docker.flagsmith.com/flagsmith/flagsmith:latest",
+      "resolved": "docker.flagsmith.com/flagsmith/flagsmith@sha256:16d82ad77dce8f2a9b122c6bd54a87e38fc535f47ccdfc669a61e7664db7d9c6",
+      "image_id": "8e023709b18a892b319f7a460f5df192a04b94c0c858e3949c302971926d021f",
+      "source_revision": "5369ece3ff3aefbd021d2496f82a7ce0e9cd04d6"
+    },
+    "LOCAL_FLAGSMITH_POSTGRES_IMAGE": {
+      "requested": "postgres:15.5-alpine",
+      "resolved": "docker.io/library/postgres@sha256:7ae6db0653c818b70138e2dff9e164b24e650fced035847633cd28a0c21f5350",
+      "image_id": "478703aef7f8676f16cb204389b751a26df4b85015e4d986aece4314ed13935c",
+      "source_revision": null
+    }
+  },
+  "service_verification": [
+    {
+      "Service": "flagsmith",
+      "State": "running",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "ab906bcc2f77"
+    },
+    {
+      "Service": "flagsmith-task-processor",
+      "State": "running",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "86fedb5c1001"
+    },
+    {
+      "Service": "migrate-db",
+      "State": "exited",
+      "ExitCode": 0,
+      "Health": "",
+      "ID": "4fda7a27369b"
+    },
+    {
+      "Service": "postgres",
+      "State": "running",
+      "ExitCode": 0,
+      "Health": "healthy",
+      "ID": "37d156799a01"
+    }
+  ],
+  "verified_stages": [
+    {
+      "stage": "admin",
+      "observed_at_utc": "2026-11-29T07:16:15.075949+00:00",
+      "created": true,
+      "email": "admin@example.com"
+    },
+    {
+      "stage": "organization",
+      "observed_at_utc": "2026-11-29T07:16:21.695729+00:00",
+      "id": 1,
+      "name": "DealPilotAI"
+    },
+    {
+      "stage": "project",
+      "observed_at_utc": "2026-11-29T07:16:21.928339+00:00",
+      "id": 1,
+      "name": "DealPilotAI Toggle Wars"
+    },
+    {
+      "stage": "environment",
+      "observed_at_utc": "2026-11-29T07:16:22.297108+00:00",
+      "id": 1,
+      "name": "Development"
+    },
+    {
+      "stage": "environment",
+      "observed_at_utc": "2026-11-29T07:16:22.549602+00:00",
+      "id": 2,
+      "name": "Production"
+    },
+    {
+      "stage": "warehouse",
+      "observed_at_utc": "2026-11-29T07:16:27.863152+00:00",
+      "environment": "Development",
+      "status": "connected"
+    },
+    {
+      "stage": "warehouse",
+      "observed_at_utc": "2026-11-29T07:16:28.338336+00:00",
+      "environment": "Production",
+      "status": "connected"
+    },
+    {
+      "stage": "cli_key_export",
+      "observed_at_utc": "2026-11-29T07:20:08.702975+00:00",
+      "name": "Flagsmith CLI",
+      "organization_id": 1
+    },
+    {
+      "stage": "cli_auth_status",
+      "observed_at_utc": "2026-11-29T07:20:17.503334+00:00",
+      "command": "flagsmith auth status --json",
+      "exit_code": 0
+    },
+    {
+      "stage": "cli_project_list",
+      "observed_at_utc": "2026-11-29T07:20:26.712326+00:00",
+      "command": "flagsmith project list --json",
+      "exit_code": 0,
+      "expected_project_matched": true
+    },
+    {
+      "stage": "cli_key_unique_and_admin",
+      "observed_at_utc": "2026-11-29T07:20:57.286847+00:00",
+      "named_keys": 1,
+      "is_admin": true
+    }
+  ],
+  "cli": {
+    "version": "v2.0.0",
+    "installer_sha256": "b4e2fbc767256406b47bcc4f4389233ea19d06ef9671e3fd703eb0ee6a51ab37",
+    "official_checksum_verification": true,
+    "installed_at": "/home/watcher/.local/bin/flagsmith",
+    "shell_startup_files_modified": false,
+    "auth_status": "PASS: master credential from host-scoped environment variable",
+    "project_list": "PASS: expected project ID/name matched",
+    "export_file": "flagsmith/flagsmith.env",
+    "organization_key_unique": true,
+    "organization_key_is_admin": true
+  },
+  "experiment": {
+    "created": false,
+    "started": false,
+    "exposures_verified": false,
+    "conversions_verified": false,
+    "submission_ready": false
+  },
+  "private_handoff": "flagsmith/private/HANDOFF.md",
+  "completed_at_utc": "2026-11-29T07:21:41.177707+00:00",
+  "limits": [
+    "Evaluation only; localhost bindings",
+    "No email provider configured",
+    "No flag, experiment, exposure, conversion, results or submission verified",
+    "No application deployment changed; commerce credentials/configuration untouched",
+    "Broader application/SDK/UI drafts not revalidated by this scoped setup"
+  ],
+  "verified_implementation_commit": "7aed5a6bcad94e7533fecff008e96439798e43c1"
+}

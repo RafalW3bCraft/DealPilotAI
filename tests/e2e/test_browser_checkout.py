@@ -96,7 +96,7 @@ def storefront_server(monkeypatch, tmp_path, request):
     import web.commerce_routes as commerce_routes
 
     values = {
-        "DEMO_MODE": "false",
+        "DEMO_MODE": "true",
         "FLASK_SECRET_KEY": "browser-test-session-secret-0123456789",
         "ENABLE_MERCHANT_CHECKOUT": "true",
         "ENABLE_EXTERNAL_AFFILIATE": "false",

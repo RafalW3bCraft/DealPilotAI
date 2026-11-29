@@ -1,0 +1,104 @@
+{
+  "recorded_utc": "2026-11-27T08:18:20.582650+00:00",
+  "branch": "hackathon-mania",
+  "application_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+  "python_version": "3.13.5",
+  "requirements_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "full_suite": {
+    "passed": 874,
+    "skipped": 6,
+    "failed": 0,
+    "warnings": 26,
+    "coverage_percent": 86.13158613158613,
+    "command": "TEST_POSTGRES_URL=<disposable local PostgreSQL> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term"
+  },
+  "additional_postgres_test": {
+    "command": "EVIDENCE_TEST_POSTGRES_URL=<same disposable PostgreSQL> python -m pytest tests/commerce/test_evidence_ledger.py::test_postgres_roundtrip_in_isolated_schema -q",
+    "passed": 1,
+    "reason": "This resolves the dedicated-database skip from the full run. Five opt-in live sponsor tests remain unexecuted."
+  },
+  "static_checks": {
+    "compileall": "passed",
+    "ruff": "passed",
+    "pip_check": "passed",
+    "core_pip_audit": "no known vulnerabilities",
+    "optional_cortensor_pip_audit": "no known vulnerabilities",
+    "type_check": "not configured or run",
+    "secret_scan": "No current ignored secret values matched tracked working files; full history scan not performed."
+  },
+  "local_image_checks": {
+    "fresh_pinned_install": "passed",
+    "runtime_source_allowlisted": true,
+    "env_files_in_build": false,
+    "opaque_guest_csrf_survives_container_process_restart": true,
+    "database_dump_restore": "Disposable PostgreSQL dump/restore preserved platform schema checksums and one browser-session row. Not a hosted recovery drill.",
+    "fixture_isolation": "Corrected image exposed zero products and left eight preexisting disposable legacy inventory rows unchanged."
+  },
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "service": "dealpilotai-staging",
+    "revision": "dealpilotai-staging-00011-zum",
+    "image_digest": "sha256:0ee811e4cc6aaefda4dc43408214487b9eb0a147b981c7d19c36a552059d4ceb",
+    "traffic_percent": 100,
+    "service_maximum_instances": 1,
+    "revision_maximum_instances": 1,
+    "firebase_hosting_version": "ad2a47f09080f8f1",
+    "firebase_release": "1795766901865000",
+    "rollback_revision": "dealpilotai-staging-00006-tej",
+    "public_accounts_enabled": false,
+    "platform_enabled": false,
+    "live_payments_enabled": false
+  },
+  "domain_checks": {
+    "url": "https://ifdeal.tech",
+    "tls_verified": true,
+    "ordinary_browser_root_status": 200,
+    "shop_status": 200,
+    "health_status": 200,
+    "payment_readiness_status": 503,
+    "protected_users_status": 403,
+    "account_community_messenger_routes": 404,
+    "catalog_items": 0,
+    "csrf_stable": true,
+    "mobile_popup_status": 409,
+    "empty_catalog_guidance_visible": true,
+    "page_errors": 0,
+    "mobile_no_horizontal_overflow": true,
+    "cache_busting_used_for_final_check": false,
+    "negative_cache_repair": "Plain Chromium initially saw a cached Firebase 404 while cache-busted/HTTP requests reached the app. Fresh Hosting release restored ordinary URL browser responses."
+  },
+  "firebase": {
+    "existing_operator_account_found": true,
+    "email_verified": true,
+    "disabled": false,
+    "check_scope": "read-only Admin SDK user state; not browser authentication",
+    "staging_role": "projects/dealpilotai-hackathon-261126/roles/dealpilotSessionVerifier",
+    "role_permissions": [
+      "firebaseauth.users.createSession",
+      "firebaseauth.users.get"
+    ],
+    "role_binding_confirmed": true,
+    "real_shared_session_browser_login": "not verified"
+  },
+  "rejected_candidate": {
+    "revision": "dealpilotai-staging-00008-jeq",
+    "application_commit": "8dbd9cf",
+    "traffic_percent": 0,
+    "review_tag_removed": true,
+    "observed_fixture_recommendations": 4,
+    "legacy_inventory_upsert_may_have_run": true,
+    "prior_staging_values_not_captured": true,
+    "existing_records_not_deleted": true,
+    "replacement_prevents_non_demo_fixture_loading_and_seeding": true
+  },
+  "limitations": [
+    "Real Firebase browser session handoff and hosted account activation remain unverified",
+    "Authentic merchant products/services are not provided",
+    "Legacy guest-cookie cutover and principal-scoped write quotas need engineering before public account activation",
+    "Legacy staging inventory requires read-only audit before pilot checkout",
+    "Tenant-bound physical checkout, reservations/refunds/disputes remain incomplete",
+    "Independent authorization review, exact candidate CI, historical credential revocation and hosted recovery remain open",
+    "Cortensor real model selection failed; no sponsor settlement or completed submission is claimed"
+  ]
+}

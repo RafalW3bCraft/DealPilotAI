@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-11-29T08:45:17.648302+00:00",
+  "scope": "disposable local PostgreSQL, synthetic SDK boundary",
+  "container_id": "d2d72fbff25f0b2f8a46f37a09dfc487626de6dffd6b07c60c4189a3f20fe6a7",
+  "image_id": "567d5d704a3e5a4864393b623a0d50eb1b5a4ad134cdac7cf19555cb2d8ffe9e",
+  "database": "dealpilot_flagsmith_test",
+  "published_host": "127.0.0.1",
+  "command": "python -m pytest -q tests/integration/test_flagsmith_postgres.py",
+  "result": "2 passed in6.85s",
+  "cases": [
+    "repeated optional migration + restart deduplication",
+    "8 concurrent exposures and8 conversions each produce one SDK event"
+  ],
+  "isolation": "per-test generated schemas; dedicated DB guard; no merchant/production credentials",
+  "cleanup": "only newly created disposable container and anonymous volume removed after tests"
+}

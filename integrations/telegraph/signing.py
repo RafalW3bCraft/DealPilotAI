@@ -12,7 +12,18 @@ class X402ExactSigner:
         self._private_key = private_key
         self.network = network
 
+    @property
+    def payer_address(self) -> str:
+        try:
+            from eth_account import Account
+            return Account.from_key(self._private_key).address.lower()
+        except (ImportError,ValueError):
+            raise PaymentRejected("Signer account is unavailable") from None
+
     def __call__(self, challenge: dict) -> str:
+        accepts = challenge.get('accepts', [])
+        if len(accepts) != 1 or accepts[0].get('network') != self.network:
+            raise PaymentRejected("Exactly one validated payment requirement is required")
         try:
             from eth_account import Account
             from x402 import parse_payment_required, prefer_network, prefer_scheme, x402ClientSync

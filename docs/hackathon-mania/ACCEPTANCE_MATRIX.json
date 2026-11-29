@@ -1,0 +1,1086 @@
+{
+  "updated_utc": "2026-11-29T10:58:30.937369+00:00",
+  "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
+  "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
+  "criteria": [
+    {
+      "id": "BCH-ELIGIBILITY-001",
+      "integration": "bch",
+      "requirement": "Verify participation, qualifying track and controlling rules before implementation",
+      "source_url": "https://bchblaze.com/",
+      "status": "BLOCKED",
+      "implementation_files": [],
+      "test_files": [],
+      "test_command": "",
+      "observed_result": "User reports registration and Mainnet Track participation, and supplied track requirements. Organizer source and roll-call/Telegram completion remain unverified.",
+      "evidence_paths": [
+        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Published build window ended 2026-11-22 14:00 UTC; no late-entry acceptance or attendance waiver is evidenced.",
+      "next_action": "Keep outside active submission readiness unless organizer explicitly accepts a late entry."
+    },
+    {
+      "id": "TELEGRAPH-PAID-001",
+      "integration": "telegraph",
+      "requirement": "Real authorized intelligence purchase with independently verified settlement and consumption",
+      "source_url": "https://hackathon.telegraphprotocol.com/rules",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "integrations/telegraph/purchasing.py",
+        "integrations/telegraph/workflow.py",
+        "integrations/telegraph/settlement.py",
+        "integrations/telegraph/network_check.py",
+        "integrations/telegraph/escrow_ledger.py",
+        "integrations/telegraph/anjoman_jobs.py",
+        "integrations/telegraph/anjoman_transport.py"
+      ],
+      "test_files": [
+        "tests/integration/test_telegraph_live.py",
+        "tests/commerce/test_telegraph.py",
+        "tests/commerce/test_telegraph_network.py",
+        "tests/commerce/test_anjoman_escrow_ledger.py",
+        "tests/commerce/test_anjoman_jobs.py",
+        "tests/commerce/test_anjoman_transport.py"
+      ],
+      "test_command": "TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q",
+      "observed_result": "Authenticated Anjoman balance: 1 USDC; dev-node wallet-ledger for supplied smart wallet: zero available; documentation does not establish that this is the API-key account balance. Public RPC confirms documented Sepolia Diamond and test token but does not establish which environment backs the API account. No paid purchase. A locally tested escrow ledger holds ambiguous attempts; an experimental injected transport is mocked only and not enabled.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TELEGRAPH_INTEGRATION.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Authenticated settlement and consumption verification, trusted consent and account/key binding, no-retry transport, recovery and independent review remain unresolved; exact account-to-contract mapping is not independently established.",
+      "next_action": "Verify provider receipt authentication and implement a fail-closed verifier before considering an authorized funded test."
+    },
+    {
+      "id": "QDAY-INVOICE-001",
+      "integration": "aevum",
+      "requirement": "Complete invoice-specific authorized tUSD8 payment on Aevum Testnet",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "integrations/aevum/bound_invoices.py",
+        "integrations/aevum/invoices.py",
+        "integrations/aevum/verification.py",
+        "integrations/aevum/replay.py",
+        "integrations/aevum/invoice_protocol.py",
+        "integrations/aevum/contracts/QDayInvoicePayments.sol",
+        "integrations/aevum/router_dispatch.py",
+        "integrations/aevum/journal.py",
+        "migrations/011_aevum_journal.sql",
+        "integrations/aevum/wallet_proofs.py",
+        "commerce/quote_wallet_proofs.py",
+        "migrations/012_aevum_wallet_proofs.sql",
+        "commerce/qday_orders.py",
+        "migrations/013_qday_goods_orders.sql"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum.py",
+        "tests/commerce/test_aevum_bound_invoices.py",
+        "tests/integration/test_aevum_live.py",
+        "tests/commerce/test_aevum_shared_replay.py",
+        "tests/commerce/test_aevum_invoice_protocol.py",
+        "tests/commerce/qday_contracts.cjs",
+        "tests/commerce/test_aevum_router_dispatch.py",
+        "tests/integration/test_aevum_journal_postgres.py",
+        "tests/integration/test_aevum_wallet_proofs_postgres.py",
+        "tests/integration/test_quote_wallet_proofs_postgres.py",
+        "tests/integration/test_qday_goods_orders_postgres.py"
+      ],
+      "test_command": "",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Public wallet/merchant-term UI, hosted/legacy cutover and real network evidence remain.",
+      "evidence_paths": [
+        "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
+        "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
+        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md",
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/QDAY_WALLET_PROOFS.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json",
+        "docs/hackathon-mania/QDAY_GOODS_ORDERS.md",
+        "docs/hackathon-mania/evidence/qday_goods_orders_2026-11-28.json",
+        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json"
+      ],
+      "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
+      "blocker": "Optional atomic goods/stock/consent/settlement and protected wallet UI are implemented locally; authentic approved merchant terms, reviewed asset/router deployment, hosted migration/grants/legacy cutover/operations and genuine buyer-approved settlement remain.",
+      "next_action": "Prepare reviewed hosted rollout after authentic merchant offering/recipient/token terms and deployment policy are available; preserve explicit wallet approval."
+    },
+    {
+      "id": "CMC-API-001",
+      "integration": "coinmarketcap",
+      "requirement": "Return a validated live CMC market reference without changing checkout prices",
+      "source_url": "https://coinmarketcap.com/api/resources/api-hackathon-2026-11/",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "integrations/coinmarketcap/market.py",
+        "web/market_references.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_market_references.py"
+      ],
+      "test_command": "See TEST_EVIDENCE.md delivery checkpoint",
+      "observed_result": "Read-only BTC asset ID 1 returned an accepted fresh reference on 2026-11-20; this does not establish competition eligibility.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
+      "blocker": "",
+      "next_action": "Verify current campaign entitlement and originality with organizer before submission."
+    },
+    {
+      "id": "CMC-ELIGIBILITY-001",
+      "integration": "coinmarketcap",
+      "requirement": "Existing project's CMC integration meets round originality requirement",
+      "source_url": "https://coinmarketcap.com/api/resources/api-hackathon-2026-11/",
+      "status": "BLOCKED",
+      "implementation_files": [],
+      "test_files": [],
+      "test_command": "",
+      "observed_result": "Original CMC client appears in commit 5038843 dated November 16, before the round opened.",
+      "evidence_paths": [
+        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
+      ],
+      "verified_commit": "503884308a2c55f28844b51f224dfc56b5ff5aee",
+      "blocker": "Organizer ruling on new-integration requirement is needed.",
+      "next_action": "Present factual development timeline to organizer without asserting eligibility."
+    },
+    {
+      "id": "CORTENSOR-MODEL-001",
+      "integration": "cortensor",
+      "requirement": "Demonstrate meaningful real model-backed OpenMinion runtime",
+      "source_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "integrations/cortensor/advisor.py",
+        "scripts/cortensor_model_smoke.py",
+        "requirements-cortensor.txt"
+      ],
+      "test_files": [
+        "tests/commerce/test_cortensor.py",
+        "tests/commerce/test_cortensor_output.py",
+        "tests/integration/test_cortensor_sdk_contract.py",
+        "tests/security/test_cortensor_smoke_guard.py"
+      ],
+      "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+        "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
+        "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json"
+      ],
+      "verified_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+      "blocker": "Real sample workflow, fresh local install and local video passed. Operator video review/publication and controlling event cutoff/PR destination/eligibility remain open; no hosted merchant workflow claimed.",
+      "next_action": "Review the local genuine video, confirm controlling event rules/destination, then prepare its approved publication and actual submission. Do not invent a public demo URL."
+    },
+    {
+      "id": "TERMINAL3-ADK-001",
+      "integration": "terminal3",
+      "requirement": "Use real ADK identity and delegated authorization for a protected operation",
+      "source_url": "https://terminal3.io/products/agent-developer-kit",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "integrations/terminal3/policy.py",
+        "integrations/terminal3/sdk_boundary.mjs",
+        "integrations/terminal3/package.json",
+        "integrations/terminal3/package-lock.json",
+        "scripts/terminal3_inspect.mjs",
+        "commerce/terminal3_procurement.py",
+        "integrations/terminal3/procurement-vault/src/lib.rs",
+        "integrations/terminal3/procurement-vault/wit/world.wit"
+      ],
+      "test_files": [
+        "tests/commerce/terminal3_sdk.test.mjs"
+      ],
+      "test_command": "npm test --prefix integrations/terminal3",
+      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass. New quote-bound private procurement Rust/WASI component and owner-only held-quote preparation pass local synthetic-host/actual-PG tests; no deployed protected agent run. Default CLI refuses ordinary TLS.",
+      "evidence_paths": [
+        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
+        "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Accepted confidential transport is unavailable (fresh keyless HTTP400); exact contract deployment/ACL/ABI, website-DID consent, narrow grants/credit approval, durable dispatcher/recovery and real useful protected/adoption evidence remain.",
+      "next_action": "Finish reviewed durable execution and identity mapping; obtain accepted official attested endpoint and concrete deployment/grant/credit approvals before a genuine agent run."
+    },
+    {
+      "id": "REACTIVE-LOOP-001",
+      "integration": "reactive",
+      "requirement": "Correlate actual origin event, reactive execution and destination callback",
+      "source_url": "https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "integrations/reactive/loop.py",
+        "integrations/reactive/callback_evidence.py",
+        "integrations/reactive/advisor.py",
+        "integrations/reactive/replay_journal.py",
+        "integrations/reactive/contracts/PriceGuardReactive.sol",
+        "integrations/reactive/contracts/PriceGuardCallback.sol",
+        "integrations/reactive/contracts/PriceGuardOrigin.sol",
+        "commerce/reactive_advice.py",
+        "integrations/reactive/verified_loop.py",
+        "integrations/reactive/runtime.py",
+        "integrations/reactive/advisor.py",
+        "scripts/reactive_advice.py",
+        "migrations/014_reactive_advice.sql",
+        "requirements-reactive.txt"
+      ],
+      "test_files": [
+        "tests/commerce/test_reactive.py",
+        "tests/commerce/test_reactive_callback_evidence.py",
+        "tests/commerce/test_reactive_advisor.py",
+        "tests/commerce/test_reactive_replay_journal.py",
+        "tests/commerce/reactive_contracts.cjs",
+        "tests/commerce/test_reactive_verified_loop.py",
+        "tests/integration/test_reactive_advice_postgres.py",
+        "tests/security/test_reactive_runtime.py"
+      ],
+      "test_command": "",
+      "observed_result": "Reviewed local EVM contracts plus new runtime-pinned origin/Lasna/callback correlation and scoped durable AI worker; 122 focused synthetic-RPC/model checks (real PG/restore), independent 121+8 probes+restore. Fresh read-only public RPC chain IDs match all three testnets. No actual deployed transaction loop or genuine associated model run.",
+      "evidence_paths": [
+        "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
+        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Genuine deployed loop/runtime pins, authentic merchant mapping, authorized inference, coordinated hosted DB/grants/restore/monitoring and event submission/recording remain.",
+      "next_action": "Prepare reviewed testnet deployment/unsigned operator plan, obtain specific wallet/deployment authorization, then verify actual receipts and an approved capped model run."
+    },
+    {
+      "id": "ALGO-EVENT-001",
+      "integration": "algorand",
+      "requirement": "Identify an eligible regional event and verify its x402 requirements",
+      "source_url": "https://dev.algorand.co/resources/x402-on-algorand/",
+      "status": "BLOCKED",
+      "implementation_files": [],
+      "test_files": [],
+      "test_command": "",
+      "observed_result": "Official protocol guide exists; qualifying regional event and participant eligibility remain unverified.",
+      "evidence_paths": [
+        "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Event-specific access and requirements.",
+      "next_action": "Identify the event and controlling organizer rules before implementing its submission."
+    },
+    {
+      "id": "PAYPAL-WEBHOOK-IDENTITY-001",
+      "integration": "paypal",
+      "requirement": "Reject malformed or overlong webhook identities without truncation or outbound verification",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/commerce_routes.py"
+      ],
+      "test_files": [
+        "tests/security/test_web_security.py"
+      ],
+      "test_command": "python -m pytest tests/security/test_web_security.py tests/commerce/test_checkout_service.py tests/commerce/test_market_references.py tests/commerce/test_cmc_transport_security.py -q",
+      "observed_result": "93 passed; verification and provider behavior mocked; genuine signed webhook remains unverified.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Independent source review unavailable in agent session.",
+      "next_action": "Review changes and validate against current candidate; obtain genuine signed webhook evidence separately."
+    },
+    {
+      "id": "MERCHANT-ISOLATION-001",
+      "integration": "core",
+      "requirement": "Prevent cross-tenant inventory, order and payment access before pilot checkout",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_reservations.py",
+        "commerce/tenant_orders.py",
+        "web/platform.py",
+        "commerce/merchant_catalog.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_tenant_reservations.py",
+        "tests/commerce/test_tenant_orders.py",
+        "tests/commerce/test_tenant_order_routes.py",
+        "tests/integration/test_tenant_reservations_postgres.py",
+        "tests/integration/test_tenant_orders_postgres.py"
+      ],
+      "test_command": "",
+      "observed_result": "Tenant-scoped quotes, stock holds, sandbox order authorization and recovery now have local regression tests plus real disposable PostgreSQL contention/restart coverage. Independent scoped review is recorded in tenant_orders_2026-11-27.json. Identity/financial providers are doubles; public activation stays off.",
+      "evidence_paths": [
+        "docs/hackathon-mania/DELIVERY_AUDIT_2026-11-20.md",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Hosted migration/identity/merchant-data gates and genuine provider transactions remain; refund/dispute/shipping and post-dispatch negative-outcome release are unfinished.",
+      "next_action": "Complete remaining operations and explicit hosted activation gates; verify genuine authorized sandbox payment before enabling financial features."
+    },
+    {
+      "id": "PLATFORM-SESSIONS-001",
+      "integration": "platform",
+      "requirement": "Encrypted revocable shared browser sessions with rotation, expiry and explicit guest-order claiming",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "commerce/browser_sessions.py",
+        "web/server_session.py",
+        "web/shopper_session.py",
+        "commerce/guest_order_claims.py"
+      ],
+      "test_files": [
+        "tests/security/test_server_sessions.py",
+        "tests/integration/test_browser_sessions_postgres.py",
+        "tests/e2e/test_shopper_account_ui.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json",
+        "docs/ACCOUNT_ACCESS.md",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_local_session_2026-11-27.json",
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json"
+      ],
+      "verified_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+      "blocker": "Authentic merchant publication and real community/support/order workflows, fresh-user hosted email/recovery and production operating gates remain. Real user password login was not repeated on 00027; no authentication code changed.",
+      "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
+    },
+    {
+      "id": "PLATFORM-CATALOG-001",
+      "integration": "platform",
+      "requirement": "Approved merchant publication and one tenant catalog shared by storefront and AI",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/merchant_directory.py",
+        "commerce/merchant_catalog.py",
+        "commerce/published_catalog.py",
+        "web/platform.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_routes.py",
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Local owner approval, tenant catalog, service, CSV and browser checks passed with synthetic test products and identity doubles.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "blocker": "Authentic merchant offerings and actual application/approval/publication are missing; managed migration, owner bootstrap and scoped review are now complete. Tenant payments remain disabled.",
+      "next_action": "Provide authentic products/services through workspace, owner approves, then publish and select intended primary store; never substitute affiliate stock."
+    },
+    {
+      "id": "PLATFORM-COMMUNICATION-001",
+      "integration": "platform",
+      "requirement": "Account-owned community discussions and private shopper-to-merchant support",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/community.py",
+        "commerce/support_messages.py",
+        "web/community_routes.py"
+      ],
+      "test_files": [
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Original Flask implementation passed local security and browser flows; archive code was not copied.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "blocker": "Routes are deployed and owner moderation access is genuine; actual merchant/customer conversations and operating/privacy/abuse procedures remain unverified.",
+      "next_action": "Review authorization and privacy operations before merchant-pilot use."
+    },
+    {
+      "id": "PLATFORM-AI-001",
+      "integration": "platform",
+      "requirement": "Actual model-backed catalog-grounded recommendation",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "ai/providers.py",
+        "ai/agent.py",
+        "scripts/platform_ai_smoke.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_ai_agent.py"
+      ],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "One real bounded Featherless request after documented Qwen template correction returned fallback=false, expected synthetic TEST-LAMP and 12.50 USD.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md"
+      ],
+      "verified_commit": "0327938fe7722f2e3645f14fc95d638d5f34489c",
+      "blocker": "Not a real merchant catalog or deployed-candidate proof; no sponsor proof.",
+      "next_action": "Exercise same workflow against authentic approved merchant inventory after rollout."
+    },
+    {
+      "id": "PLATFORM-DEPLOY-001",
+      "integration": "platform",
+      "requirement": "Verified shared Firebase account and platform workflows on ifdeal.tech",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "deployment/staging_wsgi.py",
+        "deployment/firebase/firebase.json"
+      ],
+      "test_files": [],
+      "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
+      "observed_result": "Source 7878875, revision 00038-kow at 100% ifdeal.tech; all five exact-source CI jobs, source-only 224-file local image, no-traffic and final-domain probes passed. Actual anonymous TLS/mobile/session/CSRF/protected-denial checks; unchanged config/secrets references/schema 9/max 1. Real password sign-in/owner/logout remain historical 75b1eb7 evidence; not repeated on 00038. Catalog 0, financial controls off; no proof/journal migration or optional wallet SDK.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
+        "docs/hackathon-mania/PLATFORM_COMPLETION.md",
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json",
+        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json",
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+      ],
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Authentic merchant publication, real merchant/community/support/order journeys, fresh-user hosted email/recovery and production operating gates remain. Password login was not repeated on 00038; account code/config are unchanged.",
+      "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
+    },
+    {
+      "id": "PLATFORM-FIXTURE-ISOLATION-001",
+      "integration": "platform",
+      "requirement": "Non-demo never loads fixture catalogs, seeds stock or spends inference quota for an empty catalog",
+      "source_url": "",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "commerce/catalog.py",
+        "web/commerce_routes.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_web_routes.py"
+      ],
+      "test_command": "See TEST_EVIDENCE.md for exact commands and separate real/mock scopes",
+      "observed_result": "Local SQLite/PostgreSQL/container checks and actual staging HTTP/mobile browser show zero products and 409 guidance; existing local legacy stock unchanged. No payment proof.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/platform_candidate_2026-11-27.json"
+      ],
+      "verified_commit": "9f304734293126b5a6effc1812fd5c9cd96185d2",
+      "blocker": "Independent review and legacy staging data audit remain broader release gates.",
+      "next_action": "Keep authentic catalog publication behind verified merchant approval."
+    },
+    {
+      "id": "PLATFORM-PRINCIPAL-LIMITS-001",
+      "integration": "platform",
+      "requirement": "Verified-account write limits survive login and browser-session rotation",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/platform_auth.py",
+        "commerce/request_limits.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_routes.py"
+      ],
+      "test_command": "See account_security_2026-11-27.json and TEST_EVIDENCE.md: 39 focused checks; 889 full-suite passes with disposable PostgreSQL and browser tests.",
+      "observed_result": "Regression initially returned 201 for a fresh cookie after 30 account writes; now returns 429 across sessions, isolates principals and resets at the next window. Identity provider is doubled.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
+      ],
+      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "blocker": "Deployed behind disabled public flags. Independent review, real user sign-in, hosted migration/ownership audit and coordinated activation remain.",
+      "next_action": "Review and verify the real user/provider session before managed account activation."
+    },
+    {
+      "id": "PLATFORM-GUEST-CUTOVER-001",
+      "integration": "platform",
+      "requirement": "Preserve or explicitly recover legacy guest ownership during account-profile cutover",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/server_session.py",
+        "commerce/browser_sessions.py",
+        "commerce/platform_migrations.py",
+        "migrations/007_legacy_guest_cutovers.sql"
+      ],
+      "test_files": [
+        "tests/security/test_guest_session_cutover.py",
+        "tests/integration/test_browser_sessions_postgres.py",
+        "tests/integration/test_platform_migrations.py"
+      ],
+      "test_command": "See account_security_2026-11-27.json and TEST_EVIDENCE.md: 39 focused checks; 889 full-suite passes with disposable PostgreSQL and browser tests.",
+      "observed_result": "Signed-cookie regression initially lost guest ownership; local cutover now preserves only actor identity, rejects replay/expired/forged proofs and old CSRF, atomically claims once across SQLite/PostgreSQL workers, rolls back on failed session persistence and still requires explicit order consent.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/account_security_2026-11-27.json"
+      ],
+      "verified_commit": "509719abcd8018354e209d988747796fceeecf24",
+      "blocker": "Deployed behind disabled public flags. Independent review, real user sign-in, hosted migration/ownership audit and coordinated activation remain.",
+      "next_action": "Review and verify the real user/provider session before managed account activation."
+    },
+    {
+      "id": "PLATFORM-GOODS-HOLDS-001",
+      "integration": "platform",
+      "requirement": "Merchant-bound immutable physical-goods quotes and explicitly approved unpaid inventory holds with safe concurrent availability",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_reservations.py",
+        "commerce/merchant_catalog.py",
+        "commerce/merchant_directory.py",
+        "web/platform.py",
+        "migrations/008_tenant_inventory_holds.sql",
+        "templates/reservations.html",
+        "static/js/platform.js"
+      ],
+      "test_files": [
+        "tests/commerce/test_tenant_reservations.py",
+        "tests/commerce/test_reservation_routes.py",
+        "tests/integration/test_tenant_reservations_postgres.py",
+        "tests/integration/test_platform_migrations.py",
+        "tests/e2e/test_platform_journeys.py"
+      ],
+      "test_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest tests/commerce/test_tenant_reservations.py tests/commerce/test_reservation_routes.py tests/integration/test_tenant_reservations_postgres.py tests/integration/test_platform_migrations.py tests/e2e/test_platform_journeys.py -q",
+      "observed_result": "29 focused SQLite/PostgreSQL/mobile checks and full suite 913 passed. New hold module line coverage 91.95%. Deployed with public account/platform flags off; no live authenticated hold or payment evidence.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/tenant_inventory_2026-11-27.json",
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
+      "blocker": "Hosted merchant/catalog activation, real account and provider evidence remain; scoped source review completed.",
+      "next_action": "Enter authentic merchant data after activation gates; keep dispatched payments separate from unpaid expiry."
+    },
+    {
+      "id": "PLATFORM-GOODS-ORDERS-001",
+      "integration": "platform",
+      "requirement": "Merchant-bound sandbox goods payment lifecycle, retained ambiguous inventory, exactly-once verified consumption and separate manual fulfillment",
+      "source_url": "https://developer.paypal.com/api/orders/v2",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_orders.py",
+        "commerce/tenant_reservations.py",
+        "migrations/009_tenant_goods_orders.sql",
+        "web/platform.py",
+        "templates/goods_orders.html"
+      ],
+      "test_files": [
+        "tests/commerce/test_tenant_orders.py",
+        "tests/commerce/test_tenant_order_routes.py",
+        "tests/integration/test_tenant_orders_postgres.py",
+        "tests/e2e/test_platform_journeys.py",
+        "tests/test_tenant_payment_config.py"
+      ],
+      "test_command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>",
+      "observed_result": "972 passed,5skipped; real local PostgreSQL races and Chromium with provider/identity doubles. A separate local dump/restore recovered an ambiguous order in a new process, one stock decrement/sale event, zero provider mutations. Scoped independent review findings repaired.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md",
+        "docs/hackathon-mania/evidence/tenant_orders_2026-11-27.json"
+      ],
+      "verified_commit": "5347144f6df40848e4ecb39e8fe91709c29634fb",
+      "blocker": "Authentic merchant data, real identity, operator recipient binding, hosted migrations and genuine provider evidence. Public activation remains off; refund/dispute/post-dispatch negative-outcome operations incomplete.",
+      "next_action": "Complete operator data and identity gates; verify an approved sandbox buyer transaction without bypassing consent."
+    },
+    {
+      "id": "PLATFORM-AFFILIATE-001",
+      "integration": "affiliate",
+      "requirement": "Separate supported Amazon offer feed with durable five-hour refresh and safe expiry",
+      "source_url": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/amazon/creators.py",
+        "integrations/amazon/refresh.py",
+        "commerce/affiliate_offers.py",
+        "web/affiliate_offers.py",
+        "scripts/refresh_affiliate_offers.py",
+        "migrations/010_affiliate_offers.sql",
+        "templates/affiliate_offers.html"
+      ],
+      "test_files": [
+        "tests/test_amazon_creators.py",
+        "tests/commerce/test_affiliate_offers.py",
+        "tests/test_affiliate_refresh.py",
+        "tests/test_affiliate_offer_routes.py",
+        "tests/integration/test_affiliate_offers_postgres.py",
+        "tests/e2e/test_affiliate_offers_ui.py"
+      ],
+      "test_command": "python -m pytest -q tests/test_amazon_creators.py tests/commerce/test_affiliate_offers.py tests/test_affiliate_refresh.py tests/test_affiliate_offer_routes.py tests/integration/test_affiliate_offers_postgres.py tests/e2e/test_affiliate_offers_ui.py",
+      "observed_result": "HTTP doubles plus real local PostgreSQL and browser expiry pass. One bounded actual Featherless topic selection succeeded on operator-owned topic strings. No Amazon API request/product data, merchant publication or deployed worker is evidenced.",
+      "evidence_paths": [
+        "docs/AFFILIATE_OFFERS.md",
+        "docs/hackathon-mania/evidence/affiliate_topic_2026-11-27.json",
+        "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json"
+      ],
+      "verified_commit": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+      "blocker": "Operator intends to add Creators API credentials; ID/secret/version still absent in latest presence-only local check. Approved marketplace/site/use access and hosted worker/API evidence remain unverified.",
+      "next_action": "Obtain approved API access locally, perform a bounded authenticated request, provision monitored scheduling and verify source/expiry through the deployed referral page. Never populate merchant stock from affiliate offers."
+    },
+    {
+      "id": "QDAY-REPLAY-001",
+      "integration": "qday",
+      "requirement": "Preserve transaction claims and verification evidence across legacy/bound adapters sharing one authoritative SQLite file",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/replay.py",
+        "integrations/aevum/bound_invoices.py",
+        "integrations/aevum/invoices.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_shared_replay.py",
+        "tests/commerce/test_aevum.py",
+        "tests/commerce/test_aevum_bound_invoices.py"
+      ],
+      "test_command": "python -m pytest tests/commerce/test_aevum.py tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum_shared_replay.py -q",
+      "observed_result": "115 passed using disposable SQLite files and synthetic chain evidence. Review repaired implicit REPLACE deletion, mutable legacy terms and replaceable retained evidence. Startup conflicts fail closed without record rewrites; observations remain requires_review.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_replay_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md"
+      ],
+      "verified_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+      "blocker": "Retained experimental SQLite histories have no multi-file coordination or hosted cutover. No genuine provider settlement evidence; never promote an old observation into the new financial ledger.",
+      "next_action": "Inventory and reconcile retained legacy histories before selecting the canonical PostgreSQL goods authority; execute an approved invoice-specific TestNet payment afterward."
+    },
+    {
+      "id": "QDAY-ROUTER-OBSERVATION-001",
+      "integration": "qday",
+      "requirement": "Generate exact invoice-bound wallet plans and independently validate router receipts without granting settlement authority",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/invoice_protocol.py",
+        "integrations/aevum/contracts/QDayInvoicePayments.sol"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_invoice_protocol.py",
+        "tests/commerce/qday_contracts.cjs"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_aevum_invoice_protocol.py -q; QDAY_TEST_PYTHON=python npm --prefix integrations/aevum test",
+      "observed_result": "58 Python checks; actual isolated EDR execution and Python receipt validation. Exact runtime hash d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864. Synthetic token and local receipts only. Genuine RPC read separately confirms metadata, not payment.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
+      ],
+      "verified_commit": "bbc2d97ba415056cdedcaa87888a996fc183e641",
+      "blocker": "Verifier now serves the optional goods settlement boundary, with protected wallet UI tested locally; actual router deployment, asset/proxy review and hosted/genuine transaction evidence remain.",
+      "next_action": "Review and deploy the original router with approved wallet action, configure independent runtime pins and use the protected canonical goods workflow after hosted gates pass."
+    },
+    {
+      "id": "QDAY-DISPATCH-RESERVATION-001",
+      "integration": "qday",
+      "requirement": "Reserve one immutable router plan per persisted actor-bound invoice before returning calldata, retaining ambiguous attempts across local process restart",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/router_dispatch.py",
+        "integrations/aevum/bound_invoices.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_aevum_router_dispatch.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_aevum.py tests/commerce/test_aevum_bound_invoices.py tests/commerce/test_aevum_invoice_protocol.py tests/commerce/test_aevum_shared_replay.py tests/commerce/test_aevum_router_dispatch.py -q",
+      "observed_result": "205 combined QDay checks independently passed; final test-only follow-up adds real abrupt child-process exit regression and closes a fixture connection:206 combined cases and33 reservation cases pass, independently33. Exact immutable plans survive local process exit/recovery. Competing policies, blank actors, unsafe schema/history and same-ID alternate writes/REPLACE denied. Locks retained. No public RPC/payment or hosted financial activation.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_dispatch_2026-11-27.json",
+        "docs/hackathon-mania/QDAY_INVOICE_PROTOCOL.md"
+      ],
+      "verified_commit": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+      "blocker": "Legacy experimental SQLite adapter remains per-process/internal. The new optional PostgreSQL goods authority is implemented separately; legacy replay ownership and hosted cutover are not complete.",
+      "next_action": "Reconcile retained local histories before canonical hosted cutover; do not run independent financial authorities for the same quote/transaction."
+    },
+    {
+      "id": "QDAY-PG-JOURNAL-001",
+      "integration": "qday",
+      "requirement": "Persist shared policy epochs, canonical business-reference slots, immutable dispatch reservations and receipt observations in PostgreSQL without settlement authority",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/journal.py",
+        "migrations/011_aevum_journal.sql"
+      ],
+      "test_files": [
+        "tests/integration/test_aevum_journal_postgres.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<disposable dealpilot_test> python -m pytest tests/integration/test_aevum_journal_postgres.py -q",
+      "observed_result": "42 passed against actual isolated PostgreSQL, independently 42. CAS, concurrency, policy pause/floor, transaction replay, canonical proof/schema drift and abrupt worker exit verified. Actual local pg_dump/restore recovered immutable history. All chain responses synthetic; no hosted journal, payment or settlement.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
+        "docs/hackathon-mania/QDAY_POSTGRES_JOURNAL.md"
+      ],
+      "verified_commit": "39cb235484e7b4ac701978057126349410dc855b",
+      "blocker": "Shared policy registry is reused by the new atomic goods adapter. Experimental journal invoice/observation methods remain separate and are not falsely treated as atomic order/stock transactions. Hosted migration/grants, legacy cutover and genuine settlement remain.",
+      "next_action": "Use the optional goods ledger as the reviewed canonical order boundary; resolve retained journal/SQLite ownership and hosted recovery before activation."
+    },
+    {
+      "id": "QDAY-WALLET-CONTROL-001",
+      "integration": "aevum",
+      "requirement": "Short-lived order-scoped EOA proof and canonical buyer-held quote preparation; no transfer authorization",
+      "source_url": "https://eips.ethereum.org/EIPS/eip-4361",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/aevum/wallet_proofs.py",
+        "commerce/quote_wallet_proofs.py",
+        "migrations/012_aevum_wallet_proofs.sql",
+        "requirements-qday.txt"
+      ],
+      "test_files": [
+        "tests/integration/test_aevum_wallet_proofs_postgres.py",
+        "tests/integration/test_quote_wallet_proofs_postgres.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/integration/test_aevum_wallet_proofs_postgres.py tests/integration/test_quote_wallet_proofs_postgres.py -q",
+      "observed_result": "55 actual local PostgreSQL/signature cases passed; RPC/account/catalog data synthetic. Critical-module line coverage95.38%. Independent43 wallet +12 quote cases and adversarial probes passed. No public endpoint, hosted schema or financial order/settlement activation.",
+      "evidence_paths": [
+        "docs/hackathon-mania/QDAY_WALLET_PROOFS.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+      ],
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "EOA proof/session/quote binding and its integration into optional goods consent/stock/settlement are locally implemented; actual wallet/hosted/provider validation and deployment/grants/recovery remain.",
+      "next_action": "Validate the existing protected wallet flow with actual merchant terms and approved TestNet wallet prompts after hosted readiness gates pass."
+    },
+    {
+      "id": "PLATFORM-OPS-001",
+      "integration": "platform",
+      "requirement": "Owner-only read-only aggregate catalog/payment-review/cleanup visibility",
+      "source_url": "internal:platform-operations",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/operations.py",
+        "web/platform.py",
+        "templates/platform_operations.html"
+      ],
+      "test_files": [
+        "tests/commerce/test_platform_operations.py",
+        "tests/integration/test_operations_postgres.py",
+        "tests/e2e/test_platform_operations.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_platform_operations.py tests/integration/test_operations_postgres.py tests/e2e/test_platform_operations.py -q",
+      "observed_result": "6 local SQLite/PostgreSQL/browser cases passed, independently6;320/1280 keyboard/mobile, authenticated owner role, denial/no-store, retained ambiguous stock. Trusted identity/provider doubles; not hosted owner evidence. Deployed on00038; genuine anonymous HTTPS route denial verified. Fresh authenticated owner inspection not repeated.",
+      "evidence_paths": [
+        "docs/hackathon-mania/PAYMENT_ACTIVATION.md",
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+      ],
+      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+      "blocker": "Fresh authenticated owner inspection; actual monitoring/scheduling/alerts, hosted restore and production operating procedures remain.",
+      "next_action": "Operator may inspect /owner/operations; complete monitored operations without treating counts as payment/release authorization."
+    },
+    {
+      "id": "QDAY-GOODS-001",
+      "integration": "aevum",
+      "requirement": "Atomic canonical goods order, explicit token consent, exclusive rail and settlement/stock boundary",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/qday_orders.py",
+        "migrations/013_qday_goods_orders.sql",
+        "commerce/tenant_orders.py",
+        "commerce/tenant_reservations.py"
+      ],
+      "test_files": [
+        "tests/integration/test_qday_goods_orders_postgres.py"
+      ],
+      "test_command": "python -m pytest -q tests/integration/test_qday_goods_orders_postgres.py",
+      "observed_result": "47 actual isolated PostgreSQL/local-signature/restore cases and5 additional adversarial probes independently pass; RPC is synthetic. Frozen full1318 passed/6 skipped/38 warnings,87.44% line coverage. Public integration remains inactive.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_goods_orders_2026-11-28.json"
+      ],
+      "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
+      "blocker": "Actual merchant token approval, hosted grants/migration/legacy cutover, monitored review resolution, reviewed router and genuine settlement remain",
+      "next_action": "Use the protected opt-in wallet workflow after all deployment and merchant gates pass; public activation remains off"
+    },
+    {
+      "id": "QDAY-WALLET-FUNDING-001",
+      "integration": "aevum",
+      "requirement": "Observe dedicated test buyer wallet funding on official network and asset",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "integrations/aevum/config.py",
+        "integrations/aevum/rpc.py"
+      ],
+      "test_files": [],
+      "test_command": "Bounded eth_chainId/eth_getBlockByNumber/eth_getCode/eth_getBalance/eth_call read-only requests",
+      "observed_result": "At block4326196, chain44005,1 tQDAY and5 tUSD8 with six decimals; same-block hash rechecked. No correlated faucet TX, wallet control signature, buyer consent or invoice settlement.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json"
+      ],
+      "verified_commit": "b2dac56d0fed1cdf8e86ef0935d96cccb516fa9f",
+      "blocker": "",
+      "next_action": "Use the scoped proof and exact-consent workflow when hosted checkout is ready; never ask for a private key"
+    },
+    {
+      "id": "QDAY-WALLET-UI-001",
+      "integration": "aevum",
+      "requirement": "Protected quote-to-wallet consent, reconciliation and scoped fulfillment UI",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/qday_checkout.py",
+        "integrations/aevum/checkout_config.py",
+        "static/js/qday_checkout.js",
+        "commerce/qday_orders.py",
+        "templates/qday_checkout.html",
+        "templates/qday_orders.html"
+      ],
+      "test_files": [
+        "tests/integration/test_qday_checkout_http.py",
+        "tests/e2e/test_qday_checkout.py",
+        "tests/e2e/test_qday_wallet_connection.py",
+        "tests/e2e/test_qday_wallet_controls.py",
+        "tests/security/test_qday_checkout_config.py",
+        "tests/security/test_qday_rpc_budget.py"
+      ],
+      "test_command": "python -m pytest -q tests/integration/test_qday_checkout_http.py tests/e2e/test_qday_checkout.py tests/e2e/test_qday_wallet_connection.py tests/e2e/test_qday_wallet_controls.py tests/security/test_qday_checkout_config.py tests/security/test_qday_rpc_budget.py",
+      "observed_result": "Source efdc841: full1392 passed/5 opt-in live skips/38 warnings;87.65% line coverage. Actual local PG/TLS Chromium/ECDSA; identity, wallet and RPC are synthetic. Exact CI all5 jobs passed: optional175/0 at92.56%; core1267/14 at82.42%. No hosted activation/payment.",
+      "evidence_paths": [
+        "docs/hackathon-mania/QDAY_WALLET_CHECKOUT.md",
+        "docs/hackathon-mania/evidence/qday_wallet_checkout_2026-11-28.json"
+      ],
+      "verified_commit": "efdc841f4dbe8362b0777f60bdf4abe25e7c9504",
+      "blocker": "Authentic merchant/token approval, reviewed deployment/runtime policy, hosted migrations/grants/cutover/operations and actual wallet-approved transfer",
+      "next_action": "Complete hosted/operator gates; record genuine wallet workflow separately from deterministic tests"
+    },
+    {
+      "id": "REACTIVE-ADVICE-001",
+      "integration": "reactive",
+      "requirement": "Runtime-pinned correlated receipts drive one durable scoped catalog-grounded AI dispatch with replay/quota/recovery controls",
+      "source_url": "https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/reactive_advice.py",
+        "integrations/reactive/verified_loop.py",
+        "integrations/reactive/runtime.py",
+        "integrations/reactive/advisor.py",
+        "scripts/reactive_advice.py",
+        "migrations/014_reactive_advice.sql",
+        "requirements-reactive.txt"
+      ],
+      "test_files": [
+        "tests/commerce/test_reactive_verified_loop.py",
+        "tests/integration/test_reactive_advice_postgres.py",
+        "tests/security/test_reactive_runtime.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
+      "observed_result": "122 passed; 93.03% scoped line coverage; independent 121 focused +8 adversarial +1 restore pass. All event/model inputs synthetic; actual disposable PG17.6/backup/restore. Full frozen runtime 1507 passed/5 opt-in live skips, 87.92%. Exact-source CI46139262359: all5 jobs pass; focused122/0 at92.64% onPython3.14.",
+      "evidence_paths": [
+        "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
+        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
+      ],
+      "verified_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
+      "blocker": "Not activated hosted; no genuine deployed loop or associated real model run. Internal caller authentication, coordinated grants/policy, single authoritative retained database and operational acceptance required.",
+      "next_action": "Keep internal and opt-in; complete reviewed deployment/history cutover and authorized real workflow before claiming live completion."
+    },
+    {
+      "id": "TERMINAL3-SDK-READ-001",
+      "integration": "terminal3",
+      "requirement": "Use official pinned stateless SDK to inspect exact identity, readonly descriptor and both delegation edges without granting execution authority",
+      "source_url": "https://docs.terminal3.io/developers/adk/reference",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/terminal3/sdk_boundary.mjs",
+        "integrations/terminal3/package.json",
+        "integrations/terminal3/package-lock.json",
+        "scripts/terminal3_inspect.mjs",
+        "integrations/terminal3/confidential_transport.mjs",
+        "integrations/terminal3/manifest_fetch.mjs",
+        "integrations/terminal3/manifest_loader.mjs",
+        "integrations/terminal3/manifest_worker.mjs"
+      ],
+      "test_files": [
+        "tests/commerce/terminal3_sdk.test.mjs",
+        "tests/commerce/terminal3_transport.test.mjs"
+      ],
+      "test_command": "npm test --prefix integrations/terminal3",
+      "observed_result": "New default CLI requires official TLS-key attestation before relaying the agent key. Signed-manifest floor and killable credential-free worker,64KiB body cap, Node-only fixed endpoint.51 Node tests97.24%, independent review. Actual keyless endpoint attestation remains unavailable; no credentialed discovery or protected invocation.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
+        "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
+        "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+      "blocker": "Actual org/agent DIDs now exist; real opaque-key discovery, delegation, contract ownership and accepted attestation/protected invocation remain.",
+      "next_action": "Implement a reviewed useful scoped contract and merchant-principal approval; resolve accepted confidential transport before sending the opaque agent key."
+    },
+    {
+      "id": "OPS-ACCESS-RETENTION-001",
+      "integration": "platform",
+      "requirement": "One bounded default-dry-run batch removes only old expired sessions/quota records with atomic audit and contention failure rollback",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/access_cleanup.py",
+        "commerce/platform_migrations.py",
+        "scripts/platform_admin.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_access_cleanup.py",
+        "tests/integration/test_access_cleanup_postgres.py",
+        "tests/security/test_access_cleanup_cli.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_access_cleanup.py tests/integration/test_access_cleanup_postgres.py tests/security/test_access_cleanup_cli.py --cov=commerce.access_cleanup --cov-branch --cov-fail-under=85",
+      "observed_result": "26 checks pass;100% new-module line/branch coverage, actual disposable PostgreSQL/SQLite. Independent26+contention/audit probes. No hosted deletion or scheduling. Exact-source e1f0a2d CI46142162425 all6 jobs pass; dedicated26/0,100% lines/branches.",
+      "evidence_paths": [
+        "docs/pilot/ACCESS_RETENTION.md",
+        "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json"
+      ],
+      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+      "blocker": "Hosted restricted maintenance identity/grants, restore rehearsal, approved retention schedule/alerts and operator execution remain.",
+      "next_action": "Review private staging backup/grants and dry-run counts before any separately approved hosted apply or scheduling."
+    },
+    {
+      "id": "TERMINAL3-PROVISION-001",
+      "integration": "terminal3",
+      "requirement": "Authenticate the configured developer and provision one private org-owned agent without duplicate orgs, publishing, automatic funding or business data grants",
+      "source_url": "https://docs.terminal3.io/developers/agents/provision-org-agent",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "docs/hackathon-mania/TERMINAL3_SDK_READS.md"
+      ],
+      "test_files": [],
+      "test_command": "Isolated pinned full SDK5.44.1: verified encrypted admin session; myOrgs/createOrganisation/amIAdmin/listAgents/createAgent/agentCardGet. Local operator scripts and hashes in evidence; no secret-bearing reproduction command.",
+      "observed_result": "2026-11-28 12:02–12:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
+      ],
+      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+      "blocker": "Provisioning is not useful agent execution, TLS-to-enclave binding, signed usage/adoption or submission completion.",
+      "next_action": "Review actual scoped protected workflow and permission/credit/transport gates before agent execution."
+    },
+    {
+      "id": "TERMINAL3-PRIVATE-QUOTE-001",
+      "integration": "terminal3",
+      "requirement": "Prepare a private fixed-quote policy from an unchanged buyer-owned inventory hold without modifying financial state",
+      "source_url": "https://docs.terminal3.io/developers/adk/get-started/walkthrough/write-contract",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/terminal3_procurement.py"
+      ],
+      "test_files": [
+        "tests/integration/test_terminal3_procurement_postgres.py"
+      ],
+      "test_command": "See docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+      "observed_result": "16 native Rust tests and actual component build/validation;23 focused Python checks with real disposable PG and synthetic business inputs.51 Node tests. Independent review passes. No live TEE/agent result.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+      "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
+      "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
+    },
+    {
+      "id": "TERMINAL3-VAULT-LOCAL-001",
+      "integration": "terminal3",
+      "requirement": "Build a least-privilege TEE component that returns only fixed-quote eligibility, denies delegated writes and has no HTTP/payment capability",
+      "source_url": "https://docs.terminal3.io/developers/adk/get-started/walkthrough/write-contract",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/terminal3/procurement-vault/src/lib.rs",
+        "integrations/terminal3/procurement-vault/wit/world.wit",
+        "scripts/verify_t3_capabilities.py"
+      ],
+      "test_files": [
+        "integrations/terminal3/procurement-vault/tests/workflow.rs",
+        "tests/security/test_t3_component_capabilities.py"
+      ],
+      "test_command": "See docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+      "observed_result": "16 native Rust tests and actual component build/validation;23 focused Python checks with real disposable PG and synthetic business inputs.51 Node tests. Independent review passes. No live TEE/agent result.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+      "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
+      "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
+    },
+    {
+      "id": "FLAGSMITH-LOCAL-SETUP-001",
+      "integration": "flagsmith",
+      "requirement": "Isolated local evaluation stack with successful migration, connected built-in warehouses and authenticated CLI; excludes A/B experiment and submission",
+      "source_url": "https://docs.flagsmith.com/experimentation/self-hosting",
+      "status": "VERIFIED_COMPLETE",
+      "implementation_files": [
+        "flagsmith/docker-compose.yml",
+        "flagsmith/docker-compose.override.yml",
+        "flagsmith/compose",
+        "flagsmith/bootstrap.py"
+      ],
+      "test_files": [
+        "flagsmith/test_bootstrap.py"
+      ],
+      "test_command": "python -m pytest -q flagsmith/test_bootstrap.py",
+      "observed_result": "17 synthetic regressions pass; actual local migration0 and health200, Development/Production built-in PostgreSQL warehouses connected, CLIv2.0.0 auth and expected project list pass; saved key recovered without duplicate. No experiment events/results or deployment claimed.",
+      "evidence_paths": [
+        "flagsmith/setup-evidence.json",
+        "flagsmith/README.md",
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "7aed5a6bcad94e7533fecff008e96439798e43c1",
+      "blocker": "",
+      "next_action": "Review proposed A/B app changes with operator before edits and experiment start; preserve unrelated drafts and verify actual exposures/conversions/results separately."
+    },
+    {
+      "id": "FLAGSMITH-EXPERIMENT-001",
+      "integration": "flagsmith",
+      "requirement": "Real local SDK browser exposure and persisted-quote conversion experiment with provider-computed results and reconciled evidence",
+      "source_url": "https://docs.flagsmith.com/experimentation/run-an-experiment",
+      "status": "VERIFIED_COMPLETE",
+      "implementation_files": [
+        "integrations/flagsmith/experiment.py",
+        "integrations/flagsmith/workflow.py",
+        "web/experimentation.py",
+        "web/commerce_routes.py",
+        "static/checkout/checkout.js",
+        "scripts/flagsmith_experiment_admin.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_flagsmith_experiment.py",
+        "tests/commerce/test_flagsmith_routes.py",
+        "tests/commerce/test_flagsmith_workflow.py",
+        "tests/commerce/test_flagsmith_workflow_adversarial.py",
+        "tests/commerce/test_flagsmith_admin.py",
+        "tests/e2e/test_flagsmith_experience.py",
+        "tests/integration/test_flagsmith_postgres.py",
+        "tests/commerce/test_flagsmith_demo.py"
+      ],
+      "test_command": "See submissions/flagsmith/TEST_REPORT.md",
+      "observed_result": "99 focused passes,94.12% scoped line+branch;28 independent browser checks;2 actual PostgreSQL checks; actual Flagsmith snapshot205 exposures/102 quote conversions reconciles with ledger and102 persisted quotes. Synthetic traffic/catalog/ranking, not adoption, payments or a winning variant.",
+      "evidence_paths": [
+        "docs/hackathon-mania/submissions/flagsmith/evidence/flagsmith-results.json",
+        "docs/hackathon-mania/submissions/flagsmith/evidence/reconciliation.json",
+        "docs/hackathon-mania/submissions/flagsmith/TEST_REPORT.md"
+      ],
+      "verified_commit": "68027e6567de3e34b53ae808e5392fdd35af3690",
+      "blocker": "",
+      "next_action": "Keep collection configuration frozen; publication/submission gate is tracked separately."
+    },
+    {
+      "id": "FLAGSMITH-SUBMISSION-001",
+      "integration": "flagsmith",
+      "requirement": "Publish reviewed source and short actual video, verify candidate CI, then submit registered Track01 entry",
+      "source_url": "https://www.wemakedevs.org/hackathons/flagsmith/submit",
+      "status": "BLOCKED",
+      "implementation_files": [],
+      "test_files": [],
+      "test_command": "",
+      "observed_result": "Operator confirms registered and submission form opens; local package and video prepared. Nothing submitted or publicly published. Operator declined publication and requested everything remain local; no push, public upload, deployment or form submission occurred.",
+      "evidence_paths": [
+        "docs/hackathon-mania/submissions/flagsmith/SUBMISSION_CHECKLIST.md",
+        "docs/hackathon-mania/submissions/flagsmith/ELIGIBILITY.md"
+      ],
+      "verified_commit": "68027e6567de3e34b53ae808e5392fdd35af3690",
+      "blocker": "Operator explicitly chose to keep everything local. Publication is deferred; public candidate CI, video URL and actual submission remain unverified.",
+      "next_action": "Retain the reviewed local package. Resume publication or submission only after a later explicit operator instruction."
+    }
+  ]
+}

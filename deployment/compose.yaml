@@ -1,0 +1,37 @@
+services:
+  database:
+    image: postgres:17.6-bookworm
+    environment:
+      POSTGRES_DB: dealpilot_staging
+      POSTGRES_USER: dealpilot
+      POSTGRES_PASSWORD: ${STAGING_DATABASE_PASSWORD:?Set a local staging database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealpilot -d dealpilot_staging"]
+      interval: 5s
+      retries: 10
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    env_file: ../.env.staging
+    environment:
+      PYTHON_DOTENV_DISABLED: "1"
+      PAYPAL_ENV: sandbox
+      ENABLE_TELEGRAPH: "false"
+      ENABLE_CMC: "false"
+      TELEGRAPH_RECEIPT_DB: /app/data/telegraph.sqlite
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["evidence:/app/data"]
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  database:
+  evidence:

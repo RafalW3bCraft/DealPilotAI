@@ -21,4 +21,4 @@ Consolidated twelve overlapping baseline/release reports into architecture, audi
 | `b580736` | 2026-11-01 | Merge pull request #11 from RafalW3bCraft/feature/paypal-ai-dealpilot-2026 |
 | `c8f80ac` | 2026-11-01 | feat: paypan hackathon project |
 
-The October 31–November 1 commerce/AI/PayPal commits represent significant additions during the hackathon period. The organizer decides eligibility. Current readiness is recorded only in [the release gate matrix](docs/release/RELEASE_GATE_MATRIX.md).
+The October 31–November 1 commerce/AI/PayPal commits represent significant additions during the hackathon period. The organizer decides eligibility. Current readiness is recorded only in [the release gate matrix](release/RELEASE_GATE_MATRIX.md).

@@ -43,7 +43,7 @@
       </p>
       <p class="dp-fulfillment">{{ fulfillment }}</p>
       {% if not checkout_enabled|default(true) %}
-        <p class="dp-alert dp-alert-info" role="status">Merchant checkout is currently unavailable. This quote stays in the demo session, and starting checkout will not create a payment.</p>
+        <p class="dp-alert dp-alert-info" role="status">Merchant checkout is currently unavailable. You can review this quote, but starting checkout will not create a payment.</p>
         {% if cart_enabled|default(true) and not quote.expired %}
         <button id="dp-checkout-btn" class="dp-btn dp-btn-primary dp-btn-block"
                 data-quote-id="{{ quote.quote_id }}">Check checkout <span aria-hidden="true">→</span></button>

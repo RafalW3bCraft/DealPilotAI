@@ -1,0 +1,28 @@
+{
+  "verified": false,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": false,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "model output was not a catalog SKU",
+  "catalog_tool_observed": true,
+  "output_format": "non-json",
+  "output_characters": 190,
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 4,
+  "maximum_provider_requests": 6,
+  "source_commit": "849b1aa1094b9f66b33044b995c3bbb284117f54",
+  "recorded_utc": "2026-11-27T07:25:07.840206+00:00",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "exit_code": 1,
+  "optional_requirements_sha256": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71",
+  "limitations": [
+    "Synthetic catalog only",
+    "Not hosted or real merchant adoption",
+    "No payment or settlement",
+    "Submission destination, demo and eligibility still require verification"
+  ]
+}

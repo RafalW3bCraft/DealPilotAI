@@ -1,0 +1,49 @@
+{
+  "verified": true,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": true,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "openminion turn completed",
+  "catalog_tool_observed": true,
+  "output_format": "json-object",
+  "output_characters": 110,
+  "sdk_diagnostics": {
+    "run_state": "completed",
+    "termination_reason": "unknown",
+    "finalization_status": "final_answer"
+  },
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 3,
+  "maximum_provider_requests": 6,
+  "provider_response_shapes": [
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "contains-json",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    }
+  ],
+  "recorded_utc": "2026-11-27T15:37:54.057644+00:00",
+  "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "exit_code": 0,
+  "purpose": "One successful-run reproduction in a new temporary SDK runtime; no retry loop",
+  "limits": [
+    "Same isolated sample catalog and shopping task",
+    "Real SDK/model; no production merchant data, writes or financial operation",
+    "Two consecutive passes demonstrate this example, not a production reliability claim"
+  ]
+}

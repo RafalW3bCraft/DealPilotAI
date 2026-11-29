@@ -1,0 +1,299 @@
+{
+  "recorded_utc": "2026-11-27T17:45:29.422391+00:00",
+  "branch": "hackathon-mania",
+  "application_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+  "deployment": {
+    "domain": "https://ifdeal.tech",
+    "revision": "dealpilotai-staging-00027-zuq",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:d93346a076d06b0a9ae1e17e1c02b19ca578d2f2b8e91a2a5cec43375857c305",
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "dealpilotai-staging-00027-zuq"
+      }
+    ],
+    "max_service_instances": 1,
+    "max_revision_instances": 1,
+    "concurrency": 4,
+    "schema_version": 9,
+    "hosting_version_unchanged": "fbdeea0ac0047e0a",
+    "rollback_revision": "dealpilotai-staging-00024-xow",
+    "rollback_application": "75b1eb764c97d62fff36c7fd206c105687a48c0a",
+    "guest_cutover_until_utc": "2026-11-28T17:29:59+00:00",
+    "flags": {
+      "ENABLE_PLATFORM": "true",
+      "ENABLE_SHOPPER_ACCOUNTS": "true",
+      "ENABLE_PUBLIC_ACCOUNTS": "true",
+      "ENABLE_MERCHANT_ACCOUNTS": "false",
+      "ENABLE_MERCHANT_CHECKOUT": "false",
+      "ENABLE_TENANT_PAYPAL_SANDBOX": "false",
+      "ENABLE_EXTERNAL_AFFILIATE": "false",
+      "ENABLE_AMAZON_CREATORS": "false"
+    }
+  },
+  "database": {
+    "backup_id": "1795799821307",
+    "backup_status": "SUCCESSFUL",
+    "migration_execution": "dealpilot-platform-migrate-7wb4r",
+    "owner_execution": "dealpilot-owner-bootstrap-qmffk",
+    "job_application": "85fa789a6d79d09bd7b9f2fe4c9c8db92f34841c",
+    "no_seeded_catalog": true,
+    "destructive_hosted_fixtures_run": false,
+    "hosted_restore_drill_run": false
+  },
+  "real_account": {
+    "operator_report": "Sign-in/session true; owner-area page accessible; sign-out/session false.",
+    "correlated_request_metadata": [
+      {
+        "timestamp": "2026-11-27T17:36:29.913807Z",
+        "path": "/api/shopper/session",
+        "method": "POST",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:36:30.592971Z",
+        "path": "/api/shopper/session",
+        "method": "GET",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:38:26.722022Z",
+        "path": "/owner",
+        "method": "GET",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:38:32.699577Z",
+        "path": "/owner/moderation",
+        "method": "GET",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:39:57.553183Z",
+        "path": "/api/shopper/session",
+        "method": "GET",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:40:00.076154Z",
+        "path": "/api/shopper/logout",
+        "method": "POST",
+        "status": 200,
+        "revision": "dealpilotai-staging-00024-xow"
+      },
+      {
+        "timestamp": "2026-11-27T17:40:00.482990Z",
+        "path": "/api/shopper/session",
+        "method": "GET",
+        "status": 401,
+        "revision": "dealpilotai-staging-00024-xow"
+      }
+    ],
+    "verified_application": "75b1eb764c97d62fff36c7fd206c105687a48c0a",
+    "verified_revision": "dealpilotai-staging-00024-xow",
+    "password_entered_by_agent": false,
+    "admin_impersonation_used": false,
+    "limitation": "Real user password login was not repeated on 00027; its only subsequent code change redirects public legacy entries. Anonymous opaque session continuity across that image rollout passed.",
+    "operator_confirmed": true
+  },
+  "provider_configuration": {
+    "timestamp_utc": "2026-11-27T17:40:55Z",
+    "before": {},
+    "after": {
+      "passwordPolicyEnforcementState": "ENFORCE",
+      "passwordPolicyVersions": [
+        {
+          "customStrengthOptions": {
+            "minPasswordLength": 12
+          },
+          "schemaVersion": 1
+        }
+      ],
+      "lastUpdateTime": "2026-11-27T17:40:54.772767Z"
+    },
+    "email_password_enabled": true,
+    "password_required": true,
+    "custom_domain_authorized": true,
+    "email_enumeration_protection": true,
+    "new_accounts_created": false,
+    "existing_passwords_force_upgraded": false
+  },
+  "anonymous_domain_checks": {
+    "timestamp_utc": "2026-11-27T17:32:29Z",
+    "base_url": "https://ifdeal.tech",
+    "routes": {
+      "/": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/privacy": 200,
+      "/shopper/account": 200,
+      "/stores": 200,
+      "/community": 200,
+      "/offers": 200,
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/owner": 302,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "tls_verified": true,
+    "opaque_cookie_forwarded": true,
+    "secure_httponly_samesite": true,
+    "csrf_enforced": true,
+    "anonymous_session_revoked": true,
+    "invalid_identity_denied": true,
+    "new_payments_disabled": true,
+    "real_user_sign_in": false,
+    "catalog_count": 0
+  },
+  "final_domain_checks": {
+    "timestamp_utc": "2026-11-27T17:40:42Z",
+    "source": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+    "revision": "dealpilotai-staging-00027-zuq",
+    "ci_run": 46042987218,
+    "readiness": 200,
+    "legacy_redirect": 302,
+    "anonymous_opaque_session_survived_image_rollout": true,
+    "real_user_sign_in_verified": false,
+    "rollback_revision": "dealpilotai-staging-00024-xow"
+  },
+  "tests": {
+    "full_local_command": "PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<isolated dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same> python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term --cov-report=json:<artifact> --junitxml=<artifact> -q",
+    "local": {
+      "passed": 1075,
+      "skipped": 5,
+      "warnings": 38,
+      "seconds": 294.34,
+      "line_coverage_percent": 86.80830632577121,
+      "python": "3.13.5",
+      "disposable_postgresql": true,
+      "chromium": true,
+      "providers_and_finance_doubled_in_ci": true
+    },
+    "ci": {
+      "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46042987218",
+      "source": "cb58080d913793cc8b720b4328a2ff0b9f059704",
+      "core_total": 1080,
+      "core_passed": 1071,
+      "core_skipped": 9,
+      "core_failures": 0,
+      "sdk_passed": 94,
+      "sdk_failures": 0,
+      "line_rate": 0.868
+    },
+    "initial_failed_run": "4 failed,1070 passed,5 skipped,38 warnings; UI contracts repaired, failing cases and full final suite rerun.",
+    "focused": {
+      "activation": 30,
+      "availability": 28,
+      "new_navigation_browser": 2,
+      "legacy_entry": 30
+    },
+    "independent_review": "20 distinct account/route/browser cases, 12 page and 3 keyboard-menu checks; final legacy-entry delta: 6 focused cases. No remaining material scoped finding.",
+    "compile_ruff_pipcheck": true,
+    "core_and_optional_lock_audits": "passed in exact-source CI",
+    "source_secret_scan": "three application commits, zero leaks; available-history CI scan passed",
+    "types_and_branch_coverage": "not claimed"
+  },
+  "remaining": {
+    "authentic_merchant_catalog": false,
+    "amazon_creators_credentials_present": false,
+    "actual_amazon_product_response": false,
+    "affiliate_worker_deployed": false,
+    "financial_transactions_executed": false,
+    "live_payments_enabled": false,
+    "new_cortensor_model_run_this_checkpoint": false,
+    "production_ready": false,
+    "any_hackathon_ready_to_submit": false,
+    "engineering": [
+      "QDay invoice-specific on-chain payment binding and wallet workflow",
+      "remaining sponsor-specific protocols/runtime evidence",
+      "refund/dispute and shipping operations",
+      "monitoring, cleanup scheduling, hosted recovery and privacy/abuse operations"
+    ],
+    "external": [
+      "authentic merchant offering data or approved Amazon Creators access",
+      "authorized provider/network transactions and relevant sponsor access",
+      "event eligibility decisions and required publication/submission actions",
+      "historical credential revocation confirmation"
+    ]
+  },
+  "release_id": "staging-accounts-2026-11-27-cb58080",
+  "initial_git_state": {
+    "branch": "hackathon-mania",
+    "head": "3e80b6a36cbbafc8c45f2d6c866c851f54a540bc",
+    "preserved_untracked": "docs/hackathon-mania/task-check-dec22.md"
+  },
+  "ordinary_domain_browser": {
+    "timestamp_utc": "2026-11-27T17:45:58.753129+00:00",
+    "pages": [
+      {
+        "path": "/",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/shopper/account",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/community",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/integrations",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/privacy",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/offers",
+        "status": 200,
+        "no_overflow": true
+      },
+      {
+        "path": "/shop",
+        "status": 200,
+        "no_overflow": true
+      }
+    ],
+    "actual_firebase_sdk_loaded": true,
+    "popup_backend_connected": true,
+    "empty_catalog_guidance": "No verified merchant catalog is published yet.",
+    "real_user_credentials_entered": false,
+    "prior_probe_failure": "Ambiguous text locator matched main and popup assistant buttons; rerun uses unique launcher ID.",
+    "popup_completed_check_utc": "2026-11-27T17:53:36.550677+00:00",
+    "popup_http_status": 409,
+    "popup_response": {
+      "error": "No verified merchant catalog is published yet."
+    },
+    "popup_busy_cleared": true,
+    "popup_page_errors": [],
+    "probe_correction": "Earlier broad text assertion matched the loading message. This check waits for the actual POST response and completed rendering.",
+    "model_invoked": false
+  },
+  "dependency_locks": {
+    "requirements.lock": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+    "requirements-cortensor.txt": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71"
+  },
+  "account_provider_configuration_record": "deployment/firebase/auth-policy.json",
+  "acceptance_status_counts": {
+    "BLOCKED": 7,
+    "TESTED_LIVE": 6,
+    "TESTED_MOCK": 10
+  },
+  "acceptance_scope_note": "Non-exhaustive registry; TESTED_LIVE is scoped evidence, not VERIFIED_COMPLETE or an overall completion percentage.",
+  "last_reviewed_utc": "2026-11-27T17:54:30.728022+00:00",
+  "claims_review": "Three documentation/probe findings corrected and independently rechecked; no remaining scoped finding."
+}

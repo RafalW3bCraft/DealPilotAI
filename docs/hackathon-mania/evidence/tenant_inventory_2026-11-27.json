@@ -1,0 +1,122 @@
+{
+  "recorded_utc": "2026-11-27T11:13:57.338001+00:00",
+  "branch": "hackathon-mania",
+  "application_commit": "d6e5c80c10870a1b21171e111692d7fa5253bfa9",
+  "python_version": "3.13.5",
+  "requirements_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "full_suite": {
+    "passed": 913,
+    "failed": 0,
+    "skipped": 5,
+    "warnings": 26,
+    "seconds": 180.27,
+    "coverage_percent": 86.54708520179372,
+    "reservation_module_line_coverage": 91.95402298850574,
+    "command": "TEST_POSTGRES_URL=<disposable dealpilot_test> EVIDENCE_TEST_POSTGRES_URL=<same database> python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=json --cov-report=term --junitxml=<artifact>",
+    "skips": [
+      {
+        "test": "test_aevum_chain_id_is_44005",
+        "reason": "set AEVUM_LIVE=1"
+      },
+      {
+        "test": "test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+        "reason": "set BCH_LIVE=1"
+      },
+      {
+        "test": "test_openminion_echo_turn_stays_catalog_priced",
+        "reason": "set CORTENSOR_LIVE=1"
+      },
+      {
+        "test": "test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+        "reason": "set REACTIVE_LIVE=1"
+      },
+      {
+        "test": "test_live_discovery_and_unpaid_ask_returns_402",
+        "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+      }
+    ]
+  },
+  "focused_suite": {
+    "passed": 29,
+    "databases": [
+      "SQLite",
+      "disposable PostgreSQL with generated test schemas"
+    ],
+    "browser": "mobile Chromium",
+    "identity": "provider double",
+    "merchant_data": "synthetic isolated fixtures"
+  },
+  "static_checks": {
+    "compileall": "passed",
+    "ruff": "passed",
+    "pip_check": "passed",
+    "core_pip_audit": "no known vulnerabilities",
+    "current_secret_scan": "No current ignored secret values matched tracked files",
+    "full_history_scan": "Gitleaks 8.30.1: 17 reviewed non-secret historical matches, zero unreviewed after exact fingerprint exceptions; new synthetic token control still detected. See secret_scan_2026-11-27.json.",
+    "type_check": "not configured or run"
+  },
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "revision": "dealpilotai-staging-00016-zew",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:15c356e7f1e29e34a5a0b00828433e44d9a0cb05963cf8d5ede44d6789588d09",
+    "traffic_percent": 100,
+    "service_maximum_instances": 1,
+    "revision_maximum_instances": 1,
+    "hosting_version": "ad2a47f09080f8f1",
+    "rollback_revision": "dealpilotai-staging-00014-toz",
+    "account_platform_flags": false,
+    "payments_enabled": false,
+    "hosted_platform_migrations_applied": false
+  },
+  "candidate_checks": {
+    "revision": "dealpilotai-staging-00016-zew",
+    "checks": {
+      "/": 200,
+      "/shop": 200,
+      "/api/health": 200,
+      "/api/ready": 503,
+      "/api/catalog": 200,
+      "/api/users": 403,
+      "/shopper/account": 404,
+      "/community": 404,
+      "/messenger": 404,
+      "/reservations": 404
+    },
+    "catalog_count": 0,
+    "ai_status": 409,
+    "stable_csrf": true,
+    "public_account_flags": false
+  },
+  "domain_browser_checks": {
+    "root_status": 200,
+    "shop_status": 200,
+    "ai_status": 409,
+    "empty_catalog_guidance": true,
+    "catalog_count": 0,
+    "page_errors": [],
+    "mobile_overflow": false,
+    "account_status": 404,
+    "reservations_status": 404
+  },
+  "container_check": {
+    "eight_disposable_legacy_inventory_rows_unchanged": true,
+    "catalog_count": 0,
+    "ai_status": 409,
+    "provider_calls": 0,
+    "account_and_hold_routes_enabled": false,
+    "correct_empty_state": true
+  },
+  "review": {
+    "method": "ECC security/verification guidance and separate source self-review of authorization, row-lock ordering, replay, migration, expiry and UI approval boundaries",
+    "independent_review": "not performed; remains an activation gate"
+  },
+  "limitations": [
+    "Actual user/provider shared-session sign-in is unverified; no accessible private operator browser/password.",
+    "Authentic merchant inventory is absent.",
+    "Unpaid holds do not implement or authorize payment, fulfillment, refund or external reconciliation.",
+    "Migration 008 is tested locally but not applied to hosted data; public flags remain off.",
+    "Hosted recovery/operations and exact candidate remote CI remain pending.",
+    "No sponsor transaction, adoption metric or completed submission is claimed."
+  ]
+}

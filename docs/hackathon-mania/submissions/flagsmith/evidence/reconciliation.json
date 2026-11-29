@@ -1,0 +1,42 @@
+{
+  "observed_at_utc": "2026-11-29T08:53:20.021180+00:00",
+  "runtime_source_commit": "72884d2a960e0b849d4a39cd5ecc30b296acab31",
+  "operator_helper_source_commit": "376ba87b6da7ca1845a1da5741d882a029fa19b9",
+  "provider_results_as_of": "2026-11-29T08:47:33.692547Z",
+  "provider_matches_durable_ledger": true,
+  "ledger": {
+    "control": {
+      "exposures": 112,
+      "conversions": 57
+    },
+    "transparent_budget": {
+      "exposures": 93,
+      "conversions": 45
+    }
+  },
+  "persisted_quotes": 102,
+  "warehouse_event_count_observed": 307,
+  "payments": 0,
+  "synthetic": true,
+  "cohorts": {
+    "main": {
+      "exposures": 200,
+      "conversions": 99
+    },
+    "interrupted_diagnostics": {
+      "exposures": 4,
+      "conversions": 2
+    },
+    "recorded_walkthrough": {
+      "exposures": 1,
+      "conversions": 1
+    }
+  },
+  "diagnostic_note": "Each interrupted batch recorded only one completed browser session, but its second context already sent one exposure and created one quote. All four diagnostic identities are retained in ledger and provider results.",
+  "limitations": [
+    "Pseudonymous browser sessions are not unique people.",
+    "SUBMITTED alone is not ingestion proof; the aggregate provider result independently corroborates this frozen run.",
+    "No deletion, forced assignment or favorable rerun.",
+    "Running result snapshot; not an ended experiment or a winner."
+  ]
+}

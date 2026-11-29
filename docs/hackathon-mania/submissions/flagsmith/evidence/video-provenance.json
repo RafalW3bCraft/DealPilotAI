@@ -1,0 +1,15 @@
+{
+  "package": "imageio-ffmpeg",
+  "version": "0.8.1",
+  "official_source": "https://pypi.org/project/imageio-ffmpeg/0.8.1/",
+  "binary_sha256": "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d",
+  "version_output": "ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers",
+  "scope": "isolated /tmp editing tool only; not an application/runtime dependency",
+  "editing": "Existing actual control screenshot, actual treatment/quote/report browser recording, actual provider screenshot, and original explanatory slides composed using concat. No fabricated interface/results or new experiment events.",
+  "input_hashes": {
+    "docs/hackathon-mania/submissions/flagsmith/evidence/browser-traffic-control.png": "e68b60ef8f6cf59bf5cd35c1de335b156e79e49c9e0b5dfbdeb766309722e789",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/dashboard-results.png": "d73bca6a2b477c6c14905c8277533e0ebde747fb323af9da633b5a968ff8ecac",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/walkthrough.webm": "817816d2ed6a98fa250ad07474f1eceb5f9a5e34fda1c4fc01137f12092589f2"
+  },
+  "duration_seconds": 126.96
+}

@@ -1,0 +1,214 @@
+{
+  "branch": "hackathon-mania",
+  "application_source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+  "scope": "Internal SQLite router plan reservation; not settlement or public payment activation",
+  "implementation_files": [
+    "integrations/aevum/router_dispatch.py",
+    "integrations/aevum/bound_invoices.py"
+  ],
+  "test_files": [
+    "tests/commerce/test_aevum_router_dispatch.py"
+  ],
+  "local_full_suite": {
+    "passed": 1168,
+    "skipped": 5,
+    "warnings": 39,
+    "seconds": 216.09,
+    "python": "3.13.5",
+    "line_coverage_percent": 87.01344243132671,
+    "reservation_module_line_coverage_percent": 94.84536082474227,
+    "postgres": "actual disposable local PostgreSQL",
+    "browser": "actual Chromium",
+    "providers": "doubles except separately named historical genuine probes"
+  },
+  "focused": {
+    "combined_qday_passed": 205,
+    "independent_combined_passed": 205,
+    "new_reservation_cases_passed": 32,
+    "after_full_run_test_only_repair": "Closed the malformed-history fixture connection (32 passed), then codified the separate-process abrupt-exit probe as a regression (33 reservation cases and206 combined QDay cases passed). No application runtime change.",
+    "final_combined_qday_passed": 206,
+    "final_reservation_cases_passed": 33,
+    "independent_final_reservation_cases_passed": 33,
+    "independent_final_reservation_seconds": 0.95
+  },
+  "independent_review": {
+    "final_remaining_material_findings_in_internal_scope": 0,
+    "repaired": [
+      "Unknown identity primary-key/collation/history shapes rejected",
+      "Inspection validates canonical retained policy and plan",
+      "Current store-instance confirmation floor enforced on first request/retry",
+      "Blank historical actor rejected before returning calldata"
+    ],
+    "extra_probes": [
+      "Default SQLite recursive_triggersOFF UPDATE OR REPLACE/rowid/PK collisions denied",
+      "Reservation replacement and legacy same-ID insert denied",
+      "Restart/idempotency and expiry retention preserved",
+      "Malformed duplicate/no-PK history and fake inspect policy rejected"
+    ],
+    "no_external_rpc_or_funds": true
+  },
+  "ci": {
+    "source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129",
+    "status": "success",
+    "core_passed": 1164,
+    "core_skipped": 9,
+    "core_seconds": 167.574,
+    "core_line_coverage_percent": 87.01,
+    "pinned_sdk_passed": 94,
+    "qday_local_evm": "passed",
+    "reactive_local_evm": "passed",
+    "audits_and_secret_scan": "passed",
+    "nonblocking_annotations": "Actions Node20 deprecation; runner forces Node24"
+  },
+  "static_checks": [
+    "compileall",
+    "Ruff",
+    "pip check",
+    "git diff --check",
+    "staged source secret scan"
+  ],
+  "types": "not configured/run project-wide",
+  "branch_coverage": "not claimed",
+  "durability": "Committed reservations survived an abrupt separate process exit and recovery in a fresh process against isolated local SQLite. No hosted financial durability, receipt or settlement proof. Cloud Run local files must not be used for financial persistence.",
+  "remaining_activation_gates": [
+    "Authoritative hosted durable policy/dispatch/receipt/settlement journal",
+    "Shared policy epoch: stale processes can use older configured confirmation floors",
+    "Business-order mapping across unrelated invoice IDs/stores/files and shared transaction consumption",
+    "Verified payer wallet ownership, buyer consent and public UI",
+    "Token/proxy implementation review, authorized router deployment and genuine Aevum payment",
+    "Restart/reorganization/reconciliation and merchant receipt workflow"
+  ],
+  "financial_operations_executed": false,
+  "public_wallet_controls_enabled": false,
+  "settlement_journaled": false,
+  "production_ready": false,
+  "hackathon_submission_ready": false,
+  "submission_sent": false,
+  "image_preflight": {
+    "source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+    "environment": "local source-only image / disposable PostgreSQL",
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/owner": 302
+    },
+    "provider_credentials": "test sentinel only",
+    "real_sign_in": false,
+    "public_wallet_action": false,
+    "catalog_count": 0
+  },
+  "no_traffic_checks": {
+    "source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+    "revision": "dealpilotai-staging-00033-juc",
+    "preview_url": "https://qday-reservation-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "runtime_configuration_unchanged": true,
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "dealpilotai-staging-00030-wix"
+      },
+      {
+        "revisionName": "dealpilotai-staging-00033-juc",
+        "tag": "qday-reservation-review",
+        "url": "https://qday-reservation-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app"
+      }
+    ],
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:4b3151dfd90f946e9e07f176ccf12a44c6c5c655870b60299d68476fd7ad9f16",
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/stores": 200,
+      "/offers": 200,
+      "/api/catalog": 200,
+      "/owner": 302,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "financial_operations_executed": false,
+    "model_invoked": false,
+    "real_password_sign_in_repeated": false,
+    "csrf_stable": true,
+    "missing_csrf_rejected": true,
+    "empty_catalog_response": 409,
+    "mobile_320_no_overflow": true,
+    "page_errors": []
+  },
+  "deployment": {
+    "source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+    "revision": "dealpilotai-staging-00033-juc",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:4b3151dfd90f946e9e07f176ccf12a44c6c5c655870b60299d68476fd7ad9f16",
+    "traffic_percent": 100,
+    "rollback_revision": "dealpilotai-staging-00030-wix",
+    "service_max_instances": 1,
+    "revision_max_instances": 1,
+    "concurrency": 4,
+    "managed_schema": 9,
+    "runtime_configuration_unchanged": true,
+    "public_domain_checks": {
+      "checked_utc": "2026-11-27T18:51:23.038121+00:00",
+      "source": "45d30c79e3bc4d2f90369e726f77ae78396ad313",
+      "revision": "dealpilotai-staging-00033-juc",
+      "domain": "https://ifdeal.tech",
+      "traffic_percent": 100,
+      "review_tag_removed": true,
+      "runtime_configuration_unchanged": true,
+      "tls_verified": true,
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/shop": 200,
+        "/integrations": 200,
+        "/shopper/account": 200,
+        "/community": 200,
+        "/stores": 200,
+        "/offers": 200,
+        "/api/catalog": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "financial_operations_executed": false,
+      "model_invoked": false,
+      "real_password_sign_in_repeated": false,
+      "rollout_csrf_assertion_before_probe_error": "passed",
+      "initial_probe_error": "Catalog is a JSON list, not mapping; corrected probe after promotion. No application patch.",
+      "catalog_count": 0,
+      "csrf_stable": true,
+      "missing_csrf_rejected": true,
+      "empty_catalog_response": 409,
+      "mobile_320_no_overflow": true,
+      "page_errors": [],
+      "anonymous_session_status": 401
+    },
+    "real_password_sign_in_repeated": false,
+    "public_financial_operations_enabled": false
+  },
+  "prior_network_metadata_evidence": "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
+  "recorded_utc": "2026-11-27T18:52:51.533200+00:00",
+  "local_abrupt_process_restart": {
+    "abrupt_child_exit_after_commit": true,
+    "fresh_process_recovered_identical_plan": true,
+    "competing_policy_denied": true,
+    "financial_operations_executed": false,
+    "provider_calls": 0,
+    "regression_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_aevum_router_dispatch.py -k committed_reservation_survives_abrupt_process_exit -q",
+    "limitation": "Post-commit lost-response/abrupt-exit recovery only; not mid-commit crash, hosted storage or a financial transaction."
+  },
+  "test_only_followup": {
+    "source": "41aee9896c99a7d6df731a591c09d08c8f0ff020",
+    "changes": "Closed one new fixture connection and clarified hosted durability docs; application runtime unchanged.",
+    "focused_passed": 32,
+    "ci_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46052535686",
+    "ci_status": "success"
+  }
+}

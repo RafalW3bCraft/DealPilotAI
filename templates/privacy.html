@@ -1,0 +1,14 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Privacy & account data · DealPilot{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">ACCOUNT DATA</p><h1>Know what you share</h1><p>This service is an early staging release. Use it only for information you are comfortable sharing with the parties described below.</p></div></section>
+  <section class="dp-panel"><h2>Your identity and session</h2><p>Firebase handles email, password, verification and recovery. DealPilot verifies that identity and stores an internal account identifier. Your browser receives a random, HttpOnly website-session cookie; Firebase session credentials are encrypted in the server database. Website sessions expire after one hour. Signing out revokes this browser's website session, not every device.</p>
+    <h2>Public and private messages</h2><p>Community threads and replies are public. Deleting or hiding a post does not guarantee removal of copies already read by others. Merchant support messages are available to the shopper and authorized staff of that merchant. Reporting a support message shares that selected message with the platform owner for review.</p>
+    <h2>AI assistance</h2><p>When you ask the assistant, your query and relevant published catalog details may be sent to the configured AI provider. Do not include passwords, private keys, payment credentials or other sensitive personal information. AI suggestions cannot authorize a payment.</p>
+    <h2>Stored records</h2><p>Merchant applications, catalog changes, service requests, orders and moderation actions create database or audit records. Session and request-limit expiry is implemented; automatic deletion of business records and a self-service account-deletion process are not yet available. Do not assume signing out deletes earlier messages or records.</p>
+    <h2>External sellers and payments</h2><p>Amazon referral links take you to an external seller under its policies. This site does not collect wallet private keys or process live payments. Never send funds or secrets through community or support messages.</p>
+    <p><a href="/integrations">Check current feature availability</a></p>
+  </section>
+</main>
+{% endblock %}

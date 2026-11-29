@@ -1,0 +1,6 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Service requests · DealPilotAI{% endblock %}
+{% block content %}<main class="dp-page" id="main-content"><h1>Service requests</h1><p>Track the work separately from its payment status.</p>
+{% for item in requests %}<article class="dp-card"><h2>{{ item.title }}</h2><p>{{ item.currency }} {{ item.price }} · {{ item.state }} · Payment: {{ item.payment_status }}</p><p>{{ item.service_scope }}</p><p>{{ item.delivery_terms }}</p><p>{{ item.requirements }}</p>
+{% if item.allowed_states %}<form class="service-state-form" data-endpoint="{{ url_for('platform.service_state', identifier=item.id) }}" data-version="{{ item.version }}"><label>Next action <select name="state">{% for state in item.allowed_states %}<option value="{{ state }}">{{ state|replace('_',' ') }}</option>{% endfor %}</select></label><button class="dp-btn dp-btn-primary">Update request</button><p role="status"></p></form>{% endif %}</article>{% else %}<p>You have no service requests yet.</p>{% endfor %}</main>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

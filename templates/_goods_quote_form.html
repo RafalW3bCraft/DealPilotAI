@@ -1,0 +1,7 @@
+{% if product.stock > 0 %}
+<form class="goods-quote-form" data-endpoint="{{ url_for('platform.goods_quote', slug=store.slug) }}" data-sku="{{ product.sku }}">
+  <label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ [product.stock, 10]|min }}" required></label>
+  <button type="submit" class="dp-btn dp-btn-primary">Review merchant quote</button>
+  <p>Review the price before approving a temporary stock hold. No payment is taken.</p><p role="status"></p>
+</form>
+{% endif %}

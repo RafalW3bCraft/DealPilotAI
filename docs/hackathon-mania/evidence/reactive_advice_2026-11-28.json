@@ -1,0 +1,278 @@
+{
+  "updated_utc": "2026-11-28T11:30:43.949305+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
+  "source_parent": "10df5c022193a37add2d30406259f1ead6d81567",
+  "source_files": [
+    {
+      "path": "commerce/reactive_advice.py",
+      "sha256": "b4cf3dfa9a56c28b1763f9dd26b17c2958ffa26dfeb7edda99a6d576147ca15c"
+    },
+    {
+      "path": "integrations/reactive/verified_loop.py",
+      "sha256": "9a3437b7dc3e04abe07e0eb98136625236f48d0de83bbe2b895c15125ff5464a"
+    },
+    {
+      "path": "integrations/reactive/runtime.py",
+      "sha256": "7c5d5c2d8120ca0be807c729a7ffa80be875aeb705c8495a7e7c4e768a477399"
+    },
+    {
+      "path": "integrations/reactive/advisor.py",
+      "sha256": "6ea83b926563b90d652e0f9a53dddd935c849d44ea19162634183e134afd0f57"
+    },
+    {
+      "path": "scripts/reactive_advice.py",
+      "sha256": "ad48f1c52583dca506163094ec5f168834a6d33867671a95518a09ada0e50b33"
+    },
+    {
+      "path": "migrations/014_reactive_advice.sql",
+      "sha256": "5711bae59f8dd04c04642c196ddf7a236ec3aec6bf0dd208a5cf8d16e5b7fd26"
+    },
+    {
+      "path": "requirements-reactive.txt",
+      "sha256": "88e88acf858f2c4df1a596d1bd96d0181ca66c3744d8bfed3090b5d62d73f98b"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "75d7b412853d4fa80cce4a02f96f345ad16d45358cd3efabb8fcc4ccb00570ce"
+    },
+    {
+      "path": "tests/commerce/test_reactive_verified_loop.py",
+      "sha256": "defa939469cdf972a9eb8f86ce749470b0ba11e711c51ab6b1ac3d26f5a15c3f"
+    },
+    {
+      "path": "tests/integration/test_reactive_advice_postgres.py",
+      "sha256": "3848b4e515bd00f7d7f63ae3c171088ab4ad9ee36203c7f030d7b6ae2021ac95"
+    },
+    {
+      "path": "tests/security/test_reactive_runtime.py",
+      "sha256": "d78c0887ddaafe13092d49fde9df6b2d1a51120799428ca948459c6512b12b0e"
+    }
+  ],
+  "implementation": "Optional three-leg correlated Reactive merchant advice; inactive hosted",
+  "local_full": {
+    "passed": 1507,
+    "skipped": 5,
+    "warnings": 38,
+    "seconds": 362.32,
+    "covered_lines": 8759,
+    "total_lines": 9963,
+    "line_coverage_percent": 87.92,
+    "notes": "Frozen runtime; restore test added after full collection and passed separately plus final focused set. Synthetic identities/catalog/wallet/RPC/models; real local PG17.6/Chromium/signatures. Five opt-in live probes skipped."
+  },
+  "focused": {
+    "passed": 122,
+    "skipped": 0,
+    "seconds": 36.04,
+    "covered_lines": 507,
+    "total_lines": 545,
+    "line_coverage_percent": 93.03,
+    "coverage_gate_percent": 85,
+    "notes": "Includes actual disposable PostgreSQL pg_dump/restore/reopen/replay, synthetic model and RPC only."
+  },
+  "independent_review": {
+    "focused_passed": 121,
+    "adversarial_passed": 8,
+    "restore_passed": 1,
+    "remaining_material_findings": 0,
+    "scope": "Internal worker only; no deployed, wallet or genuine provider workflow reviewed as completed"
+  },
+  "checks": {
+    "compile": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "core_pip_audit": "PASS: no known vulnerabilities",
+    "reactive_pip_audit": "PASS: no known vulnerabilities",
+    "reactive_npm_audit": "PASS: zero vulnerabilities",
+    "local_evm": "PASS: official pinned Omni library, isolated EDR, no network transaction",
+    "fresh_install": "PASS: pinned core + Reactive, Ethereum Keccak/imports/help, no wallet signer",
+    "types": "Not configured/executed",
+    "branch_coverage": "Not claimed",
+    "secret_scan": "PASS: final staged gitleaks redacted; no suppression/rule changes"
+  },
+  "public_rpc_observation": {
+    "timestamp_utc": "2026-11-28T11:14:39.035398+00:00",
+    "method": "eth_chainId",
+    "results": [
+      {
+        "expected_chain": 84532,
+        "endpoint": "https://sepolia.base.org",
+        "result": "0x14a34",
+        "match": true
+      },
+      {
+        "expected_chain": 5318007,
+        "endpoint": "https://lasna-rpc.rnk.dev/",
+        "result": "0x512577",
+        "match": true
+      },
+      {
+        "expected_chain": 1301,
+        "endpoint": "https://sepolia.unichain.org",
+        "result": "0x515",
+        "match": true
+      }
+    ],
+    "transactions_submitted": 0,
+    "model_calls": 0,
+    "qualifying_loop_evidence": false
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/dealpilot-reactive-platform-final.log",
+      "sha256": "cf25cdcacd98c632db1b674437732254c3b857f5ddf138531a401aa50139701e"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-platform-final-junit.xml",
+      "sha256": "df2e2b88e356e04f8452ecbc58df9ff1b312fb907370d5e2c1e1cf68323b73c4"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-platform-final-coverage.xml",
+      "sha256": "ff6cf7b77f1e0633ccbfe760d36bbd15443d738c92f160d56a5ba93f433a63a7"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-final-122.log",
+      "sha256": "193db171a5653120459dc687d7bc33fb3eebb6d079ea301c8d2a07e1cb0a1454"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-final-122-junit.xml",
+      "sha256": "09aefb7c21d38c5235e420a99476ac27cfd3c4c65c09b7c32a4bedc4b02502fc"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-final-122-coverage.xml",
+      "sha256": "4c8fcfaa7c7f713f59da0bf029c6cc0a2785b24c2e05eea3ec28f8f964523bd3"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-clean-install.log",
+      "sha256": "ece3b6d7cfa3f8b2f5c9b2fa13d7e5a63d4631eacbd326ee5e3e2f5911742889"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-core-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-npm-audit.log",
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-evm-20261128.log",
+      "sha256": "d90a87d7d1b9c12458eddf968e9f1e92bd6df4ff7ec567d6009316f62ba9b0b5"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-staged-gitleaks.log",
+      "sha256": "1bf517890c566308fac1a30214d35b73c44baf49781f7690485801b85ba52e9c"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-46139262359/reactive-workflow-coverage.xml",
+      "sha256": "28307e1432ad82f2781bbf80c43d5db0891152c6cf6dc78444f7b57a0244ade1"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-46139262359/reactive-workflow-junit.xml",
+      "sha256": "fc4d9a58b15d2e804489c02005d27fa5ce720f5e3657f38088c49ed418156af0"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-core-46139262359/coverage.xml",
+      "sha256": "73f46298eaac4d8dca0451d77e117e3d4eeafb2442f851858ea1e2f0050b2dc4"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-core-46139262359/junit.xml",
+      "sha256": "e87c81c5060963ff53ba7c0ed8f707ff886aa6bdb6c310d33b419e0c675758e3"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-wallet-46139262359/wallet-proof-coverage.xml",
+      "sha256": "0c04617c7470930bb3e8608812d81097ca946e3149130dd09eac7589505e6369"
+    },
+    {
+      "path": "/tmp/dealpilot-reactive-ci-wallet-46139262359/wallet-proof-junit.xml",
+      "sha256": "072f37b5af114315622010ae97bb6f4cc71efbd878ec82d4117ed2f359139c2d"
+    }
+  ],
+  "ci": {
+    "source_commit": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46139262359",
+    "status": "PASS: all five exact-source jobs",
+    "jobs": [
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success"
+      }
+    ],
+    "python_3_14_core": {
+      "passed": 1383,
+      "skipped": 14,
+      "seconds": 198.136,
+      "covered_lines": 8195,
+      "total_lines": 9897,
+      "line_coverage_percent": 82.8
+    },
+    "reactive_focused": {
+      "passed": 122,
+      "skipped": 0,
+      "seconds": 10.522,
+      "covered_lines": 478,
+      "total_lines": 516,
+      "line_coverage_percent": 92.64
+    },
+    "qday_optional": {
+      "passed": 175,
+      "skipped": 0,
+      "seconds": 49.63,
+      "covered_lines": 672,
+      "total_lines": 726,
+      "line_coverage_percent": 92.56
+    },
+    "notes": "Job counts overlap. Python 3.14 and 3.13 line counts differ; do not sum or compare them as identical denominators."
+  },
+  "hosted": {
+    "source_commit": "7878875",
+    "revision": "dealpilotai-staging-00038-kow",
+    "new_worker_enabled": false,
+    "new_schema_applied": false,
+    "new_deployment": false,
+    "public_payments_enabled": false
+  },
+  "limitations": [
+    "No actual origin/reactive/callback transaction loop or reviewed deployed runtime pins",
+    "No genuine inference on a real correlated loop or authentic mapped merchant offerings",
+    "Trusted authenticated operator must construct grants/actor; no public unauthenticated route",
+    "Per-instance policy/grant rollout must be coordinated against one authoritative retained database",
+    "Restricted hosted runtime grants, hosted restore, monitoring and uncertain-claim resolution remain",
+    "Public RPC trust and soft deadlines do not prove permanent finality or hard wall-time bounds",
+    "Other sponsor code, eligibility and genuine evidence gates remain; no submission completed"
+  ],
+  "commands": {
+    "full": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing --cov-report=xml:/tmp/dealpilot-reactive-platform-final-coverage.xml --junitxml=/tmp/dealpilot-reactive-platform-final-junit.xml",
+    "focused": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py --cov=integrations.reactive.verified_loop --cov=integrations.reactive.runtime --cov=integrations.reactive.advisor --cov=commerce.reactive_advice --cov=scripts.reactive_advice --cov-fail-under=85 -q",
+    "database": "Both TEST_POSTGRES_URL and EVIDENCE_TEST_POSTGRES_URL identified the disposable local dealpilot_test database; generated private test schemas only.",
+    "static": [
+      "python -m compileall -q ai commerce paypal_checkout web core scripts tests integrations",
+      "python -m pip check",
+      "python -m ruff check .",
+      "python -m pip_audit -r requirements.lock",
+      "python -m pip_audit -r requirements-reactive.txt",
+      "npm audit --prefix integrations/reactive --audit-level=low",
+      "REACTIVE_LIB=/tmp/dealpilot-reactive-lib-omni npm test --prefix integrations/reactive",
+      "gitleaks git --pre-commit --staged --redact --no-banner"
+    ]
+  }
+}

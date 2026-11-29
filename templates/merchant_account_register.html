@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Create merchant account · DealPilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+  <script src="{{ url_for('static', filename='js/merchant-account-register.js') }}" defer></script>
+</head>
+<body class="dp-body">
+  <a class="dp-skip-link" href="#main-content">Skip to content</a>
+  <header class="dp-header"><div class="dp-header-inner"><a class="dp-brand" href="/">DealPilot<span class="dp-brand-dot">.</span></a></div></header>
+  <main class="dp-page dp-auth-page" id="main-content">
+    <section class="dp-auth-card" aria-labelledby="register-title">
+      <p class="dp-eyebrow">INVITED MERCHANT AREA</p>
+      <h1 id="register-title">Create your merchant account</h1>
+      <p>Your organization owner must share an invitation code with you privately. For an existing account, use your current password.</p>
+      <noscript><p class="dp-alert dp-alert-error">JavaScript is required to register.</p></noscript>
+      <p id="register-message" role="status" aria-live="polite"></p>
+      <form id="merchant-register-form" class="dp-form-stack">
+        <label for="invitation-code">Invitation code</label><input id="invitation-code" name="token" type="password" autocomplete="off" maxlength="256" required>
+        <label for="register-password">Password</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required>
+        <label for="confirm-password">Confirm password</label><input id="confirm-password" name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="1024" required>
+        <button type="submit" class="dp-btn dp-btn-primary">Create account</button>
+      </form>
+      <div id="register-result" hidden><p>Account created. Save this organization ID for sign in:</p><p id="registered-organization"></p><p>Sign in with the email address your owner invited.</p></div>
+      <p><a href="{{ url_for('merchant_identity.sign_in_page') }}">Sign in</a></p>
+    </section>
+  </main>
+</body>
+</html>

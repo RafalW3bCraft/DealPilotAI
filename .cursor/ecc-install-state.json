@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "ecc.install.v1",
+  "installedAt": "2026-11-20T16:43:39.882Z",
+  "target": {
+    "id": "cursor-project",
+    "target": "cursor",
+    "kind": "project",
+    "root": "/home/watcher/work/DealPilotAI-worktrees/recovered/.cursor",
+    "installStatePath": "/home/watcher/work/DealPilotAI-worktrees/recovered/.cursor/ecc-install-state.json"
+  },
+  "request": {
+    "profile": null,
+    "modules": [],
+    "includeComponents": [
+      "skill:verification-loop",
+      "skill:security-review",
+      "skill:production-audit"
+    ],
+    "excludeComponents": [],
+    "legacyLanguages": [],
+    "legacyMode": false,
+    "hookConsent": "declined"
+  },
+  "resolution": {
+    "selectedModules": [
+      "platform-configs",
+      "skill-unified-memory",
+      "workflow-quality",
+      "security",
+      "shared-script-utils",
+      "skill-production-audit"
+    ],
+    "skippedModules": []
+  },
+  "source": {
+    "repoVersion": "2.2.3",
+    "repoCommit": "90606c8315ee09cafc303515c5f33024db6b9882",
+    "manifestVersion": 1
+  },
+  "operations": [
+    {
+      "kind": "merge-json",
+      "moduleId": "platform-configs",
+      "sourceRelativePath": ".mcp.json",
+      "destinationPath": "/home/watcher/work/DealPilotAI-worktrees/recovered/.cursor/mcp.json",
+      "strategy": "merge-json",
+      "ownership": "managed",
+      "scaffoldOnly": false,
+      "mergePayload": {
+        "mcpServers": {
+          "chrome-devtools": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "chrome-devtools-mcp@1.10.1"
+            ]
+          }
+        }
+      },
+      "contentSha256": "fa230e228468a9ee3637440fac6f860aea5f8dfea87d29de35b3557edc0897ca"
+    }
+  ]
+}

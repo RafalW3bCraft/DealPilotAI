@@ -1,0 +1,174 @@
+{
+  "updated_utc": "2026-11-28T11:40:00.057676+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "39816f8b91033734420bb15d1c6b9ae011e0414a",
+  "source_parent": "ddcca3d73236ac7722cd485e6d6cecd5cbb3a62e",
+  "implementation": "Optional official Terminal 3 stateless SDK identity and delegation inspection; no protected invocation",
+  "source_files": [
+    {
+      "path": "integrations/terminal3/sdk_boundary.mjs",
+      "sha256": "da99d845b7face7adb6d6fafe797c456463ff303bc60d5a20414b4723d358b7c"
+    },
+    {
+      "path": "integrations/terminal3/package.json",
+      "sha256": "34ee5c74e023ba8bb16c5cf38ff7b948d328f179cba1e092bd3cafa003feec9b"
+    },
+    {
+      "path": "integrations/terminal3/package-lock.json",
+      "sha256": "c4c75208ccd2b56655f719fb69baab4758e7e2c8805c55788775bf66156ff79d"
+    },
+    {
+      "path": "scripts/terminal3_inspect.mjs",
+      "sha256": "cb87bdb6ba92481daa35426ddc67107e120bba8ec9ab5a479d53ca8e90e9eb01"
+    },
+    {
+      "path": "tests/commerce/terminal3_sdk.test.mjs",
+      "sha256": "0fa5b68f2c58dd50b2e9dbe4812420dc3145ae57762d51d6bad95758fb0db5ed"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "d5aa142f031123c3c4d9888a567db1b8e15fe01e8c74f2162a6abdcdcf581791"
+    }
+  ],
+  "sdk": {
+    "package": "@terminal3/t3n-client",
+    "version": "0.8.0",
+    "registry": "https://registry.npmjs.org/@terminal3/t3n-client",
+    "methods": [
+      "discoverWhoami",
+      "discoverDescribeFunction",
+      "discoverCheckDelegation"
+    ],
+    "full_adk_reference_version": "5.44.1",
+    "official_sources": [
+      "https://docs.terminal3.io/developers/adk/reference",
+      "https://docs.terminal3.io/developers/adk/get-started/member-delegation"
+    ]
+  },
+  "local_tests": {
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.389044105,
+    "line_coverage_percent": 95.73,
+    "branch_coverage_percent": 88.0,
+    "function_coverage_percent": 84.62,
+    "line_gate_percent": 85,
+    "transport": "Actual pinned SDK; injected synthetic HTTP only",
+    "command": "npm test --prefix integrations/terminal3"
+  },
+  "independent_review": {
+    "passed": 31,
+    "line_coverage_percent": 95.65,
+    "scope": "Prior CLI provenance-only change; independent syntax/diff checks and a separate real-timer stalled-body abort probe. No external account or invocation.",
+    "remaining_material_findings": 0,
+    "repairs": [
+      "Race fetch/body against SDK abort without awaiting hostile cancellation",
+      "Distinguish credential organization membership from unverified target contract ownership"
+    ]
+  },
+  "checks": {
+    "npm_ci": "PASS: exact lock, ignore-scripts",
+    "npm_audit": "PASS: zero known vulnerabilities",
+    "node_syntax": "PASS",
+    "ruff": "PASS",
+    "compileall": "PASS",
+    "pip_check": "PASS",
+    "diff_check": "PASS",
+    "secret_scan": "PASS: staged gitleaks redacted; no rule changes or suppressions"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/dealpilot-terminal3-final.log",
+      "sha256": "3fbe6b200c813bb5a2730a83c9592f152c1f1d06c6f9dd84259d7d3648b12851"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-audit.log",
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-install.log",
+      "sha256": "4a40363f231cd98d954f9538c08b188b8fc82dbab7444998a1400e22a1dd41ca"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-secret-scan.log",
+      "sha256": "e10154fe1d36d2f91cbe8a29497f7afffb47cf1d0be7a2ae497ff931b6571037"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-46140334766/terminal3-sdk-test.log",
+      "sha256": "ae8cc76c637ad4d1889c9e0f4376f45f9f71a81d6221ed1f6516175ed745041a"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-core-46140334766/coverage.xml",
+      "sha256": "09c0df4bcab3076c2ed01a32efd6e63ca53ebf0eb69ada316ed9b10610d35e25"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-ci-core-46140334766/junit.xml",
+      "sha256": "1dd43cf50bcfa480e5e1b69cdc2eb89375e8c8c54cf3bf0cf447d3be918265c5"
+    }
+  ],
+  "ci": {
+    "source_commit": "39816f8b91033734420bb15d1c6b9ae011e0414a",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46140334766",
+    "status": "PASS: all six exact-source jobs",
+    "jobs": [
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Terminal 3 official stateless SDK (synthetic fetch, no account or credits)",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      }
+    ],
+    "terminal3": {
+      "passed": 31,
+      "skipped": 0,
+      "seconds": 0.220159629,
+      "line_coverage_percent": 95.73,
+      "transport": "Actual official SDK, synthetic fetch only"
+    },
+    "python_3_14_core": {
+      "passed": 1383,
+      "skipped": 14,
+      "seconds": 181.386,
+      "covered_lines": 8202,
+      "total_lines": 9897,
+      "line_coverage_percent": 82.87
+    },
+    "notes": "Counts overlap; no remote account, protected contract, funds or adoption."
+  },
+  "hosted": {
+    "source_commit": "7878875",
+    "revision": "dealpilotai-staging-00038-kow",
+    "new_deployment": false,
+    "sdk_enabled": false,
+    "public_payments_enabled": false
+  },
+  "remote_credentialed_reads": 0,
+  "remote_contract_invocations": 0,
+  "funds_moved": false,
+  "limitations": [
+    "Identity/descriptor/delegation observations are not protected invocation authorization",
+    "No account credential, real DIDs, remote response, hardware attestation or contract ownership evidence",
+    "No explicit Firebase merchant-to-T3 binding, TEE protected-data workflow or durable invocation/recovery yet",
+    "No real SDK credit consumption/adoption or submission evidence",
+    "Actual account setup/delegation, privacy review, approved remote calls and event requirements remain"
+  ]
+}

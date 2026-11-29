@@ -1,0 +1,16 @@
+{
+  "passwordPolicyConfig": {
+    "passwordPolicyEnforcementState": "ENFORCE",
+    "passwordPolicyVersions": [
+      {
+        "customStrengthOptions": {
+          "minPasswordLength": 12
+        }
+      }
+    ],
+    "forceUpgradeOnSignin": false
+  },
+  "emailPrivacyConfig": {
+    "enableImprovedEmailPrivacy": true
+  }
+}

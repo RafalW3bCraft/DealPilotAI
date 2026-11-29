@@ -54,9 +54,21 @@ class CommerceIntelligence:
         *,
         actor_id: str,
         budget_usdc: str,
-        buyer_authorized: bool,
+        buyer_authorized: bool | None = None,
+        authorization_id: str | None = None,
+        workflow_id: str | None = None,
+        idempotency_key: str | None = None,
+        merchant_id: str | None = None,
+        asset_budget: str | None = None,
         symbol: str | None = None,
     ) -> dict:
+        amount = None
+        if asset_budget is not None:
+            if not isinstance(asset_budget, str) or not re.fullmatch(r"(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,18})?", asset_budget):
+                raise ValueError("asset_budget must be a positive decimal string")
+            amount = Decimal(asset_budget)
+            if amount <= 0:
+                raise ValueError("asset_budget must be a positive decimal string")
         products = self.catalog.search_products(query, limit=4)
         chosen = requested_symbol(query, symbol)
         product_rows = [
@@ -81,8 +93,18 @@ class CommerceIntelligence:
             params={"symbol": chosen},
             budget_usdc=budget_usdc,
             buyer_authorized=buyer_authorized,
+            authorization_id=authorization_id,workflow_id=workflow_id,
+            idempotency_key=idempotency_key,merchant_id=merchant_id,
+            request_context={"query":query, "asset_budget":asset_budget},
         )
         reference = Decimal(receipt.price_usd)
+        available = None
+        if amount is not None:
+            available = amount * reference
+            products = [p for p in products if p.currency == 'USD' and p.price <= available]
+            affordable = {p.sku for p in products}
+            product_rows = [p for p in product_rows if p['sku'] in affordable]
+
         comparisons = []
         for product in products:
             if product.currency != "USD":
@@ -113,6 +135,8 @@ class CommerceIntelligence:
                 "signal_hash": receipt.signal_hash,
                 "workflow_id": receipt.workflow_id,
                 "budget_context": comparisons,
+                "asset_budget": asset_budget,
+                "available_usd_reference": str(available) if available is not None else None,
             },
         }
 

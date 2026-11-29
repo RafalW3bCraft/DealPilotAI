@@ -55,6 +55,13 @@ class ReceiptStore:
             ).fetchone()
         if row is None:
             return None
+        # Old rows retain their original claim on disk, but cannot establish payment.
+        with self._connect() as connection:
+            table = connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='telegraph_attempts'").fetchone()
+            verified = table and connection.execute(
+                "SELECT 1 FROM telegraph_attempts WHERE id=? AND state='settled' AND evidence IS NOT NULL",
+                (idempotency_key,),
+            ).fetchone()
         return Receipt(
             idempotency_key=row["idempotency_key"],
             workflow_id=row["workflow_id"],
@@ -67,7 +74,7 @@ class ReceiptStore:
             miner_id=row["miner_id"],
             signal_hash=row["signal_hash"],
             price_usd=row["price_usd"],
-            paid=bool(row["paid"]),
+            paid=bool(row["paid"] and verified),
         )
 
     def save(self, receipt: Receipt) -> Receipt:

@@ -8,7 +8,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from .errors import InvoiceNotFound
+from .errors import DuplicatePayment, InvoiceNotFound, PaymentUnverified
+from .replay import install_replay_guards
 
 
 def atomic_from_units(whole: str) -> int:
@@ -38,6 +39,7 @@ class Invoice:
     amount_atomic: int
     status: str
     tx_hash: str | None
+    historical_status: str | None = None
 
 
 class InvoiceStore:
@@ -62,6 +64,7 @@ class InvoiceStore:
                 ON aevum_invoices(tx_hash) WHERE tx_hash IS NOT NULL
                 """
             )
+            install_replay_guards(connection)
 
     @contextmanager
     def _connect(self):
@@ -114,16 +117,27 @@ class InvoiceStore:
         return _row(row) if row is not None else None
 
     def mark(self, invoice_id: str, status: str, tx_hash: str | None) -> Invoice:
+        if status not in {'awaiting_payment', 'failed', 'requires_review'}:
+            raise PaymentUnverified('Legacy invoice store cannot establish invoice-specific payment')
         stored_hash = tx_hash.lower() if tx_hash else None
+        if (status == 'requires_review') != (stored_hash is not None):
+            raise PaymentUnverified('Legacy review requires a bound transaction')
         with self._connect() as connection:
-            connection.execute(
-                """
-                UPDATE aevum_invoices
-                SET status = ?, tx_hash = ?
-                WHERE invoice_id = ?
-                """,
-                (status, stored_hash, invoice_id),
-            )
+            connection.execute('BEGIN IMMEDIATE')
+            row = connection.execute('SELECT * FROM aevum_invoices WHERE invoice_id=?', (invoice_id,)).fetchone()
+            if row is None:
+                raise InvoiceNotFound(invoice_id)
+            if row['status'] == 'paid':
+                raise PaymentUnverified('Historical paid claim is immutable and requires review')
+            if row['tx_hash'] is not None:
+                if row['status'] == status and row['tx_hash'] == stored_hash:
+                    return _row(row)
+                raise PaymentUnverified('An existing transaction binding cannot be changed')
+            try:
+                connection.execute('UPDATE aevum_invoices SET status=?,tx_hash=? WHERE invoice_id=?',
+                                   (status, stored_hash, invoice_id))
+            except sqlite3.IntegrityError as exc:
+                raise DuplicatePayment('Transaction is already bound to another invoice') from exc
         return self.get(invoice_id)
 
 
@@ -143,6 +157,7 @@ def _row(row: sqlite3.Row) -> Invoice:
         invoice_id=row["invoice_id"],
         merchant=row["merchant"],
         amount_atomic=row["amount_atomic"],
-        status=row["status"],
+        status='requires_review' if row['status'] == 'paid' else row['status'],
         tx_hash=row["tx_hash"],
+        historical_status='paid' if row['status'] == 'paid' else None,
     )

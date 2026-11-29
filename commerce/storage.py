@@ -90,6 +90,7 @@ class CheckoutAttempt(Base):
     paypal_order_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     capture_request_id: Mapped[str | None] = mapped_column(String(64))
     status: Mapped[str] = mapped_column(String(24), nullable=False)
+    fulfillment_status: Mapped[str] = mapped_column(String(24), nullable=False, default="UNFULFILLED", server_default="UNFULFILLED")
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
@@ -158,10 +159,24 @@ class AuditAction(Base):
     )
 
 
+class InventoryBalance(Base):
+    __tablename__ = "inventory_balances"
+    sku: Mapped[str] = mapped_column(String(64), primary_key=True)
+    available: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class InventoryReservation(Base):
+    __tablename__ = "inventory_reservations"
+    attempt_id: Mapped[int] = mapped_column(Integer, ForeignKey("checkout_attempts.id"), primary_key=True)
+    sku: Mapped[str] = mapped_column(String(64), ForeignKey("inventory_balances.sku"), primary_key=True)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, default="held")
+
+
 class CommerceStorage:
     """Sync storage facade. One instance per process is fine."""
 
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, *, initialize_schema=True):
         if not database_url or database_url.strip().lower() in ("", "memory"):
             raise RuntimeError(
                 "COMMERCE_DATABASE_URL must be a durable postgresql:// or "
@@ -171,6 +186,8 @@ class CommerceStorage:
         self.is_postgres = database_url.startswith("postgresql")
         self.engine = create_engine(database_url, future=True)
         self._session_factory = sessionmaker(bind=self.engine, expire_on_commit=False)
+        if not initialize_schema:
+            return
         if self.is_postgres:
             self._apply_migration()
         else:
@@ -182,11 +199,14 @@ class CommerceStorage:
                 if "already exists" not in str(exc).lower():
                     raise
             self._apply_sqlite_migrations()
+        if self.is_postgres:
+            Base.metadata.create_all(self.engine, tables=[InventoryBalance.__table__, InventoryReservation.__table__])
 
     def _apply_sqlite_migrations(self) -> None:
         additions = {
             "checkout_attempts": {
                 "capture_request_id": "VARCHAR(64)",
+                "fulfillment_status": "VARCHAR(24) NOT NULL DEFAULT 'UNFULFILLED'",
             },
             "payment_events": {
                 "paypal_order_id": "VARCHAR(64)",
@@ -197,6 +217,7 @@ class CommerceStorage:
             },
         }
         with self.engine.begin() as connection:
+            connection.exec_driver_sql("CREATE TABLE IF NOT EXISTS commerce_schema_versions (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
             for table, columns in additions.items():
                 existing = {
                     column["name"]
@@ -208,10 +229,12 @@ class CommerceStorage:
                             f"ALTER TABLE {table} ADD COLUMN {name} {sql_type}"
                         )
 
+            connection.exec_driver_sql("INSERT OR IGNORE INTO commerce_schema_versions(version) VALUES(1),(2)")
+
     def _apply_migration(self) -> None:
         if not _MIGRATION_SQL.exists():
             raise RuntimeError(f"missing migration file: {_MIGRATION_SQL}")
-        sql_text = _MIGRATION_SQL.read_text(encoding="utf-8")
+        sql_text = _MIGRATION_SQL.read_text(encoding="utf-8") + "\n" + (_MIGRATION_SQL.parent / "002_inventory_fulfillment.sql").read_text(encoding="utf-8")
         with self.engine.begin() as conn:
             for statement in sql_text.split(";"):
                 stmt = statement.strip()
@@ -310,9 +333,12 @@ class CommerceStorage:
     # -- checkout attempts ----------------------------------------------
 
     def create_checkout_attempt(
-        self, cart_quote_id: int, buyer_id: str, request_id: str, status: str
+        self, cart_quote_id: int, buyer_id: str, request_id: str, status: str,
+        stock_snapshot: dict[str, int] | None = None,
     ) -> CheckoutAttempt:
         with self._session_factory.begin() as s:
+            if stock_snapshot is not None and self.engine.dialect.name == 'sqlite':
+                s.connection().exec_driver_sql('BEGIN IMMEDIATE')
             row = CheckoutAttempt(
                 cart_quote_id=cart_quote_id,
                 buyer_id=buyer_id,
@@ -324,8 +350,101 @@ class CommerceStorage:
                 s.flush()
             except IntegrityError as exc:
                 raise DuplicateRequest(request_id) from exc
+            if stock_snapshot is not None:
+                self._reserve_inventory(s,row,stock_snapshot)
             s.refresh(row)
             return row
+
+    def _reserve_inventory(self, s, attempt, stocks):
+        from sqlalchemy import update
+        from .exceptions import CartError
+        if self.is_postgres:
+            from sqlalchemy.dialects.postgresql import insert
+        else:
+            from sqlalchemy.dialects.sqlite import insert
+        quote = s.get(CartQuote,attempt.cart_quote_id)
+        if quote is None:
+            raise CartError("Unknown quote")
+        items = json.loads(quote.items_json) if isinstance(quote.items_json,str) else quote.items_json
+        for item in sorted(items,key=lambda value:value['sku']):
+            sku,quantity = item['sku'],item['quantity']
+            available = stocks.get(sku)
+            if type(available) is not int or available < 0 or type(quantity) is not int or quantity <= 0:
+                raise CartError("Invalid inventory snapshot")
+            s.execute(insert(InventoryBalance).values(sku=sku,available=available)
+                      .on_conflict_do_nothing(index_elements=['sku']))
+            # Hold the balance row while checking the last known catalog stock.
+            # A changed source requires explicit inventory reconciliation: silently
+            # resetting available stock can erase holds or duplicate consumed units.
+            balance = s.scalar(select(InventoryBalance).where(
+                InventoryBalance.sku == sku).with_for_update())
+            allocated = s.scalar(select(func.coalesce(func.sum(InventoryReservation.quantity), 0)).where(
+                InventoryReservation.sku == sku,
+                InventoryReservation.state.in_(['held', 'consumed'])))
+            if balance is None or balance.available + allocated != available:
+                raise CartError("Catalog stock changed; inventory reconciliation required")
+            changed=s.execute(update(InventoryBalance).where(
+                InventoryBalance.sku==sku,InventoryBalance.available>=quantity
+            ).values(available=InventoryBalance.available-quantity))
+            if changed.rowcount != 1:
+                raise CartError("Stock is reserved by another checkout")
+            s.add(InventoryReservation(attempt_id=attempt.id,sku=sku,quantity=quantity,state='held'))
+
+    @staticmethod
+    def _finish_inventory(s, attempt_id, status):
+        from sqlalchemy import update
+        if status not in {'CANCELED','FAILED','PAID'}:
+            return
+        reservations=s.scalars(select(InventoryReservation).where(
+            InventoryReservation.attempt_id==attempt_id,InventoryReservation.state=='held'
+        ).order_by(InventoryReservation.sku).with_for_update()).all()
+        for reservation in reservations:
+            # Compare-and-swap also protects SQLite and repeated callbacks.
+            changed=s.execute(update(InventoryReservation).where(
+                InventoryReservation.attempt_id==attempt_id,
+                InventoryReservation.sku==reservation.sku,
+                InventoryReservation.state=='held'
+            ).values(state='consumed' if status=='PAID' else 'released'))
+            if changed.rowcount==1 and status != 'PAID':
+                s.execute(update(InventoryBalance).where(InventoryBalance.sku==reservation.sku)
+                    .values(available=InventoryBalance.available+reservation.quantity))
+
+    def reconcile_inventory(self, sku: str, expected_catalog_stock: int,
+                            new_catalog_stock: int, actor_id: str) -> None:
+        """Internal reconciliation; caller must authorize and update the catalog.
+
+        Only balances without consumed stock can be reconciled here. Once units
+        are consumed, the legacy data cannot represent current on-hand stock safely.
+        """
+        from sqlalchemy import update
+        from .exceptions import CartError
+        if (not isinstance(sku, str) or not sku or not isinstance(actor_id, str)
+                or not actor_id.strip() or type(expected_catalog_stock) is not int
+                or type(new_catalog_stock) is not int or expected_catalog_stock < 0
+                or new_catalog_stock < 0):
+            raise CartError('Invalid inventory reconciliation')
+        with self._session_factory.begin() as session:
+            if self.engine.dialect.name == 'sqlite':
+                session.connection().exec_driver_sql('BEGIN IMMEDIATE')
+            balance = session.scalar(select(InventoryBalance).where(
+                InventoryBalance.sku == sku).with_for_update())
+            if balance is None:
+                raise CartError('Unknown inventory balance')
+            consumed = session.scalar(select(func.count()).select_from(InventoryReservation).where(
+                InventoryReservation.sku == sku, InventoryReservation.state == 'consumed'))
+            if consumed:
+                raise CartError('Consumed stock requires authoritative inventory migration')
+            allocated = session.scalar(select(func.coalesce(func.sum(InventoryReservation.quantity), 0)).where(
+                InventoryReservation.sku == sku,
+                InventoryReservation.state.in_(['held', 'consumed'])))
+            if balance.available + allocated != expected_catalog_stock:
+                raise CartError('Inventory baseline changed; reload before reconciliation')
+            if new_catalog_stock < allocated:
+                raise CartError('Stock is less than held or consumed units')
+            session.execute(update(InventoryBalance).where(InventoryBalance.sku == sku)
+                            .values(available=new_catalog_stock - allocated))
+            session.add(AuditAction(actor_id=actor_id, operation='INVENTORY_RECONCILIATION',
+                subject_id=sku, status='COMPLETED', correlation_id=str(new_catalog_stock)))
 
     def attach_paypal_order(self, attempt_id: int, paypal_order_id: str) -> None:
         with self._session_factory.begin() as s:
@@ -386,6 +505,7 @@ class CommerceStorage:
                 if row is None:
                     return False
                 row.status = new_status
+                self._finish_inventory(s,attempt_id,new_status)
                 row.updated_at = datetime.now(UTC).replace(tzinfo=None)
                 if capture_request_id is not None:
                     row.capture_request_id = capture_request_id
@@ -406,7 +526,10 @@ class CommerceStorage:
                 )
                 .values(**values)
             )
-            return getattr(result, "rowcount", 0) == 1
+            changed = getattr(result, "rowcount", 0) == 1
+            if changed:
+                self._finish_inventory(s,attempt_id,new_status)
+            return changed
 
     def require_transition(
         self, attempt_id: int, new_status: str, allowed_from: tuple[str, ...]
@@ -468,6 +591,7 @@ class CommerceStorage:
                 return {'attempt_id': attempt_id, 'status': attempt.status,
                         'requires_review': True, 'capture_id': capture_id}
             attempt.status = 'PAID'
+            self._finish_inventory(s,attempt_id,'PAID')
             attempt.updated_at = datetime.now(UTC).replace(tzinfo=None)
             s.execute(update(CartQuote).where(CartQuote.id == attempt.cart_quote_id).values(status='PAID'))
             s.flush()

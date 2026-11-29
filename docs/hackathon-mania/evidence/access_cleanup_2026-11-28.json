@@ -1,0 +1,281 @@
+{
+  "updated_utc": "2026-11-28T12:05:58.452216+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+  "source_parent": "39816f8b91033734420bb15d1c6b9ae011e0414a",
+  "scope": "Bounded access retention and new-account Terminal3 identity policy; no hosted mutation or account creation",
+  "source_files": [
+    {
+      "path": "commerce/access_cleanup.py",
+      "sha256": "1a8e65efa29d45aef5ccd64a6a80bf3e5c976586a35b1134af310b347ceb1a7d"
+    },
+    {
+      "path": "commerce/platform_migrations.py",
+      "sha256": "6b8f91bb59d6e6914e2a1ebb93bffa54ce0c16645defb1e9a113ce103e85f239"
+    },
+    {
+      "path": "scripts/platform_admin.py",
+      "sha256": "3edf69038d26526750bdb87f23180e2e39c8a578e1e120654b4a8c1794b5b4d4"
+    },
+    {
+      "path": "tests/commerce/test_access_cleanup.py",
+      "sha256": "94d485bf4a7826eaa3b45f56fae6aca2e949029d3d6078e3dc5f1cc9ed134463"
+    },
+    {
+      "path": "tests/integration/test_access_cleanup_postgres.py",
+      "sha256": "5d0f0e338cb259562f3c781461c97485a8bf0a2737a9601d03b48792d1823958"
+    },
+    {
+      "path": "tests/security/test_access_cleanup_cli.py",
+      "sha256": "34171f7ec86b186f78152154b42eecf459ffbe461ef67a9fa617aded1d0c9ef2"
+    },
+    {
+      "path": "integrations/terminal3/sdk_boundary.mjs",
+      "sha256": "754828fe8371c47fe94dcceff958309bea5a57d9df044d6d7092e2ef6427561a"
+    },
+    {
+      "path": "scripts/terminal3_inspect.mjs",
+      "sha256": "cb87bdb6ba92481daa35426ddc67107e120bba8ec9ab5a479d53ca8e90e9eb01"
+    },
+    {
+      "path": "tests/commerce/terminal3_sdk.test.mjs",
+      "sha256": "dad24db4050a527970c27ff7caaba358c3d13e2ac4e3479336a8ffd5d24974fa"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "965c27c63bbdec312c3abcef729a28f487dfb318cba175b020d59f302241b98f"
+    }
+  ],
+  "full_python": {
+    "passed": 1534,
+    "skipped": 5,
+    "warnings": 37,
+    "seconds": 765.01,
+    "covered_lines": 8802,
+    "total_lines": 10006,
+    "line_coverage_percent": 87.97,
+    "environment": "Python3.13.5, real disposable PostgreSQL17.6 and Chromium; identities/catalog/wallet/settlement inputs synthetic",
+    "skips": "Five explicitly opt-in live probes; no full-project branch/type result claimed"
+  },
+  "cleanup_focused": {
+    "passed": 26,
+    "skipped": 0,
+    "seconds": 8.38,
+    "line_coverage_percent": 100,
+    "covered_lines": 41,
+    "total_lines": 41,
+    "branch_coverage_percent": 100,
+    "covered_branches": 18,
+    "total_branches": 18,
+    "coverage_gate_percent": 85
+  },
+  "terminal3_focused": {
+    "passed": 34,
+    "skipped": 0,
+    "seconds": 1.556481814,
+    "line_coverage_percent": 95.87,
+    "branch_coverage_percent": 88.64,
+    "transport": "Real official stateless SDK0.8.0, synthetic HTTP only",
+    "minimal_identity_policy": "Exactly agent DID, credential org DID and expiry; inspect rejects before HTTP, caller mutation cannot add authority"
+  },
+  "independent_review": {
+    "cleanup_passed": 26,
+    "cleanup_seconds": 7.01,
+    "extra_contention_probes_passed": 2,
+    "extra_contention_seconds": 3.94,
+    "additional_audit_lock_probe_passed": 1,
+    "terminal3_minimal_policy_passed": 33,
+    "terminal3_note": "Before final test-only minimal-policy CLI/caller-mutation regression; runtime reviewed, final34 rerun locally",
+    "remaining_material_findings": 0,
+    "repairs": [
+      "Move managed schema preflight into same timed cleanup transaction",
+      "Bound CLI connection establishment and SQLite write waits",
+      "Allow exact minimal identity policy without inventing contract/subject/delegation"
+    ],
+    "limits": "No hosted cleanup, real authenticated account/protected operation or production certification reviewed as completed"
+  },
+  "checks": {
+    "compileall": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "core_pip_audit": "PASS: zero known vulnerabilities",
+    "terminal3_npm_audit": "PASS: zero known vulnerabilities",
+    "node_syntax": "PASS",
+    "diff_check": "PASS",
+    "secret_scan": "PASS: staged gitleaks redacted, no suppressions or rule changes"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/dealpilot-cleanup-final-full.log",
+      "sha256": "1c3f535a0f20dda686e93898133d4a5ea00922715f585617e9b4466148bc24cc"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-final-full-junit.xml",
+      "sha256": "21561dfd0cd81b76f991b5b43b2035d2fe9143d66944bc1611c50c848fb4231c"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-final-full-coverage.xml",
+      "sha256": "1e0047aaa70f9c714145aa096e8fa01d6c3e0b8a3aa01dbb08196722978af3bc"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-focused.log",
+      "sha256": "56e0de95047247392d33c74453d562ce6fc7526df2b037e0fb99950899d0ac96"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-focused-junit.xml",
+      "sha256": "bc804fcc00ef12510546591659f75d6a3b2038fa10a00ffd63c0eba5d029a9f1"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-focused-coverage.xml",
+      "sha256": "c060995462f8bc0c0447c150508c7bf5adf4ca599f4779e89571e47dba042fef"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-core-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-identity-final.log",
+      "sha256": "d844c1215d4e85feb473d5fa0d3ae8f3dfa7ea183881169510162fb39cc02216"
+    },
+    {
+      "path": "/tmp/dealpilot-terminal3-identity-audit.log",
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-secret-scan.log",
+      "sha256": "71f52a235c362835aaeb078706a73e87818c4af5d0396fd8eeae81170f84432d"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-core-46142162425/access-retention-coverage.xml",
+      "sha256": "634d72e7a42f0c2c3318dd44dd4ab12f945ec2228899125206102db4c664d587"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-core-46142162425/access-retention-junit.xml",
+      "sha256": "7635accc76c227f81167824a3462418036b0806716ed7079ea3b32bbc9ddff21"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-core-46142162425/coverage.xml",
+      "sha256": "45c9a2c78ad5151c1b17a59ce50ec4fa36ca38a674a461ad5546bef8b5eb7bff"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-core-46142162425/junit.xml",
+      "sha256": "97a3261a083f33b6799171c909637e07019c9bb44793655cee01c673f8bdf644"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-qday-46142162425/wallet-proof-coverage.xml",
+      "sha256": "4b5cbe5aea14e10584a6334ecf9c1706cb14f75a168351c96e646cf5d006548b"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-qday-46142162425/wallet-proof-junit.xml",
+      "sha256": "01e7e718e09dc5ede7ca7ac369ccf4572ae913eadc3f75f81d4cd825cac78203"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-reactive-46142162425/reactive-workflow-coverage.xml",
+      "sha256": "f78118ba950e49f261af2ca16e3c249edbba15d5c39a08ec5c29aa88a13a8871"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-reactive-46142162425/reactive-workflow-junit.xml",
+      "sha256": "92af2c4d0becc4d7eb0c10c2460b414de54d732064a7a12b15c1fc253f8841fd"
+    },
+    {
+      "path": "/tmp/dealpilot-cleanup-ci-sdk-46142162425/terminal3-sdk-test.log",
+      "sha256": "1ffa6fa52461f7a8d9c23836979777da15b20259f4384940fae8c0aa025caed6"
+    }
+  ],
+  "development_failures": [
+    "Initial failing acceptance import: cleanup module absent",
+    "Financial preservation fixture used nonexistent state projection then elapsed UI status; corrected to persisted state, with before/after financial rows identical",
+    "Independent review exposed unbounded separate schema-preflight connection; fixed and actual locked-preflight regression passes",
+    "An earlier full run was interrupted after runtime changed; it is not final-candidate evidence",
+    "One exploratory migration command named nonexistent test paths; no tests ran. Actual migration tests are included in the final full run."
+  ],
+  "ci": {
+    "source_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+    "status": "SUCCESS",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425",
+    "all_jobs_passed": 6,
+    "python_3_14_core": {
+      "passed": 1409,
+      "skipped": 14,
+      "failures": 0,
+      "seconds": 190.042,
+      "covered_lines": 8245,
+      "total_lines": 9940,
+      "line_coverage_percent": 82.95
+    },
+    "access_retention": {
+      "passed": 26,
+      "skipped": 0,
+      "seconds": 4.513,
+      "line_coverage_percent": 100,
+      "branch_coverage_percent": 100
+    },
+    "terminal3_sdk": {
+      "passed": 34,
+      "skipped": 0,
+      "seconds": 0.203396202,
+      "line_coverage_percent": 95.87,
+      "branch_coverage_percent": 88.64
+    },
+    "qday_optional": {
+      "passed": 175,
+      "skipped": 0,
+      "seconds": 33.864,
+      "line_coverage_percent": 92.56
+    },
+    "reactive_optional": {
+      "passed": 122,
+      "skipped": 0,
+      "seconds": 13.472,
+      "line_coverage_percent": 92.64
+    },
+    "count_note": "Job selections overlap. Do not add them into an independent total. Provider/identity/settlement inputs remain synthetic."
+  },
+  "hosted": {
+    "source_commit": "7878875",
+    "revision": "dealpilotai-staging-00038-kow",
+    "changed": false,
+    "cleanup_executed": false,
+    "payments_enabled": false,
+    "latest_readonly_check": {
+      "observed_at_utc": "2026-11-28T11:57:12.062495+00:00",
+      "origin": "https://ifdeal.tech",
+      "https_verified": true,
+      "credentials_sent": false,
+      "mutating_requests": 0,
+      "observations": [
+        {
+          "route": "/api/health",
+          "status": 200,
+          "cache_control": "no-store"
+        },
+        {
+          "route": "/api/ready",
+          "status": 200,
+          "cache_control": "no-store"
+        },
+        {
+          "route": "/api/catalog",
+          "status": 200,
+          "cache_control": "no-store",
+          "products": 0
+        }
+      ],
+      "initial_diagnostic": "/health and /ready are not registered routes and returned404; corrected to source-declared /api paths before assessing readiness."
+    }
+  },
+  "limitations": [
+    "One batch only; no automatic scheduler, hosted roles/grants, restore or monitoring accepted",
+    "Expired financial/guest history is preserved; cleanup cannot settle, release uncertain stock or refund",
+    "Statement/lock/connect timeouts are not a total process deadline",
+    "Terminal3 public TLS-key attestation currently fails; standard admin Testnet sessions retain separate signed-manifest/DKG encryption; no opaque-key protected-data production approval",
+    "Actual merchant data, genuine sponsor operations, eligibility and production operating gates remain",
+    "Operator subsequently confirmed replacement developer key; authenticated private Testnet provisioning is separately recorded in terminal3_provisioning_2026-11-28.json. No protected invocation, agent credit transfer or hosted deployment."
+  ],
+  "commands": {
+    "focused": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_access_cleanup.py tests/integration/test_access_cleanup_postgres.py tests/security/test_access_cleanup_cli.py --cov=commerce.access_cleanup --cov-branch --cov-fail-under=85",
+    "full": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing",
+    "terminal3": "npm test --prefix integrations/terminal3",
+    "database": "Explicit disposable dealpilot_test PostgreSQL only; generated private fixture schemas. No hosted credentials/data."
+  }
+}

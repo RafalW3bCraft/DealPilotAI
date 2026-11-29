@@ -1,0 +1,210 @@
+{
+  "recorded_at_utc": "2026-11-29T09:18:08.796258+00:00",
+  "branch": "hackathon-mania",
+  "runtime_source_commit": "72884d2a960e0b849d4a39cd5ecc30b296acab31",
+  "operator_helper_and_tests_commit": "376ba87b6da7ca1845a1da5741d882a029fa19b9",
+  "python_version": "Python 3.13.5",
+  "requirements_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "optional_sdk_requirements_sha256": "664159a23e62982565f521b6cc5cce912aaaf530cb043c304b2145242d08d8e6",
+  "provider": "actual local self-hosted Flagsmith2.295.2",
+  "sdk": "flagsmith6.3.0",
+  "cli": "2.0.0",
+  "experiment": {
+    "id": 1,
+    "environment": "local Development",
+    "status": "running",
+    "control": "control",
+    "keyed_treatment": "transparent_budget",
+    "treatment_allocation_percent": 50,
+    "event": "cart_quote_created",
+    "metric_id": 1
+  },
+  "evidence_classification": "real provider result pipeline / synthetic browser behavior and catalog / deterministic ranking / no payments",
+  "counts": {
+    "exposures": 205,
+    "quote_conversions": 102,
+    "persisted_quotes": 102,
+    "warehouse_events": 307
+  },
+  "tests": {
+    "focused": "99 passed in12.11s at68027e6; clean environment",
+    "scoped_combined_line_branch_coverage_percent": 94.12,
+    "independent_chromium_ui": "28 passed in223.39s; API doubles",
+    "disposable_postgresql": "2 passed in6.85s; synthetic SDK",
+    "broad_implementation": "1428 passed244 skipped6 warnings in578.02s; earlier working implementation",
+    "final_broad_candidate": "1439 passed246 skipped6 warnings in865.50s at376ba87; later change only offline artifact helper, covered by6 new guards",
+    "candidate_ci": "not yet run; publication approval pending",
+    "fresh_install": "Pinned install/pipcheck passed;99 focused tests at68027e6 passed",
+    "fresh_export": "868064a archive;116 tests passed17.44s, config generation and compose validation passed, no copied credentials",
+    "final_history_secret_scan": "178 commits;0 findings; no new exclusions"
+  },
+  "video": {
+    "artifact": "DEMO.mp4",
+    "duration_seconds": 126.96,
+    "original_duration_seconds": 228.92,
+    "original_private_source_sha256": "f0b6d7f5032b0cdeb20601f0e4831a1ebb2090d56c3f50a0d36f964690e89de2",
+    "editing": "Actual control screenshot, actual treatment/quote/report browser recording, actual provider dashboard screenshot and explanatory slides composed into MP4; captions disclose screenshots and synthetic behavior. Original retained; earlier56.96s excerpt preserved publicly in evidence/walkthrough.webm.",
+    "audio": "none",
+    "review": "Final MP4 fully decoded; app, mobile control, quote, dashboard and report frames inspected; no credentials visible."
+  },
+  "review": {
+    "ecc": "Installed security-review, verification-loop, production-audit guidance applied manually; native Codex/ECC CLI unavailable.",
+    "independent": "Scoped independent source and browser review completed; material findings repaired before frozen local traffic.",
+    "admin_followup": "Result-envelope status fix has4 synthetic regressions plus successful real GET; no runtime authority change."
+  },
+  "operator_confirmations": [
+    "Approved local Development experiment setup/start",
+    "Registered; submission form opens"
+  ],
+  "submission_status": "NOT_SUBMITTED",
+  "public_urls": {
+    "source_candidate": null,
+    "video": null,
+    "submission_confirmation": null
+  },
+  "remaining_gates": [
+    "Source/video publication approval",
+    "Exact published-candidate CI",
+    "Verify public video URL after publication",
+    "Operator final submission/confirmation before2026-11-29 14:30UTC"
+  ],
+  "production_status": "Local loopback evaluation only; hosted financial controls unchanged; no commercial production certification",
+  "artifacts": {
+    "ARCHITECTURE.md": {
+      "sha256": "474b7948133faf817c3828333e2db513c3d3c154143ff88131b1e4fe6420a7c8",
+      "bytes": 1079
+    },
+    "DEMO.mp4": {
+      "sha256": "0a499c03599d806069f361367dd5ca19820e510c7ff2ff986d195d35220564ff",
+      "bytes": 1662444
+    },
+    "DEMO_SCRIPT.md": {
+      "sha256": "c3e5d3ab2580eb7847160a71431a4281aa0d7fd757c60ad95e859778740bd47b",
+      "bytes": 2223
+    },
+    "ELIGIBILITY.md": {
+      "sha256": "7ea3c2424424047839a2c931637cd506128a07edac9b3430a29ad60dc9100456",
+      "bytes": 632
+    },
+    "FINAL_RELEASE_GATE.md": {
+      "sha256": "cb22d6de6d515ec2bd4b7de84172983e29c3c987c0ed6e5c25a3a7d187ea07cd",
+      "bytes": 2034
+    },
+    "IMPLEMENTATION.md": {
+      "sha256": "783ee8672fd07ed14d2994e820896ff2e95e02c025a763b79b9f805f9a564d51",
+      "bytes": 1429
+    },
+    "JUDGE_GUIDE.md": {
+      "sha256": "9a3fd378b2e8ed57c903e2b0073dc91856f509975de7ac52d578f3148d9f6766",
+      "bytes": 2146
+    },
+    "LIVE_EVIDENCE.md": {
+      "sha256": "0bde2bc07cdcdaefa9fb5ca22a941f235ed80cdb2eb80ce9b40ca42bc075afca",
+      "bytes": 5213
+    },
+    "NEW_WORK.md": {
+      "sha256": "daeb2cd3abc434b1cbd13b7bb2ce3d86a7fd7c096b93f14fd7901e66ddfa5167",
+      "bytes": 1056
+    },
+    "README.md": {
+      "sha256": "860c3292aafb9de52442a270af0c2da484e1b361aa9cfcc025fc1e4360726f5c",
+      "bytes": 5958
+    },
+    "RESULTS.html": {
+      "sha256": "8130b97d9766b5a6342f15cd292a0d8b7c95996a531c7b42bcae18c3cf09aac4",
+      "bytes": 2428
+    },
+    "RULES.md": {
+      "sha256": "e2e733f1a28f3d1a0362c9a2bc737a3255c77cb08ced3a3776acc20d9c2b4fc1",
+      "bytes": 770
+    },
+    "SECURITY_NOTES.md": {
+      "sha256": "be90897717eac12e66c3da830f42b40b746f5032c05e8303c5968efaebe17727",
+      "bytes": 1477
+    },
+    "SUBMISSION_CHECKLIST.md": {
+      "sha256": "a0b64dbf3e947a26ddfd4d58db69b50a85d733342e9f04d652ad1404586bcb2c",
+      "bytes": 1441
+    },
+    "SUBMISSION_DRAFT.md": {
+      "sha256": "98a0b018237dd5ec7bf9dcce8ec9f0d4cb0cd58e8cdab378d1b28f264fbd9674",
+      "bytes": 1771
+    },
+    "TEST_REPORT.md": {
+      "sha256": "e1486ee4a9631854eced1a2580e5b40beafdce27999928cec237c576322316cd",
+      "bytes": 5693
+    },
+    "TRACK_REQUIREMENTS.md": {
+      "sha256": "a2a614e805ffddbf8f2cdb4ad82221546651e60cdcf7e5094ac12ebd42978cff",
+      "bytes": 1018
+    },
+    "evidence/browser-traffic-control.png": {
+      "sha256": "e68b60ef8f6cf59bf5cd35c1de335b156e79e49c9e0b5dfbdeb766309722e789",
+      "bytes": 622950
+    },
+    "evidence/browser-traffic-transparent_budget.png": {
+      "sha256": "7ca942450c13b37b18c5f6e99e301dd6acacbda54233653e1c183a05784fde16",
+      "bytes": 975144
+    },
+    "evidence/browser-traffic.json": {
+      "sha256": "3ab489785d9dc03c4c7e3ddd22b4fd48e0ea06afaedc89cb9c39106a3ea2c695",
+      "bytes": 19510
+    },
+    "evidence/control.png": {
+      "sha256": "e68b60ef8f6cf59bf5cd35c1de335b156e79e49c9e0b5dfbdeb766309722e789",
+      "bytes": 622950
+    },
+    "evidence/dashboard-results.png": {
+      "sha256": "d73bca6a2b477c6c14905c8277533e0ebde747fb323af9da633b5a968ff8ecac",
+      "bytes": 158433
+    },
+    "evidence/demo-browser.json": {
+      "sha256": "e642551c11d0fcbe8573b81a7a2edf46adc6e8aaa898a5cb8994b43d4d81787c",
+      "bytes": 293
+    },
+    "evidence/diagnostic-browser-traffic.json": {
+      "sha256": "e450e6846234b33952633133256fa9e783fa2ab28cf73b10a270c8c03c8d84df",
+      "bytes": 731
+    },
+    "evidence/flagsmith-results.json": {
+      "sha256": "321a306cb26df9c9ca8a49098fbe667de9b6f0036c629939f2b81cec753e199c",
+      "bytes": 1997
+    },
+    "evidence/fresh-export.json": {
+      "sha256": "2bf7ddb31492a54bf5f13c3b2077c4336cff8288fdb6c3f4676190d1a8861cc6",
+      "bytes": 923
+    },
+    "evidence/initial-interrupted-browser-traffic.json": {
+      "sha256": "f4f4ff10325cad6c21ed8529949c00c4f1c0d38c929035d7e6d3f79f0b8d4ee8",
+      "bytes": 733
+    },
+    "evidence/postgresql.json": {
+      "sha256": "93f57bf9828c833e388383090cababecae0c018b43e745d99a3f834cc1e643c0",
+      "bytes": 830
+    },
+    "evidence/provider-dashboard-observations.json": {
+      "sha256": "9b728c3a727abe480ddd62ea96aca5c2b1c882362f2ccf16d033c2a6230c5633",
+      "bytes": 1825
+    },
+    "evidence/reconciliation.json": {
+      "sha256": "e71ed5320004801f9d17ff379eb036f50156a9a3c1282227ac01a5376a7157b8",
+      "bytes": 1416
+    },
+    "evidence/transparent_budget.png": {
+      "sha256": "22feef563318c43638655a7fc05f5eb6ae0cd22c3e6bb72311043e6e1cf7215e",
+      "bytes": 977272
+    },
+    "evidence/verification.json": {
+      "sha256": "8023231b221368b7237f03338573e0876bc51d53d4fc3065eb4ae70487b7e691",
+      "bytes": 2914
+    },
+    "evidence/video-provenance.json": {
+      "sha256": "edeb0886e1d36c48444d034b39c045d0d9d59eb195fd0d5e36a763c7b5be7ea8",
+      "bytes": 1158
+    },
+    "evidence/walkthrough.webm": {
+      "sha256": "817816d2ed6a98fa250ad07474f1eceb5f9a5e34fda1c4fc01137f12092589f2",
+      "bytes": 13052712
+    }
+  }
+}

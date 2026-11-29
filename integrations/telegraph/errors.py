@@ -39,3 +39,11 @@ class PaymentRequired(TelegraphError):
 
 class PaymentRejected(TelegraphError):
     """A signed payment was not accepted. Do not treat the ask as paid."""
+
+
+class AttemptRequiresReview(PaymentRejected):
+    """An authenticated attempt is pending review or delivery after settlement."""
+    def __init__(self, attempt_id: str, payment_status: str):
+        super().__init__('Payment attempt requires review; do not submit another payment')
+        self.attempt_id = attempt_id
+        self.payment_status = payment_status

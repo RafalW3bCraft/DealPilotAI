@@ -469,7 +469,7 @@ def test_cancel_requires_matching_buyer_order_and_pre_capture_state(env):
     assert not env.checkout.cancel_before_capture(BUYER, attempt_id, "forged-order")
     assert env.checkout.cancel_before_capture(BUYER, attempt_id, order_id)
     assert not env.checkout.cancel_before_capture(BUYER, attempt_id, order_id)
-    assert env.storage.get_attempt(attempt_id=attempt_id).status == CANCELED
+    assert env.storage.get_attempt(attempt_id=attempt_id).status == REQUIRES_REVIEW
 
 
 @pytest.mark.parametrize("status", [PAID, CAPTURE_PENDING])
@@ -493,3 +493,44 @@ def test_get_order_status_buyer_and_merchant(env):
     assert merchant_view["attempt_id"] == started["attempt_id"]
     with pytest.raises(ForbiddenBuyer):
         env.checkout.get_order_status("random-user", started["attempt_id"])
+
+
+def test_buyer_cancel_pending_remote_order_keeps_reservation(env):
+    from commerce.storage import InventoryReservation
+    from sqlalchemy import select
+    quote = make_quote(env)
+    started = env.checkout.start_checkout('actor-1', quote.quote_id, BUYER)
+    attempt_id = started['attempt_id']
+    assert env.checkout.cancel_before_capture(BUYER, attempt_id, started['paypal_order_id'])
+    assert env.storage.get_attempt(attempt_id=attempt_id).status == REQUIRES_REVIEW
+    with env.storage.session() as session:
+        held = session.scalar(select(InventoryReservation).where(InventoryReservation.attempt_id == attempt_id))
+        assert held.state == 'held'
+    order = env.gateway.orders[started['paypal_order_id']]
+    order['status'] = 'COMPLETED'
+    order['purchase_units'][0]['payments'] = {'captures':[{'id':'late-capture','status':'COMPLETED',
+        'amount':order['purchase_units'][0]['amount']}]}
+    outcome = env.checkout.reconcile(attempt_id)
+    assert outcome['status'] == PAID
+
+
+def test_confirmed_voided_paypal_order_releases_inventory(env):
+    from commerce.storage import InventoryReservation
+    from sqlalchemy import select
+    quote = make_quote(env)
+    started = env.checkout.start_checkout('actor-1', quote.quote_id, BUYER)
+    env.gateway.orders[started['paypal_order_id']]['status'] = 'VOIDED'
+    assert env.checkout.cancel_before_capture(BUYER, started['attempt_id'], started['paypal_order_id'])
+    assert env.storage.get_attempt(attempt_id=started['attempt_id']).status == CANCELED
+    with env.storage.session() as session:
+        assert session.scalar(select(InventoryReservation).where(
+            InventoryReservation.attempt_id == started['attempt_id'])).state == 'released'
+
+
+def test_capture_requires_quote_actor_even_if_buyer_id_is_known(env):
+    quote = make_quote(env)
+    started = env.checkout.start_checkout('actor-1', quote.quote_id, BUYER)
+    with pytest.raises(ForbiddenBuyer):
+        env.checkout.capture_after_approval('other-actor', started['attempt_id'], BUYER)
+    assert env.gateway.capture_calls == []
+    assert env.storage.get_attempt(attempt_id=started['attempt_id']).status == AWAITING_BUYER_APPROVAL

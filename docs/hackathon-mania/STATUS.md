@@ -1,71 +1,513 @@
 # Hackathon Mania status
 
-Updated: 2026-11-16.
+## Current checkpoint — Toggle Wars Track 01
 
-## Current objective
+Operator publication decision (2026-11-29T10:58:30.937369+00:00): **keep everything local**.
+Source/video publication is deferred by the operator. Do not push, upload,
+deploy, change production flags or submit forms without a later explicit
+instruction. The reviewed package at `d8d272c` stays local; published-candidate
+CI and public submission gates remain unmet. No publication action was taken.
 
-No hackathon is submission-ready, and the app is not production-ready. The ECC production audit is recorded in `PRODUCTION_AUDIT.md`. The score is 46/100, blocked.
+Updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
+Runtime implementation: `72884d2`; operator helpers and tests: `68027e6`.
+The approved local Development experiment is running through the official Python
+SDK 6.3.0 and a connected PostgreSQL warehouse. Flagsmith and the durable ledger
+agree: control 112 exposures / 57 quote conversions; treatment 93 / 45. All 102
+quotes are persisted. Main traffic used 200 browser contexts; four diagnostic
+identities and one recorded walkthrough remain included in the total of 205.
+The synthetic run does not establish a winner or human conversion improvement.
 
-## Active phase
+[Package](submissions/flagsmith/README.md) · [actual results](submissions/flagsmith/evidence/flagsmith-results.json) ·
+[reconciliation](submissions/flagsmith/evidence/reconciliation.json) ·
+[126.96-second video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
 
-Phase 7 remains blocked on test funds. Phase 13 Cortensor has a real SDK turn and no model-backed result. Phase 11 verifies Aevum receipts and has no payment. CoinMarketCap, Terminal 3, Reactive, and BCH now have local modules only. AlgoBharat and Anna are documented blockers with no integration code.
+Verification: 99 focused tests pass with 94.12% scoped line-and-branch coverage
+in a fresh environment. Broad regression at `376ba87`: 1,439 passed, 246 skipped,
+six legacy UTC deprecations; the later helper change only protects recording
+artifacts. Independent Chromium checks: 28 passed; disposable PostgreSQL: two
+passed. Compilation, Ruff, JavaScript/shell syntax, pipcheck, both dependency
+audits and secret scans pass. Dashboard flag/allocation/results are captured;
+its billing-period 404 and separate uncomputed chart are disclosed. No controls
+were clicked. Clean archive868064a passed configuration generation, Compose validation and116
+focused/bootstrap checks without copied credentials;178-commit secret scan passed.
+Exact published-candidate CI is pending.
 
-## Branch
+Operator confirms registration and submission-form access. Remaining: reviewed
+source/video publication approval, candidate CI, accessible video URL and actual
+submission before **2026-11-29 14:30 UTC**. Nothing was submitted, pushed or publicly
+published in this checkpoint. Hosted financial controls and merchant data are
+unchanged. Local evaluation does not certify commercial production readiness.
 
-- Repository: `https://github.com/RafalW3bCraft/AmazonAffiliatedBot.git`
-- Branch: `hackathon-mania`
-- HEAD: `cd1e579`
-- `git status` at the start of this turn reported the branch up to date with `origin/hackathon-mania`
-- `main` was not modified
-- This turn's changes are uncommitted and were not pushed
+Installed ECC security-review, verification-loop and production-audit guidance
+was applied manually; native ECC CLI is unavailable. Independent scoped review
+completed and material findings were repaired. Root `.env`, private credentials,
+historical failures and the operator's untracked task note are preserved.
 
-## Enhanced plan
+## Historical local setup checkpoint — superseded for experiment status
 
-Three finished submissions remain the goal. The finished count is still zero.
+Updated 2026-11-29T07:22:33.548836+00:00, branch `hackathon-mania`. Verified implementation
+`7aed5a6bcad94e7533fecff008e96439798e43c1`; two local-only setup commits, no push or hosted deployment.
 
-1. Telegraph. The dev node, intent, and unpaid 402 are real. The test wallet is `0x8f262935A5Bc86e831Be3bf9055D8c99CC9b944D`. Its Sepolia, Base Sepolia, and Aevum balances were zero. Do not mark a 402 as a purchase.
-2. QDay / Aevum. The invoice module accepts a payment only after chain id `0xabe5` and an exact tUSD8 transfer. No tUSD8 payment exists. The faucet's mainnet-balance rule was not bypassed.
-3. Cortensor. An echo-provider turn completed and the quote stayed on the catalog price. `model_backed` stays false.
-4. CoinMarketCap November 2026 Round 2. A server-side client requires `CMC_API_KEY`, which is absent. It does not invent a price and it is not a checkout rate. Submissions open 2026-11-18 00:00 UTC.
-5. Terminal 3. A local delegation boundary allows or denies one function. The ADK was not called. No users or traction are recorded.
-6. Reactive Omni. Origin, reactive, and callback source is in the repo, and an in-memory loop test does not record a transaction hash. Lasna answered `eth_chainId` with `0x512577` (5318007). No contract was deployed.
-7. AlgoBharat. No exact open regional event was identified. No x402 code was added.
-8. BCH BLAZE. An isolated observer can match a chain document and cannot sign or broadcast. Blockchair reported Bitcoin Cash height 977651. No payment transaction was requested, and nothing was marked complete.
-9. Anna. `@anna-ai/cli` 0.1.64 requires Node 22 or newer. This machine has Node v20.19.2. No app was scaffolded.
-10. Gensyn stays excluded.
+Rootless Podman/Compose isolated project is running, migration exited0,
+PostgreSQL healthy, app and task processor running. Dashboard and both liveness
+endpoints HTTP200. Generated secrets remain ignored/mode0600, ports only localhost.
+Verified expected bootstrap administrator; organization DealPilotAI, project
+DealPilotAI Toggle Wars; local Development and Production environments each have
+one connected built-in PostgreSQL warehouse. Official CLIv2.0.0 installed with
+release checksum verification and no shell startup modifications.
 
-## Completed
+Recovered the previously saved CLI key after fixing the export writer. Exactly
+one named administrator key exists; no duplicate key created. Host-scoped CLI auth
+and expected project listing pass. Private operator handoff and export file are
+ignored/mode0600. [Setup, private handoff location and commands](../../flagsmith/README.md).
+Seventeen synthetic regression tests, compilation, Ruff, shell syntax, diff and
+actual-secret exclusion checks pass. Independent source rereview found no
+material issue in the export repair. Earlier socket/export errors are retained
+in [sanitized evidence](../../flagsmith/setup-evidence.json).
 
-- Telegraph, Aevum, and Cortensor modules from `cd1e579` remain in place.
-- SQLite connections used by the Telegraph receipt store and the Aevum invoice store are closed after each use. The dashboard event loop used by the Telegraph route test is closed when that thread exits.
-- CI coverage selection now includes `integrations`. A local run of the commerce, security, and config tests reached 80.51%. GitHub Actions was not run.
-- CoinMarketCap, Terminal 3, Reactive, and BCH modules listed above. None is a finished submission.
+Next: review the proposed A/B application changes with the operator before edits
+and experiment start. No flag, experiment, exposure, conversion, result, video or
+submission is verified. Existing unrelated UI/SDK drafts and user task notes stay
+preserved; their historical results are14 mocked UI checks and22 SDK passes/1
+known expectation failure, with backend binding pending. Full application tests
+were not rerun for this scoped local setup. Native ECC CLI is unavailable;
+installed security/verification guidance applied manually. Hosted application and
+commerce/payment configuration are unchanged.
 
-## In progress
+## Verified Terminal 3 checkpoint — 9afb513
 
-A campaign key, an ADK session, Reactive deployment gas, a funded BCH wallet, and an Anna Node 22 runtime are all still absent. Test funds for Telegraph and Aevum are still absent.
+Source `9afb5139c4e229f2f0ec0ffa9760fe212e68ca92` passed all six
+[CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767).
+Python 3.14 core: 1,432 passed / 14 skipped, 83.00% line coverage. Dedicated
+private quote preparation: 15 passed, 30/30 lines and 8/8 branches. SDK: 51 passed,
+97.24% lines; Rust: 16 passed and WASI build/capabilities/audit passed. Optional
+QDay: 175 passed; Reactive: 122 passed; OpenMinion: 94 passed. Selections overlap.
+Local fresh Python 3.13 full: 1,557 passed / 5 opt-in live skips, 87.99% lines.
+[Exact artifact hashes and limits](evidence/terminal3_protected_2026-11-29.json).
+No hosted activation or genuine protected workflow is claimed. CI/local component
+hashes are retained separately; bitwise reproducible builds are not claimed.
 
-## Blockers
 
-- Telegraph: no testnet USDC and no Sepolia ETH.
-- QDay faucet: the published rule requires a small existing Ethereum mainnet balance. That check was not bypassed.
-- CoinMarketCap: the Basic signup form asks for an email, a name, and a password. No mailbox was available, so the form was not submitted. `CMC_API_KEY` is unset. Submissions are not open until 2026-11-18 00:00 UTC. No live quote was fetched.
-- Terminal 3: the claim dialog asks for Google sign-in or an email. Neither was submitted. `@terminal3/t3n-sdk` was not called. There is no DID, no credit balance, and no measured adoption.
-- Reactive: the contracts were not compiled or deployed. `observed_testnet_hash` is null. Official lREACT funding requires Sepolia or Base Sepolia ETH. Both balances for the test wallet were rechecked and are still zero.
-- AlgoBharat: the DoraHacks page is a host sponsorship program through 2026-12-31. `algorand.co/hackathons` lists past regionals and the Global x402 Challenge, not one named open regional event. No implementation was started.
-- BCH BLAZE: participation is confirmed, and the build window is open until 2026-11-22 14:00 UTC. Registration on the official site closed 2026-11-13. The Chipnet faucet asks for a cashaddr. No seed was created, and no payment was requested. PayPal checkout was not changed.
-- Anna: registration requires an email verification code, which was not bypassed. `@anna-ai/cli` 0.1.64 requires Node 22, and this machine has Node v20.19.2. No app was scaffolded.
-- Cortensor: no tool-capable model provider is configured.
-- Gensyn does not fit this product.
+Updated 2026-11-29 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
+branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 
-## Next action
+## 2026-11-29 — Private fixed-quote procurement and required TLS attestation
 
-Do not call any of these a submission. Signup and faucet pages were opened in the browser and left when they required an email, Google sign-in, an email verification code, or test ETH this wallet does not hold. No secret was added to `.env`.
+Implemented an Apache-2.0 Rust/WASI procurement component and PostgreSQL-backed
+buyer-held quote preparation. A pinned delegated agent can receive only a boolean
+for one fixed quote; self-only writes/deletes, strict input/expiry, exact actor/
+function checks and no HTTP/payment imports. Complete unchanged policy inputs
+remain byte-idempotent across time. [Build, privacy and activation details](TERMINAL3_PROTECTED_PROCUREMENT.md).
 
-The offline storefront was exercised after that. A shopper can browse, search, get a deterministic recommendation, quote a cart, and see checkout rejected when PayPal is not configured. That rejection is not a sponsor settlement, and the audit score stays 46/100.
+The default inspector now requires official full SDK 5.44.1 TLS-key attestation,
+a persisted signed-manifest floor and a killable credential-free manifest worker.
+Fixed host/method, 64 KiB public body cap, deadlines, same-process/concurrent rollback
+protection and honest synthetic provenance. Raw global fetch/browser fallback
+is refused. No opaque key was sent in genuine diagnostics. Independent review
+repaired the initial manifest lifetime/rollback gaps and retry timestamp.
 
-## Tests
+Local: 51 Node tests with 97.24% selected line coverage; 23 Python checks
+with actual disposable PostgreSQL, 97.44% combined line/branch coverage and
+100% for the preparation helper; 16 native Rust
+tests, Clippy/format and actual WASI build/validation/capability allowlist pass.
+Independent 51 Node, 19 PG including 4 adversarial probes, 16 Rust, separate component
+build and actual worker-connection shutdown pass; final stable retry 15 PG pass.
+Fresh pinned Python environment matches all 114 core entries. Final full run:
+**1,557 passed, 5 opt-in live skips, 38 warnings in 464.17s; 87.99% line
+coverage (8,831/10,036)**, with actual disposable PostgreSQL and Chromium.
+New exact-source CI is recorded in
+[evidence](evidence/terminal3_protected_2026-11-29.json), not inferred from prior CI.
+Core/optional Python, npm and RustSec audits report zero known vulnerabilities.
 
-Sponsor unit tests: `41 passed`, including the existing Telegraph and Aevum files. Ruff passed. Resource warnings for unclosed SQLite connections and the dashboard event loop were not emitted by that run. Broader commerce, security, and config coverage run: `257 passed`, total coverage 80.51% with `integrations` included. Lasna chain-id probe: `1 passed`. BCH chain-tip probe: `1 passed`.
+**Genuine transport remains blocked:** signed manifest verifies, but the official
+public endpoint still returns HTTP 400 for TLS-key attestation. Do not weaken this
+gate. No deployed TEE/private map/grants, protected agent operation, credit transfer,
+website role, secret budget upload, public post or submission. Adoption remains
+unknown and unclaimed. [Actual earlier identities](evidence/terminal3_provisioning_2026-11-28.json)
+remain setup only. The existing public HTTPS health/readiness return 200; catalog 0,
+old hosted 7878875/00038-kow and disabled payment controls are unchanged.
 
-Storefront pass: `python -m compileall` passed, ruff passed, and `pytest --ignore=tests/e2e` was `287 passed, 8 skipped` at 81% coverage across ai, commerce, paypal_checkout, web, and integrations. pyright is not installed. Playwright e2e did not run because the Chromium binary is missing. No signed Telegraph payment, Aevum transfer, CoinMarketCap quote, Terminal 3 session, Reactive deployment, or BCH payment was run.
+Registry 37: 22 TESTED_MOCK, 8 TESTED_LIVE, 7 BLOCKED, 0 VERIFIED_COMPLETE; not an
+exhaustive completion denominator. Main, ignored.env and user notes preserved.
+Next engineering: durable bounded dispatcher/uncertain-outcome recovery, explicit
+verified website↔T3 identity consent, reviewed deployment/ABI/code/map ACLs and
+narrow scoped permission/credit plans. Actual accepted transport, authentic
+merchant data, permitted useful runtime and legitimate adoption are separate gates.
+The platform and all submissions remain incomplete.
+
+## Current checkpoint — verified e1f0a2d and genuine T3 provisioning
+
+Exact source `e1f0a2d2273d979f43ec734e61d9a11a8daaf859` passed all6
+[CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425). Python3.14 core1409 passed/14 skipped,
+82.95% line coverage; retention26/0,100% scoped lines/branches; official T3 SDK34/0,
+95.87% lines; optional QDay175/0 and Reactive122/0. Selections overlap. Frozen
+local Python3.13.5 full1534/5 opt-in live skips,87.97%, real disposable PostgreSQL
+and Chromium, synthetic provider/business data. [Evidence](evidence/access_cleanup_2026-11-28.json).
+The bounded default-dry-run maintenance remains internal and unapplied hosted.
+
+At12:02–12:05UTC the operator-confirmed fresh developer credential genuinely
+authenticated as the supplied DID. Actual membership initially empty, so one
+DealPilotAI Testnet organization was created, then one private procurement agent:
+
+- Developer: `did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd`.
+- Organization: `did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5`.
+- Agent: `did:t3n:999fed92efc7db3605edfd7586d7050571211077`.
+
+Separate authenticated sessions confirmed organization admin standing, agent
+membership and private card. The one-time opaque key was saved only as
+`T3N_AGENT_API_KEY` in ignored0600.env, preserving existing configuration.
+No duplicate creation, agent credit transfer, standing delegation, public card,
+business protected workflow, website role or deployment. Metered onboarding may
+consume Testnet credits; no per-operation credit cost was independently measured.
+[Sanitized evidence](evidence/terminal3_provisioning_2026-11-28.json).
+
+Official fullSDK5.44.1 used signed trust manifests and required encrypted enclave
+handshakes, no unsafe/custom trust or OAuth bypass. Optional TLS-key attestation
+still fails on the public ALB; no accepted confidential stateless transport or
+production claim follows. Old exposed-key revocation is not independently
+confirmed; new ownership uses the operator-confirmed replacement. The actual
+stateless inspector is still synthetic-tested only, not a live agent invocation.
+
+Registry35:20 TESTED_MOCK,8 TESTED_LIVE,7 BLOCKED,0 VERIFIED_COMPLETE; not an
+exhaustive completion denominator. Hosted7878875/00038-kow unchanged. Latest
+read-only HTTPS health/readiness200; catalog0. Public payment controls remain off.
+Main and the untracked operator note are preserved. No entry is ready.
+
+Next engineering: implement/review a useful scoped protected commerce contract,
+explicit merchant↔T3 identity approval, accepted confidential transport and durable
+bounded dispatch/recovery. Prepare concrete owner-approved delegation and credit
+caps before agent funding or protected execution; neither provisioning nor reads
+establish adoption. Continue QDay/Reactive deployment and operating code alongside
+authentic merchant data and separate genuine sponsor/eligibility gates.
+
+## Verified source39816f8 — initial official Terminal 3 SDK discovery boundary
+
+Added the optional [SDK inspector](TERMINAL3_SDK_READS.md), pinned official
+`@terminal3/t3n-client`0.8.0. Actual identity, versioned read-only descriptor and
+member/org delegation methods; fixed testnet host, strict scopes, no redirects,
+bounded reads, generic errors and private new-only evidence CLI. No protected
+invocation, grant write, account creation or financial action. Credential-org
+membership is explicitly not contract ownership or TEE attestation.
+
+**31 SDK/CLI tests pass**,95.73% scoped line coverage; actual SDK with injected
+synthetic HTTP, no real credentials or credit use. Independent31 tests plus a
+real-timer stalled-body probe passed. Review repaired abort handling and clarified
+ownership limits. Final source includes explicit untracked-runtime provenance.
+Pinned npm install/audit (zero vulnerabilities), Node syntax, Ruff, compile,
+pipcheck and diff checks pass. Exact-source CI/secret scan are recorded in the
+[checkpoint evidence](evidence/terminal3_sdk_reads_2026-11-28.json).
+
+That checkpoint tracked33 criteria:19 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+0 VERIFIED_COMPLETE; not an exhaustive submission denominator. Full T3 protected
+operation and adoption remain blocked by engineering plus real account/delegation
+access. Setup instructions explain how to obtain prerequisites before supplying
+any key. `.env`/operator notes/main/hosted deployment are unchanged.
+
+Next: official Algorand x402 protocol/access analysis and the next unblocked code
+boundary. Reviewed deployments, authentic offerings, sponsor-specific genuine
+evidence and production operations remain required; no submission is ready.
+
+## Previous verified source — ddcca3d, governed Reactive commerce advice
+
+Added the optional [Reactive worker](REACTIVE_WORKFLOW.md): runtime-pinned
+origin → Lasna request → callback correlation, current merchant authority,
+expiring SKU/call grants, atomic PostgreSQL claim/quota before inference,
+immutable history, no automatic retry and grounded retained results. Explicit
+operator CLI only; no public route, hosted migration or financial action.
+Independent review repaired schema drift/ownership, evidence integrity,
+configuration mutation and synthetic-model provenance. Product changes during
+inference withhold advice. Local backup/restore preserves output, quota and replay.
+
+Frozen runtime: **1,507 passed /5 skipped /38 warnings in362.32s**, **87.92% line
+coverage** (8,759/9,963), real disposable PostgreSQL17.6 and Chromium; provider,
+identity/catalog and settlement inputs synthetic. The restore test was added
+after full collection; final focused **122 passed /0 skipped in36.04s**, **93.03%**
+(507/545) includes it. Independent121 focused +8 probes +1 restore passed, with
+no remaining material finding in the internal scope. Compile, Ruff, pipcheck,
+core/new-lock/npm audits and fresh pinned install/import/Keccak/help checks pass.
+Exact-source [CI46139262359](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46139262359)
+passed all five jobs. Python3.14 core1383/14 skipped,82.80%; Reactive122/0,92.64%;
+optional QDay175/0,92.56%; local EVM/SDK jobs green. Counts overlap. Final secret
+scan and artifacts are recorded in [evidence](evidence/reactive_advice_2026-11-28.json).
+
+Genuine read-only chain-ID requests through the new bounded public transport
+matched Base Sepolia84532, Lasna5318007 and Unichain Sepolia1301 at11:14:39UTC.
+No origin/reactive/callback transaction or associated genuine model run occurred.
+[Submission preparation package](submissions/reactive/README.md) is explicitly
+not ready. Hosted source remains7878875/00038-kow; payment controls remain off,
+catalog0 and the new optional worker/schema remain inactive. Ignored.env and
+untracked operator notes were preserved; main unchanged.
+
+That checkpoint tracked32 criteria:18 TESTED_MOCK,7 TESTED_LIVE,7 BLOCKED,
+0 VERIFIED_COMPLETE. It remains an incomplete denominator, not a submission score.
+Remaining code includes coordinated deployment/cutover/monitoring/review
+operations, Terminal3 protected SDK workflow and event-specific Algorand x402; authentic
+merchant data, sponsor access/eligibility and genuine settlement/runtime evidence
+remain separate gates. No event is ready to submit or live-money-production-ready.
+
+Next executable work: reviewed testnet deployment/unsigned operator plan and
+coordinated Reactive policy/grant/authoritative-history operation. Enable nothing
+until deployment/funding and genuine model authorization are concrete and approved.
+
+## Previous source checkpoint — efdc841, protected QDay wallet workflow
+
+Implemented the opt-in [wallet checkout](QDAY_WALLET_CHECKOUT.md), scoped merchant
+fulfillment list/actions and separate owner QDay review counts. Default off;
+strict operator manifest, managed schema/HTTPS/accounts and the master merchant
+checkout gate are required. Unsupported SKUs/versions/token totals and self-pay
+are rejected before a control signature. The browser checks account/network,
+invoice/protocol/calldata/expiry and separates control proof, consent, allowance,
+payment submission and authoritative reconciliation. No keys or automatic sends.
+
+Independent review repaired initial permission events, duplicate/late wallet
+requests, plan substitution checks, honest activation wording and unsupported
+quote eligibility. CI 46130068657 then exposed a READ COMMITTED order/receipt
+read race. A deterministic regression reproduced the failure; efdc841 joins both
+financial rows in one MVCC snapshot and uses validated listing state/version.
+**66 final affected tests pass**, plus independent 7 race cases and 1 listing probe.
+The frozen source `efdc841` full run passed **1,392 tests /5 live skips /38 warnings
+in 329.82s**, **87.65% line coverage**. Exact-source
+[CI 46130534505](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505)
+passed all five jobs: Python 3.14 core 1,267/14 skipped at 82.42%; optional wallet/
+goods/HTTP/browser 175/0 at 92.56%. Earlier 125 affected checks are supplementary.
+[Current evidence](evidence/qday_wallet_checkout_2026-11-28.json).
+
+Optional nonroot container built from 216 allowlisted runtime files; dependencies
+and source hashes checked without network. No hosted deployment/migration or
+wallet operation occurred. Anonymous HTTPS check 09:23:20 UTC: health 200,
+readiness 200, catalog 0, `/qday/orders`404. Hosted source remains7878875/00038-kow;
+accounts remain available, all payment controls remain disabled.
+
+Remaining: authentic merchant goods and approved distinct recipient/token terms;
+reviewed token/router deployment and shared policy; legacy ownership/cutover,
+hosted role/grants/migrations/restore; monitored canonicality and authorized review
+resolution; actual wallet-approved settlement and hosted journey. These include
+engineering and operator gates, not only missing credentials. Buyer funding is
+resolved; a public address is neither control proof nor transaction consent.
+
+Tracked registry: 31 criteria, 17 TESTED_MOCK, 7 TESTED_LIVE, 7 BLOCKED and 0
+VERIFIED_COMPLETE. It is not an exhaustive submission completion denominator.
+
+Next executable task: prepare reviewed deployment/cutover using actual merchant
+inputs and reviewed runtime policy. Preserve all
+legacy history and never free an uncertain payment's stock by age.
+
+## Previous source checkpoint — d3f1499, optional QDay goods rail
+
+The supplied buyer wallet is funded: read-only chain 44005 verification at
+2026-11-28 07:24:26 UTC confirmed **1 tQDAY / 5 tUSD8** with a same-block hash
+recheck. [Funding evidence](evidence/qday_wallet_funding_2026-11-28.json).
+This is neither control proof nor a purchase; no transaction was requested/sent.
+
+Implemented [internal goods orders](QDAY_GOODS_ORDERS.md): atomic exclusive
+PayPal/QDay quote conversion, separately approved integer token prices, scoped
+EOA/session binding, durable exact consent before calldata release, independent
+router receipt verification, one stock debit, replay/restart handling and manual
+fulfillment permissions. Canonical contradictions persist a review flag that
+blocks concurrent fulfillment without counting consumed stock twice. Historical
+reads revalidate retained evidence but do not attest fresh chain canonicality.
+Optional explicit PostgreSQL schema; no hosted migration or public registration.
+
+Independent review passed **47 focused PostgreSQL/signature/restore tests** and
+**5 adversarial probes**, synthetic RPC only. It found and verified repairs for
+retained-receipt integrity, canonical contradictions/fulfillment races, final
+consent expiry and nullable-review/schema drift. Local restore initially exposed
+equivalent PostgreSQL cast rewriting; narrow normalization repaired it while
+altered CHECKs remain rejected. Frozen full run: **1,318 passed / 6 skipped /
+38 warnings in 397.14 seconds**, **87.44% line coverage** (8,141/9,310).
+Five skips are opt-in provider probes. A separate PostgreSQL evidence-ledger
+variable was unset; that sixth skipped case subsequently passed independently
+against the same disposable database (1 passed,1.01s), not counted into the full
+run. Compile, Ruff, pipcheck, both dependency audits and staged secret scan pass.
+[Source CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46122723087)
+passed all five jobs: Python 3.14 core **1,213 passed /12 skipped**,82.71% coverage;
+optional financial job **102 passed /0 skipped**,91.10% coverage. [Checkpoint evidence](evidence/qday_goods_orders_2026-11-28.json).
+
+**Hosted source remains 7878875 / 00038-kow. Public payments remain off.**
+Next code: authenticated/rate-limited wallet HTTP/UI and review operations,
+merchant token-term approval, legacy/hosted cutover and full reorg resolution.
+External inputs: authentic offering and distinct merchant recipient/token price,
+reviewed token/router deployment and genuine buyer-approved transaction. Wallet
+funding is resolved; do not ask the operator to claim it again.
+
+## Operator setup follow-up — public Aevum RPC
+
+Confirmed the ignored local `.env` already contains the official `AEVUM_RPC_URL`;
+retained all values and 0600 permissions. No wallet secret or unsupported variable
+was added, and the legacy history path is unchanged. A bounded read-only request
+through that exact configuration confirms chain 44005 and six token decimals.
+Updated `.env.example` comments and the [wallet setup instructions](PAYMENT_ACTIVATION.md#prepare-the-test-wallet),
+including current MetaMask token import, distinct buyer/merchant recipients and
+public-address-only handoff. No API credential is needed for this public RPC.
+Application/runtime configuration, hosted revision and payment activation are
+unchanged. Both implementation 7878875 and documentation 32e7c45 passed all five CI
+jobs; this follow-up changes comments/instructions only, not runtime image files.
+
+## Current source checkpoint — 7878875, financial adapters inactive
+
+The operator selected QDay TestNet checkout. New internal EOA wallet-control
+proofs bind short-lived signatures to actor/session/domain/chain/order terms;
+a canonical PostgreSQL held-quote wrapper derives terms from merchant records.
+No public wallet route, order conversion, payment dispatch or settlement is
+activated. See [wallet boundary](QDAY_WALLET_PROOFS.md) and
+[activation/evidence steps](PAYMENT_ACTIVATION.md).
+
+55 real local-signature/PostgreSQL cases pass (synthetic RPC), with 95.38% line
+coverage of the two new proof modules. Independent review repeated 43 wallet and
+12 quote cases plus adversarial probes; malformed-signature error handling was
+repaired. The new owner-only operations page/API show aggregate catalog, payment
+review and cleanup counts without mutation. Six focused SQLite/PostgreSQL/browser
+cases pass, independently six. Frozen full source: **1,272 passed / 5 skipped /
+38 warnings in 312.16 seconds**, Python 3.13.5, **87.33% line coverage**; actual
+local PostgreSQL/Chromium. Compile, Ruff, pipcheck, both lock audits and staged
+secret scan pass. All five [exact-source CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853)
+passed: Python 3.14 core **1,213 passed / 11 skipped**, 85.46% coverage; dedicated
+wallet job **55 passed**, 94.80% proof-module coverage; both EVMs and SDK.
+Source-only image/local boot and no-traffic probes passed before promotion.
+
+Fresh ifdeal.tech HTTPS health/readiness checks pass, catalog remains empty;
+sandbox OAuth succeeds. Fresh Aevum read-only metadata confirms chain 44005,
+published token code and six decimals. None is genuine settlement evidence.
+Creators credential fields remain 0/3. Scraped referrals cannot create merchant
+inventory or permission to invoice an Amazon purchase.
+
+## Current hosted checkpoint — 7878875 / 00038-kow
+
+https://ifdeal.tech serves **dealpilotai-staging-00038-kow**, source **7878875**,
+at 100% traffic. Image digest:
+`sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351`.
+Only 224 allowlisted committed runtime files entered the image. Public
+`/api/health` and `/api/ready` return 200; protected owner operations redirect/deny
+anonymous access. The new `/owner/operations` view is available to the verified
+platform owner. No real password login or authenticated owner inspection was
+repeated in this rollout; local identity-double browser checks do not substitute.
+
+At **2026-11-28 06:33 UTC**, HTTPS, public pages, mobile 320 layout, popup guidance,
+anonymous session/CSRF continuity and missing-CSRF rejection passed after promotion.
+Environment/secrets references, resources, account identity, managed schema 9,
+concurrency 4 and max 1 are unchanged. Financial controls and affiliate fetching
+remain off. Optional proof SDK is not installed, no wallet/journal schema was
+created, and no public wallet endpoint is enabled. Review tag removed. Compatible
+rollback: **00036-pob**, source 39cb235; older 00033 remains historical fallback.
+
+[Checkpoint evidence](evidence/qday_wallet_proofs_2026-11-28.json). Limited staging,
+merchant pilot, live-money production and sponsor submission readiness remain
+separate; none of the latter three is declared complete.
+
+## Previous verified source checkpoint — 39cb235, journal inactive
+
+Implemented the independent PostgreSQL QDay policy/reservation/observation
+journal. Shared epoch/CAS fences stale workers; canonical business references and
+transaction hashes are unique inside one journal. Immutable plans and first
+receipts survive worker exit and a local PostgreSQL dump/restore. Inspection
+revalidates retained evidence offline and explicitly performs no fresh chain check.
+
+**42 actual isolated PostgreSQL cases pass**, independently **42**. Review repaired
+canonical-evidence and schema/trigger drift gaps. Frozen full source: **1,211
+passed / 5 skipped / 38 warnings in 229.12 seconds**, Python 3.13.5, **87.07% line
+coverage**; actual local PostgreSQL/Chromium. Compilation, Ruff, dependency
+consistency/audit and staged secret scan pass. Provider/chain evidence is
+synthetic. [Exact-source CI 46108784161](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46108784161)
+passed all four jobs: Python 3.14 core **1,207 passed / 9 skipped**, SDK **94 passed**,
+both local EVMs, audits and secret scan. Source-only image preflight passed.
+
+No hosted journal migration, public route, wallet signing, broadcast, settlement
+or fulfillment was enabled. Trusted platform order/wallet/quote/inventory mapping,
+legacy cutover and real provider evidence remain engineering/activation gates.
+See [journal boundaries](QDAY_POSTGRES_JOURNAL.md) and
+[evidence](evidence/qday_postgres_journal_2026-11-28.json).
+
+## Test-only CI follow-up
+
+Documentation commit dd6f0d0's CI 46109468905 exposed an existing browser fixture
+race: its synthetic offer expired five seconds after setup, before Chromium
+navigation on that runner. The server correctly hid it. The fixture now pins
+server/browser Date, proves a valid referral, then advances exactly to expiry;
+the real interval must remove it and the API must return an empty list.
+**3 focused tests passed**, independently **1 browser case passed**. Independent
+review found no weakened assertion or product change. Full application/CI numbers
+above remain exact evidence for runtime 39cb235; this follow-up changes only a
+test and documentation, so the deployed application does not require rebuilding.
+Correction **a0a6291** passed [all four CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46109965919):
+Python 3.14 **1,207 passed / 9 skipped**, 87.12% coverage, SDK, both local EVMs,
+audits and secret scan. All 218 runtime-image source files match that commit.
+
+## Previous hosted checkpoint — superseded by 00038
+
+https://ifdeal.tech runs application **39cb235**, revision
+**dealpilotai-staging-00036-pob**, at 100% traffic. Source-only image, local isolated
+PostgreSQL boot, no-traffic checks and promoted-domain verification passed.
+HTTPS, health/readiness, mobile navigation, anonymous cookie/CSRF behavior and
+protected-route denial pass. Runtime configuration, secrets, schema 9,
+concurrency 4 and service/revision max 1 are unchanged. Review tag removed;
+account-compatible rollback is **00033-juc**. The independent journal remains
+unmigrated and inactive. New domain checks passed at 2026-11-28 04:48 UTC;
+pre-rollout anonymous session/CSRF continuity survived promotion.
+
+Limited shopper/platform accounts, merchant applications, community and private
+support remain enabled. Real operator sign-in, session restore, owner access and
+logout passed on 75b1eb7/revision 00024; account code/config are unchanged here.
+Fresh password sign-in was not repeated on 00036. All new merchant checkout,
+tenant sandbox payments, affiliate fetching and sponsor financial controls remain off.
+
+## Previous hosted engineering checkpoint
+
+- Original QDay invoice contract, exact-amount plan and read-only router receipt
+  verifier. Local Python/Solidity agreement, EVM failure/replay cases and strict
+  evidence checks pass. Existing transfers remain in review; observations do not
+  grant settlement or fulfillment authority.
+- Durable internal same-ID router reservation: persisted immutable plan/policy,
+  atomic concurrency guards, older-writer/REPLACE protection, retained ambiguous
+  attempts, canonical inspection and malformed-history denial. Scoped independent
+  review repaired configured-floor and blank-actor gaps. **205 combined QDay
+  tests pass**, independently repeated with extra adversarial probes.
+- Separate-process abrupt exit/recovery retained the identical local reservation
+  and denied a competing router. This is local SQLite evidence, not hosted
+  financial durability or an actual payment. No public route activates the module.
+- Merchant onboarding/store cards, product/service form requirements and mobile
+  CSV wrapping; public inactive Aevum setup guidance and corrected cart wording.
+- Vulnerable optional Reactive test tools replaced with pinned EDR; both local
+  EVM suites and npm audits pass. CI pins the official Omni library.
+
+Full source 45d30c7: **1,168 passed / 5 skipped / 39 warnings**, 216.09 seconds,
+Python 3.13.5, **87.01% line coverage**; actual disposable PostgreSQL/Chromium.
+Exact-source [CI 46051802129](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46051802129)
+passed all four jobs: Python 3.14 core **1,164 passed / 9 skipped**, SDK **94 passed**,
+both local EVMs, audits and secret scan. Follow-up 41aee98 closes one test fixture
+connection and clarifies durability docs; runtime unchanged, 32 focused tests pass and all four follow-up CI jobs pass.
+A final test-only abrupt-exit regression passes with 33 reservation cases
+(independently 33) and 206 combined QDay cases.
+No project-wide types, branch coverage or warning-free release is claimed.
+
+Genuine Aevum read-only RPC confirmed chain 44005, code present and 6 decimals;
+no independently reviewed token implementation, public deployment or transfer.
+Catalog remains empty and the assistant returns an honest 409 without model use.
+Creators API credential fields remain **0/3 present**; no HTML scraper ran and
+no scraped offers were published as merchant inventory.
+
+## Remaining executable queue and gates
+
+1. QDay: protected order/quote/inventory/wallet workflow is locally implemented.
+   Complete reviewed deployment, actual merchant token terms, monitored
+   settlement/reorganization and cross-rail/legacy cutover, restricted database
+   grants and hosted recovery before any public wallet/payment activation.
+2. Merchant operator: apply at `/workspace`, enter authentic offerings/CSV, then
+   approve at `/owner`. Select PRIMARY_STORE_SLUG after publication. Approved
+   Creators access is a separate referral lane; it cannot create merchant stock.
+3. Complete Telegraph paid/account/receipt verification, deployed Reactive loop
+   with runtime AI, T3 protected SDK workflow and event-specific Algorand x402. Obtain genuine
+   authorized evidence; CMC originality/access and Cortensor publication/official
+   submission destination remain gates. BCH's build period ended.
+4. Refund/dispute/shipping, safe ambiguous-outcome inventory release, hosted
+   restore, cleanup/monitoring, privacy/abuse/support operations and historical
+   credential revocation remain production work.
+
+No entry is ready to submit and no production readiness is claimed. Remaining
+work includes engineering as well as external dependencies. No funded action,
+public contract deployment, post or submission occurred. Guest cutover deadline
+remains 2026-11-28T17:29:59Z; retain its journal.
+
+[Release](RELEASE_CANDIDATE.md) · [Evidence](evidence/qday_dispatch_2026-11-27.json) ·
+[Protocol and gates](QDAY_INVOICE_PROTOCOL.md) · [Acceptance](ACCEPTANCE_MATRIX.json) ·
+[Blockers](BLOCKERS.md) · [Submissions](SUBMISSION_DASHBOARD.md) ·
+[Earlier status history](../archive/2026-11-27/STATUS_BEFORE_QDAY_PROTOCOL.md).

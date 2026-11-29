@@ -1,0 +1,189 @@
+{
+  "updated_utc": "2026-11-28T12:05:58.452216+00:00",
+  "repository_source_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+  "branch": "hackathon-mania",
+  "scope": "Genuine authorized Testnet developer authentication, one organization and one private organization-owned agent; not a protected procurement workflow",
+  "official_sources": [
+    "https://docs.terminal3.io/developers/adk/get-started/create-organisation",
+    "https://docs.terminal3.io/developers/agents/provision-org-agent",
+    "https://docs.terminal3.io/developers/adk/tips/verify-trust-anchor"
+  ],
+  "sdk": {
+    "package": "@terminal3/t3n-sdk",
+    "version": "5.44.1",
+    "isolated_temporary_install": true,
+    "lock_sha256": "50ce49e2b1cec2ca26f30fee287e4f7a1b7507e2a63e89202599b1c8f899fbe4",
+    "hosted_runtime_changed": false
+  },
+  "credential_handling": {
+    "operator_confirmed_fresh_developer_key": true,
+    "old_key_revocation_independently_confirmed": false,
+    "developer_key_sent_as_api_key": false,
+    "developer_key_signing": "Official metamask_sign handler signs Ethereum login challenge locally",
+    "agent_key_saved_as": "T3N_AGENT_API_KEY in ignored .env",
+    "env_permissions": "0600",
+    "one_time_secret_in_public_evidence": false,
+    "env_update": "Only the agent-key assignment added; existing configuration preserved; compare-before-atomic-replace"
+  },
+  "transport": {
+    "network": "testnet",
+    "base_url": "https://cn-api.sg.testnet.t3n.terminal3.io",
+    "signed_manifest_verified": true,
+    "required_verified_enclave_handshake": true,
+    "unsafe_trust_server": false,
+    "oauth_client_and_redirect_environment_absent": true,
+    "tls_key_attestation_verified": false,
+    "tls_limitation": "Previously documented public Testnet ALB rollout error. Standard encrypted admin session only; no production or confidential stateless opaque-key transport acceptance."
+  },
+  "before_creation_read": {
+    "observed_at_utc": "2026-11-28T12:02:44.748Z",
+    "sdk": "5.44.1",
+    "environment": "testnet",
+    "authenticated": true,
+    "principal_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "organization_dids": [],
+    "supplied_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "signed_manifest_verified": true,
+    "unsafe_trust_server": false,
+    "attested_tls": false,
+    "orgs_created": 0,
+    "agents_created": 0,
+    "funding_operations": 0,
+    "protected_data_calls": 0
+  },
+  "organization_creation": {
+    "state": "CONFIRMED",
+    "observed_at_utc": "2026-11-28T12:03:17.141Z",
+    "sdk": "5.44.1",
+    "environment": "testnet",
+    "authenticated": true,
+    "principal_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "organization_did": "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5",
+    "name": "DealPilotAI",
+    "signed_manifest_verified": true,
+    "unsafe_trust_server": false,
+    "attested_tls": false,
+    "orgs_created": 1,
+    "agents_created": 0,
+    "funding_operations": 0,
+    "protected_data_calls": 0
+  },
+  "independent_authenticated_org_read": {
+    "observed_at_utc": "2026-11-28T12:03:53.362Z",
+    "sdk": "5.44.1",
+    "environment": "testnet",
+    "authenticated": true,
+    "organization_did": "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5",
+    "is_admin": true,
+    "existing_agent_dids": [],
+    "has_more_agents": false,
+    "principal_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "organization_dids": [
+      "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5"
+    ],
+    "supplied_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "signed_manifest_verified": true,
+    "unsafe_trust_server": false,
+    "attested_tls": false,
+    "orgs_created": 0,
+    "agents_created": 0,
+    "funding_operations": 0,
+    "protected_data_calls": 0
+  },
+  "private_agent_creation": {
+    "observed_at_utc": "2026-11-28T12:04:34.014Z",
+    "organization_did": "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5",
+    "agent_did": "did:t3n:999fed92efc7db3605edfd7586d7050571211077",
+    "card_entry_id": "ea6b3dccdd338393b7837394bf252c49",
+    "funding_operations": 0,
+    "protected_data_calls": 0,
+    "agent_key_saved_in_ignored_env": true,
+    "private_card": true,
+    "publicly_published": false,
+    "agents_created": 1
+  },
+  "subsequent_authenticated_agent_read": {
+    "observed_at_utc": "2026-11-28T12:05:05.198Z",
+    "sdk": "5.44.1",
+    "environment": "testnet",
+    "authenticated": true,
+    "organization_did": "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5",
+    "is_admin": true,
+    "agent_did": "did:t3n:999fed92efc7db3605edfd7586d7050571211077",
+    "agent_roster_verified": true,
+    "private_card_read": true,
+    "private_card_sha256": "e18a795927bb20e01155ebf25884aeb4b8b3d2a403d9ca1f4416ae8d8b94f203",
+    "direct_contract_grants": 0,
+    "existing_agent_dids": [
+      "did:t3n:999fed92efc7db3605edfd7586d7050571211077"
+    ],
+    "has_more_agents": false,
+    "principal_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "organization_dids": [
+      "did:t3n:1e4442ecb3966bb4e4555b52f731e77cd29100e5"
+    ],
+    "supplied_did": "did:t3n:7ab3b90aca917f328c00069bdce698b008fa66dd",
+    "signed_manifest_verified": true,
+    "unsafe_trust_server": false,
+    "attested_tls": false,
+    "orgs_created": 0,
+    "agents_created": 0,
+    "funding_operations": 0,
+    "protected_data_calls": 0
+  },
+  "methods_in_order": [
+    "fetchTrustedManifest(testnet)",
+    "handshake",
+    "authenticate(createEthAuthInput(address))",
+    "myOrgs",
+    "createOrganisation(DealPilotAI)",
+    "new session: myOrgs, SessionOrgDataClient.amIAdmin, listAgents",
+    "new session: myOrgs, amIAdmin, listAgents, createAgent(org, DealPilotAI Procurement, {defaultCard:true})",
+    "new session: myOrgs, amIAdmin, listAgents, agentCardGet; self getBalance"
+  ],
+  "mutation_safety": {
+    "existing_orgs_checked_before_creation": true,
+    "existing_agents_checked_before_creation": true,
+    "non_idempotent_mutations_requested_once_each": true,
+    "private_new_only_pending_markers_before_mutation": true,
+    "no_automatic_mutation_retry": true,
+    "orgs_created": 1,
+    "agents_created": 1,
+    "agent_credit_transfers": 0,
+    "standing_delegation_writes": 0,
+    "business_protected_workflow_invocations": 0,
+    "hosted_config_changes": 0,
+    "website_roles_assigned": 0
+  },
+  "local_operator_scripts": [
+    {
+      "path": "/tmp/dealpilot-t3-sdk-pyXvWb/read-existing-orgs.mjs",
+      "sha256": "12f5b3e21f6aecd85e17bf3bcef2233b026d7136ac2eb7ab77f36a6cc1e9a289"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-sdk-pyXvWb/create-one-org.mjs",
+      "sha256": "2b9c924f9f8ccce731b1d27df4e4dfaedb8ba42d22f371841bdbda5978455525"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-sdk-pyXvWb/verify-org-admin.mjs",
+      "sha256": "198f2aadcd6fb49120f5c72e68c2f3bef08d7246a16b648f583a9bf460c4cab8"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-sdk-pyXvWb/create-private-agent.mjs",
+      "sha256": "be81d25cdfb78b9e9d46675c5f58f8acf5079d4a76fe2b057e29fc625ab0b5f0"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-sdk-pyXvWb/verify-private-agent.mjs",
+      "sha256": "e6f8b0ed493cd820fad94896cea1807cbadeb491a8a6196fcbd566de0a877151"
+    }
+  ],
+  "limitations": [
+    "A separate authenticated SDK read corroborates identity, admin membership and private card; it is not an independent external ledger audit or signed usage report.",
+    "Agent roster reports zero direct contract grants. No member delegation, approved merchant identity mapping or useful protected-data contract exists yet.",
+    "Agent was not funded. No opaque agent key was transmitted through unaccepted stateless transport; no real agent action or adoption is claimed.",
+    "Old exposed key revocation remains unconfirmed; the new organization was created under the operator-confirmed fresh credential.",
+    "No website deployment, public directory publication, social post or hackathon submission.",
+    "Protected workflow engineering, ownership/attestation, durable bounded dispatch/recovery, permission revocation checks and legitimate adoption remain."
+  ],
+  "credit_accounting": "Actual onboarding/admin reads are metered Testnet operations; exact charge per operation was not independently measured. No agent credit transfer was performed. These setup calls are not reported as user adoption."
+}

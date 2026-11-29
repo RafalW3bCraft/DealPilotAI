@@ -48,6 +48,46 @@ def _csrf(client):
     return client.get('/api/csrf').get_json()['csrf_token']
 
 
+def test_non_demo_never_loads_fixture_catalog_or_seeds_inventory(monkeypatch, tmp_path):
+    from commerce.storage import CommerceStorage, MerchantProduct
+    from sqlalchemy import select, func
+    def forbidden(*args, **kwargs):
+        raise AssertionError('Non-demo attempted to load or seed fixture catalog')
+    monkeypatch.setattr('commerce.catalog.Catalog', forbidden)
+    monkeypatch.setattr('web.catalog_data.SimpleCatalog', forbidden)
+    monkeypatch.setattr(CommerceStorage, 'upsert_products', forbidden)
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
+    client = app.test_client()
+    assert client.get('/api/catalog').json == []
+    assert 'DP-LAMP-001' not in client.get('/shop').text
+    with app.commerce_storage.engine.connect() as connection:
+        assert connection.execute(select(func.count()).select_from(MerchantProduct)).scalar_one() == 0
+    def no_model(*args, **kwargs):
+        raise AssertionError('Empty catalog consumed model quota')
+    monkeypatch.setattr(app.extensions['dealpilot']['ai_service'], 'recommend', no_model)
+    response = client.post('/api/ai/recommend', json={'query': 'a desk lamp'},
+                           headers={'X-CSRF-Token': _csrf(client)})
+    assert response.status_code == 409
+    assert 'No verified merchant catalog' in response.json['error']
+
+
+def test_non_demo_startup_preserves_existing_legacy_stock(monkeypatch, tmp_path):
+    from commerce.storage import CommerceStorage, MerchantProduct
+    from commerce.schemas import CatalogProduct
+    from tests.commerce.test_merchant_catalog import product
+    from sqlalchemy import select
+    url = f'sqlite:///{tmp_path}/commerce_test.db'
+    storage = CommerceStorage(url)
+    storage.upsert_products([CatalogProduct.model_validate(product(sku='EXISTING', stock=7, version=3))])
+    storage.engine.dispose()
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false')
+    assert app.test_client().get('/api/catalog').json == []
+    with app.commerce_storage.engine.connect() as connection:
+        row = connection.execute(select(MerchantProduct.stock, MerchantProduct.version).where(
+            MerchantProduct.sku == 'EXISTING')).one()
+        assert tuple(row) == (7, 3)
+
+
 def test_shop_page_lists_catalog_and_lanes(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)
     client = app.test_client()
@@ -62,7 +102,9 @@ def test_shop_page_lists_catalog_and_lanes(monkeypatch, tmp_path):
     (tmp_path / 'affiliate').mkdir()
     affiliate = _make_app(monkeypatch, tmp_path / 'affiliate', ENABLE_EXTERNAL_AFFILIATE='true')
     affiliate_body = affiliate.test_client().get('/shop').get_data(as_text=True)
-    assert 'Lane 2: Amazon deals' in affiliate_body
+    assert 'Amazon referrals' in affiliate_body
+    assert 'href="/offers"' in affiliate_body
+    assert 'External affiliate checkout is off' not in affiliate_body
 
 
 def test_landing_page_uses_commerce_shell(monkeypatch, tmp_path):
@@ -244,19 +286,19 @@ def test_order_ownership_between_sessions(monkeypatch, tmp_path):
 
 
 def test_merchant_auth_matrix(monkeypatch, tmp_path):
-    # Non-demo with token configured: 401 without, 200 with.
+    # Non-demo: the legacy global portal remains disabled even with a shared token.
     app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false',
                     FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='sekrit-token')
     client = app.test_client()
-    assert client.get('/merchant').status_code == 401
-    assert client.get('/merchant?token=sekrit-token').status_code == 401
+    assert client.get('/merchant').status_code == 403
+    assert client.get('/merchant?token=sekrit-token').status_code == 403
     resp = client.get('/merchant', headers={'Authorization': 'Bearer sekrit-token'})
-    assert resp.status_code == 200
+    assert resp.status_code == 403
 
-    # Non-demo without token: fail closed (404).
+    # Non-demo without token: fail closed.
     app2 = _make_app(monkeypatch, tmp_path / 'b', DEMO_MODE='false',
                      FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='')
-    assert app2.test_client().get('/merchant').status_code == 404
+    assert app2.test_client().get('/merchant').status_code == 403
 
     # Demo mode: open but clearly labeled.
     app3 = _make_app(monkeypatch, tmp_path / 'c', DEMO_MODE='true')
@@ -270,7 +312,7 @@ def test_merchant_browser_login_csrf_expiry_and_logout(monkeypatch, tmp_path):
     from web.auth import MERCHANT_SESSION_KEY
 
     app = _make_app(
-        monkeypatch, tmp_path, DEMO_MODE='false',
+        monkeypatch, tmp_path, DEMO_MODE='true',
         FLASK_SECRET_KEY='x' * 32, DASHBOARD_TOKEN='sekrit-token',
     )
     client = app.test_client()
@@ -393,3 +435,29 @@ def test_offline_cart_explains_that_paypal_approval_is_unavailable(monkeypatch, 
     shop = client.get('/shop').get_data(as_text=True)
     assert 'External affiliate checkout is off' in shop
     assert 'checkout on Amazon' not in shop
+
+
+def test_staging_shop_does_not_link_to_disabled_legacy_owner_route(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='false')
+    client = app.test_client()
+    body = client.get('/shop').get_data(as_text=True)
+    assert 'href="/merchant"' not in body
+    assert client.get('/merchant').status_code in (401, 403)
+
+
+def test_individual_owner_link_points_to_individual_sign_in(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='true')
+    client = app.test_client()
+    body = client.get('/shop').get_data(as_text=True)
+    assert 'href="/merchant/account/sign-in"' in body
+    assert client.get('/merchant/account/sign-in').status_code == 200
+
+
+def test_platform_page_discloses_unavailable_staging_features(monkeypatch, tmp_path):
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='false', ENABLE_MERCHANT_ACCOUNTS='false')
+    response = app.test_client().get('/platform')
+    assert response.status_code == 200
+    body = response.get_data(as_text=True)
+    assert 'Merchant self-service is not enabled' in body
+    assert 'Crypto payments and autonomous purchases are not enabled' in body
+    assert 'catalog-only suggestions are available' in body

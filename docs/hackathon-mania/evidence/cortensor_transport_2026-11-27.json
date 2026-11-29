@@ -1,0 +1,33 @@
+{
+  "verified": false,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": false,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "openminion turn completed",
+  "catalog_tool_observed": false,
+  "output_format": "empty",
+  "output_characters": 0,
+  "sdk_diagnostics": {
+    "run_state": "completed",
+    "termination_reason": "unknown",
+    "finalization_status": "unknown"
+  },
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 3,
+  "maximum_provider_requests": 6,
+  "recorded_date_utc": "2026-11-27",
+  "source_parent": "97c15bc83f5006f73732a9e7be7598a7ae28cc30",
+  "source_state": "Uncommitted transport/shape diagnostics delta before explicit-tool task change",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "exit_code": 1,
+  "changed_condition": "Featherless Qwen transport enable_thinking=false instead of prompt-only /no_think",
+  "limits": [
+    "Synthetic isolated catalog",
+    "No valid final recommendation",
+    "No production data, merchant publication, payments or settlement"
+  ]
+}

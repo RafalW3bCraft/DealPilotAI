@@ -1,0 +1,33 @@
+{
+  "verified": false,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": false,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "model output was not a catalog SKU",
+  "catalog_tool_observed": true,
+  "output_format": "non-json",
+  "output_characters": 144,
+  "sdk_diagnostics": {
+    "run_state": "completed",
+    "termination_reason": "unknown",
+    "finalization_status": "final_answer"
+  },
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 4,
+  "maximum_provider_requests": 6,
+  "recorded_utc": "2026-11-27T12:10:48.227291+00:00",
+  "source_commit": "16a894faecfa625b485d6d2e74e82edea77923e7",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "exit_code": 1,
+  "optional_requirements_sha256": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71",
+  "limitations": [
+    "Synthetic isolated catalog",
+    "No production merchant or order writes",
+    "No payment or settlement",
+    "Strict final selection failed; not submission-ready"
+  ]
+}

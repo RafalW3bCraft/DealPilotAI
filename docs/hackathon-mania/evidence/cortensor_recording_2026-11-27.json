@@ -1,0 +1,60 @@
+{
+  "verified": true,
+  "sdk": "openminion",
+  "sdk_version": "0.1.22",
+  "provider": "featherless",
+  "model_backed": true,
+  "selected_sku": "TEST-LAMP",
+  "quote_total": "12.50",
+  "runtime_note": "openminion turn completed",
+  "catalog_tool_observed": true,
+  "output_format": "json-object",
+  "output_characters": 101,
+  "sdk_diagnostics": {
+    "run_state": "completed",
+    "termination_reason": "unknown",
+    "finalization_status": "final_answer"
+  },
+  "environment": "synthetic isolated catalog; real model API; no production writes or payments",
+  "model": "Qwen/Qwen3.8-27B",
+  "provider_requests": 3,
+  "maximum_provider_requests": 6,
+  "provider_response_shapes": [
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "contains-json",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "content_format": "json-object",
+      "native_tool_calls": 0,
+      "finish_reason": "stop"
+    }
+  ],
+  "started_utc": "2026-11-27T15:53:17.155776+00:00",
+  "finished_utc": "2026-11-27T15:53:37.814506+00:00",
+  "exit_code": 0,
+  "source_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+  "command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
+  "video": {
+    "local_review_only": true,
+    "published": false,
+    "relative_path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
+    "sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+    "duration_seconds": 110.8,
+    "resolution": "1280x720",
+    "audio": false,
+    "description": "Uncut local CLI verification recorder; actual bounded subprocess/model result, sample catalog explicitly disclosed. Presentation page is not the deployed storefront.",
+    "recorder_source_sha256": "edf7f1b8af0a8d27dc02d3d4e17a18eb68c9d211f9541d500af2a9de012c7844"
+  },
+  "limits": [
+    "Third successful recorded sample run; not live merchant inventory or payment",
+    "No raw model reasoning, password, token or .env values in recording",
+    "Local video and recorder source excluded via local git info/exclude; no video publication authorized/performed"
+  ]
+}

@@ -1,0 +1,33 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Goods orders · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page" id="main-content">
+  <h1>Goods orders</h1>
+  <p>Payment and manual fulfillment are tracked separately. Sandbox payments do not move real money.</p>
+  {% for order in orders %}
+  <article class="dp-card">
+    <h2>{{ order.title }}</h2>
+    <p>{{ order.sku }} · Quantity: {{ order.quantity }} · Total: {{ order.currency }} {{ order.total }}</p>
+    <p>Payment: <strong>{{ order.payment_status }}</strong> · Fulfillment: {{ order.fulfillment_state }}</p>
+    {% if order.payment_status in ['CREATE_PENDING','CAPTURE_PENDING','REQUIRES_REVIEW'] %}
+    <p>Payment outcome needs reconciliation. Inventory remains reserved. Do not start a replacement payment.</p>
+    {% endif %}
+    {% if order.provider_order_id %}<p>Sandbox provider order: {{ order.provider_order_id }}</p>{% endif %}
+    {% if order.capture_id %}<p>Verified sandbox capture: {{ order.capture_id }}</p>{% endif %}
+    {% if order.approval_url %}<p><a class="dp-btn dp-btn-primary" href="{{ order.approval_url }}" rel="noreferrer">Open PayPal sandbox to approve</a></p>{% endif %}
+    {% for action, visible, label in [('dispatch',order.can_dispatch,'Create sandbox payment request'),('capture',order.can_capture,'Verify approval and capture sandbox payment'),('reconcile',order.can_reconcile,'Reconcile payment status'),('cancel',order.can_cancel,'Cancel before payment dispatch')] %}
+    {% if visible %}<form class="goods-order-action" data-action="{{ action }}" data-endpoint="{{ url_for('platform.order_action', identifier=order.id, action=action) }}">
+      {% if action in ['dispatch','capture'] %}<label><input type="checkbox" name="consent" required> I authorize this sandbox payment operation for {{ order.currency }} {{ order.total }}.</label>{% endif %}
+      <button class="dp-btn dp-btn-secondary" type="submit">{{ label }}</button><p role="status"></p>
+    </form>{% endif %}{% endfor %}
+    {% if order.allowed_fulfillment %}<form class="goods-fulfillment-form" data-version="{{ order.version }}" data-endpoint="{{ url_for('platform.goods_fulfillment', identifier=order.id) }}">
+      <label>Manual fulfillment update <select name="state">{% for state in order.allowed_fulfillment %}<option value="{{ state }}">{{ state|lower }}</option>{% endfor %}</select></label>
+      <label>Non-sensitive action note <input name="reason" required minlength="1" maxlength="500"></label>
+      <p>Record only work actually completed. Do not enter an address, credentials or private customer information.</p>
+      <button class="dp-btn dp-btn-secondary" type="submit">Record fulfillment update</button><p role="status"></p>
+    </form>{% endif %}
+  </article>
+  {% else %}<p>You have no goods orders. Published merchant goods and an approved inventory hold are required.</p>{% endfor %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 CENTS = Decimal("0.01")
 
@@ -40,6 +40,20 @@ class CatalogProduct(BaseModel):
     source: Literal["MERCHANT"] = "MERCHANT"
     rights_evidence: str = Field(min_length=1)
     active: bool
+    offering_type: Literal['physical', 'service'] = 'physical'
+    service_scope: str = Field(default='', max_length=2000)
+    delivery_terms: str = Field(default='', max_length=2000)
+    accepting_orders: bool = True
+
+    @model_validator(mode='after')
+    def _service_terms(self):
+        if self.offering_type == 'service' and (not self.service_scope.strip() or not self.delivery_terms.strip()):
+            raise ValueError('Services require scope and delivery terms')
+        return self
+
+    @property
+    def available(self):
+        return self.active and (self.accepting_orders if self.offering_type == 'service' else self.stock > 0)
 
     @field_validator("price", mode="before")
     @classmethod

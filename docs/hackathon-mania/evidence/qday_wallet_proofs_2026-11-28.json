@@ -1,0 +1,395 @@
+{
+  "checkpoint": "QDay EOA/held-quote preparation and owner operations",
+  "updated_utc": "2026-11-28T06:33:57.920738+00:00",
+  "branch": "hackathon-mania",
+  "initial_head": "2fd249d2e7e474ff6b906ec106c9210b95aa57d4",
+  "verified_source_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+  "source_file_sha256": {
+    ".github/workflows/ci.yml": "f855595abbbc26adfe1f026242714576b825b0627c9a8a0ce0c6ae6d734b50e8",
+    "commerce/operations.py": "451661b6942bd6fdfb2749091046cff22b7002291e696ceeeee511855f378130",
+    "commerce/quote_wallet_proofs.py": "433a3c2a0ee27e9f9201105c54df854c60cf9368602bd0036f6863377841fc61",
+    "integrations/aevum/wallet_proofs.py": "f226a6a2badc4fbbbd24d580ed66bbf40b9a1653862964171ddb9a0528f9d96f",
+    "migrations/012_aevum_wallet_proofs.sql": "34d6d594da0b5c8ce8f6a77666d32b8d2d45dbf83b95ffcf7acd2d5b90c545af",
+    "requirements-qday.txt": "8e9441a998318a294468504054986a0824acb4b8bdc6178e31f6ab6db148e41b",
+    "templates/platform_operations.html": "a00902b7520df1e54ee4c3ca21db1c18e35af09ee5a5cca00dc7aecc5c9247b3",
+    "templates/platform_owner.html": "378e1810517ee5b8c5c1600034d8fea184a0e7fdcdd9a3de56bad8aeed5a4e32",
+    "tests/commerce/test_platform_operations.py": "0550a394113d55e5ecf08f1308caffbc560a5b2a2b5ea0a731f3e71065faa932",
+    "tests/e2e/test_platform_operations.py": "2e9f409c8cb1d65bf00d12fd1dd5274ac1a4e9512dd8bba4b6be97d44230a2b9",
+    "tests/integration/test_aevum_wallet_proofs_postgres.py": "39fefa2762e7d03bd6f17b2429b5cb86205bf43e4d943fb8376f49367dc39970",
+    "tests/integration/test_operations_postgres.py": "a4a71b8bfdec21640512bc3f11b71a1219010801376c65fe3ce505855919c426",
+    "tests/integration/test_quote_wallet_proofs_postgres.py": "71c1d4fb6becb089841a9ed91025cc48b04edb66b7b6b1102d6dd0bb9c5671f6",
+    "web/platform.py": "096123f1dbcb24bc1c26560514e05d6b664305e090676245fa3757018c98fa38"
+  },
+  "financial_scope": "No wallet key collection, public payment route, signing, broadcast, paid state, stock conversion, sponsor settlement or live-money activation.",
+  "operator_selection": "QDay TestNet wallet checkout; funded dedicated public wallet and authorized merchant terms still pending.",
+  "implementation": [
+    "PostgreSQL one-use ERC-4361/191 EOA control proof scoped to actor/session/domain/chain/order terms",
+    "Canonical buyer-held quote wrapper derives immutable merchant catalog scope; pre/postRPC invalidation",
+    "Owner-only read-only aggregate payment-review/catalog/cleanup page/API",
+    "Independent optional pins and Python3.14 crypto/PostgreSQL CI coverage gate"
+  ],
+  "local_tests": {
+    "python": "3.13.5",
+    "wallet_quote_focused": {
+      "passed": 55,
+      "failed": 0,
+      "seconds": 14.6,
+      "coverage_repeat_seconds": 35.76,
+      "two_module_coverage_percent": 95.3757225433526
+    },
+    "operations_focused": {
+      "passed": 6,
+      "failed": 0,
+      "seconds": 15.35,
+      "includes": "SQLite, actual disposable PostgreSQL, Chromium320/1280 keyboard navigation"
+    },
+    "final_full": {
+      "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term-missing --cov-report=xml --junitxml=junit.xml -q",
+      "environment": "Actual local expendable PostgreSQL17.6 dealpilot_test, Chromium; real provider keys explicitly cleared, .env disabled. Optional verifier installed. All identity/catalog/RPC/provider fixtures synthetic.",
+      "passed": 1272,
+      "failed": 0,
+      "skipped": 5,
+      "warnings": 38,
+      "pytest_seconds": 312.16,
+      "junit_seconds": 312.007,
+      "line_coverage_percent": 87.32785428698357,
+      "lines_covered": 7863,
+      "lines_valid": 9004,
+      "junit_sha256": "9767f3c288f695820e71d9c8354fe0c8d91a7358b87e0d4d9f31b53197f140ce",
+      "coverage_xml_sha256": "f18653f749dcc60876b4e12872e237bac82be886ceefbae4226a56098012dcfc",
+      "skipped_reasons": [
+        "set AEVUM_LIVE=1",
+        "set BCH_LIVE=1",
+        "set CORTENSOR_LIVE=1",
+        "set REACTIVE_LIVE=1",
+        "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+      ]
+    },
+    "intermediate_not_final": {
+      "passed": 1266,
+      "skipped": 5,
+      "seconds": 361.13,
+      "limitation": "Collected before the operations increment; superseded by final combined full run. Files changed during that earlier run, so not a frozen final-source acceptance."
+    }
+  },
+  "independent_review": {
+    "reviewer": "Existing independent_platform_review agent, read-only separate pass",
+    "wallet": {
+      "passed": 43,
+      "seconds": 6.91,
+      "repair": "Catch eth_keys.BadSignature explicitly; exact r5/s1/v27 regression prevents raw exception leakage"
+    },
+    "quote": {
+      "passed": 12,
+      "seconds": 8.73,
+      "additional_adversarial_passed": 5,
+      "additional_seconds": 4.59
+    },
+    "operations": {
+      "passed": 6,
+      "seconds": 10.59
+    },
+    "remaining_material_findings_in_scoped_slice": 0,
+    "limits": "Preparation/read-only scope only; not financial order/settlement or formal production certification."
+  },
+  "debug_history": [
+    "Initial red wallet collection: missing implementation module, as expected.",
+    "Independent malformed signature probe exposed uncaught BadSignature; fixed and regression passed.",
+    "Quote test initially11passed1failed: synthetic quote clock differed from publication clock. Unified fixture clock without changing runtime expiry.",
+    "Operations initial3red tests: routes absent. After implementation, corrected test expectations to existing browser302/API401 auth policy and verified suspended-store stock through internal DB read; runtime security denials retained."
+  ],
+  "static_checks": {
+    "compileall": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "core_pip_audit": "No known vulnerabilities found",
+    "optional_qday_pip_audit": "No known vulnerabilities found",
+    "staged_secret_scan": "PASS, redacted output; no rule disabled",
+    "projectwide_type_or_branch_coverage": "Not claimed"
+  },
+  "ci": {
+    "run_id": 46116602853,
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46116602853",
+    "head": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "status": "All five jobs passed on the exact implementation source",
+    "wallet_job": {
+      "python": "3.14",
+      "passed": 55,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "junit_seconds": 6.793,
+      "critical_line_coverage_percent": 94.79768786127168,
+      "minimum_required_percent": 85
+    },
+    "jobs": [
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success"
+      },
+      {
+        "name": "Reactive Omni contracts (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success"
+      },
+      {
+        "name": "QDay EOA ownership (local signatures and PostgreSQL only)",
+        "conclusion": "success"
+      }
+    ],
+    "core": {
+      "python": "3.14",
+      "passed": 1213,
+      "skipped": 11,
+      "failures": 0,
+      "errors": 0,
+      "junit_seconds": 180.854,
+      "line_coverage_percent": 85.46000000000001,
+      "lines_valid": 8961,
+      "lines_covered": 7658,
+      "scope": "Core job intentionally excludes optional crypto SDK; wallet modules run separately in the dedicated55-case job with explicit85% coverage gate."
+    }
+  },
+  "genuine_read_only_checks": {
+    "timestamp": "2026-11-28T06:15:49.945871+00:00",
+    "source_commit": "2fd249d2e7e474ff6b906ec106c9210b95aa57d4",
+    "scope": "Read-only public checks and sandbox OAuth only; no order, capture, wallet or payment action",
+    "domain": [
+      {
+        "path": "/health",
+        "status": 404
+      },
+      {
+        "path": "/api/ready",
+        "status": 200
+      },
+      {
+        "path": "/api/catalog",
+        "status": 200,
+        "item_count": 0
+      },
+      {
+        "path": "/shopper/account",
+        "status": 200
+      },
+      {
+        "path": "/owner",
+        "status": 302
+      },
+      {
+        "path": "/api/health",
+        "status": 200
+      }
+    ],
+    "paypal_sandbox_oauth": {
+      "authenticated": true,
+      "settlement_verified": false
+    },
+    "probe_correction": "The initial /health probe returned404; the documented liveness route is /api/health."
+  },
+  "genuine_qday_metadata": {
+    "timestamp": "2026-11-28T06:22:06.699095+00:00",
+    "source_commit": "2fd249d2e7e474ff6b906ec106c9210b95aa57d4",
+    "endpoint": "https://rpc-test.qday.info",
+    "official_source": "https://qday.io/builder-challenge",
+    "scope": "Read-only metadata, not token source review, deployment or settlement",
+    "chain_id": "0xabe5",
+    "block_number": "0x41f4d0",
+    "block_hash": "0x8bbdff4337c6cea31f70d866342d0b4661cc6fca8a4ade076d0a015cf123e2d5",
+    "token_code_bytes": 1496,
+    "decimals": 6,
+    "eip1967_slots": {
+      "implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "delegating_opcodes": [
+      {
+        "offset": 1008,
+        "opcode": "0xf4"
+      }
+    ],
+    "block_recheck_matches": true,
+    "settlement_verified": false,
+    "eip1967_slot_addresses": {
+      "implementation": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+      "beacon": "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
+      "admin": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+    },
+    "slot_probe_note": "Rechecked all three slots derived from ERC-1967 identifiers at the same numbered block.",
+    "code_scan_limitation": "Linear opcode scan skips PUSH data but does not distinguish reachable code or compiler metadata; a delegate opcode is a review lead, not proof of proxy semantics.",
+    "asset_contract_address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "asset_runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8",
+    "original_artifact_sha256": "ea202866f1f0ae2565c47f7479256aa1f7f25578b332316a89df6b4ae0dfb393",
+    "field_label_note": "Public chain metadata fields renamed for clarity: original asset label and runtime digest are preserved semantically; no key or credential was present."
+  },
+  "token_review_limit": "Explorer page inaccessible through web tool. Runtime metadata/zero ERC1967 slots/linear opcode scan are not verified-source or proxy implementation review. Gate stays open.",
+  "local_image_preflight": {
+    "source": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "environment": "Local source-only container with actual disposable PostgreSQL",
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/owner": 302,
+      "/owner/operations": 302,
+      "/api/owner/operations": 401,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "catalog_count": 0,
+    "mobile_320_no_overflow": true,
+    "page_errors": [],
+    "empty_catalog_response": 409,
+    "csrf_stable": true,
+    "legacy_stock_unchanged": true,
+    "journal_schema_auto_created": false,
+    "wallet_schema_auto_created": false,
+    "optional_wallet_sdk_installed": false,
+    "public_payment_controls_enabled": false,
+    "provider_credentials": "synthetic sentinel only; no model invoked",
+    "real_sign_in": false
+  },
+  "candidate": {
+    "revision": "dealpilotai-staging-00038-kow",
+    "url": "https://wallet-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "checks": {
+      "env": true,
+      "resources": true,
+      "ports": true,
+      "volumeMounts": true,
+      "serviceAccountName": true,
+      "containerConcurrency": true,
+      "timeoutSeconds": true,
+      "volumes": true,
+      "revision_max_1": true,
+      "old_revision_still_100": true
+    }
+  },
+  "candidate_probes": {
+    "checked_utc": "2026-11-28T06:29:52.214562+00:00",
+    "base_url": "https://wallet-review---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "tls_verified": true,
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/stores": 200,
+      "/offers": 200,
+      "/owner": 302,
+      "/owner/operations": 302,
+      "/api/owner/operations": 401,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "catalog_count": 0,
+    "rollout_anonymous_session_continuity": true,
+    "csrf_stable": true,
+    "missing_csrf_rejected": true,
+    "empty_catalog_response": 409,
+    "mobile_320_no_overflow": true,
+    "page_errors": [],
+    "popup_empty_catalog_guidance": true,
+    "real_password_sign_in_repeated": false,
+    "model_invoked": false,
+    "financial_operations_executed": false
+  },
+  "image": {
+    "source": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "file_count": 224,
+    "optional_wallet_sdk_installed": false,
+    "registry_image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351",
+    "digest": "sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351"
+  },
+  "promotion": {
+    "revision": "dealpilotai-staging-00038-kow",
+    "traffic_percent": 100,
+    "source": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "review_tag_removed": true,
+    "configuration_and_resources_unchanged": true,
+    "revision_max_instances": 1,
+    "rollback": "dealpilotai-staging-00036-pob",
+    "managed_platform_schema": 9,
+    "journal_wallet_schema_migrated": false,
+    "public_payment_controls_enabled": false
+  },
+  "remaining_gates": [
+    "Authentic authorized merchant offerings; affiliate referrals cannot create stock/invoices",
+    "Atomic cross-rail financial order/stock conversion and merchant-approved tUSD8 amount/recipient, wallet payer binding and explicit consent",
+    "Settlement/reorg/manual review authority and retained ambiguous outcomes",
+    "Reviewed token/router and explicit bounded TestNet deployment/payment, genuine transaction lifecycle evidence",
+    "Hosted proof/journal migration/privileges/legacy cutover/restore/recovery and buyer UI",
+    "Production monitoring/scheduling/refunds/disputes/shipping/incident/privacy/support operations and historical credential revocation",
+    "Each sponsor mandatory runtime/eligibility/publication/submission evidence"
+  ],
+  "promoted_domain_probes": {
+    "checked_utc": "2026-11-28T06:33:05.997577+00:00",
+    "base_url": "https://ifdeal.tech",
+    "tls_verified": true,
+    "routes": {
+      "/api/health": 200,
+      "/api/ready": 200,
+      "/api/catalog": 200,
+      "/shop": 200,
+      "/integrations": 200,
+      "/shopper/account": 200,
+      "/community": 200,
+      "/stores": 200,
+      "/offers": 200,
+      "/owner": 302,
+      "/owner/operations": 302,
+      "/api/owner/operations": 401,
+      "/workspace": 302,
+      "/messenger": 302
+    },
+    "catalog_count": 0,
+    "rollout_anonymous_session_continuity": true,
+    "csrf_stable": true,
+    "missing_csrf_rejected": true,
+    "empty_catalog_response": 409,
+    "mobile_320_no_overflow": true,
+    "page_errors": [],
+    "popup_empty_catalog_guidance": true,
+    "real_password_sign_in_repeated": false,
+    "model_invoked": false,
+    "financial_operations_executed": false
+  },
+  "read_only_reproduction": {
+    "checked_utc": "2026-11-28T06:36:00.354009+00:00",
+    "source_head": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "documentation": "docs/hackathon-mania/PAYMENT_ACTIVATION.md#reproduce-read-only-chain-metadata",
+    "exit_code": 0,
+    "financial_action": false,
+    "parsed_output": {
+      "chain_id": "0xabe5",
+      "runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8",
+      "decimals": 6,
+      "block_still_canonical": true
+    },
+    "stdout_sha256": "424391153d9e00984695ac0f1b657fedcb7281b6f7f8ed61a22d48eacfbf66ca",
+    "output_note": "Parsed actual stdout into typed metadata fields; original output remains in the private local reproduction log."
+  },
+  "documentation_review": {
+    "reviewer": "Existing independent_platform_review, separate read-only pass",
+    "result": "Test/coverage/XML/source hashes,224-file allowlist, image/deployment/artifacts and links checked. No false settlement, token-source review or production-readiness claim found.",
+    "repair": "Updated QDAY-INVOICE provenance to7878875 and wallet source/test/evidence paths; corrected stale current-source labels and deployment blocker revision.",
+    "wallet_grants_and_real_payment_activation_review": "Still required; this is documentation accuracy review only.",
+    "followup_verified": "Independent rereview verified corrected source/path/revision provenance, original metadata and stdout artifact hashes, semantic field mapping/parsed output,14 source hashes and final staged scan with0 findings. No remaining material inconsistency."
+  },
+  "documentation_secret_scan_repair": "The generic API-key rule flagged the public asset contract address and runtime code hash under ambiguous labels, including a stdout line. Renamed metadata labels/parsed stdout and retained raw artifact/stdout hashes. No credentials found; no scanner rule or real evidence value suppressed."
+}

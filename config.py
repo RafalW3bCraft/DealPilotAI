@@ -1,5 +1,6 @@
 import os
 import re
+import time
 from typing import Dict, Any, Optional
 from dotenv import load_dotenv
 import logging
@@ -91,6 +92,11 @@ class Config:
         # Feature gates
         self.ENABLE_MERCHANT_CHECKOUT = os.getenv('ENABLE_MERCHANT_CHECKOUT', 'true').lower() in ('1', 'true', 'yes')
         self.ENABLE_EXTERNAL_AFFILIATE = os.getenv('ENABLE_EXTERNAL_AFFILIATE', 'false').lower() in ('1', 'true', 'yes')
+        self.FLAGSMITH_EXPERIMENT_ENABLED = os.getenv('FLAGSMITH_EXPERIMENT_ENABLED', 'false').lower() == 'true'
+        self.FLAGSMITH_IDENTITY_SECRET = os.getenv('FLAGSMITH_IDENTITY_SECRET', '').strip()
+        if self.FLAGSMITH_EXPERIMENT_ENABLED and len(self.FLAGSMITH_IDENTITY_SECRET) < 32:
+            raise RuntimeError('FLAGSMITH_IDENTITY_SECRET must be private and at least 32 characters')
+        self.ENABLE_AMAZON_CREATORS = os.getenv('ENABLE_AMAZON_CREATORS', 'false').lower() == 'true'
         self.DISABLE_UNVERIFIED_AMAZON_SCRAPING = os.getenv('DISABLE_UNVERIFIED_AMAZON_SCRAPING', 'true').lower() in ('1', 'true', 'yes')
 
         # PayPal sandbox settings (never live)
@@ -134,6 +140,55 @@ class Config:
         else:
             self.AI_PROVIDER = ''
 
+        self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
+        self.ENABLE_SHOPPER_ACCOUNTS = os.getenv('ENABLE_SHOPPER_ACCOUNTS', 'false').lower() == 'true'
+        self.ENABLE_PLATFORM = os.getenv('ENABLE_PLATFORM', 'false').lower() == 'true'
+        # Deliberately separate from legacy checkout; no tenant payment activation
+        # follows merely from enabling accounts or configuring a provider key.
+        self.ENABLE_TENANT_PAYPAL_SANDBOX = os.getenv('ENABLE_TENANT_PAYPAL_SANDBOX', 'false').lower() == 'true'
+        self.TENANT_PAYPAL_ORGANIZATION_ID = os.getenv('TENANT_PAYPAL_ORGANIZATION_ID', '').strip()
+        self.TENANT_PAYPAL_MERCHANT_ID = os.getenv('TENANT_PAYPAL_MERCHANT_ID', '').strip()
+        if self.ENABLE_TENANT_PAYPAL_SANDBOX and (
+                not self.ENABLE_PLATFORM or not self.ENABLE_MERCHANT_CHECKOUT or self.DEMO_MODE or not self.PAYPAL_CLIENT_ID
+                or not self.PAYPAL_CLIENT_SECRET
+                or re.fullmatch(r'[a-f0-9-]{36}', self.TENANT_PAYPAL_ORGANIZATION_ID) is None
+                or re.fullmatch(r'[A-Z0-9]{13}', self.TENANT_PAYPAL_MERCHANT_ID) is None):
+            raise RuntimeError('Tenant sandbox checkout requires the platform, non-demo mode, sandbox credentials and an explicit merchant/organization binding.')
+        self.ENABLE_PUBLIC_ACCOUNTS = os.getenv('ENABLE_PUBLIC_ACCOUNTS', 'false').lower() == 'true'
+        self.PLATFORM_SCHEMA_MANAGED = os.getenv('PLATFORM_SCHEMA_MANAGED', 'false').lower() == 'true'
+        self.ENABLE_QDAY_TESTNET_CHECKOUT = os.getenv('ENABLE_QDAY_TESTNET_CHECKOUT', 'false').lower() == 'true'
+        self.QDAY_CHECKOUT_MANIFEST = os.getenv('QDAY_CHECKOUT_MANIFEST', '').strip()
+        if self.ENABLE_QDAY_TESTNET_CHECKOUT and (
+                self.DEMO_MODE or not self.ENABLE_PLATFORM or not self.ENABLE_SHOPPER_ACCOUNTS or not self.ENABLE_MERCHANT_CHECKOUT
+                or not self.PLATFORM_SCHEMA_MANAGED or not self.APP_BASE_URL.startswith('https://')
+                or not self.QDAY_CHECKOUT_MANIFEST):
+            raise RuntimeError('QDay checkout requires managed platform accounts, merchant checkout, HTTPS, non-demo mode and an approved manifest.')
+        try:
+            self.LEGACY_GUEST_CUTOVER_UNTIL = int(os.getenv('LEGACY_GUEST_CUTOVER_UNTIL', '0'))
+        except ValueError as error:
+            raise RuntimeError('Legacy guest cutover must be a Unix timestamp or zero') from error
+        if not 0 <= self.LEGACY_GUEST_CUTOVER_UNTIL <= int(time.time()) + 7 * 86400:
+            raise RuntimeError('Legacy guest cutover may be enabled for at most seven days')
+        self.PRIMARY_STORE_SLUG = os.getenv('PRIMARY_STORE_SLUG', '').strip()
+        if self.ENABLE_PLATFORM and (not self.ENABLE_SHOPPER_ACCOUNTS or self.ENABLE_MERCHANT_ACCOUNTS):
+            raise RuntimeError('Platform requires Firebase shopper accounts and disables legacy merchant login.')
+        if self.PRIMARY_STORE_SLUG and re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', self.PRIMARY_STORE_SLUG) is None:
+            raise RuntimeError('Invalid primary store slug')
+        self.FIREBASE_PROJECT_ID = os.getenv('FIREBASE_PROJECT_ID', '').strip()
+        self.FIREBASE_API_KEY = os.getenv('FIREBASE_API_KEY', '').strip()
+        self.FIREBASE_AUTH_DOMAIN = os.getenv('FIREBASE_AUTH_DOMAIN', '').strip()
+        self.FIREBASE_APP_ID = os.getenv('FIREBASE_APP_ID', '').strip()
+        if self.ENABLE_SHOPPER_ACCOUNTS:
+            if not self.DEMO_MODE and not (self.ENABLE_PLATFORM and self.ENABLE_PUBLIC_ACCOUNTS
+                    and self.PLATFORM_SCHEMA_MANAGED and self.PREFERRED_URL_SCHEME == 'https'
+                    and self.APP_BASE_URL.startswith('https://') and self.AI_PROVIDER):
+                raise RuntimeError('Hosted accounts require explicit activation, managed schema, HTTPS, the platform and a real AI provider.')
+            if not all((self.FIREBASE_PROJECT_ID, self.FIREBASE_API_KEY,
+                        self.FIREBASE_AUTH_DOMAIN, self.FIREBASE_APP_ID)):
+                raise RuntimeError('Firebase shopper web configuration is incomplete.')
+        self.ENABLE_CMC = os.getenv("ENABLE_CMC", "false").lower() == "true"
+        self.ENABLE_TELEGRAPH = os.getenv("ENABLE_TELEGRAPH", "false").lower() == "true"
+
         # Commerce guardrails
         self.MAX_CART_TOTAL = os.getenv('MAX_CART_TOTAL', '500.00').strip()
         self.CART_QUOTE_TTL_MINUTES = int(os.getenv('CART_QUOTE_TTL_MINUTES', '30'))
@@ -141,6 +196,8 @@ class Config:
             'COMMERCE_DATABASE_URL',
             os.getenv('DATABASE_URL', f"sqlite:///{os.path.join(os.path.dirname(__file__), 'commerce.db')}")
         )
+        if self.ENABLE_SHOPPER_ACCOUNTS and not self.DEMO_MODE and not self.COMMERCE_DATABASE_URL.startswith(('postgresql://', 'postgresql+')):
+            raise RuntimeError('Hosted accounts require PostgreSQL')
         
         self.REGIONAL_AFFILIATE_IDS = {
             'US': self.AMAZON_AFFILIATE_ID,

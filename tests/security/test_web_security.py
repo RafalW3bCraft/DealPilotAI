@@ -6,6 +6,7 @@ no network), session cookie flags, and merchant fail-closed behavior.
 """
 import sys
 from pathlib import Path
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -56,7 +57,7 @@ def _make_app(monkeypatch, tmp_path, **overrides):
 # -- 1. /api/users auth + minimization -------------------------------------
 
 def test_api_users_requires_token_and_minimizes_payload(monkeypatch, tmp_path):
-    app = _make_app(monkeypatch, tmp_path, DASHBOARD_TOKEN='tok-123')
+    app = _make_app(monkeypatch, tmp_path, DEMO_MODE='true', DASHBOARD_TOKEN='tok-123')
     client = app.test_client()
     assert client.get('/api/users').status_code in (401, 404)
     resp = client.get('/api/users', headers={'Authorization': 'Bearer tok-123'})
@@ -70,7 +71,7 @@ def test_api_users_requires_token_and_minimizes_payload(monkeypatch, tmp_path):
 
 def test_api_users_fail_closed_without_token_configured(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)  # no DASHBOARD_TOKEN, non-demo
-    assert app.test_client().get('/api/users').status_code in (401, 404)
+    assert app.test_client().get('/api/users').status_code in (401, 403, 404)
 
 
 # -- 2. /api/config leakage ---------------------------------------------------
@@ -108,6 +109,25 @@ def test_webhook_missing_signature_headers_400(monkeypatch, tmp_path):
                     PAYPAL_WEBHOOK_ID='wh-1')
     resp = _post_webhook(app.test_client(), {'id': 'e1', 'event_type': 'X'})
     assert resp.status_code == 400
+
+
+@pytest.mark.parametrize('event', [
+    [], None, 'text', 42,
+    {'id': None, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': {'unexpected': 'object'}, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': 'x' * 129, 'event_type': 'CHECKOUT.ORDER.APPROVED'},
+    {'id': 'evt-1', 'event_type': 'x' * 65},
+])
+def test_webhook_rejects_invalid_event_identity_before_verification(monkeypatch, tmp_path, event):
+    import web.commerce_routes as cr
+    app = _make_app(monkeypatch, tmp_path,
+                    PAYPAL_CLIENT_ID='cid', PAYPAL_CLIENT_SECRET='sec',
+                    PAYPAL_WEBHOOK_ID='wh-1')
+    def unexpected_verification(*_args):
+        raise AssertionError('invalid payload must not reach verification')
+    monkeypatch.setattr(cr, '_verify_webhook_signature', unexpected_verification)
+    response = _post_webhook(app.test_client(), event, WEBHOOK_HEADERS)
+    assert response.status_code == 400
 
 
 def _stub_verification(monkeypatch, app, status='SUCCESS'):
@@ -356,7 +376,7 @@ def test_checkout_never_built_on_inmemory_storage(monkeypatch, tmp_path):
 
 def test_merchant_fail_closed_non_demo(monkeypatch, tmp_path):
     app = _make_app(monkeypatch, tmp_path)  # non-demo, no DASHBOARD_TOKEN
-    assert app.test_client().get('/merchant').status_code in (401, 404)
+    assert app.test_client().get('/merchant').status_code in (401, 403, 404)
 
     app2 = _make_app(monkeypatch, tmp_path / 'b', DASHBOARD_TOKEN='tok-9')
-    assert app2.test_client().get('/merchant').status_code == 401
+    assert app2.test_client().get('/merchant').status_code == 403

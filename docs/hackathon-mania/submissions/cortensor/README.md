@@ -1,0 +1,94 @@
+# DealPilotAI OpenMinion catalog advisor
+
+Status: **real sample workflow verified; submission preparation incomplete**.
+Application source: `87dddde` on `hackathon-mania`, 2026-11-27.
+
+The agent retrieves an approved catalog through an actual OpenMinion 0.1.22
+read-only tool, chooses an exact SKU, and returns a server-calculated quote.
+Two consecutive real Featherless/Qwen runs passed in new isolated SDK runtimes,
+using three upstream requests each. The example catalog is synthetic; it is
+neither a merchant's inventory nor a sale. The public storefront is not the
+OpenMinion demonstration and currently has no published merchant inventory.
+
+## Judge reproduction
+
+Use Python 3.13, install the repository's core dependencies first, then the
+constrained optional SDK dependencies. The tested environment used Python 3.13.5.
+
+```bash
+git switch hackathon-mania
+python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-cortensor.txt
+python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py -q
+```
+
+Those automated provider responses are local doubles. For a real model run, put
+an authorized `FEATHERLESS_API_KEY` and accessible `AI_MODEL` in an ignored local
+`.env`. The recorded model was `Qwen/Qwen3.8-27B`. Set a provider-side allowance
+before explicitly running this quota-consuming command:
+
+```bash
+python scripts/cortensor_model_smoke.py --live --env-file .env
+```
+
+Expected successful summary: `verified:true`, `model_backed:true`,
+`catalog_tool_observed:true`, `selected_sku:TEST-LAMP`, `quote_total:12.50`,
+`output_format:json-object`, SDK `completed` / `final_answer`, exit code zero.
+Provider behavior can vary; a failed summary must remain failed. The script
+does not retry the whole workflow automatically or write production products.
+
+The temporary runtime receives a loopback-only credential. The real provider key
+stays in the parent transport, which permits only the configured model and fixed
+Featherless endpoint, at most six upstream requests and 1,024 output tokens per
+request. Multiple completions and token-limit aliases cannot amplify that bound.
+This is a request/token bound, not a dollar spending guarantee.
+
+## Architecture and authority
+
+`ProcurementAdvisor → CatalogTools → OpenMinion Agent → lookup_catalog → strict
+SKU/tool-trace validation → CatalogTools.calculate_quote`.
+
+Only registered read-only catalog lookup is exposed. SDK sessions are isolated
+and closed. JSON must contain exactly SKU and reason; catalog membership, observed
+tool provenance, budget, prices and quote totals remain deterministic. Missing
+typed completion, invented SKUs, extra price fields, duplicate fields, absent
+tool evidence and malformed/deep JSON are rejected. A deterministic fallback is
+explicitly `model_backed:false` and cannot pass the real-run verifier. No wallet,
+capture or fulfillment tool is exposed.
+
+## Evidence and scope
+
+- [First successful real run](../../evidence/cortensor_hybrid_2026-11-27.json).
+- [Independent-runtime reproduction](../../evidence/cortensor_hybrid_repeat_2026-11-27.json).
+- [Earlier failed explicit-task run](../../evidence/cortensor_explicit_task_2026-11-27.json).
+- [Runtime history and limitations](../../CORTENSOR_RUNTIME.md).
+- [Building blocks and findings](BUILDING_BLOCKS_AND_LEARNINGS.md).
+- [Video and submission checklist](DEMO_AND_SUBMISSION.md).
+
+A third real run was recorded in a 110.8-second local review video; see
+[recording provenance](../../evidence/cortensor_recording_2026-11-27.json). No
+Portal/Gemma4 access, Cortensor-chain transaction, public merchant deployment,
+customer adoption, video upload or actual submission is claimed. A fresh local virtual environment installed the pinned core/development and
+optional dependencies, passed pipcheck and all96 focused checks (including actual
+SDK with local HTTP doubles). The two real-model runs used the earlier pinned
+environment; no second-machine or hosted-runtime proof is implied. Full tests/CI are tracked
+in the central [test evidence](../../TEST_EVIDENCE.md).
+
+## Rules and prior work
+
+[Organizer requirements](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+were checked on 2026-11-27. They require a useful SDK workflow, real model demo,
+findings and a dedicated-repository PR, with a 1–5 minute video. That page still
+lists dates and the submission repository as TBD. The user-supplied DoraHacks
+cutoff converts to 2026-12-19 07:59 UTC; confirm the controlling destination and
+cutoff before submitting. No guessed PR destination is used.
+
+DealPilotAI's catalog, Flask application, checkout and deterministic quote logic
+pre-exist this integration. Initial isolated OpenMinion work is visible at
+`cd1e579` (2026-11-16); recovered history at `6bd15c6` does not independently prove
+every earlier file's creation time. November 27 work at `849b1aa`, `16a894f`,
+`47bb512` and `87dddde` added strict output/completion handling, actual SDK contract
+tests, bounded verification transport, diagnostics and compatible tool prompts.
+Disclose the existing platform and all dependencies; do not present it as newly
+written for this event. OpenMinion is an Apache-2.0 dependency installed from the
+pinned package, not copied into this repository.

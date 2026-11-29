@@ -1,0 +1,623 @@
+{
+  "updated_utc": "2026-11-29T06:31:46.898347+00:00",
+  "branch": "hackathon-mania",
+  "source_parent": "10bb067382c786c09279d5c190303f7d9c6d286d",
+  "source_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+  "scope": "Local fixed-quote private procurement component and buyer-held quote preparation; fail-closed official TLS-attestation discovery transport. No hosted activation or protected agent execution.",
+  "source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "27a8bd20aaab15eca1fac3e7795a61c405d477b8cf7ae713596be967838391a0"
+    },
+    {
+      "path": "commerce/terminal3_procurement.py",
+      "sha256": "d557f8aed128cef9a528d2ac964e15a55dcdba4f9581217bb4c6925d880a15e8"
+    },
+    {
+      "path": "integrations/terminal3/confidential_transport.mjs",
+      "sha256": "328b2b2df7321d400b2de62b452f0dc446bd0797d406fd4652b8a802bad7482c"
+    },
+    {
+      "path": "integrations/terminal3/manifest_fetch.mjs",
+      "sha256": "e9a1d03efc058fbd8d3888fc6ff0cb57ed8dce31b4e7c5dc5187939eb7fd14ac"
+    },
+    {
+      "path": "integrations/terminal3/manifest_loader.mjs",
+      "sha256": "60336f7cea7745e187a8d7cf01169f141761cfe822a7e7c6f365b98058344fb7"
+    },
+    {
+      "path": "integrations/terminal3/manifest_worker.mjs",
+      "sha256": "3c60aeb4e0a769bb6d2320c625274ecafeae0f3a5fc8d2d3ce5ec7b9b1114f8e"
+    },
+    {
+      "path": "integrations/terminal3/package-lock.json",
+      "sha256": "f73ac9cba9ae589282b67d2ca5f566c5c7f37f30514c64f678dfb30c99f77fff"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/Cargo.lock",
+      "sha256": "5e1e80932afeac45720f51cf25a6301e1cdab0cc4721178836f92d8fec0b4f11"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/Cargo.toml",
+      "sha256": "4256f8379aa3bad79ae71df761b18657694528f2aa85894be8914c6ca8b9b8c1"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/NOTICE",
+      "sha256": "ed89b0374d36a873239044f7096dddaeef027be816d8d806a341ad0d41bc6fda"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/rust-toolchain.toml",
+      "sha256": "01b5167d6986b204d2a8df16076beb46c122c865e8216c0c41784c572cf39823"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/src/lib.rs",
+      "sha256": "75fa446f992597d5832aff9f7763da78deca1d5a36607eb99529b7fa9b4e2fc7"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/tests/workflow.rs",
+      "sha256": "4455ca030a9f7a62cc050c0304c3f8d2772b73d1a2a13188e29ad9de85aef02e"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/wit/deps/host-interfaces-2.4.0/package.wit",
+      "sha256": "0e05d2f6549b9285aac5f205a933b5e4f3419aabcd368a50b98360c0b700c613"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/wit/deps/host-tenant-2.0.0/package.wit",
+      "sha256": "81f1ee33e220babdfa733f8617d7b232abace1221bc1cb09907c85eed8f75971"
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/wit/world.wit",
+      "sha256": "9cd17513ba22c3ee875172921f2a3933c34e7bcf44cd63ac00b3cb1b083acac6"
+    },
+    {
+      "path": "integrations/terminal3/sdk_boundary.mjs",
+      "sha256": "d72a15f10d052973e839ebc3fb429f06915544bfaf00c0946a12d5084425d27b"
+    },
+    {
+      "path": "scripts/terminal3_inspect.mjs",
+      "sha256": "194ec2e640b2300b2e83c7cddbb675fd385253cec98b7b0225f32814aebac0f7"
+    },
+    {
+      "path": "scripts/verify_t3_capabilities.py",
+      "sha256": "d6785ae5fc00c761decdee0c41adf00e704c940e88ff7e8c25bfbc97d6a8cc3d"
+    },
+    {
+      "path": "tests/commerce/terminal3_sdk.test.mjs",
+      "sha256": "e1a74d6d0424f7b90df7b5592b2caa04335b36d1edec42d88fbdab2f466e43b9"
+    },
+    {
+      "path": "tests/commerce/terminal3_transport.test.mjs",
+      "sha256": "a7f17a1b491b346c63a4e3a97c1a024e23e4c91d194dae7aeef479e581a66375"
+    },
+    {
+      "path": "tests/integration/test_terminal3_procurement_postgres.py",
+      "sha256": "1d3e52f0d67b98dc0d6c448c87d69fca6d7d36ca391f275248faef8d042e41ca"
+    },
+    {
+      "path": "tests/security/test_t3_component_capabilities.py",
+      "sha256": "f09aba85f83301225516f60e284808fb2e35f6c8c198cb27fecbe31f7c6708b5"
+    },
+    {
+      "path": ".dockerignore",
+      "sha256": "53ed3ed5959317daefc96fd67484b00e20657a84f3d532179247dafa497d6162"
+    }
+  ],
+  "rust": {
+    "toolchain": "1.91.1",
+    "native_passed": 16,
+    "native_skipped": 0,
+    "clippy": "PASS with -D warnings; typed host error, no suppression",
+    "format": "PASS",
+    "component_target": "wasm32-wasip2",
+    "component_bytes": 157789,
+    "component_sha256": "c7c04b0e6414cba906646cf7b20bc57dfab3f6988ff77661cd6c182aac1a163b",
+    "wasm_tools": "1.240.0; published archive digest verified",
+    "component_validation": "PASS",
+    "decoded_capability_check": "PASS: exact tenant-context2.0.0,kv-store2.4.0 and five standard WASI0.2.6 interfaces; no HTTP/payment/host logging",
+    "rustsec_audit": {
+      "database": {
+        "advisory-count": 1571,
+        "last-commit": "3eebb903ba6c43f60c57dc0e15fa61eef06231d1",
+        "last-updated": "2026-11-28T09:03:49+01:00"
+      },
+      "lockfile": {
+        "dependency-count": 37
+      },
+      "settings": {
+        "target_arch": [],
+        "target_os": [],
+        "severity": null,
+        "ignore": [],
+        "informational_warnings": [
+          "unmaintained",
+          "unsound",
+          "notice"
+        ]
+      },
+      "vulnerabilities": {
+        "found": false,
+        "count": 0,
+        "list": []
+      },
+      "warnings": {}
+    },
+    "live_tee_run": false,
+    "deployed": false
+  },
+  "node": {
+    "version": "v22.23.5",
+    "sdk": "@terminal3/t3n-sdk5.44.1 with stateless client0.8.0, lockfile integrity",
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "line_coverage_percent": 97.24,
+    "branch_coverage_percent": 89.05,
+    "scope": "Boundary, confidential transport, manifest loader/fetch and CLI. Worker exercised via separate real-worker probe; no claim of worker line coverage. Synthetic SDK/HTTP only.",
+    "npm_audit": "PASS: zero known vulnerabilities"
+  },
+  "python_focused": {
+    "passed": 23,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 20.74,
+    "combined_line_branch_coverage_percent": 97.44,
+    "quote_preparer_line_branch_coverage_percent": 100,
+    "environment": "Fresh pinned Python3.13.5, actual disposable PostgreSQL17.6; merchant/catalog/identity synthetic",
+    "test_command": "COVERAGE_FILE=/tmp/task-specific.coverage PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<explicit disposable dealpilot_test> python -m pytest tests/integration/test_terminal3_procurement_postgres.py tests/security/test_t3_component_capabilities.py --cov=commerce.terminal3_procurement --cov=scripts.verify_t3_capabilities --cov-branch --cov-fail-under=85 -q"
+  },
+  "full_python": {
+    "status": "PASS",
+    "python_version": "3.13.5",
+    "passed": 1557,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 5,
+    "warnings": 38,
+    "seconds": 464.17,
+    "line_coverage_percent": 87.99,
+    "lines_covered": 8831,
+    "lines_valid": 10036,
+    "environment": "Fresh exact core pins plus optional QDay/Reactive/OpenMinion, actual disposable PostgreSQL17.6 and Chromium; synthetic merchant/identity/provider inputs. Five opt-in genuine-provider probes skipped.",
+    "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=xml --cov-report=term-missing --junitxml=<temporary file>",
+    "branch_coverage": "Not measured in full run; focused helper and capability checks retain separate branch coverage",
+    "environment_overrides": {
+      "PYTHON_DOTENV_DISABLED": "1",
+      "DEMO_MODE": "true",
+      "AI_PROVIDER": "",
+      "OPENAI_API_KEY": "",
+      "FEATHERLESS_API_KEY": "",
+      "COVERAGE_FILE": "isolated temporary path",
+      "TEST_POSTGRES_URL": "explicit disposable dealpilot_test URL",
+      "EVIDENCE_TEST_POSTGRES_URL": "same explicit disposable URL"
+    },
+    "warning_categories": [
+      "ResourceWarning: unclosed SQLite connections reported in existing replay/fixture paths; not suppressed or claimed resolved",
+      "DeprecationWarning: existing database_simple datetime.utcnow usage"
+    ]
+  },
+  "independent_review": {
+    "node_passed": 51,
+    "postgres_repo_plus_adversarial_passed": 19,
+    "native_passed": 16,
+    "wasm_component_build_and_validation": "PASS in independent temporary target",
+    "actual_worker_stalled_connection_after_timeout": 0,
+    "final_stable_retry_fresh_postgres_passed": 15,
+    "final_stable_retry_seconds": 14.45,
+    "remaining_material_findings": 0,
+    "repairs": [
+      "Kill public manifest worker rather than leave a stalled SDK request alive",
+      "Bound public manifest fetch to fixed credential-free GET,64KiB body and8s signal",
+      "Retain monotonic same-process manifest floor and reject concurrent stale completions",
+      "Use immutable quote creation timestamp for complete policy retry idempotency"
+    ],
+    "scope_limits": "Code/local harness/PG/build reviewed; no genuine protected workflow, confidential endpoint acceptance, deployed ACLs/ABI, website-DID consent or adoption."
+  },
+  "genuine_provider_observations": {
+    "credential_free_final_transport_probe": {
+      "observed_at_utc": "2026-11-29T06:09:37.960Z",
+      "environment": "testnet",
+      "minimum_manifest_version": 1795750395,
+      "credential_free": true,
+      "agent_key_loaded": false,
+      "agent_key_sent": false,
+      "protected_contract_called": false,
+      "hosted_changes": false,
+      "manifest_worker_isolated": true,
+      "signed_manifest_verified": true,
+      "accepted": false,
+      "error_category": "confidential_transport_unavailable",
+      "tls_key_attestation_verified": false
+    },
+    "public_tls_diagnostic": {
+      "observed_at_utc": "2026-11-29T06:02:14.382695+00:00",
+      "http_status": 400,
+      "url": "https://cn-api.sg.testnet.t3n.terminal3.io/status?tls-attestation&nonce=zTPdcC1vZaxfCXkeVtPkn-hvjhEW4CbCr-WkAa9BoJo",
+      "credential_free": true,
+      "body": "{\"error\":\"tls-attestation is answered only over TLS\",\"code\":\"bad_request\",\"request_id\":\"868bf9b7-5bfe-4563-94fd-5ba5c6c1b415\"}"
+    },
+    "protected_contract_invocations": 0,
+    "agent_key_loaded_or_sent": false,
+    "delegation_writes": 0,
+    "agent_credit_transfers": 0,
+    "new_accounts_created": 0,
+    "actual_adoption_count": null,
+    "adoption_note": "No real protected-feature users; setup and synthetic activity excluded."
+  },
+  "hosted": {
+    "observed_at_utc": "2026-11-29T06:13:54.756783+00:00",
+    "https_verified": true,
+    "credential_free": true,
+    "hosted_mutation": false,
+    "paths": {
+      "/api/health": {
+        "http_status": 200
+      },
+      "/api/ready": {
+        "http_status": 200
+      },
+      "/api/catalog": {
+        "http_status": 200,
+        "product_count": 0
+      }
+    }
+  },
+  "checks": {
+    "fresh_install": "PASS all114 core lock entries plus pinned optional QDay/Reactive/OpenMinion profiles",
+    "compileall": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "core_qday_cortensor_pip_audits": "PASS zero known vulnerabilities",
+    "ci_yaml": "PASS six jobs retained",
+    "secret_scan": "PASS gitleaks8.30.0 staged/redacted, zero findings after structured blank-environment correction; no exclusions added",
+    "full_project_type_check": "NOT RUN; no configured global type gate claimed",
+    "rust_native_coverage": "NOT MEASURED",
+    "docker_build_context": "Nested node_modules and Rust target directories excluded; no image build or deployment claimed"
+  },
+  "ci": {
+    "status": "PASS all six jobs on exact source",
+    "source_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+    "run_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767",
+    "terminal3": {
+      "status": "PASS",
+      "node_passed": 51,
+      "node_seconds": 0.735506479,
+      "node_line_coverage_percent": 97.24,
+      "node_branch_coverage_percent": 89.05,
+      "rust_native_passed": 16,
+      "component_build_validation_and_capability_check": "PASS",
+      "rustsec_audit": "Zero known vulnerabilities or warnings",
+      "artifacts": [
+        {
+          "artifact_path": "integrations/terminal3/procurement-vault/native-test.log",
+          "bytes": 2227,
+          "sha256": "704d4fc1d24ea6a2d1e45007baefac91528bd65770dbfe4ce75501544c32cc55"
+        },
+        {
+          "artifact_path": "integrations/terminal3/procurement-vault/target/wasm32-wasip2/release/dealpilot_procurement_vault.wasm",
+          "bytes": 157717,
+          "sha256": "093ee76f567e2eb81bb424fe3480a1bdcf3818ccc3bb30b1efdfd4f01a46fbd8"
+        },
+        {
+          "artifact_path": "terminal3-cargo-audit.json",
+          "bytes": 374,
+          "sha256": "68cfcde5e620fe2a9d265bcb3531c57048f82c47a87e83aa0631931c01aedb83"
+        },
+        {
+          "artifact_path": "terminal3-component.wit",
+          "bytes": 2045,
+          "sha256": "c3bc3410a3bc5fd219ce2473d101f4369fffb1046a6268c86289b3b61d4441ab"
+        },
+        {
+          "artifact_path": "terminal3-sdk-test.log",
+          "bytes": 11624,
+          "sha256": "c00d881888e7ba55b2b07ff518e6e7af38b1c96686a2810bb9d22cf9afc4874a"
+        }
+      ],
+      "artifact_note": "CI component hash/size differ from the local artifact; decoded WIT is identical. Retain actual chosen deployment artifact hash. Byte-for-byte build reproducibility is not claimed. Neither artifact is deployed."
+    },
+    "jobs": [
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:17Z",
+        "completedAt": "2026-11-29T06:29:20Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766313"
+      },
+      {
+        "name": "Terminal 3 SDK and private procurement component (local only, no credits)",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:18Z",
+        "completedAt": "2026-11-29T06:25:18Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766463"
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:17Z",
+        "completedAt": "2026-11-29T06:24:31Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766477"
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:18Z",
+        "completedAt": "2026-11-29T06:25:21Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766478"
+      },
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:17Z",
+        "completedAt": "2026-11-29T06:26:28Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766482"
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success",
+        "startedAt": "2026-11-29T06:24:18Z",
+        "completedAt": "2026-11-29T06:25:34Z",
+        "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767/job/141253766514"
+      }
+    ],
+    "artifact_manifest": [
+      {
+        "id": 15299420193,
+        "name": "cortensor-local-contracts",
+        "digest": "sha256:e5764d0e6b053ae4c2dfc7747cebf1d674d0792c0cea59341ee0897ba5c0157b",
+        "size_in_bytes": 1772,
+        "expired": false
+      },
+      {
+        "id": 15299171474,
+        "name": "qday-wallet-proof-evidence",
+        "digest": "sha256:e94bc346ed6a57c6cb4960399468549d1708870b25de3971ea672bc72d007bce",
+        "size_in_bytes": 6162,
+        "expired": false
+      },
+      {
+        "id": 15299131256,
+        "name": "qday-local-contract-build",
+        "digest": "sha256:b78546fe1865c61dcea0c0e361cabd4a19b3e99f6559d30f1e00e0398208223d",
+        "size_in_bytes": 2446,
+        "expired": false
+      },
+      {
+        "id": 15298828422,
+        "name": "terminal3-sdk-evidence",
+        "digest": "sha256:2d3b09d5de8051d8ce55f2d0710924f20941a71c4716d0aad13f21164b6370a8",
+        "size_in_bytes": 66204,
+        "expired": false
+      },
+      {
+        "id": 15298632714,
+        "name": "reactive-workflow-evidence",
+        "digest": "sha256:c34873d96665eacb0b10093bf6fe34541c0648860d42dc8f5fb1a5488e401e4e",
+        "size_in_bytes": 4479,
+        "expired": false
+      },
+      {
+        "id": 15298194163,
+        "name": "gitleaks-results.sarif",
+        "digest": "sha256:db405ac44be2caebb844716ef37250db0e8d27338011bbb3e89df9e26dd0359b",
+        "size_in_bytes": 6776,
+        "expired": false
+      },
+      {
+        "id": 15298119263,
+        "name": "python-test-evidence",
+        "digest": "sha256:20f5c0cd427024dc0a6d6eec44a71e0d09f5b4f7d28bb6a1324f423de96e8c1c",
+        "size_in_bytes": 50319,
+        "expired": false
+      }
+    ],
+    "artifact_files": [
+      {
+        "artifact_path": "cortensor-local-contracts/cortensor-contracts.xml",
+        "bytes": 14808,
+        "sha256": "df55edd94b9b848defccd758b4c2a38c216fb54c23f28efc7b10fe8d86b14377"
+      },
+      {
+        "artifact_path": "gitleaks-results.sarif/work/DealPilotAI/DealPilotAI/results.sarif",
+        "bytes": 45825,
+        "sha256": "f1cc1fc5bf34d5e9643655ac6480ff4681e27aa9c2c639f03067fc7ea8595e3d"
+      },
+      {
+        "artifact_path": "python-test-evidence/access-retention-coverage.xml",
+        "bytes": 2635,
+        "sha256": "2c89c039e8ccd15eb179accd3c69cc647e68e7762a07b0f7e4283b53b9961afb"
+      },
+      {
+        "artifact_path": "python-test-evidence/access-retention-junit.xml",
+        "bytes": 3891,
+        "sha256": "cb9a3c75175f1021a749839e7cfdd3bbddfcaa70140355034109bf3472a25ecb"
+      },
+      {
+        "artifact_path": "python-test-evidence/coverage.xml",
+        "bytes": 369333,
+        "sha256": "9a45d911c5063095b7293469bbc87e046cb817ed0f16c5a3c413f7cb2922c2b9"
+      },
+      {
+        "artifact_path": "python-test-evidence/junit.xml",
+        "bytes": 208842,
+        "sha256": "c67705df4a3a4424e7264401caeb497a001c98549a328a6b4818a75bffea0b1f"
+      },
+      {
+        "artifact_path": "python-test-evidence/t3-procurement-coverage.xml",
+        "bytes": 2032,
+        "sha256": "aae3e6b608c0728f63d7eb65ab05b17a21364a3355868cc3951d9affc80f2fce"
+      },
+      {
+        "artifact_path": "python-test-evidence/t3-procurement-junit.xml",
+        "bytes": 2704,
+        "sha256": "826f098f5dd81971497010dec9c1aa00310dffc2db15368aa2fdc196f6b9b0d8"
+      },
+      {
+        "artifact_path": "qday-local-contract-build/QDayInvoicePayments.json",
+        "bytes": 15012,
+        "sha256": "6c8b0d952fa519e36b7111871fa1169b45a96a661f982d7a18ec6c8a0f942d99"
+      },
+      {
+        "artifact_path": "qday-wallet-proof-evidence/wallet-proof-coverage.xml",
+        "bytes": 27741,
+        "sha256": "82be485d90312eb729ff33c122815c1480fcf790916f40569ed3a06d8065d0e8"
+      },
+      {
+        "artifact_path": "qday-wallet-proof-evidence/wallet-proof-junit.xml",
+        "bytes": 27691,
+        "sha256": "810a263a260d433cd91e0be6e56ba075f039a1998db4cfe8ab598605d2a49f30"
+      },
+      {
+        "artifact_path": "reactive-workflow-evidence/reactive-workflow-coverage.xml",
+        "bytes": 20073,
+        "sha256": "ea18a87ff09e06f7e0442edf91cf31b49d24987081977baf317ee64d4ddbedc7"
+      },
+      {
+        "artifact_path": "reactive-workflow-evidence/reactive-workflow-junit.xml",
+        "bytes": 18985,
+        "sha256": "01a40091d4b04bc9e476680b08d671d6e6e0a193c609bd7e4cf5c189ca4093cc"
+      },
+      {
+        "artifact_path": "terminal3-sdk-evidence/integrations/terminal3/procurement-vault/native-test.log",
+        "bytes": 2227,
+        "sha256": "704d4fc1d24ea6a2d1e45007baefac91528bd65770dbfe4ce75501544c32cc55"
+      },
+      {
+        "artifact_path": "terminal3-sdk-evidence/integrations/terminal3/procurement-vault/target/wasm32-wasip2/release/dealpilot_procurement_vault.wasm",
+        "bytes": 157717,
+        "sha256": "093ee76f567e2eb81bb424fe3480a1bdcf3818ccc3bb30b1efdfd4f01a46fbd8"
+      },
+      {
+        "artifact_path": "terminal3-sdk-evidence/terminal3-cargo-audit.json",
+        "bytes": 374,
+        "sha256": "68cfcde5e620fe2a9d265bcb3531c57048f82c47a87e83aa0631931c01aedb83"
+      },
+      {
+        "artifact_path": "terminal3-sdk-evidence/terminal3-component.wit",
+        "bytes": 2045,
+        "sha256": "c3bc3410a3bc5fd219ce2473d101f4369fffb1046a6268c86289b3b61d4441ab"
+      },
+      {
+        "artifact_path": "terminal3-sdk-evidence/terminal3-sdk-test.log",
+        "bytes": 11624,
+        "sha256": "c00d881888e7ba55b2b07ff518e6e7af38b1c96686a2810bb9d22cf9afc4874a"
+      }
+    ],
+    "python": {
+      "version": "3.14",
+      "core_passed": 1432,
+      "core_skipped": 14,
+      "core_seconds": 206.126,
+      "core_line_coverage_percent": 83.0,
+      "core_lines_covered": 8275,
+      "core_lines_valid": 9970,
+      "private_procurement_passed": 15,
+      "private_procurement_seconds": 3.669,
+      "private_procurement_lines": "30/30",
+      "private_procurement_branches": "8/8",
+      "retention_passed": 26,
+      "retention_seconds": 4.737,
+      "retention_coverage_percent": 100,
+      "qday_optional_passed": 175,
+      "qday_optional_seconds": 49.195,
+      "qday_optional_line_coverage_percent": 92.56,
+      "reactive_optional_passed": 122,
+      "reactive_optional_seconds": 12.605,
+      "reactive_optional_line_coverage_percent": 92.64,
+      "openminion_contract_passed": 94,
+      "openminion_seconds": 15.542,
+      "count_note": "Selections overlap; synthetic provider/business inputs. Optional SDK omissions and opt-in provider probes account for core skips."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/dealpilot-t3-contract-native-final.log",
+      "sha256": "e64528bdf7d7e3e95209bf891fd73b4afc78c62b0d3584ef8138d8b840578bab"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-contract-wasm-final.log",
+      "sha256": "7731983eab0a6117028b027cc997f752098f6e77829be58b46f3bd3f10f670bb"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-component-interface-final.wit",
+      "sha256": "c3bc3410a3bc5fd219ce2473d101f4369fffb1046a6268c86289b3b61d4441ab"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-transport-suite.log",
+      "sha256": "72d6ee7753e7808d62f3ed2c14020dab2d877d31164f30d2c5794a99505fe31e"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-focused.log",
+      "sha256": "a019abcc8161384bbfef4541abe8a2cc03e3ada730bda5df860845f6f93e1f09"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-focused-junit.xml",
+      "sha256": "5de5618da4b5e3cc489483f600e355fbe75418fcaf4470921d578c2adceda1c2"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-focused-coverage.xml",
+      "sha256": "1c6517d825c497b248ce47a975dd73d8539d324dfec2df8b58c42acdd79f9d65"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-core-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-qday-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-cortensor-audit.log",
+      "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-cargo-audit-final.json",
+      "sha256": "68cfcde5e620fe2a9d265bcb3531c57048f82c47a87e83aa0631931c01aedb83"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-npm-audit-final.log",
+      "sha256": "6d8c5c8f3d7684adb070417bd608d01ae90aa3dc26a65af03ffda4955f38d9a3"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-clippy.log",
+      "sha256": "bdb8c110fa6298081a46feb5f3294d2e43166bcb66e1f308577d1c314c9f358b"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-final-full.log",
+      "sha256": "c7164c33ce745065d2e3419d79b87632fd21fdc9aedb3cbd8b0dc3a30838f0b8"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-final-full-junit.xml",
+      "sha256": "4c65edf69c294cc1076680a956d41c8e697034f4d54d55882a41ca8d34bfdfb8"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-final-full-coverage.xml",
+      "sha256": "57229286908176127a52b83aac6fa7400d45597274caa1a23d2338e1031d847e"
+    },
+    {
+      "path": "/tmp/dealpilot-t3-node-final.log",
+      "sha256": "908b99aa1206ed4f2bd912ba0630b893a3ef5d394017a3922f9f2954f4db63a9"
+    }
+  ],
+  "development_diagnostics": [
+    "Initial acceptance tests failed because contract/library and transport/preparation modules were absent",
+    "Clippy rejected unit error type; replaced with typed HostError without rule suppression",
+    "Independent review exposed manifest lifetime and same-process rollback gaps; repaired with regression tests",
+    "Full run against old .venv was interrupted after missing firebase_admin identified; old environment did not match requirements.lock. It is not final test evidence.",
+    "Initial clean-install command named absent requirements-aevum.txt and installed nothing; corrected to actual requirements-qday.txt",
+    "An exploratory clean-environment run was interrupted to isolate parallel coverage output; only final separate-file run counts.",
+    "Staged redacted scan flagged the recorded command with adjacent blank API-key assignments as generic-api-key. No credential was present. Represented blank environment settings as structured fields and rescanned without an exclusion."
+  ],
+  "remaining_gates": [
+    "Accepted verifiable TLS endpoint; public Testnet still returnsHTTP400",
+    "Deployed exact ABI/code/descriptor and contract-only private map ACLs",
+    "Explicit authenticated website-to-T3 principal linkage and owner consent, exact grants and concrete credit approval",
+    "Durable invocation/idempotency/quota/uncertain-outcome recovery and fresh quote/session/delegation rechecks",
+    "Actual useful protected agent result using authentic merchant data",
+    "Verified privacy-safe signed usage/adoption reporting and legitimate permissioned users",
+    "Hosted operating/recovery acceptance and event eligibility/demo/submission requirements"
+  ]
+}

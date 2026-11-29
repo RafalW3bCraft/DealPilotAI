@@ -1,0 +1,64 @@
+# Production and submission gates
+
+New [private procurement component and confidential transport gate](TERMINAL3_PROTECTED_PROCUREMENT.md)
+are tested locally and independently reviewed. Fresh keyless Testnet TLS-attestation
+request remainsHTTP400; no agent key was sent. Local component/PG/SDK tests are
+not deployed code/ABI/map-ACL verification, principal consent, real invocation,
+durable operation or adoption. These gates remain open; no payment authority or
+hosted state changed.
+
+Bounded access retention now passes26 checks and independent PostgreSQL/SQLite
+contention review, including audit rollback and financial-history preservation.
+[Dry-run operator guide](../pilot/ACCESS_RETENTION.md); no hosted execution,
+restricted maintenance role, schedule/alerts or restore acceptance yet. This
+cannot reconcile payments or release ambiguous inventory holds.
+
+T3 developer authentication, organization/admin and private agent/card are now
+verified through actual fullSDK Testnet sessions. [Provisioning evidence](evidence/terminal3_provisioning_2026-11-28.json).
+No useful protected workflow, agent funding/delegation or adoption occurred.
+Optional TLS-to-enclave binding still fails; standard admin sessions retain
+signed-manifest/DKG encryption. Confidential stateless transport and production
+remain unaccepted. Old key revocation is unconfirmed; new ownership uses the
+operator-confirmed replacement. Never reuse the exposed credential.
+
+The [Terminal3 SDK inspector](TERMINAL3_SDK_READS.md) is a locally reviewed
+read-only component, inactive hosted. Actual SDK execution with synthetic HTTP
+does not verify account access, TEE attestation, target ownership, protected
+invocation or adoption. It never authorizes payments or replaces website sessions.
+
+The new optional [Reactive advice worker](REACTIVE_WORKFLOW.md) is locally tested
+and independently reviewed, including an actual disposable database restore.
+It is inactive hosted. Do not treat local schema/restore/guard validation or
+read-only public RPC chain IDs as hosted operations, genuine sponsor execution,
+model authorization or production acceptance. Coordinated policy/grant rollout,
+single retained DB cutover, restricted roles, monitoring and uncertain-claim
+resolution remain explicit gates alongside deployments and authentic catalog data.
+
+| Gate | Current evidence | Still required |
+|---|---|---|
+| Accounts and sessions | Real hosted sign-in/read/owner/moderation/logout on 75b1eb7; full current source contracts; opaque cookie/CSRF/revocation and SDK loading through Hosting | Fresh-user hosted verification/recovery exercise, device/account lifecycle and pilot operating procedures; real password login not repeated on 00038; account implementation unchanged |
+| Merchant catalog | Approved publishing, CSV/version/tenant tests; managed schema and verified owner deployed | Authentic offerings, real merchant application/approval/publication, selected primary storefront |
+| AI | Genuine sample-model runs; shared inference quotas; popup/backend empty-catalog guidance | Actual merchant catalog and useful deployed recommendation; quota is not a dollar spending cap |
+| Community and support | Reviewed isolation/XSS/retry/moderation contracts and browser journeys; public routes deployed, owner access real | Actual merchant conversations and moderation operating/retention procedures |
+| Database | Owner-only aggregate cleanup/payment-review visibility implemented and locally reviewed; backup 1795799821307; managed migration 003–009 and startup verification; local recovery/race tests | Hosted restore/recovery drill, cleanup schedule and monitoring |
+| Payments and fulfillment | Tested recipient/quote/idempotency/reconciliation/hold invariants and manual lifecycle | Authentic recipient, authorized provider capture/webhook/restart evidence, refunds/disputes/shipping and live-money approval |
+| QDay Testnet wallet | Source384d688: protected account/session-bound quote → control proof → explicit consent → unsigned wallet plan → independent settlement; scoped manual fulfillment/review counts, local PG/TLS browser tests | Authentic goods/token terms, reviewed router/asset/deployment, legacy cutover, hosted migrations/grants/restore, monitoring/review resolution and actual wallet-approved transfer |
+| Affiliate referrals | Reviewed Creators adapter, durable five-hour cache/expiry/quotas and tests | Approved credentials/site/marketplace access, genuine products and monitored hosted worker |
+| Release | Source 7878875 full local/all five CI/secret/dependency checks; no-traffic preflight and 100% promotion to 00038; compatible rollback 00036 | Ongoing monitoring/incident operations and operator confirmation of historical credential revocation |
+| QDay journal | Internal PostgreSQL shared epochs, immutable reservation/evidence, 42 DB cases independently passed; local process exit/dump/restore; EOA/held-quote proofs. Optional goods/stock/consent/settlement and protected UI implemented locally | Legacy cross-rail ownership/cutover, actual approved token terms, hosted migration/grants/restore/operations, reviewed token/router and authorized actual payment; experimental observations are not promoted to financial orders |
+| Hackathon entries | Track packages and historical genuine evidence where explicitly named | Eligibility/access/publication decisions and each mandatory sponsor runtime/transaction result; no entry is ready |
+
+Limited account staging is available. Merchant-pilot, live-money production and
+hackathon submission readiness remain separate and incomplete. Runtime readiness
+200 does not prove any of those levels. No adoption/revenue/payment is fabricated.
+See [release candidate](RELEASE_CANDIDATE.md) and [current status](STATUS.md).
+# 2026-11-28 optional QDay goods boundary
+
+Source d3f1499 implements internally reviewed quote/rail/stock conversion,
+separate token consent, receipt settlement and manual fulfillment. Frozen full
+1,318 passed/6 skipped; independent47 goods tests and5 adversarial probes.
+The operator wallet is funded, not paid. [Evidence and remaining
+gates](QDAY_GOODS_ORDERS.md). No public activation, hosted optional migration,
+review dashboard integration, broad reorg recovery, router deployment or actual
+settlement is certified. Hosted release remains7878875/00038; this checkpoint
+does not close merchant-pilot, live-money or sponsor-submission gates.

@@ -1,0 +1,17 @@
+# Security and operational limits
+
+Three receipt legs and reviewed runtime hashes must agree before dispatch. An
+actor ID/manifest is internal configuration, not authentication. Approved current
+merchant owner/operator authority and an expiring bounded grant are checked before
+claim and publication. Provider retries are zero. Immutable history and monotonic
+daily usage prevent ordinary maintenance from resetting replay/cost protection.
+
+The origin event remains an unverified signal. Model text is untrusted content
+and must be escaped when rendered. No automatic buying or catalog mutation exists.
+Policy/grants must roll out coherently across workers; one authoritative retained
+database and restricted roles are required. Public RPC trust, proxies/runtime
+review, soft deadlines, operator resolution of uncertain claims, monitoring,
+hosted restore and genuine execution remain operational/evidence gates.
+
+See [full security boundaries](../../REACTIVE_WORKFLOW.md). This local review does
+not certify production deployment or authorize wallet spending.
