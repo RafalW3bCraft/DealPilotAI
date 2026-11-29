@@ -1,5 +1,35 @@
 # Test evidence
 
+## 2026-11-29 — Scoped shipping control increment and restored read-only account
+
+Source `690d814`; Python3.13.5, verified `/tmp/dealpilot-verify-nov29` environment.
+New feature RED49 failures at73e9fbf. Independent review exposed8 additional
+place-label failures against the provisional shipping implementation (tests
+checkpoint616fea1); source not checkpointed at that provisional point. GREEN317
+selected passes in6.37s. Selected3 modules:257/273 lines,96/108 branches,
+92.65% combined; independent final selection161 passes. Counts overlap.
+[Exact commands, source hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Compilation of ai/commerce/paypal_checkout/web/core/scripts/tests/integrations,
+whole-project Ruff, pipcheck, requirements.lock audit and diff check pass. Locked
+dependency audit reports no known vulnerabilities. No dependency changes.
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Actual replacement-key GETs: balance200 (1USDC available/escrow,0debt), payment
+methods200 (email account, default escrow, Solana x402 capability). No paid POST,
+wallet action, new account or fabricated network/contract/receipt binding.
+[Account evidence](evidence/telegraph_account_restored_2026-11-29.json).
+Native ECC skills are advertised and applied in this fresh session; scoped CLI
+list confirms enabled2.2.3. Hooks not run; browser tools registered but not invoked.
+Independent receipt research still lacks a complete current proof/ABI/payer-binding
+contract; matching provider accounting must not be relabeled settled payment.
+
 ## 2026-11-29 — Final local candidate and Reactive offline build
 
 Source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`; Python code unchanged from4fa3f11 while separately tested

@@ -1,3 +1,33 @@
+# 2026-11-29 — Scoped shipping controls and restored account access
+
+Branch `hackathon-mania`; source690d814. Feature RED73e9fbf (49 failures),
+review-regression tests616fea1 (8 failures against provisional working-tree source),
+GREEN690d814 (317 focused passes,92.65% selected lines+branches). Independent161
+passes and scoped security review: no material finding left. Exact source/test
+limits are [recorded](evidence/telegraph_shipping_2026-11-29.json).
+
+Changed anjoman_chat/escrow_ledger/anjoman_transport and added shipping regressions.
+Shipping needs explicit intent authority; exact canonical request persists across
+restarts; legacy crypto data/digests retained; shared caps/key/owner/expiry/cancel/
+unknown guards preserved. No default paid HTTP callable or public activation.
+
+Replacement-key balance/methods200,1USDC; historical401 preserved. Native ECC
+fresh-session skills verified, hooks not trusted/executed. Recorded independent
+receipt-format research and updated the working Telegraph package/release gate.
+No fake inventory, payment, transaction hash, deployment, push, post or submission.
+Flagsmith package/media/results and user task note remain unchanged.
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Next: supported result/accounting capture, bounded actual adapter/durable hosted
+store, authoritative proof/ABI/payer binding and concrete scoped approval before
+one genuine Testnet purchase. No whole-project production-readiness claim.
+
 # 2026-11-29 — Reactive response guards and reproducible offline compiler
 
 Branch hackathon-mania; source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`. RED18ad7e0→GREEN4fa3f11;

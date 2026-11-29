@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-11-29T15:16:07.928113+00:00",
+  "checked_source_commit": "80802ee6fd108a9d1a8a1402afadce90e9928287",
+  "authorization": "Read-only recheck of operator-replaced TELEGRAPH_API_KEY; no spending.",
+  "balance": {
+    "url": "https://backend.telegraphprotocol.com/engine/escrow/balance",
+    "command": "/tmp/dealpilot-verify-nov29/bin/python scripts/check_anjoman_balance.py",
+    "exit_code": 0,
+    "http_status": 200,
+    "status_basis": "Client only accepts HTTP200 before returning the observed balances.",
+    "effective_usdc": "1",
+    "escrow_usdc": "1",
+    "agent_debt_usdc": "0"
+  },
+  "payment_methods": {
+    "url": "https://backend.telegraphprotocol.com/agent/payment-methods",
+    "checked_at_utc": "2026-11-29T15:09:31.927033+00:00",
+    "http_status": 200,
+    "response_bytes": 110,
+    "account_type": "email",
+    "default_method": "escrow",
+    "other_method": "x402",
+    "x402_networks": [
+      "solana"
+    ],
+    "request_controls": "Fixed-origin GET; redirects disabled; connect5s/read10s; streaming64KiB bound; closed response; no retry."
+  },
+  "network_binding": {
+    "official_docs_default_escrow_network": "Ethereum Sepolia",
+    "source_url": "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/using/api-keys.md",
+    "runtime_escrow_chain_id": null,
+    "runtime_token_contract": null,
+    "key_account_to_ledger_payer_mapping": null,
+    "limitations": "x402 Solana capability is not the escrow network; account balance does not prove a wallet/contract binding."
+  },
+  "supersedes_access_rejection_only": "telegraph_account_recheck_2026-11-29.json; historical401 observations remain preserved.",
+  "key_or_credential_digest_published": false,
+  "paid_calls": 0,
+  "wallet_actions": 0,
+  "receipt_verified": false,
+  "spend_read": {
+    "url": "https://backend.telegraphprotocol.com/agent/spend?limit=1",
+    "checked_at_utc": "2026-11-29T15:25:06.240426+00:00",
+    "http_status": 200,
+    "response_bytes": 23,
+    "returned_jobs": 0,
+    "returned_total_rows": 0,
+    "limitations": "One bounded read returned empty arrays; not a verified payment, full historical audit or cryptographic settlement proof."
+  }
+}

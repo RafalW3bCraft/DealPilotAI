@@ -1,6 +1,52 @@
 # Hackathon Mania status
 
-## Latest checkpoint — Reactive build and full PostgreSQL regression
+## Latest checkpoint — restored Telegraph access and scoped shipping controls
+
+Updated 2026-11-29T15:23:00.264506+00:00; branch `hackathon-mania`, source `690d814`.
+Native ECC2.2.3 **fresh-session skills are active**:328 installed skills, selected
+payment/TDD/security/verification/production guidance applied, CLI enabled status
+verified. Browser tools are registered, not runtime-tested; hooks remain untrusted
+and unexecuted. [Activation evidence](evidence/ecc_native_activation_2026-11-29.json).
+
+The newly replaced Telegraph key now returns balance/methods200: **1 USDC available
+and escrow,0 debt**, default escrow for an email account. No charge was attempted.
+Official docs identify default escrow as Sepolia; runtime replies still do not
+establish the token contract or account-to-ledger payer mapping. Historical401
+observations below are superseded for access only, not erased.
+[Read-only account evidence](evidence/telegraph_account_restored_2026-11-29.json).
+
+Implemented fixed-message shipping requests, explicit intent-scoped grants,
+canonical durable request binding and a shared injected dispatch boundary.
+Old price grants cannot authorize shipping; legacy payload/digest compatibility,
+shared0.05-USDC holds, cancellation, expiry, revocation and unknown-outcome guards
+remain. Independent review found and closed place-label URL/separator validation.
+**317 focused passes;92.65% scoped lines+branches; independent161 passes.**
+[Implementation and review](submissions/telegraph/IMPLEMENTATION.md).
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Public payment controls remain disabled. No paid intelligence, independently
+verified receipt, genuine chain transfer, authentic inventory, production operating
+acceptance or remaining hackathon submission is claimed. Current work is local;
+Flagsmith results/media/package remain frozen and operator-confirmed submitted.
+The hosted image remains the separately recorded00038-kow; no rollout occurred.
+
+Next engineering: supported result/accounting capture and meaningful advisory
+output, reviewed bounded HTTP and durable shared-store integration. Obtain the
+[official proof/binding material](evidence/telegraph_receipt_trust_2026-11-29.json)
+before independently verified paid transitions. Then present a concrete capped
+request for specific spending approval. Authentic hosted sales still need merchant
+items/terms. See [precise release gate](submissions/telegraph/FINAL_RELEASE_GATE.md).
+
+The earlier checkpoints below are historical; the restored key and verified native
+skill activation above supersede their401/activation-pending statements.
+
+## Previous checkpoint — Reactive build and full PostgreSQL regression
 
 Updated 2026-11-29T13:20:23.280536+00:00; branch `hackathon-mania`, source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`.
 Local checkpoints: Telegraph guards `41b40c9`/`face066`, Reactive RPC `4fa3f11`,

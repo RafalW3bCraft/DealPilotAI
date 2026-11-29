@@ -1,6 +1,23 @@
 # Production and submission gates
 
-## Latest verified local source — d43848e
+## Latest verified local source —690d814
+
+Scoped shipping controls:317 focused passes,92.65% selected lines+branches,
+independent161. Exact-runtime full regression:1,855 passed /5 genuine-provider
+opt-in skips /38 warnings in772.19s,88.58% overall lines; isolated PostgreSQL and
+Chromium. [Source/results/limits](evidence/telegraph_shipping_2026-11-29.json).
+No candidate CI, promotion or payment occurred. Key access is restored with1USDC
+reported balance; native ECC skills are active in this fresh session. Neither
+observation is financial authorization or independent settlement evidence.
+
+Gates remain: supported useful paid output, reviewed actual transport and durable
+shared-store integration, trusted receipt/epoch/payer binding, authentic merchant
+data, approved sponsor/wallet execution and hosted operations. Experimental SQLite
+is not durable shared Cloud Run storage; rollback compatibility needs review.
+All readiness levels remain separate; earlier source/test/activation snapshots
+below are historical. Flagsmith submission and frozen artifacts are preserved.
+
+## Previous verified local source — d43848e
 
 Final Python1794 passed/5 opt-in live skips/38 warnings,88.59% overall lines;
 actual disposable PostgreSQL/Chromium. Telegraph189/90.30% scoped lines+branches,

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:21:08.540054+00:00",
+  "updated_utc": "2026-11-29T15:29:14.287303+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -35,7 +35,8 @@
         "integrations/telegraph/anjoman_jobs.py",
         "integrations/telegraph/anjoman_transport.py",
         "integrations/telegraph/credentials.py",
-        "integrations/telegraph/client.py"
+        "integrations/telegraph/client.py",
+        "integrations/telegraph/anjoman_chat.py"
       ],
       "test_files": [
         "tests/integration/test_telegraph_live.py",
@@ -45,20 +46,25 @@
         "tests/commerce/test_anjoman_jobs.py",
         "tests/commerce/test_anjoman_transport.py",
         "tests/commerce/test_anjoman_credentials.py",
-        "tests/commerce/test_telegraph_http_bounds.py"
+        "tests/commerce/test_telegraph_http_bounds.py",
+        "tests/commerce/test_anjoman_shipping.py"
       ],
       "test_command": "TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q",
-      "observed_result": "No paid purchase. Replacement key still yields read-only payment-method401; balance unavailable. Credential-bound dispatch/global held ceiling and atomic migration tests pass. Public intent/schema preflight passes for two useful intents; URL-scan preflight timed out. Existing experimental transport is injected-only, and actual useful selected-intent runtime/receipt verification remain incomplete.",
+      "observed_result": "Replacement key read-only balance/payment-method HTTP200:1USDC available/escrow,0debt. Scoped shipping preparation/reservation/dispatch controls pass317 focused tests (92.65% selected lines+branches), independently161. Legacy crypto grants/payloads preserved; shipping request persists exactly; unknown jobs remain held/review. No paid request, useful provider output or independently verified receipt. Native ECC fresh-session skills active.",
       "evidence_paths": [
         "docs/hackathon-mania/TELEGRAPH_INTEGRATION.md",
         "docs/hackathon-mania/TELEGRAPH_EXECUTION_PLAN_2026-11-29.md",
         "docs/hackathon-mania/evidence/telegraph_account_recheck_2026-11-29.json",
-        "docs/hackathon-mania/evidence/telegraph_schema_preflight_2026-11-29.json"
+        "docs/hackathon-mania/evidence/telegraph_schema_preflight_2026-11-29.json",
+        "docs/hackathon-mania/evidence/telegraph_account_restored_2026-11-29.json",
+        "docs/hackathon-mania/evidence/telegraph_receipt_trust_2026-11-29.json",
+        "docs/hackathon-mania/evidence/ecc_native_activation_2026-11-29.json",
+        "docs/hackathon-mania/evidence/telegraph_shipping_2026-11-29.json"
       ],
       "verified_commit": "",
-      "blocker": "Account access401; independently supported receipt trust format, useful generic intent runtime, actual bounded transport/recovery and concrete spending authorization are still required.",
-      "next_action": "Follow TELEGRAPH_EXECUTION_PLAN_2026-11-29.md; resolve authoritative account/evidence prerequisites without weakening financial gates.",
-      "latest_local_guard_commit": "face066b4557eae68ace39b614810e882501f90b"
+      "blocker": "Useful supported shipping-output workflow, bounded actual transport/durable evidence recovery, account-to-ledger payer/network/token binding, authoritative independent receipt verification and concrete spending authorization remain. Restored balance is not consent or settlement.",
+      "next_action": "Complete supported result/accounting capture without paid-state claims; obtain current receipt/proof/ABI/payer verification material, then review one concrete capped request before requesting spending approval.",
+      "latest_local_guard_commit": "690d814a47cfabc477f7e5c0dd051c9f03a83c9e"
     },
     {
       "id": "QDAY-INVOICE-001",

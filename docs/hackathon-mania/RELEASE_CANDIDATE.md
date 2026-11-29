@@ -1,6 +1,27 @@
 # Release candidates and deployed staging — 2026-11-29
 
-## Latest verified local source — d43848e
+## Latest local source —690d814, shipping controls only
+
+Restored read-only Telegraph access and fresh native ECC skill activation;
+317 focused passes,92.65% selected lines+branches, independently161. Explicit
+shipping scope and exact durable request binding preserve legacy crypto guards.
+[Source/test evidence](evidence/telegraph_shipping_2026-11-29.json).
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+No current-candidate CI, push, deployment, paid response, chain settlement or
+remaining submission acceptance. Experimental file-backed ledger is not a durable
+shared Cloud Run store; reviewed hosted persistence remains an activation gate.
+Authentic merchant data, official receipt/payer verification, useful actual runtime
+and operations remain. The previous source/test/deployment snapshots below are
+historical; their key401/native-activation-pending claims are superseded above.
+
+## Previous verified local source — d43848e
 
 Final Python1794 passed/5 opt-in live skips/38 warnings,88.59% overall lines;
 actual disposable PostgreSQL/Chromium. Telegraph189/90.30% scoped lines+branches,

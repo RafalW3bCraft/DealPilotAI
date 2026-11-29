@@ -1,5 +1,21 @@
 # Decisions
 
+## 2026-11-29 — Shipping authority is separate from price authority
+
+Explicitly scope new shipping approvals to SHIP_RATE_ETA_GENERAL. Existing grants
+and authorization callers remain price-only by default. Both intent paths use the
+same atomic actor/merchant/credential/expiry/cancellation/global-hold checks.
+Persist canonical outgoing JSON and compare it and the digest before dispatch;
+legacy NULL payload is supported only for old price attempts. Neither successful
+discovery nor a restored account balance grants spending authority.
+
+Use a fixed shipping message, typed params, restricted untrusted place labels and
+positive six-decimal weight subset. Do not derive executable shipping prices from
+chat narrative. Provider job/cost/source reports stay unverified accounting until
+authoritative current receipt/proof/contract/payer binding can be checked. No paid
+HTTP implementation is enabled by this local increment. Native skills are active
+in this fresh session; hook trust is a separate unperformed action.
+
 ## 2026-11-29 — Compile artifacts separately from deployed evidence
 
 Reactive RPC evidence rejects duplicate fields recursively and non-finite/overflow

@@ -10,8 +10,11 @@ spending permissions are not granted by this statement.
 
 1. Telegraph: see [file-specific plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
    Credential binding/global cap, migrations and response parsing are repaired.
-   The useful intent runtime, independent receipt verification and bounded actual
-   transport are still incomplete. Account payment-method read remains401.
+   Shipping request preparation/scoped grants/durable input/dispatch boundaries
+   now pass317 focused tests and independent161; no default live transport.
+   The useful provider-result workflow, independent receipt verification, current
+   account/payer binding and bounded actual execution are still incomplete.
+   Replacement key access is restored: balance/methods200,1USDC; no funds used.
 2. Reactive: preserve the existing governed advice worker; offline pinned compiler artifacts now pass6 tests and independent6; finalize
    reviewed deployment/configuration and full event correlation before asking for testnet
    deployment and model-use authorization. No genuine three-leg loop exists.
@@ -35,8 +38,9 @@ spending permissions are not granted by this statement.
 - Hosted catalog 0. Fictional evaluation products stay isolated. Real merchants
   must apply at `/workspace`, be approved at `/owner` and supply authorized data.
   Scraped/affiliate listings cannot become merchant-owned stock.
-- Telegraph key status/account access, independently supportable evidence format
-  and scoped spending approval; provider receipts cannot be invented.
+- Telegraph account access restored; independently supportable receipt format,
+  account-to-ledger payer binding and concrete scoped spending approval remain.
+  [Exact trust prerequisites](evidence/telegraph_receipt_trust_2026-11-29.json).
 - Sponsor contract deployment, wallet consent, inference/credits and remote/hosted
   changes need the respective concrete authorization. No public payment enabled.
 - Hosted backup/restore drill, restricted grants, monitoring/alerts, retention and
@@ -45,9 +49,10 @@ spending permissions are not granted by this statement.
   release remain engineering/operating work. Do not call the platform production-ready.
 - AlgoBharat: no named eligible participant event/access; hold. BCH: closed unless
   organizer accepts an extension/previous valid entry; preserve reusable code.
-- Native ECC installed/enabled and cache verified; this conversation's catalog
-  cannot be refreshed. New-session skill activation remains unverified. No hooks
-  were trusted or executed. See [evidence](evidence/ecc_native_2026-11-29.json).
+- Native ECC installed/enabled, cache verified and **fresh-session skills active**.
+ 328 installed skills; native skills advertised; task-relevant payment/TDD/security/verification/
+ production guidance applied. Browser tools registered, runtime smoke not claimed;
+ hooks remain untrusted/unexecuted. [Fresh activation](evidence/ecc_native_activation_2026-11-29.json).
 
 Fresh HTTPS health/readiness/catalog all 200; offering count0. This is route
 availability, not financial, merchant-pilot or sponsor submission acceptance.

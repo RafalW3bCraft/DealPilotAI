@@ -6,6 +6,15 @@ intelligence purchase and useful reproducible result. This is not submission-rea
 
 ## Implemented checkpoint
 
+Latest source `690d814`: explicitly scoped shipping grants, bounded public place
+labels/weight, exact durable outgoing request and shipping dispatch wrappers.
+Legacy price payloads/digests are unchanged; old grants retain price-only scope.
+RED `73e9fbf` (49 failures), review regression `616fea1` (8 failures), GREEN
+`690d814` (317 focused passes; 93% rounded scoped lines/branches).
+Independent 161-test review passes after repairing URL/separator validation.
+This implements request preparation/reservation/dispatch boundaries, not a paid
+shipping result, carrier booking or authenticated receipt.
+
 - `credentials.py`, `escrow_ledger.py`, `anjoman_transport.py`: grant binds the
   actual normalized authorization key; aliases/key rotation cannot evade the global
   50,000-unit hold ceiling within one ledger. Expired/revoked/unresolved/legacy
@@ -47,18 +56,25 @@ or weaken the existing exact-rail verifier to accept a provider assertion.
 
 ## Shortest remaining qualifying path
 
-1. Resolve current read-only API-key rejection: payment-method endpoint 401;
-   balance unavailable even after replacement. Recognized prefix, one local entry,
-   no outer whitespace were checked without publishing the value. Check actual
-   key status/account/expiry with the provider; no alternate auth scheme guessed.
+1. Read-only access is **restored after the operator's latest replacement**:
+   balance and payment methods return200; available/escrow1 USDC, debt0, email
+   account with escrow default and Solana x402 capability. Historical401 evidence
+   is preserved. [Restored account evidence](evidence/telegraph_account_restored_2026-11-29.json).
+   Current official docs identify default escrow as Ethereum Sepolia; the runtime
+   replies still do not establish token contract or account-to-ledger payer binding.
 2. Select one currently served intent with a useful buying result. Fresh preflight
    passed `SHIP_RATE_ETA_GENERAL` and `PRODUCT_AUTHENTICITY_GENERAL`. URL scan's
    first preflight timed out; a separate schema-only read succeeded. Preserve both
    observations. Shipping comparison is a candidate, not an implemented paid flow.
-3. Extend the symbol-only experimental grant/payload workflow to the selected
-   exact schema, immutable input and useful advisory output. Prices/stock remain
-   merchant-controlled. Review consent, unknown outcomes and replay before wiring
-   an actual HTTP transport. This remains engineering work, not just a credential.
+3. Shipping request/grant/dispatch boundaries are implemented locally. Existing
+   price grants cannot authorize shipping; mixed scopes share the same global
+   ceiling. New attempts persist exact canonical request JSON. Old price attempts
+   migrate without changing their digest; shipping requires persisted input.
+   Before actual execution, bind current discovery, explicit buyer consent and
+   server-owned product/version/terms, configure reviewed bounded HTTP and durable
+   evidence capture. Typed shipping-output extraction is still missing: the chat
+   API promises narrative answer/sources, not a guaranteed typed shipping envelope.
+   Do not invent one or use narrative numbers as executable shipping charges.
 4. Implement provider-supported evidence verification once authoritative trust
    format is available; otherwise keep payment disabled. Cost/account history may
    be useful corroboration but must not be relabeled cryptographic verification.
@@ -84,9 +100,18 @@ provider evidence, adoption, stock or a completed mission.
 | TG-03 | Medium | additive ledger migration | Concurrent upgrades and rollback of failed DDL | Fixed; local DB tests |
 | TG-04 | Medium | provider HTTP/JSON | Oversize/deep/duplicate/non-finite/stream failure tests | Fixed; exact SDK extension compatibility remains bounded |
 | TG-05 | High release gate | paid receipt trust | No independently verified receipt | Open; authoritative format and implementation required |
-| TG-06 | High release gate | useful selected-intent runtime | Existing workflow only crypto-price reference | Open; generic bounded workflow/output engineering required |
-| TG-07 | Access | account key | Read-only401; no funds used | Blocked by provider/account access |
+| TG-06 | High release gate | useful selected-intent runtime | Shipping request/grant/dispatch boundaries pass; no supported useful paid output | Open; actual result/evidence workflow and durable hosted store still required |
+| TG-07 | Access | account key | New key: balance/methods200,1USDC; historical401 retained | Read-only access restored; account/network trust and spending remain separate |
+| TG-08 | High | grant intent and durable shipping request | Price approval cannot reserve shipping; route/weight/cap tampering, migration, replay and shared holds tested | Fixed locally in690d814; no actual payment |
+| TG-09 | Medium | shipping input labels | Independent review reproduced URL/separator acceptance; eight new RED cases then restricted Unicode place characters | Fixed; labels remain untrusted input |
 
 Independent reviewers inspected the credential/ledger and HTTP/schema changes;
 the author did not count self-review as independent. No paid call, new account,
 wallet operation, deployment, push, social post or submission was performed.
+
+Native ECC fresh-session skill activation is now verified; only task-relevant
+skills are applied. Hooks remain untrusted/unexecuted. [Activation evidence](evidence/ecc_native_activation_2026-11-29.json).
+Independent [receipt-format research](evidence/telegraph_receipt_trust_2026-11-29.json)
+records the exact missing proof fixture, encoding/order, root composition, deployed
+read ABI/finality and account/payer binding. Provider accounting is corroboration,
+not cryptographic proof. No imaginary per-request escrow transaction hash.
