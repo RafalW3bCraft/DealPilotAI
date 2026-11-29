@@ -67,3 +67,9 @@ import failure was observed, then10 combined admin/recording tests passed.
 The final clean-environment focused suite is99 passed in12.11s with94.12% scoped
 coverage. No runtime experiment/commerce code changed after72884d2. Exact remote
 candidate CI remains separate and pending publication.
+
+Final package868064a was exported with `git archive` into a clean path without
+commerce.env or operator credentials. Using the fresh pinned environment,
+configuration generation and Compose validation passed, then116 focused/bootstrap
+checks passed in17.44s. No second provider stack was started. A final history
+scan covered178 commits with no leaks found. [Fresh export evidence](evidence/fresh-export.json).

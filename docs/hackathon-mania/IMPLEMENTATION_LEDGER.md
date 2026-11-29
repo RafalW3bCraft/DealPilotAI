@@ -749,3 +749,10 @@ experiment/commerce change since72884d2. The reviewed MP4 is126.96 seconds; full
 decode and app/control/quote/dashboard/report frame review passed. Original and
 intermediate recordings are retained; no new experiment events were generated.
 Source/video publication approval, exact-candidate CI and submission still pending.
+
+Package868064a clean archive contains no commerce.env or private credentials;
+fresh pinned environment, generated isolated config and Compose validation pass.
+116 focused/bootstrap checks pass in17.44s. Final Gitleaks178 commits:0 findings;
+no exclusions added. No new provider instance, production operation or publication.
+See submissions/flagsmith/evidence/fresh-export.json. Publication approval remains
+pending, with exact public-candidate CI and actual submission still required.

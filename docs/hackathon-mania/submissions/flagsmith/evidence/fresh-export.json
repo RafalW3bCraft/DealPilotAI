@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-11-29T09:18:08.796258+00:00",
+  "exported_commit": "868064a26534f3ee7566308fc3ea6c187a1ded03",
+  "method": "git archive to new isolated temporary directory; fresh pinned virtual environment",
+  "commerce_dotenv_in_export": false,
+  "operator_private_credentials_in_export": false,
+  "configuration": "flagsmith/prepare.py generated new private evaluation secrets; compose config --quiet passed; no containers started or stopped",
+  "tests": "116 passed in17.44s",
+  "scope": "99 focused experiment/helper checks plus17 bootstrap regressions; mocked provider boundaries, not a fresh second live Flagsmith instance",
+  "raw_test_log_sha256": "b78ed00d1e36fdeb992eeb178ad15c1ea115e732da7061a6683de11ea1589968",
+  "history_secret_scan": {
+    "commits": 178,
+    "findings": 0,
+    "new_exclusions": false,
+    "log_sha256": "df15246dea315f4a1bffbd69669d9d6cee864961b669ddef57a72bfa3b13adb8"
+  }
+}

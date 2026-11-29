@@ -22,7 +22,9 @@ artifacts. Independent Chromium checks: 28 passed; disposable PostgreSQL: two
 passed. Compilation, Ruff, JavaScript/shell syntax, pipcheck, both dependency
 audits and secret scans pass. Dashboard flag/allocation/results are captured;
 its billing-period 404 and separate uncomputed chart are disclosed. No controls
-were clicked. Exact published-candidate CI is pending.
+were clicked. Clean archive868064a passed configuration generation, Compose validation and116
+focused/bootstrap checks without copied credentials;178-commit secret scan passed.
+Exact published-candidate CI is pending.
 
 Operator confirms registration and submission-form access. Remaining: reviewed
 source/video publication approval, candidate CI, accessible video URL and actual

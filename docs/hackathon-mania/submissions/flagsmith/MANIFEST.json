@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-11-29T09:15:13.468672+00:00",
+  "recorded_at_utc": "2026-11-29T09:18:08.796258+00:00",
   "branch": "hackathon-mania",
   "runtime_source_commit": "72884d2a960e0b849d4a39cd5ecc30b296acab31",
   "operator_helper_and_tests_commit": "376ba87b6da7ca1845a1da5741d882a029fa19b9",
@@ -34,7 +34,9 @@
     "broad_implementation": "1428 passed244 skipped6 warnings in578.02s; earlier working implementation",
     "final_broad_candidate": "1439 passed246 skipped6 warnings in865.50s at376ba87; later change only offline artifact helper, covered by6 new guards",
     "candidate_ci": "not yet run; publication approval pending",
-    "fresh_install": "Pinned install/pipcheck passed;99 focused tests at68027e6 passed"
+    "fresh_install": "Pinned install/pipcheck passed;99 focused tests at68027e6 passed",
+    "fresh_export": "868064a archive;116 tests passed17.44s, config generation and compose validation passed, no copied credentials",
+    "final_history_secret_scan": "178 commits;0 findings; no new exclusions"
   },
   "video": {
     "artifact": "DEMO.mp4",
@@ -129,8 +131,8 @@
       "bytes": 1771
     },
     "TEST_REPORT.md": {
-      "sha256": "b7ad5cb9e5b140b8f13bf79bbb5b358c75b49bee8bda7159079a7fe7c4c215b4",
-      "bytes": 5281
+      "sha256": "e1486ee4a9631854eced1a2580e5b40beafdce27999928cec237c576322316cd",
+      "bytes": 5693
     },
     "TRACK_REQUIREMENTS.md": {
       "sha256": "a2a614e805ffddbf8f2cdb4ad82221546651e60cdcf7e5094ac12ebd42978cff",
@@ -167,6 +169,10 @@
     "evidence/flagsmith-results.json": {
       "sha256": "321a306cb26df9c9ca8a49098fbe667de9b6f0036c629939f2b81cec753e199c",
       "bytes": 1997
+    },
+    "evidence/fresh-export.json": {
+      "sha256": "2bf7ddb31492a54bf5f13c3b2077c4336cff8288fdb6c3f4676190d1a8861cc6",
+      "bytes": 923
     },
     "evidence/initial-interrupted-browser-traffic.json": {
       "sha256": "f4f4ff10325cad6c21ed8529949c00c4f1c0d38c929035d7e6d3f79f0b8d4ee8",
