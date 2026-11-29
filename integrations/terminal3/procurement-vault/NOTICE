@@ -1,0 +1,8 @@
+DealPilotAI Procurement Vault
+Adapted from Agent Vault Starter, Copyright 2026 Terminal 3, Apache-2.0.
+Source: https://github.com/Terminal-3/agent-vault-starter
+Revision: 1c133f9035ed92db793daef0ce464beb87608014
+Host WIT files are retained unmodified; original NOTICE and Apache license apply.
+World/dispatch were changed for fixed-quote procurement eligibility, exact actor
+and function restriction, expiry and no logging/HTTP. Bank/identity record logic
+was not reused. Local host harnesses are synthetic, not live enclave evidence.

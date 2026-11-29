@@ -6,7 +6,8 @@ integrity in `integrations/terminal3/package-lock.json`; it has no runtime
 dependencies. Terminal3's current [reference](https://docs.terminal3.io/developers/adk/reference)
 and [member-delegation guide](https://docs.terminal3.io/developers/adk/get-started/member-delegation)
 explicitly support this standalone SDK component for stateless callers. The full
-SDK5.44.1 currently depends on it and re-exports the same methods. No second
+SDK5.44.1 is now pinned alongside it for TLS attestation and signed-manifest
+verification, resolving the same0.8.0 client through the lockfile. No second
 server, Firebase sign-in substitute, client wallet key or imaginary SDK function
 is introduced. Recheck the changelog deliberately when upgrading either package.
 
@@ -31,14 +32,16 @@ are checked; this code does not write them or replace another user's grants.
 Results are observations at a point in time, **never authorization tokens for a
 later action**. `invocation_authorized:false` and `payment_authorized:false` are
 always retained. HTTPS/API authentication does not establish TEE attestation;
-`hardware_attestation_verified:false` and `contract_ownership_verified:false` are
-explicit. No protected data is read, no tenant contract invoked, no account/agent
+`hardware_attestation_verified` and `tls_key_attestation_verified` remain false
+for synthetic transport or a failed quote; only the official attested transport
+can report a verified TLS quote. Cluster membership is still unverified and
+`contract_ownership_verified:false` remains explicit. No protected data is read, no tenant contract invoked, no account/agent
 created and no credits funded. Real adoption/SDK credit consumption are unknown.
 
 Credential format is restricted to documented org-owned opaque API keys, rejecting
 wallet-style private keys. The API key appears only in the actual SDK's credential
-header. Host/path/method are fixed to the three discovery reads; redirects, writes
-and automatic retries are absent. Bodies are capped at64KiB, each SDK request has
+header, after mandatory TLS-key attestation on the default CLI path. Host/path/method are fixed to discovery reads. No write or business retry is
+performed; the SDK may re-attest one rotated TLS pin before sending bytes. Bodies are capped at64KiB, each SDK request has
 a5s abort and each inspection at most three reads/15s soft elapsed checks. Fetch,
 body reads and cancellation cannot indefinitely hold up the caller if an injected
 transport ignores abort; cancellation is requested without awaiting it. Runtime
@@ -113,10 +116,13 @@ invent a subject, contract or permission just to inspect a newly created account
 
 The full `inspect` policy JSON contains **exactly** these keys: `expected_agent_did`,
 `organization_did` (credential membership), `subject_did`, `contract_id`,
-`contract_version`, `function_name`, `scopes` (1–20 explicit paths), `expires_at`
+`contract_version`, `function_name`, `scopes` (0–20 explicit paths; empty for a KV-only contract, never wildcard), `expires_at`
 (Unix seconds). No default/example DID or contract is provided as a real value.
 The CLI reads a bounded operator file; it is not an untrusted public JSON endpoint.
-Review its effective requested scope and retain the file hash. Use a short expiry.
+Review its effective requested scope and retain the file hash. The default CLI
+also requires a persisted verified `T3N_MIN_MANIFEST_VERSION`; blank fails closed.
+Raw fetch and browser fallbacks are refused. See the
+[confidential transport and component gate](TERMINAL3_PROTECTED_PROCUREMENT.md). Use a short expiry.
 
 ### Operator terminal steps for a new account
 

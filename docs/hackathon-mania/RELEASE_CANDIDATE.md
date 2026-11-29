@@ -1,4 +1,19 @@
-# Release candidates and deployed staging — 2026-11-28
+# Release candidates and deployed staging — 2026-11-29
+
+## New unpromoted private procurement candidate
+
+Parent10bb067; [exact selected source hashes and verification](evidence/terminal3_protected_2026-11-29.json).
+51 Node checks97.24%,23 Python checks97.44% combined,16 native Rust and actual
+WASI/capability build; independent scoped review passes. Fresh full Python:
+1,557 passed/5 opt-in live skips, 87.99% lines, disposable PostgreSQL/Chromium.
+New-candidate CI is recorded separately; prior 10bb067 all 6 jobs are historical.
+No image, hosted schema/roles/secret configuration, traffic change, credit transfer,
+TEE registration/grants or secret policy upload. Platform schema9 remains.
+
+Provider attestation unavailable, catalog0. Actual protected runtime, durable
+execution/recovery, principal consent, reviewed deployment/ACL/ABI and legitimate
+adoption remain. [Activation requirements](TERMINAL3_PROTECTED_PROCUREMENT.md).
+There is no claim of merchant-pilot, live-money or submission readiness.
 
 ## Verified unpromoted source e1f0a2d — retention and T3 identity
 

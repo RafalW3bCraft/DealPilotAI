@@ -4,6 +4,7 @@
  */
 import { discoverWhoami, discoverDescribeFunction, discoverCheckDelegation, NODE_URLS }
   from '@terminal3/t3n-client';
+import {transportEvidence} from './confidential_transport.mjs';
 
 const DID = /^did:t3n:[0-9a-f]{40}$/;
 const FIELDS = ['expected_agent_did','organization_did','subject_did','contract_id',
@@ -44,7 +45,7 @@ function validatePolicy(policy) {
       || typeof policy.contract_version!=='string' || !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(policy.contract_version)
       || typeof policy.function_name!=='string' || !/^[a-z][a-z0-9_-]{0,63}$/.test(policy.function_name)
       || /pay|capture|transfer|checkout|refund|delete|grant|revoke/i.test(policy.function_name)
-      || !Array.isArray(policy.scopes) || policy.scopes.length < 1 || policy.scopes.length > 20
+      || !Array.isArray(policy.scopes) || policy.scopes.length > 20
       || policy.scopes.some(scope=>typeof scope!=='string' || !/^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$/.test(scope))
       || new Set(policy.scopes).size !== policy.scopes.length) {
     throw new T3BoundaryError('CONFIG_INVALID');
@@ -57,13 +58,13 @@ export class ReadOnlyT3Boundary {
   constructor({apiKey,policy}, {fetchImpl=globalThis.fetch,now=()=>Math.floor(Date.now()/1000)}={}) {
     // Org-owned API keys are distinct from the tenant's wallet-style login key.
     if (typeof apiKey!=='string' || !/^t3n_key_[A-Za-z0-9_-]{1,128}\.[A-Za-z0-9_-]{1,1024}$/.test(apiKey)
-        || typeof fetchImpl!=='function' || typeof now!=='function'
+        || typeof fetchImpl!=='function' || fetchImpl===globalThis.fetch || typeof now!=='function'
         || NODE_URLS.testnet!==BASE) throw new T3BoundaryError('CONFIG_INVALID');
     this.#apiKey=apiKey;
     this.#policy=validatePolicy(policy);
     this.#fetch=fetchImpl;
     this.#now=now;
-    this.#transport=fetchImpl===globalThis.fetch?'official-testnet-https':'injected-fetch';
+    this.#transport=transportEvidence(fetchImpl).transport;
   }
 
   #active() {
@@ -119,9 +120,13 @@ export class ReadOnlyT3Boundary {
 
   #metadata() {
     this.#active();
+    const transport=transportEvidence(this.#fetch);
     return {sdk_called:true,sdk_package:'@terminal3/t3n-client',sdk_version:'0.8.0',
       transport:this.#transport,environment:'testnet',observed_at_seconds:this.#now(),
-      hardware_attestation_verified:false,contract_ownership_verified:false,
+      hardware_attestation_verified:transport.tls_key_attestation_verified,
+      tls_key_attestation_verified:transport.tls_key_attestation_verified,
+      cluster_membership_verified:false,manifest_version:transport.manifest_version,
+      contract_ownership_verified:false,
       invocation_authorized:false,payment_authorized:false};
   }
 

@@ -1,0 +1,19 @@
+// Modified from Terminal-3/agent-vault-starter at 1c133f9035ed92db793daef0ce464beb87608014.
+// Apache-2.0; see LICENSE and NOTICE. Changes: procurement interface, no logging.
+// Host ABI from Trinity testnet-v1.0.12, 81f207c00. Verify deployed ABI before upload.
+package z:dealpilot-procurement@0.1.0;
+world procurement-vault {
+  import host:tenant/tenant-context@2.0.0;
+  import host:interfaces/kv-store@2.4.0;
+  export contracts;
+}
+interface contracts {
+  record generic-input {
+    input: option<list<u8>>,
+    user-profile: option<list<u8>>,
+    context: option<list<u8>>,
+  }
+  store: func(req: generic-input) -> result<list<u8>, string>;
+  check: func(req: generic-input) -> result<list<u8>, string>;
+  forget: func(req: generic-input) -> result<list<u8>, string>;
+}

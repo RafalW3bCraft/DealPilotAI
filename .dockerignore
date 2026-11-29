@@ -1,4 +1,6 @@
 .git
+**/node_modules
+**/target
 .cursor
 .venv
 .env*

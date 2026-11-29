@@ -1,5 +1,34 @@
 # Test evidence
 
+## 2026-11-29 local private procurement candidate
+
+51 Node tests pass97.24% selected line coverage/89.05% branch. Actual pinned SDKs;
+synthetic responses.23 Python checks pass20.74s,97.44% combined line/branch;
+helper100%, actual disposable PostgreSQL17.6 and synthetic buyer/catalog.
+16 native Rust tests pass; pinned1.91.1 Clippy/format, WASI build, actual
+wasm-tools1.240.0 validation and exact capability allowlist pass. No HTTP import.
+Independent51 Node,19 PG (4 additional adversarial),16 native, independent component
+build, real worker shutdown and final15 stable-retry PG pass. No remaining material
+finding in this local scope. Rust native line coverage is not measured.
+
+Fresh Python3.13.5 install matches all114 core pins plus optional QDay/Reactive/
+OpenMinion. Initial old.venv run lacked Firebase Admin and was interrupted; it is
+not final-candidate evidence. One install command used an absent optional filename
+before correction; a diagnostic run was interrupted to isolate coverage files.
+Final separate-file full run: **1,557 passed, 5 opt-in live skips, 38 warnings
+in 464.17s; 87.99% line coverage (8,831/10,036)**. Actual disposable PostgreSQL
+and Chromium; synthetic provider/merchant/identity data. Full-project branch
+coverage is not claimed. Source/CI and artifact hashes are retained in
+[machine evidence](evidence/terminal3_protected_2026-11-29.json).
+Core/QDay/Cortensor pip audits, npm audit and RustSec cargo-audit report no known
+vulnerabilities. Compile, Ruff, dependency and syntax checks pass.
+
+Genuine credential-free default transport verifies signed manifest but rejects
+attestation; public quote endpointHTTP400. No key, grant, protected contract,
+credit transfer or actual adoption. Fresh hosted HTTPS health/readiness200/catalog0;
+no deployment or real account sign-in repeated. These observations do not establish
+submission or live-money production readiness.
+
 ## Verified e1f0a2d CI and genuine T3 onboarding — 2026-11-28
 
 [CI46142162425](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46142162425) passed all6 jobs on exact source

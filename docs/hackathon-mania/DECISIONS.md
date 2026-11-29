@@ -1,5 +1,21 @@
 # Decisions
 
+## 2026-11-29 — Private eligibility is fixed to one quote and cannot spend
+
+Use server-owned buyer-held quote commitments and bounded integer money in the
+TEE; return only eligibility and commitment. No agent-selected threshold/subject,
+no private budget response and no delegated policy writes. Pin agent/function and
+host-supplied identity/time. Stable immutable quote creation time preserves
+byte-idempotent preparation. [Contract and reuse](TERMINAL3_PROTECTED_PROCUREMENT.md).
+
+Default discovery uses the official SDK's verified TLS-key transport and persisted
+manifest floor, never plain fetch. Isolate the SDK's uncancellable manifest call
+in a credential-free bounded worker; retain parent-process version high-water and
+check concurrent completions. Worker fetch is fixed-origin GET/manual redirects/
+64KiB/8s; parent terminates after10s. V8 old-generation limit is not a total memory
+cap. EndpointHTTP400 remains a provider gate; no key is sent as a workaround.
+No registration, delegation, funding, business invocation or adoption is inferred.
+
 ## 2026-11-28 — Provision actual identities once; preserve independent authority gates
 
 Authenticated the operator-confirmed replacement developer credential using the

@@ -1,4 +1,10 @@
-# Submission dashboard — 2026-11-28
+# Submission dashboard — 2026-11-29
+
+New Terminal3 [private quote gate](TERMINAL3_PROTECTED_PROCUREMENT.md) is locally
+implemented, built and independently reviewed. Real public TLS attestation still
+fails; no actual protected agent/adoption evidence. This improves technical depth
+but does not qualify an entry. Registration/ACL/consent/dispatcher/runtime and
+legitimate user evidence remain. No public grant/funding/post/submission occurred.
 
 No entry is ready to submit. Limited public account/platform routes are now deployed; real hosted sign-in/owner/logout passed, while authentic merchant data remains pending. This activation
 does not satisfy a sponsor's mandatory runtime or transaction evidence.

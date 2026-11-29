@@ -1,7 +1,51 @@
 # Hackathon Mania status
 
-Updated 2026-11-28 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
+Updated 2026-11-29 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
+
+## 2026-11-29 — Private fixed-quote procurement and required TLS attestation
+
+Implemented an Apache-2.0 Rust/WASI procurement component and PostgreSQL-backed
+buyer-held quote preparation. A pinned delegated agent can receive only a boolean
+for one fixed quote; self-only writes/deletes, strict input/expiry, exact actor/
+function checks and no HTTP/payment imports. Complete unchanged policy inputs
+remain byte-idempotent across time. [Build, privacy and activation details](TERMINAL3_PROTECTED_PROCUREMENT.md).
+
+The default inspector now requires official full SDK 5.44.1 TLS-key attestation,
+a persisted signed-manifest floor and a killable credential-free manifest worker.
+Fixed host/method, 64 KiB public body cap, deadlines, same-process/concurrent rollback
+protection and honest synthetic provenance. Raw global fetch/browser fallback
+is refused. No opaque key was sent in genuine diagnostics. Independent review
+repaired the initial manifest lifetime/rollback gaps and retry timestamp.
+
+Local: 51 Node tests with 97.24% selected line coverage; 23 Python checks
+with actual disposable PostgreSQL, 97.44% combined line/branch coverage and
+100% for the preparation helper; 16 native Rust
+tests, Clippy/format and actual WASI build/validation/capability allowlist pass.
+Independent 51 Node, 19 PG including 4 adversarial probes, 16 Rust, separate component
+build and actual worker-connection shutdown pass; final stable retry 15 PG pass.
+Fresh pinned Python environment matches all 114 core entries. Final full run:
+**1,557 passed, 5 opt-in live skips, 38 warnings in 464.17s; 87.99% line
+coverage (8,831/10,036)**, with actual disposable PostgreSQL and Chromium.
+New exact-source CI is recorded in
+[evidence](evidence/terminal3_protected_2026-11-29.json), not inferred from prior CI.
+Core/optional Python, npm and RustSec audits report zero known vulnerabilities.
+
+**Genuine transport remains blocked:** signed manifest verifies, but the official
+public endpoint still returns HTTP 400 for TLS-key attestation. Do not weaken this
+gate. No deployed TEE/private map/grants, protected agent operation, credit transfer,
+website role, secret budget upload, public post or submission. Adoption remains
+unknown and unclaimed. [Actual earlier identities](evidence/terminal3_provisioning_2026-11-28.json)
+remain setup only. The existing public HTTPS health/readiness return 200; catalog 0,
+old hosted 7878875/00038-kow and disabled payment controls are unchanged.
+
+Registry 37: 22 TESTED_MOCK, 8 TESTED_LIVE, 7 BLOCKED, 0 VERIFIED_COMPLETE; not an
+exhaustive completion denominator. Main, ignored.env and user notes preserved.
+Next engineering: durable bounded dispatcher/uncertain-outcome recovery, explicit
+verified website↔T3 identity consent, reviewed deployment/ABI/code/map ACLs and
+narrow scoped permission/credit plans. Actual accepted transport, authentic
+merchant data, permitted useful runtime and legitimate adoption are separate gates.
+The platform and all submissions remain incomplete.
 
 ## Current checkpoint — verified e1f0a2d and genuine T3 provisioning
 

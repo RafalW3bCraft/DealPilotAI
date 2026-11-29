@@ -6,14 +6,15 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath,pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { ReadOnlyT3Boundary } from '../integrations/terminal3/sdk_boundary.mjs';
+import { createConfidentialTransport } from '../integrations/terminal3/confidential_transport.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-export async function main(argv=process.argv.slice(2), env=process.env, factory=config=>new ReadOnlyT3Boundary(config)) {
+export async function main(argv=process.argv.slice(2), env=process.env, factory=null) {
   if(argv.length===1 && argv[0]==='--help') {
     console.log('Usage: node scripts/terminal3_inspect.mjs identity|inspect --policy PRIVATE_JSON --output NEW_PRIVATE_JSON --allow-remote');
-    console.log('Requires an org-owned T3N_AGENT_API_KEY, actual recorded DIDs and reviewed scope. Read-only; no account creation, invocation, grants or funds.');
+    console.log('Requires T3N_AGENT_API_KEY and a persisted T3N_MIN_MANIFEST_VERSION. Official Node TLS attestation is mandatory; no plain fallback. Read-only; no invocation, grants or funds.');
     return 0;
   }
   let output;
@@ -38,7 +39,9 @@ export async function main(argv=process.argv.slice(2), env=process.env, factory=
       bytes=buffer.subarray(0,result.bytesRead);
     } finally {await handle.close();}
     const policy=JSON.parse(bytes.toString('utf8'));
-    const client=factory({apiKey:env.T3N_AGENT_API_KEY,policy});
+    const config={apiKey:env.T3N_AGENT_API_KEY,policy};
+    const client=factory ? await factory(config) : new ReadOnlyT3Boundary(config,{
+      fetchImpl:await createConfidentialTransport({minimumManifestVersion:Number(env.T3N_MIN_MANIFEST_VERSION)})});
     // Fail before any credentialed read if the output cannot be reserved privately.
     output=await open(values['--output'],'wx',0o600);
     let commit=null,tracked_changes=null,untracked_runtime_paths=null;
@@ -50,7 +53,7 @@ export async function main(argv=process.argv.slice(2), env=process.env, factory=
         .trim().split('\n').filter(Boolean);
     } catch { /* Unknown source is reported explicitly, never replaced with a fake SHA. */ }
     const source_files=[];
-    for(const file of ['integrations/terminal3/sdk_boundary.mjs','integrations/terminal3/package-lock.json','scripts/terminal3_inspect.mjs']) {
+    for(const file of ['integrations/terminal3/sdk_boundary.mjs','integrations/terminal3/confidential_transport.mjs','integrations/terminal3/manifest_fetch.mjs','integrations/terminal3/manifest_loader.mjs','integrations/terminal3/manifest_worker.mjs','integrations/terminal3/package-lock.json','scripts/terminal3_inspect.mjs']) {
       source_files.push({path:file,sha256:sha(await readFile(path.join(ROOT,file)))});
     }
     const result=await client[command==='identity'?'identity':'inspect']();

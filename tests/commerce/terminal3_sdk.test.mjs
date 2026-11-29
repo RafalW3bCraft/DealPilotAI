@@ -171,7 +171,7 @@ test('financial functions, wrong endpoint, bad shape and missing credential are 
   for(const patch of [{function_name:'capture'}, {function_name:'wallet_transfer'},
     {contract_version:'*'}, {subject_did:'not-a-did'}, {scopes:['*']}, {expires_at:true},
     {baseUrl:'https://attacker.invalid'}, {unexpected:'value'}]) {
-    assert.throws(()=>new ReadOnlyT3Boundary({apiKey:KEY,policy:{...policy(),...patch}}),T3BoundaryError);
+    assert.throws(()=>new ReadOnlyT3Boundary({apiKey:KEY,policy:{...policy(),...patch}}, {fetchImpl:async()=>{throw Error('must not request');}}),T3BoundaryError);
   }
   assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'',policy:policy()}),T3BoundaryError);
   assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'0x'+'a'.repeat(64),policy:policy()}),T3BoundaryError);
@@ -193,7 +193,7 @@ test('operator CLI requires explicit remote flag, writes new private evidence an
     assert.equal(record.remote_contract_executed,false);
     assert.equal(record.funds_moved,false);
     assert.ok(Array.isArray(record.source.untracked_runtime_paths));
-    assert.equal(record.source.source_files.length,3);
+    assert.equal(record.source.source_files.length,7);
     assert.equal(raw.includes(KEY),false);
     assert.equal(await main([...args,'--allow-remote'],{T3N_AGENT_API_KEY:KEY},()=>client),1);
     assert.equal(calls.length,3);
@@ -230,4 +230,11 @@ test('CLI verifies a newly provisioned identity using only actual agent and org 
     assert.equal('subject_did' in record.result,false);
     assert.equal(record.result.contract_ownership_verified,false);
   } finally {await rm(directory,{recursive:true,force:true});}
+});
+
+// The vault reads its own private KV map and needs no profile scope grants.
+test('no external profile scopes is valid for a KV-only contract',async()=>{
+ const p={...policy(),scopes:[]};const replies={whoami:whoami(),'describe.function':descriptor(),'delegation.check':{...verdict(),satisfied:verdict().satisfied.map(v=>({...v,scopes:[]}))}};
+ const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:p},{now:()=>2000000000,fetchImpl:async(_url,opts)=>new Response(JSON.stringify(replies[JSON.parse(opts.body).method]))});
+ assert.deepEqual((await client.inspect()).scopes,[]);
 });

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T12:05:58.452216+00:00",
+  "updated_utc": "2026-11-29T06:16:52.679417+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -190,23 +190,27 @@
         "integrations/terminal3/sdk_boundary.mjs",
         "integrations/terminal3/package.json",
         "integrations/terminal3/package-lock.json",
-        "scripts/terminal3_inspect.mjs"
+        "scripts/terminal3_inspect.mjs",
+        "commerce/terminal3_procurement.py",
+        "integrations/terminal3/procurement-vault/src/lib.rs",
+        "integrations/terminal3/procurement-vault/wit/world.wit"
       ],
       "test_files": [
         "tests/commerce/terminal3_sdk.test.mjs"
       ],
       "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass.",
+      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass. New quote-bound private procurement Rust/WASI component and owner-only held-quote preparation pass local synthetic-host/actual-PG tests; no deployed protected agent run. Default CLI refuses ordinary TLS.",
       "evidence_paths": [
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json",
-        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
+        "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
       ],
       "verified_commit": "",
-      "blocker": "Reviewed useful protected-data contract, explicit merchant-principal mapping/delegation, accepted confidential transport/attestation, durable invocation/recovery and genuine adoption remain. Agent not funded; no protected execution authorized.",
-      "next_action": "Implement and independently review the least-privilege protected commerce workflow using actual provisioned identities; prepare exact credit/scope authorization before funding or delegation."
+      "blocker": "Accepted confidential transport is unavailable (fresh keyless HTTP400); exact contract deployment/ACL/ABI, website-DID consent, narrow grants/credit approval, durable dispatcher/recovery and real useful protected/adoption evidence remain.",
+      "next_action": "Finish reviewed durable execution and identity mapping; obtain accepted official attested endpoint and concrete deployment/grant/credit approvals before a genuine agent run."
     },
     {
       "id": "REACTIVE-LOOP-001",
@@ -885,19 +889,25 @@
         "integrations/terminal3/sdk_boundary.mjs",
         "integrations/terminal3/package.json",
         "integrations/terminal3/package-lock.json",
-        "scripts/terminal3_inspect.mjs"
+        "scripts/terminal3_inspect.mjs",
+        "integrations/terminal3/confidential_transport.mjs",
+        "integrations/terminal3/manifest_fetch.mjs",
+        "integrations/terminal3/manifest_loader.mjs",
+        "integrations/terminal3/manifest_worker.mjs"
       ],
       "test_files": [
-        "tests/commerce/terminal3_sdk.test.mjs"
+        "tests/commerce/terminal3_sdk.test.mjs",
+        "tests/commerce/terminal3_transport.test.mjs"
       ],
       "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Exact-source e1f0a2d CI46142162425 all6 jobs pass;34 SDK tests,95.87% line/88.64% branch. Actual official SDK, synthetic HTTP. Genuine full SDK admin provisioning is separately evidenced; no real opaque-key discovery/permissions invocation is claimed.",
+      "observed_result": "New default CLI requires official TLS-key attestation before relaying the agent key. Signed-manifest floor and killable credential-free worker,64KiB body cap, Node-only fixed endpoint.51 Node tests97.24%, independent review. Actual keyless endpoint attestation remains unavailable; no credentialed discovery or protected invocation.",
       "evidence_paths": [
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
-        "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json"
+        "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
       ],
-      "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
+      "verified_commit": "",
       "blocker": "Actual org/agent DIDs now exist; real opaque-key discovery, delegation, contract ownership and accepted attestation/protected invocation remain.",
       "next_action": "Implement a reviewed useful scoped contract and merchant-principal approval; resolve accepted confidential transport before sending the opaque agent key."
     },
@@ -945,6 +955,53 @@
       "verified_commit": "e1f0a2d2273d979f43ec734e61d9a11a8daaf859",
       "blocker": "Provisioning is not useful agent execution, TLS-to-enclave binding, signed usage/adoption or submission completion.",
       "next_action": "Review actual scoped protected workflow and permission/credit/transport gates before agent execution."
+    },
+    {
+      "id": "TERMINAL3-PRIVATE-QUOTE-001",
+      "integration": "terminal3",
+      "requirement": "Prepare a private fixed-quote policy from an unchanged buyer-owned inventory hold without modifying financial state",
+      "source_url": "https://docs.terminal3.io/developers/adk/get-started/walkthrough/write-contract",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/terminal3_procurement.py"
+      ],
+      "test_files": [
+        "tests/integration/test_terminal3_procurement_postgres.py"
+      ],
+      "test_command": "See docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+      "observed_result": "16 native Rust tests and actual component build/validation;23 focused Python checks with real disposable PG and synthetic business inputs.51 Node tests. Independent review passes. No live TEE/agent result.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
+      "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
+    },
+    {
+      "id": "TERMINAL3-VAULT-LOCAL-001",
+      "integration": "terminal3",
+      "requirement": "Build a least-privilege TEE component that returns only fixed-quote eligibility, denies delegated writes and has no HTTP/payment capability",
+      "source_url": "https://docs.terminal3.io/developers/adk/get-started/walkthrough/write-contract",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "integrations/terminal3/procurement-vault/src/lib.rs",
+        "integrations/terminal3/procurement-vault/wit/world.wit",
+        "scripts/verify_t3_capabilities.py"
+      ],
+      "test_files": [
+        "integrations/terminal3/procurement-vault/tests/workflow.rs",
+        "tests/security/test_t3_component_capabilities.py"
+      ],
+      "test_command": "See docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+      "observed_result": "16 native Rust tests and actual component build/validation;23 focused Python checks with real disposable PG and synthetic business inputs.51 Node tests. Independent review passes. No live TEE/agent result.",
+      "evidence_paths": [
+        "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+      ],
+      "verified_commit": "",
+      "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
+      "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
     }
   ]
 }

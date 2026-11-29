@@ -35,6 +35,10 @@ created and verified a real organization and private agent; see the
 [provisioning evidence](docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json).
 No useful protected invocation, TLS-to-enclave binding or adoption is claimed.
 The inspector remains internal and inactive hosted.
+A new [private procurement component](docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md)
+checks one quote against a private budget, without exposing the budget or
+authorizing payment. It builds/tests locally; no protected agent run is enabled.
+The default inspector now requires official TLS attestation before sending a key.
 
 Use the [account activation plan](docs/hackathon-mania/ACCOUNT_AUTH_PLAN_2026-11-26.md) and [deployment guide](docs/DEPLOYMENT.md) before enabling this profile. Catalog and account features are disabled by default. The separate tenant sandbox order workflow is implemented and reviewed, but activation requires authentic catalog data, verified identity/recipient binding, managed migrations and genuine provider evidence. See the [order checkpoint](docs/hackathon-mania/TENANT_ORDERS_2026-11-27.md).
 

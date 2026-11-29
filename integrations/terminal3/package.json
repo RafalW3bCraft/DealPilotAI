@@ -5,8 +5,13 @@
   "type": "module",
   "description": "Optional official Terminal 3 stateless SDK identity and delegation inspection; no execution or funds",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='**/sdk_boundary.mjs' --test-coverage-include='**/terminal3_inspect.mjs' ../../tests/commerce/terminal3_sdk.test.mjs"
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='**/sdk_boundary.mjs' --test-coverage-include='**/terminal3_inspect.mjs' --test-coverage-include='**/confidential_transport.mjs' --test-coverage-include='**/manifest_loader.mjs' --test-coverage-include='**/manifest_fetch.mjs' ../../tests/commerce/terminal3_sdk.test.mjs ../../tests/commerce/terminal3_transport.test.mjs"
   },
-  "engines": { "node": ">=22 <23" },
-  "dependencies": { "@terminal3/t3n-client": "0.8.0" }
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "dependencies": {
+    "@terminal3/t3n-client": "0.8.0",
+    "@terminal3/t3n-sdk": "5.44.1"
+  }
 }

@@ -1,6 +1,15 @@
-# Current execution queue — 2026-11-28
+# Current execution queue — 2026-11-29
 
-Latest checkpoint implements bounded/audited access cleanup and exact minimal
+Newest checkpoint: fixed-quote private procurement component and buyer-held
+policy preparation build/test locally, with mandatory confidential discovery
+transport and independent review. See [active implementation](TERMINAL3_PROTECTED_PROCUREMENT.md).
+Provider TLS attestation still fails; do not weaken it. Next code is durable
+bounded execution/recovery, explicit principal linking/consent, reviewed
+registration/map ACL/ABI/permission artifacts and trustworthy private usage-report
+verification. Actual adoption requires permissioned users of a useful workflow.
+No public deployment, grant, credit transfer or protected invocation is enabled.
+
+Previous checkpoint implemented bounded/audited access cleanup and exact minimal
 T3 identity setup.26 retention checks and34 actual-SDK/synthetic-HTTP checks pass,
 with scoped independent review. [Current source/evidence](STATUS.md). Hosted
 cleanup/grants/scheduling remain unapplied. Exact-source e1f0a2d all6 CI jobs

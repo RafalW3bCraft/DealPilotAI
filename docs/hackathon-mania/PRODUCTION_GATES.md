@@ -1,5 +1,12 @@
 # Production and submission gates
 
+New [private procurement component and confidential transport gate](TERMINAL3_PROTECTED_PROCUREMENT.md)
+are tested locally and independently reviewed. Fresh keyless Testnet TLS-attestation
+request remainsHTTP400; no agent key was sent. Local component/PG/SDK tests are
+not deployed code/ABI/map-ACL verification, principal consent, real invocation,
+durable operation or adoption. These gates remain open; no payment authority or
+hosted state changed.
+
 Bounded access retention now passes26 checks and independent PostgreSQL/SQLite
 contention review, including audit rollback and financial-history preservation.
 [Dry-run operator guide](../pilot/ACCESS_RETENTION.md); no hosted execution,

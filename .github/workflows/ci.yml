@@ -241,6 +241,15 @@ jobs:
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements.lock
 
+      - name: Private procurement quote ownership and preparation (no T3 requests)
+        env:
+          COVERAGE_FILE: .coverage-t3-procurement
+        run: >-
+          python -m pytest -q tests/integration/test_terminal3_procurement_postgres.py
+          --cov=commerce.terminal3_procurement --cov-branch --cov-fail-under=85
+          --cov-report=term-missing --cov-report=xml:t3-procurement-coverage.xml
+          --junitxml=t3-procurement-junit.xml
+
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
 
@@ -254,13 +263,15 @@ jobs:
             coverage.xml
             access-retention-junit.xml
             access-retention-coverage.xml
+            t3-procurement-junit.xml
+            t3-procurement-coverage.xml
           if-no-files-found: warn
           retention-days: 14
 
   terminal3-sdk:
-    name: Terminal 3 official stateless SDK (synthetic fetch, no account or credits)
+    name: Terminal 3 SDK and private procurement component (local only, no credits)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -274,12 +285,42 @@ jobs:
           npm audit --prefix integrations/terminal3 --audit-level=low
       - name: Exercise actual SDK wire signatures and fail-closed discovery
         run: npm test --prefix integrations/terminal3 > terminal3-sdk-test.log 2>&1
+      - name: Install pinned native and component toolchain
+        run: >-
+          rustup toolchain install 1.91.1 --profile minimal
+          --component rustfmt --component clippy --target wasm32-wasip2
+      - name: Native private workflow, lint and WASI component build
+        working-directory: integrations/terminal3/procurement-vault
+        run: |
+          set -euo pipefail
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked 2>&1 | tee native-test.log
+          cargo build --locked --release --target wasm32-wasip2
+      - name: Verify component capabilities and audit locked Rust dependencies
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://github.com/bytecodealliance/wasm-tools/releases/download/v1.240.0/wasm-tools-1.240.0-x86_64-linux.tar.gz --output "$RUNNER_TEMP/t3-wasm-tools.tar.gz"
+          echo "b6ad301b8ac65e283703d1a5cf79280058a5f5699f8ff1fcaf66dbcf80a9efae  $RUNNER_TEMP/t3-wasm-tools.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/t3-wasm-tools.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wasm-tools-1.240.0-x86_64-linux/wasm-tools" validate integrations/terminal3/procurement-vault/target/wasm32-wasip2/release/dealpilot_procurement_vault.wasm
+          "$RUNNER_TEMP/wasm-tools-1.240.0-x86_64-linux/wasm-tools" component wit integrations/terminal3/procurement-vault/target/wasm32-wasip2/release/dealpilot_procurement_vault.wasm > terminal3-component.wit
+          python scripts/verify_t3_capabilities.py terminal3-component.wit
+          curl --fail --silent --show-error --location https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0.tgz --output "$RUNNER_TEMP/t3-cargo-audit.tgz"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $RUNNER_TEMP/t3-cargo-audit.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/t3-cargo-audit.tgz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0/cargo-audit" audit --file integrations/terminal3/procurement-vault/Cargo.lock --json > terminal3-cargo-audit.json
       - name: Retain synthetic SDK and coverage report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: terminal3-sdk-evidence
-          path: terminal3-sdk-test.log
+          path: |
+            terminal3-sdk-test.log
+            terminal3-component.wit
+            terminal3-cargo-audit.json
+            integrations/terminal3/procurement-vault/native-test.log
+            integrations/terminal3/procurement-vault/target/wasm32-wasip2/release/dealpilot_procurement_vault.wasm
           if-no-files-found: warn
           retention-days: 14
 
