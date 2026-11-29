@@ -1,0 +1,150 @@
+{
+  "created_at_utc": "2026-11-29T18:30:50.089147+00:00",
+  "prepared_on_commit": "19330ceb3add1b4856e4e50018d6f738ba4792a1",
+  "store_proposal": {
+    "name": "DealPilot Tools",
+    "slug": "dealpilot-tools",
+    "status": "PROPOSED_NOT_CREATED",
+    "organization_id": null
+  },
+  "status": "UNPUBLISHED_DRAFTS",
+  "prices": "USD pricing hypotheses, not approved live offers or token conversion rates",
+  "qday": {
+    "compatible_with_existing_goods_only_rail": false,
+    "reason": "These are manually delivered digital services, not physical stock. Current QDay goods orders reject services.",
+    "approved_token_price": null,
+    "merchant_recipient": null,
+    "wallet_transaction_created": false
+  },
+  "approvals_needed": [
+    "Merchant/store identity and right to offer packaged materials",
+    "Proposed prices and exact scope",
+    "Delivery channel, support contact, date/capacity and customer terms",
+    "Explicit publication and acceptance of service requests"
+  ],
+  "catalog_import": {
+    "csv": "catalog-drafts.csv",
+    "json": "catalog-drafts.json",
+    "live_database_changed": false,
+    "active": false,
+    "accepting_orders": false,
+    "physical_stock": 0
+  },
+  "bundles": [
+    {
+      "sku": "DP-KIT-CATALOG-001",
+      "archive": "bundles/dealpilot-catalog-starter.zip",
+      "archive_sha256": "00c67deb17171e200dcce3163ed1714e4388b965498d332603c3b17642225d87",
+      "archive_bytes": 5390,
+      "repeated_build_identical": true,
+      "crc_check": "PASS",
+      "files": [
+        {
+          "path": "kits/catalog-starter/LICENSE",
+          "sha256": "92854fc37b1c84a92ae6c4052d092a762a6cbf9315d9d024953072409a88cad0",
+          "bytes": 1069
+        },
+        {
+          "path": "kits/catalog-starter/PRODUCT_WORKSHEET.md",
+          "sha256": "5bb1a7d70fa9a943f308cf20e453b4f789afffb6458c226dd043460129705e41",
+          "bytes": 929
+        },
+        {
+          "path": "kits/catalog-starter/PUBLISHING_CHECKLIST.md",
+          "sha256": "a76e31f3d8ab1152d6d01f969c208c03b2e4f62aee4fb62c6b5c3097c8c5b65e",
+          "bytes": 974
+        },
+        {
+          "path": "kits/catalog-starter/README.md",
+          "sha256": "cd1470cf12908b24b51f593fdc9c54a32a81f7ebd2cbe81ddade8c77e2bee500",
+          "bytes": 1559
+        },
+        {
+          "path": "kits/catalog-starter/catalog-import.csv",
+          "sha256": "aacbe11c21ea12eb0e4e1838efff0520c732edc119e296261c9da840b0a8c074",
+          "bytes": 143
+        }
+      ]
+    },
+    {
+      "sku": "DP-KIT-COMPARE-001",
+      "archive": "bundles/dealpilot-purchase-comparison.zip",
+      "archive_sha256": "a2364df8cf6ce22775e54a9a8c5a6a2849385a265d3e41cc7ed284feeffd7e0d",
+      "archive_bytes": 5306,
+      "repeated_build_identical": true,
+      "crc_check": "PASS",
+      "files": [
+        {
+          "path": "kits/purchase-comparison/BUYING_BRIEF.md",
+          "sha256": "340fc3e28181b6d6ed3c6db436f318248c6879ec7dffb6b83c46a0d1bc8195ee",
+          "bytes": 588
+        },
+        {
+          "path": "kits/purchase-comparison/COMPARISON_GUIDE.md",
+          "sha256": "755139be7440d8bfc69b6c2e52dc86ed23ae753fa8feddd5e13b0102f674d60b",
+          "bytes": 1302
+        },
+        {
+          "path": "kits/purchase-comparison/LICENSE",
+          "sha256": "92854fc37b1c84a92ae6c4052d092a762a6cbf9315d9d024953072409a88cad0",
+          "bytes": 1069
+        },
+        {
+          "path": "kits/purchase-comparison/README.md",
+          "sha256": "1154ac68fbed1296d92f359c0d6cce3545a1b38b13c5b94b7f10015dee1b8c44",
+          "bytes": 893
+        },
+        {
+          "path": "kits/purchase-comparison/preference-rubric.csv",
+          "sha256": "6cabfaa11c709c2a4ea3c80c495e1b463cfd74d1d1da566c425764830d9c0f8a",
+          "bytes": 346
+        },
+        {
+          "path": "kits/purchase-comparison/seller-comparison.csv",
+          "sha256": "e5aedc040f93435c0bb93019803934a1d33f4efad3e731c814f4d139efe3ea55",
+          "bytes": 206
+        }
+      ]
+    },
+    {
+      "sku": "DP-KIT-OPS-001",
+      "archive": "bundles/dealpilot-merchant-operations.zip",
+      "archive_sha256": "e4ca5c5a1ac523116fc601ac132509a3347e3805afb5b8e1cead2194aa2d04c7",
+      "archive_bytes": 5850,
+      "repeated_build_identical": true,
+      "crc_check": "PASS",
+      "files": [
+        {
+          "path": "kits/merchant-operations/EXCEPTIONS.md",
+          "sha256": "721730cf79207edccdfda419bcfbda4a32027bae015926c910f59224a10d8d7b",
+          "bytes": 1319
+        },
+        {
+          "path": "kits/merchant-operations/LICENSE",
+          "sha256": "92854fc37b1c84a92ae6c4052d092a762a6cbf9315d9d024953072409a88cad0",
+          "bytes": 1069
+        },
+        {
+          "path": "kits/merchant-operations/README.md",
+          "sha256": "1a56ecb9729406ab050222b8cf7731e39960f13fff6e11e62b959d1677a08f0b",
+          "bytes": 1185
+        },
+        {
+          "path": "kits/merchant-operations/SERVICE_DELIVERY.md",
+          "sha256": "a7e07097d21d295c476a1b9e7bee01fa2a26bacb1ffad1124812d9cc9fe0ec32",
+          "bytes": 1010
+        },
+        {
+          "path": "kits/merchant-operations/fulfillment-tracker.csv",
+          "sha256": "9b8dbca9b303a106fb850f7ca001294f04932275a17504eccdc5e44fa0f49ff5",
+          "bytes": 201
+        },
+        {
+          "path": "kits/merchant-operations/stock-observations.csv",
+          "sha256": "091a66ee985049ebf7ca313df3c3abd90715cbec0c82fc9844d075d4dd656e29",
+          "bytes": 162
+        }
+      ]
+    }
+  ]
+}

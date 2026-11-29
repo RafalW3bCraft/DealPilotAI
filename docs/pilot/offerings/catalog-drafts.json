@@ -1,0 +1,53 @@
+[
+  {
+    "sku": "DP-KIT-CATALOG-001",
+    "title": "Merchant Catalog Starter Kit",
+    "description": "A blank catalog CSV, product information worksheet and publishing checklist for a small merchant. Delivered as a ZIP after manual acceptance. Does not include product research, data entry or store configuration.",
+    "price": "9.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Merchant tools",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "DRAFT: original template files prepared at docs/pilot/offerings/kits/catalog-starter; project MIT notice included. Merchant publication and delivery signoff pending.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One ZIP containing a blank catalog-import CSV, product worksheet and publishing checklist, with editable Markdown/CSV source and the project license. No merchant data entry, inventory sourcing, automation or exclusive rights included.",
+    "delivery_terms": "Manual digital delivery only after the merchant accepts the request and confirms a date and channel. No shipping, automated download entitlement or payment processing is included. Publication and capacity require merchant approval.",
+    "accepting_orders": false
+  },
+  {
+    "sku": "DP-KIT-COMPARE-001",
+    "title": "Purchase Comparison Workbook",
+    "description": "Editable comparison sheets and a buying brief to organize seller quotes, delivery terms and requirements. Includes a configurable scoring rubric. No live prices, executable exchange rates or automated purchasing.",
+    "price": "5.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Buyer tools",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "DRAFT: original template files prepared at docs/pilot/offerings/kits/purchase-comparison; project MIT notice included. Merchant publication and delivery signoff pending.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One ZIP containing a blank seller-comparison CSV, editable preference rubric, buying brief and comparison guide. Manual worksheets only; no automated calculations, supplier verification, financial advice or API subscription included.",
+    "delivery_terms": "Manual digital delivery only after the merchant accepts the request and confirms a date and channel. No shipping, automated download entitlement or payment processing is included. Publication and capacity require merchant approval.",
+    "accepting_orders": false
+  },
+  {
+    "sku": "DP-KIT-OPS-001",
+    "title": "Merchant Operations Checklist Kit",
+    "description": "Blank stock-observation and fulfillment sheets, a service-delivery checklist and an exception runbook. Helps organize manual merchant operations; it does not replace the application ledger or verify payments.",
+    "price": "15.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Merchant tools",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "DRAFT: original template files prepared at docs/pilot/offerings/kits/merchant-operations; project MIT notice included. Merchant publication and delivery signoff pending.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One ZIP with blank inventory-observation and fulfillment CSVs, a manual service checklist and an exception runbook. No hosting, compliance certification, payment verification, automatic stock updates or managed support included.",
+    "delivery_terms": "Manual digital delivery only after the merchant accepts the request and confirms a date and channel. No shipping, automated download entitlement or payment processing is included. Publication and capacity require merchant approval.",
+    "accepting_orders": false
+  }
+]

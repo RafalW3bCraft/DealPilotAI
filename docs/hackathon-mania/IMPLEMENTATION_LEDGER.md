@@ -1,3 +1,23 @@
+# 2026-11-29 — Built original product kits, unpublished service drafts
+
+Branch `hackathon-mania`; based on `19330ce`. Applied native ECC product-capability
+constraints. Created `docs/pilot/offerings/`: three actual ZIP deliverables and
+17 editable source/license files, inactive schema-shaped CSV/JSON and a hashed
+proposal. Catalog starter, purchase comparison and merchant operations kits are
+manual digital services; no physical inventory, exclusive rights, live data or
+commercial demand is claimed. Prices remain proposals.
+
+Direct verification: CSV/JSON equivalence, schema/domain validation, availability
+closed, sizes/SHA256/CRC/source equality, safe ZIP paths/no symlinks, retained MIT,
+blank inventory worksheet rejected and rubric weights total100. Initial one-off
+validator used an incorrect `weight_percent` header; inspected `weight`, corrected
+and reran all checks. Product files unchanged. Existing focused catalog/service
+suite:20 passed in14.60s. [Evidence](../pilot/offerings/VALIDATION.json).
+
+No application source, merchant database, hosted runtime, funds, frozen Flagsmith
+results or user note changed. QDay remains physical-goods only and public payments
+remain disabled. Merchant review/publication and delivery promises are unresolved.
+
 # 2026-11-29 — Published and deployed reviewed staging release
 
 Branch `hackathon-mania`; initial1709c66, RED e75de62/b9d2307, GREEN c9117cc.

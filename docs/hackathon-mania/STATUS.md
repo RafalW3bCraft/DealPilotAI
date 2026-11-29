@@ -1,5 +1,22 @@
 # Hackathon Mania status
 
+## New product artifacts — 29 November 2026
+
+Built three actual editable digital kits at [offering drafts](../pilot/offerings/README.md)
+from original Markdown/CSV materials, with ZIPs, MIT notices, per-file/archive
+hashes and matching catalog CSV/JSON. Proposed USD prices are 5/9/15; no market
+validation or merchant approval is implied. Existing validators accept all three;
+20 focused catalog/service regressions pass. [Evidence](../pilot/offerings/VALIDATION.json).
+
+All listings are inactive manual services, closed to requests, with zero physical
+stock. No merchant organization, database record, hosted catalog or payment flag
+was changed. Merchant identity, approved terms/capacity/channel and prices remain
+open. Current QDay physical-goods checkout rejects services; these artifacts do
+not satisfy its authentic goods, recipient, token terms or settlement gates.
+Next: review the concrete kits and agree merchant delivery terms; keep services
+out of QDay until a separately reviewed applicable payment workflow exists.
+The deployed runtime and acceptance below are unchanged by these artifact files.
+
 ## Latest verified hosted checkpoint — 29 November 2026
 
 Source **`c9117cc`** is pushed and deployed to **https://ifdeal.tech**, revision

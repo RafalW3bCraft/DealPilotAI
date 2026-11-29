@@ -1,0 +1,5 @@
+criterion,weight,score_min,score_max,definition
+Requirements fit,40,0,5,Match to the must-have requirements in your own buying brief
+Total quoted cost,25,0,5,Affordability of the actual seller total in one currency
+Delivery suitability,20,0,5,Fit to your confirmed delivery needs
+Support and returns,15,0,5,Suitability of the actual seller terms

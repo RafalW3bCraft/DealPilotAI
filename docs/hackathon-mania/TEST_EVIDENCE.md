@@ -1,3 +1,19 @@
+# 2026-11-29 — Original offering artifact validation
+
+Base `19330ce`; native ECC product-capability guidance. Three inactive service
+models pass both `MerchantCatalog._validate_products` and `parse_catalog_csv`
+with equal contents. All3 ZIPs/17 members match source hashes/sizes and CRC,
+include the unchanged MIT license, and reject unsafe paths/symlinks/formula cells.
+The blank buyer-fill catalog worksheet contains no invented rows and is correctly
+rejected as completed inventory. Rubric weights total100. Validator header typo
+corrected and full artifact checks rerun; [record](../pilot/offerings/VALIDATION.json).
+
+`PYTHON_DOTENV_DISABLED=1 /tmp/dealpilot-verify-nov29/bin/python -m pytest -q
+ tests/commerce/test_published_catalog.py tests/commerce/test_merchant_catalog.py
+ tests/commerce/test_service_requests.py`: exit0, **20 passed in14.60s**,Python3.13.5.
+Local deterministic regression only; no live merchant import, hosted change,
+provider request, service payment support or genuine settlement inferred.
+
 # 2026-11-29 — Exact deployed source c9117cc
 
 [Sanitized full evidence](evidence/staging_release_2026-11-29.json) ·
