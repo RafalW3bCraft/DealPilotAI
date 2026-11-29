@@ -231,3 +231,22 @@ def test_dispatch_is_bound_to_reserved_payload(ledger):
                                     symbol='BTC', amount=30000)
     assert payload['params'] == {'symbol': 'BTC'}
     assert payload['maxSpendUsd'] == 0.03
+
+
+def test_account_aliases_share_global_cap(ledger):
+    first = grant(ledger)
+    reserve(ledger, first)
+    second = ledger.authorize(actor='buyer', merchant='shop', workflow='advisor',
+                              account_ref='alias', expires=1100, budget=50000)
+    with pytest.raises(BudgetExceeded):
+        reserve(ledger, second, account_ref='alias', key='second')
+
+
+def test_legacy_unbound_grant_cannot_dispatch_after_restart(ledger):
+    first = grant(ledger)
+    attempt, _ = reserve(ledger, first)
+    restarted = EscrowLedger(ledger.path, clock=lambda: 1001)
+    with pytest.raises(AuthorizationDenied):
+        restarted.begin_dispatch(attempt['id'], actor='buyer', merchant='shop',
+                                 symbol='BTC', amount=30000)
+    assert restarted.status(attempt['id'], actor='buyer', merchant='shop')['state'] == 'reserved'

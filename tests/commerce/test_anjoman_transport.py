@@ -101,3 +101,13 @@ def test_job_persistence_failure_cannot_retry(attempt, monkeypatch):
     with pytest.raises(PaymentRejected):
         transport.dispatch(ident, actor='buyer', merchant='shop', symbol='BTC', amount=30000)
     assert request.call_count == 1
+
+
+def test_wrong_configured_key_never_dispatches(attempt):
+    ledger, ident = attempt
+    request = Mock(return_value=response())
+    transport = AnjomanTransport('different-secret', ledger, request=request)
+    with pytest.raises(AuthorizationDenied):
+        transport.dispatch(ident, actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    request.assert_not_called()
+    assert ledger.status(ident, actor='buyer', merchant='shop')['state'] == 'reserved'
