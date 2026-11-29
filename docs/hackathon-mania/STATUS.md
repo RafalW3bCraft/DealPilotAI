@@ -1,5 +1,38 @@
 # Hackathon Mania status
 
+## Active priority — Flagsmith Track 01, awaiting configuration/confirmation
+
+The new master prompt makes Toggle Wars the immediate priority. Official site
+cutoff is November 29 14:30 UTC; a reported organizer announcement says 06:30 UTC.
+Actual signed-in portal availability and registration are unconfirmed. No
+Flagsmith environment key or existing local configuration was found. The official
+wizard's environment choice and code-plan confirmation are pending with the owner.
+Native ECC cannot be activated in this shell (`codex: command not found`, exit127);
+existing project-local configure/security/verification/browser guidance was read,
+with no duplicate adapter or hooks installed.
+
+Draft changes prepared under the preceding implementation authorization remain
+uncommitted and are paused after the newer confirmation instruction. UI: 14 mocked
+browser checks pass. Pinned SDK draft: 22 pass / 1 fails because its expected test
+endpoint differs from the actual SDK event URL; not repaired while edits are paused.
+These drafts have no backend event/quote binding yet. No flag, warehouse, metric,
+experiment, live event, account, traffic, result, video or submission is claimed.
+The green checkpoint below applies to 9afb513, not the later draft worktree.
+
+## Verified Terminal 3 checkpoint — 9afb513
+
+Source `9afb5139c4e229f2f0ec0ffa9760fe212e68ca92` passed all six
+[CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767).
+Python 3.14 core: 1,432 passed / 14 skipped, 83.00% line coverage. Dedicated
+private quote preparation: 15 passed, 30/30 lines and 8/8 branches. SDK: 51 passed,
+97.24% lines; Rust: 16 passed and WASI build/capabilities/audit passed. Optional
+QDay: 175 passed; Reactive: 122 passed; OpenMinion: 94 passed. Selections overlap.
+Local fresh Python 3.13 full: 1,557 passed / 5 opt-in live skips, 87.99% lines.
+[Exact artifact hashes and limits](evidence/terminal3_protected_2026-11-29.json).
+No hosted activation or genuine protected workflow is claimed. CI/local component
+hashes are retained separately; bitwise reproducible builds are not claimed.
+
+
 Updated 2026-11-29 UTC. Canonical checkout `/home/watcher/work/DealPilotAI`,
 branch `hackathon-mania`. The operator's untracked task notes remain untouched.
 

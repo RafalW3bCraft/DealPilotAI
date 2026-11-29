@@ -1,5 +1,19 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Verified Terminal 3 checkpoint — 9afb513
+
+Source `9afb5139c4e229f2f0ec0ffa9760fe212e68ca92` passed all six
+[CI jobs](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46233323767).
+Python 3.14 core: 1,432 passed / 14 skipped, 83.00% line coverage. Dedicated
+private quote preparation: 15 passed, 30/30 lines and 8/8 branches. SDK: 51 passed,
+97.24% lines; Rust: 16 passed and WASI build/capabilities/audit passed. Optional
+QDay: 175 passed; Reactive: 122 passed; OpenMinion: 94 passed. Selections overlap.
+Local fresh Python 3.13 full: 1,557 passed / 5 opt-in live skips, 87.99% lines.
+[Exact artifact hashes and limits](evidence/terminal3_protected_2026-11-29.json).
+No hosted activation or genuine protected workflow is claimed. CI/local component
+hashes are retained separately; bitwise reproducible builds are not claimed.
+
+
 ## New unpromoted private procurement candidate
 
 Parent10bb067; [exact selected source hashes and verification](evidence/terminal3_protected_2026-11-29.json).

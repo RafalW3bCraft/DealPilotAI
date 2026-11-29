@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T06:16:52.679417+00:00",
+  "updated_utc": "2026-11-29T06:25:32.749173+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -907,7 +907,7 @@
         "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
       "blocker": "Actual org/agent DIDs now exist; real opaque-key discovery, delegation, contract ownership and accepted attestation/protected invocation remain.",
       "next_action": "Implement a reviewed useful scoped contract and merchant-principal approval; resolve accepted confidential transport before sending the opaque agent key."
     },
@@ -974,7 +974,7 @@
         "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
         "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
       "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
       "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
     },
@@ -999,7 +999,7 @@
         "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
         "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
       ],
-      "verified_commit": "",
+      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
       "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
       "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
     }
