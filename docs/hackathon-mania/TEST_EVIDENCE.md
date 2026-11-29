@@ -1,5 +1,31 @@
 # Test evidence
 
+## 2026-11-29 — PostgreSQL escrow persistence candidate
+
+Source `54e06f8`; RED `dbc6759`:46 failed because backend absent. Initial GREEN
+45pass/1failure diagnosed as test account-alias mismatch; helper corrected.
+Expanded51/54-pass runs preceded final role hardening. Final focused **58passed
+in34.68s**,137/140 lines and39/42 branches,**96.70% combined**. Revised snapshot
+transport test separately1pass; count overlaps. Actual isolated PostgreSQL17.12,
+synthetic provider/account/grant data; no real provider calls. Root private logs:
+`/tmp/dealpilot-escrow-pg-nov29/green-final.log`, focused JUnit/coverage in that folder.
+
+Independent review corrected read-context writes without lock and privileged
+session/NOINHERIT membership escalation. Final adapter17pass; independent actual
+DB selection9pass/6.24s plus restore1pass/1.64s. The10 selected DB tests overlap
+root tests. No remaining critical/high scoped review finding; this is not an
+all-platform audit. Matching-version Docker service backup-tool path is configured
+for CI but not executed locally; hostpg_dump/psql restoration was executed.
+
+Compile, whole-project Ruff, pipcheck, locked dependency audit and diff pass;
+Gitleaks16 local commits through54e06f8 reports0 findings. Full new-source Python
+regression passes: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; actual isolated PostgreSQL and Chromium.
+All five genuine-provider opt-ins remained unset; those tests were skipped.
+No runtime source changed during the run. Snapshot/schema checks were local;
+no exact-source CI or hosted persistence is claimed. Only the task-owned test
+cluster was stopped afterward; pre-existing services/data remain untouched.
+[Hashes, commands and review limits](evidence/telegraph_postgres_2026-11-29.json).
+
 ## 2026-11-29 — Scoped shipping control increment and restored read-only account
 
 Source `690d814`; Python3.13.5, verified `/tmp/dealpilot-verify-nov29` environment.

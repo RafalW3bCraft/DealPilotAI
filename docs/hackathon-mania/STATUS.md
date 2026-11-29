@@ -1,5 +1,41 @@
 # Hackathon Mania status
 
+## Latest checkpoint — shared PostgreSQL escrow persistence
+
+Updated 2026-11-29T16:13:22.006526+00:00; source `54e06f8e39090751671f483108783cffdc35d4b8`,
+branch `hackathon-mania`; RED `dbc6759`. Native ECC TDD, security, verification and
+migration guidance applied with independent financial review.
+
+Implemented the [PostgreSQL escrow backend](TELEGRAPH_POSTGRES_STORE.md): existing
+policy reused behind closed SQL mapping, fixed write lock/READ COMMITTED, immutable
+history, exact payload/idempotency, schema drift and restricted-login acceptance.
+No runtime migration, implicit retry, SQLite fallback, public route or paid state.
+Actual isolated PostgreSQL tests: **58 passed**,96.70% selected lines+branches;
+independent17 adapter checks and10 actual DB checks pass. Counts overlap.
+Review corrected unlocked read-context writes and privileged session/membership
+escalation. Dump/restore preserves unresolved jobs/holds without authorizing replay.
+
+Full exact-runtime regression: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**.
+Actual isolated PostgreSQL17.12/UTF8 and Chromium; synthetic provider/identity/
+merchant/chain/model boundaries. Runtime source hashes unchanged during the run.
+[Exact commands and limitations](evidence/telegraph_postgres_2026-11-29.json).
+The older1,855-pass result below is historical. Compile/Ruff/pipcheck/locked audit and
+local-commit secret scan pass. Local Python3.13 differs from CI3.14; no new CI,
+push, deployment, real provider charge, wallet action or public activation.
+
+Cortensor:19 existing artifact hashes/sizes and six source pins rechecked; offline
+PR draft and manifest prepared without model calls or changing original evidence/
+video. Controlling deadline/PR destination, participation steps and publication
+remain open. Flagsmith artifacts/results remain frozen and operator-confirmed
+submitted. The user task note, private configuration and main are preserved.
+
+Public payments remain disabled. Hosted source remains separately recorded00038;
+new persistence is not hosted. Required next work: reviewed canonical-store/legacy
+hold cutover and restricted hosted role/restore acceptance; bounded actual result/
+accounting capture; official receipt/payer binding; authentic merchant offerings;
+then one concrete specifically authorized capped request. No remaining sponsor
+submission or whole-platform production-readiness claim is made.
+
 ## Latest checkpoint — restored Telegraph access and scoped shipping controls
 
 Updated 2026-11-29T15:23:00.264506+00:00; branch `hackathon-mania`, source `690d814`.

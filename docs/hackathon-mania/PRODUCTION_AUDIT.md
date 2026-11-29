@@ -1,5 +1,27 @@
 # Current scoped audit — 29 November 2026
 
+## Added scoped audit — PostgreSQL escrow54e06f8
+
+Native ECC security/TDD/verification/migration guidance and independent review
+applied. Actual isolated PostgreSQL58 focused cases (96.70% selected combined
+coverage); independent17 adapter/10 actual PostgreSQL checks. Full candidate
+regression passes1,913/5 opt-in skips/38warnings,88.74% lines.
+No whole-repository independent certification.
+
+| Finding | Evidence | Correction / limit |
+|---|---|---|
+| TG-PG-01 high: read context could execute unlocked policy writes | Independent source and no-driver probes | Closed adapter enforces write mode; database read-only transactions; regression passes |
+| TG-PG-02 high: restricted-looking SET ROLE session could regain administrator authority | Independent review and privileged-session negative test | Require direct current/session login identity; unsafe role memberships fail closed |
+| TG-PG-03 high: NOINHERIT privileged role escalation | Actual restricted-login/MEMBER regression | Check dangerous flags/schema/forbidden DML/immutable columns across reachable role closure each transaction |
+| TG-PG-04 hosted persistence acceptance | Local actual snapshot/restore retains unresolved hold/job/payload | Hosted canonical-store/legacy-hold cutover, roles and recovery not performed; no activation |
+
+[Store/migration/trust model](TELEGRAPH_POSTGRES_STORE.md). Immutable marker and
+catalog fingerprints detect drift under a trusted DDL owner; they cannot defend
+against a hostile database administrator replacing both. Restored snapshots do
+not exclude later accepted provider jobs. Official proof/payer binding, useful
+paid runtime, authentic offerings and production operating gates remain open.
+Earlier audit/test/deployment statements below are historical snapshots.
+
 Runtime work: Telegraph `41b40c9`/`face066`/`690d814`, Reactive `4fa3f11`, offline build
 `d43848e`. Reviewed source is local, not deployed. Native ECC2.2.3 installed/cache
 verified; native skills are now active in the fresh session and selected guidance

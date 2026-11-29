@@ -115,7 +115,9 @@ cancel/dispatch races, expiry after a confirmed lock wait, schema drift, immutab
 history, restricted roles and escalation, lost commit acknowledgement, migration
 rollback and snapshot restoration. Provider/account/catalog/authorization values
 are synthetic. Final commands/counts/review are in the linked checkpoint evidence
-and central test ledger.
+and central test ledger. Source54e06f8 full regression passes1,913/5 opt-in
+provider skips/38warnings,88.74% overall lines; independent10 actual DB cases and
+17 adapter cases pass. [Exact checkpoint evidence](evidence/telegraph_postgres_2026-11-29.json).
 
 Hosted cutover/role/recovery acceptance, trusted receipt and account-to-ledger
 binding, actual supported result/accounting capture, authentic merchant terms

@@ -1,5 +1,23 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Latest local candidate —54e06f8, PostgreSQL escrow persistence
+
+58 focused checks pass against actual isolated PostgreSQL;96.70% selected
+lines+branches; independent17 adapter and10 PostgreSQL checks pass. Scope includes
+concurrency, unknown commit acknowledgement, role escalation, schema drift,
+immutable history, migration failure and actual snapshot restore. Full candidate
+regression passes: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; runtime source unchanged.
+[Exact evidence](evidence/telegraph_postgres_2026-11-29.json). Older full counts
+below are historical.
+
+[Persistence/cutover contract](TELEGRAPH_POSTGRES_STORE.md). The new backend is not
+wired to hosted/public payment routes. Default runtime requires a restricted login;
+canonical-store cutover, all legacy unresolved holds, hosted role/restore/monitoring,
+current account/payer/token and receipt verification still require acceptance.
+No new image/deployment/CI/paid call, no public payment activation. Genuine provider
+runtime/settlement, authentic offerings and production operating gates remain open.
+Local code readiness does not establish sponsor, hosted, pilot or live-money readiness.
+
 ## Latest local source —690d814, shipping controls only
 
 Restored read-only Telegraph access and fresh native ECC skill activation;

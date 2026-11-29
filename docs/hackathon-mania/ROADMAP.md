@@ -1,5 +1,37 @@
 # Current execution queue — 2026-11-29
 
+## Active queue after PostgreSQL escrow checkpoint54e06f8
+
+1. Telegraph first: shared PostgreSQL policy backend is locally verified, not
+   hosted. Complete supported result/accounting capture and useful advisory output
+   with no settled-state shortcut. Review frozen-writer legacy holds/canonical-store
+   cutover and hosted restricted-role/restore acceptance. Obtain authoritative
+   receipt/payer binding and present one concrete capped request for spending
+   approval only after implementation is reviewable. Deadline1December23:59UTC.
+2. Reactive: preserve tested governed worker/offline compiler. Finish reviewed
+   deployment/configuration and unsigned event-to-callback execution plan, then
+   obtain specific deployment/model authorization and genuine transaction evidence.
+3. CMC/QDay: obtain the originality/access ruling and authentic merchant/token
+   terms respectively. Complete corresponding reviewed runtime/recovery gates;
+   genuine API history/faucet funding are not new agent/settlement demonstrations.
+4. Cortensor: use the preserved real SDK/model/video evidence and new offline PR
+   draft/checksum manifest. Confirm dedicated submission destination/controlling
+   cutoff and participation, then obtain footage/publication approval.
+5. Terminal3: trusted confidential transport remains a provider blocker; continue
+   bounded dispatcher/recovery/website-DID consent independently. Hold AlgoBharat
+   until a qualifying event exists; keep BCH closed absent organizer acceptance.
+6. Owner supplies authentic offerings through the updated [onboarding
+   guide](../pilot/ONBOARDING.md). Hosted data/role/restore/monitoring, financial
+   operations and historical credential rotation remain separate acceptance gates.
+
+Flagsmith is submitted by operator confirmation and frozen. Keep all new work
+local. No public payment activation, hosted rollout or new submission is authorized.
+Full source54e06f8 regression passes1,913/5 opt-in skips/38warnings,88.74% lines;
+[current status](STATUS.md) supersedes
+the older queue snapshots below.
+
+## Previous queue snapshot
+
 Newest checkpoint: fixed-quote private procurement component and buyer-held
 policy preparation build/test locally, with mandatory confidential discovery
 transport and independent review. See [active implementation](TERMINAL3_PROTECTED_PROCUREMENT.md).

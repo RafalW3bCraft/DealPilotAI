@@ -1,5 +1,21 @@
 # Decisions
 
+## 2026-11-29 — Reuse escrow policy with explicit PostgreSQL ownership
+
+Reuse the existing bounded financial policy through a closed SQL adapter rather
+than duplicate authorization logic. One canonical database/schema and fixed
+advisory lock serialize all writes. Set READ COMMITTED before beginning and acquire
+the lock separately before policy reads. No DDL at runtime and no automatic
+fallback/retry/import. Preserve all legacy unknown holds through a separately
+approved frozen-writer cutover; an empty replacement store is not a reset budget.
+
+Keep the structural fingerprint's trusted migration-owner assumption explicit.
+Require a direct restricted login each transaction; reject privileged session role
+switching, owner/NOINHERIT escalation and excessive DML/DDL rights. Snapshot restore
+retains known holds but does not prove absence of later accepted provider work.
+No restore authorizes replay or release; reconcile post-snapshot activity before
+resuming dispatch. [Implementation/cutover](TELEGRAPH_POSTGRES_STORE.md).
+
 ## 2026-11-29 — Shipping authority is separate from price authority
 
 Explicitly scope new shipping approvals to SHIP_RATE_ETA_GENERAL. Existing grants

@@ -1,5 +1,21 @@
 # Implemented shipping request boundary
 
+## PostgreSQL persistence checkpoint —54e06f8
+
+A new explicit PostgreSQL backend reuses the existing grant/dispatch policy and
+passes58 focused checks (96.70% selected lines+branches), independently reviewed
+with17 adapter and10 actual PostgreSQL checks. [Store, role, migration and recovery
+contract](../../TELEGRAPH_POSTGRES_STORE.md). Read contexts cannot write; all policy
+writes share the same lock; restricted login and schema checks fail closed.
+
+This supersedes the local-file-only implementation limitation below for isolated
+backend testing. Hosted wiring/canonical legacy-hold cutover, restricted roles,
+actual restore/monitoring acceptance and receipt verification remain unpassed.
+Full new-source regression passes1,913/5 opt-in live skips/38warnings,88.74% lines.
+[Exact evidence](../../evidence/telegraph_postgres_2026-11-29.json).
+No public route or paid execution is enabled.
+The earlier shipping-only source/results below remain historical evidence.
+
 Source: `690d814`, branch `hackathon-mania`. This local increment makes no network
 request by default and does not establish paid consumption or submission readiness.
 

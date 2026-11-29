@@ -12,6 +12,9 @@ spending permissions are not granted by this statement.
    Credential binding/global cap, migrations and response parsing are repaired.
    Shipping request preparation/scoped grants/durable input/dispatch boundaries
    now pass317 focused tests and independent161; no default live transport.
+   The new PostgreSQL backend passes58 focused and10 independent DB tests;
+   canonical hosted integration/legacy-hold cutover is not activated.
+   [Persistence and recovery](TELEGRAPH_POSTGRES_STORE.md).
    The useful provider-result workflow, independent receipt verification, current
    account/payer binding and bounded actual execution are still incomplete.
    Replacement key access is restored: balance/methods200,1USDC; no funds used.
@@ -26,8 +29,9 @@ spending permissions are not granted by this statement.
    hosted migrations/grants/recovery are required before approved wallet transfer.
    Existing EOA funding and local settlement tests are not an invoice payment.
 5. Cortensor: real model-backed SDK runs and local video already exist. Verify
-   controlling deadline/submission PR repository, review/publication and final
-   candidate reproduction; do not redo an echo implementation.
+   controlling deadline/submission PR repository, participation and publication.
+   Offline PR draft/manifest prepared;19 artifact hashes and six source pins pass.
+   Existing real-model evidence/video retained; do not redo an echo implementation.
 6. Terminal3: preserve provisioned identities. Continue durable dispatcher,
    uncertain-outcome recovery and explicit website-DID consent. Required TLS-key
    attestation previously400; do not bypass it or send secrets without accepted
@@ -60,4 +64,6 @@ availability, not financial, merchant-pilot or sponsor submission acceptance.
 Fresh owner-scoped metadata confirms00038-kow at100% traffic, with image digest
 matching recorded7878875 source. Inherited app-git-sha label45d30c7 is stale;
 correct it at the next approved rollout. New local candidate is not deployed.
-Final local Python1794/5 live skips/38warnings88.59%; operating/payment gates remain.
+Local PostgreSQL candidate54e06f8:58 focused passes; full1,913/5 opt-in skips/
+38warnings,88.74% lines. [Exact evidence](evidence/telegraph_postgres_2026-11-29.json).
+Operating/payment gates remain; older complete regression counts are historical.

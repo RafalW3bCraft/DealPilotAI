@@ -1,5 +1,17 @@
 # Telegraph execution and remaining gates — 29 November 2026
 
+## New persistence increment —54e06f8
+
+The request/grant source690d814 below remains unchanged. New PostgreSQL backend
+reuses that policy with fixed-lock READ COMMITTED writes, schema guard, immutable
+history and restricted direct-login acceptance. REDdbc6759→GREEN54e06f8;58 focused
+passes,96.70% combined coverage, independent17 adapter/10 actual DB checks. It is
+unwired and makes no provider call. [Exact design/recovery](TELEGRAPH_POSTGRES_STORE.md).
+
+Next: canonical legacy-hold cutover/hosted role acceptance and actual supported
+result/accounting capture. Official receipt/payer binding and scoped spending
+approval are still required. No paid/settled transition is enabled by persistence.
+
 Target: **Apps & Agents / Consumer Automation**, final cutoff **1 December, 23:59 UTC**.
 [Official rules](https://hackathon.telegraphprotocol.com/rules) require a genuine
 intelligence purchase and useful reproducible result. This is not submission-ready.

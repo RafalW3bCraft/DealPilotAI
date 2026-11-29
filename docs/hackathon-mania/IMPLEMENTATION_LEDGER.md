@@ -16,8 +16,11 @@ transaction, with explicit literal-boolean isolated-inspection opt-out.
 
 Preserves shared caps, exact requests, unknown holds, commit-before-HTTP and
 history. No SQLite import, hosted migration/cutover, paid request, publication or
-public activation. Full candidate regression is next; the earlier1,855 full-suite
-result is historical, not this new source's proof. Flagsmith remains frozen.
+public activation. Full candidate regression passes **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; source unchanged during run.
+[Exact evidence](evidence/telegraph_postgres_2026-11-29.json). Flagsmith remains frozen.
+Cortensor local packagec2a10ce pins19 artifacts/six source files with offline PR
+draft; no original model evidence/video or provider runtime changed. Updated the
+merchant onboarding guide against current enabled-account workspace source.
 
 # 2026-11-29 — Scoped shipping controls and restored account access
 

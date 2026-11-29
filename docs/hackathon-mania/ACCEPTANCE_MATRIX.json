@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T15:29:14.287303+00:00",
+  "updated_utc": "2026-11-29T16:21:43.083925+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -36,7 +36,9 @@
         "integrations/telegraph/anjoman_transport.py",
         "integrations/telegraph/credentials.py",
         "integrations/telegraph/client.py",
-        "integrations/telegraph/anjoman_chat.py"
+        "integrations/telegraph/anjoman_chat.py",
+        "integrations/telegraph/postgres_escrow.py",
+        "migrations/015_telegraph_escrow.sql"
       ],
       "test_files": [
         "tests/integration/test_telegraph_live.py",
@@ -47,10 +49,12 @@
         "tests/commerce/test_anjoman_transport.py",
         "tests/commerce/test_anjoman_credentials.py",
         "tests/commerce/test_telegraph_http_bounds.py",
-        "tests/commerce/test_anjoman_shipping.py"
+        "tests/commerce/test_anjoman_shipping.py",
+        "tests/commerce/test_telegraph_postgres_adapter.py",
+        "tests/integration/test_telegraph_escrow_postgres.py"
       ],
       "test_command": "TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q",
-      "observed_result": "Replacement key read-only balance/payment-method HTTP200:1USDC available/escrow,0debt. Scoped shipping preparation/reservation/dispatch controls pass317 focused tests (92.65% selected lines+branches), independently161. Legacy crypto grants/payloads preserved; shipping request persists exactly; unknown jobs remain held/review. No paid request, useful provider output or independently verified receipt. Native ECC fresh-session skills active.",
+      "observed_result": "Replacement key read-only balance/payment-method HTTP200:1USDC available/escrow,0debt. Scoped shipping preparation/reservation/dispatch controls pass317 focused tests (92.65% selected lines+branches), independently161. Legacy crypto grants/payloads preserved; shipping request persists exactly; unknown jobs remain held/review. No paid request, useful provider output or independently verified receipt. Native ECC fresh-session skills active. PostgreSQL policy backend54e06f8:58 focused checks,96.70% selected combined coverage;17 independent adapter and10 actual PostgreSQL checks, with local snapshot restore. Hosted cutover and provider proof are unverified. Full exact-source54e06f8 regression1913pass/5opt-in-provider-skips/38warnings,88.74% overall lines; no paid or hosted acceptance.",
       "evidence_paths": [
         "docs/hackathon-mania/TELEGRAPH_INTEGRATION.md",
         "docs/hackathon-mania/TELEGRAPH_EXECUTION_PLAN_2026-11-29.md",
@@ -59,12 +63,14 @@
         "docs/hackathon-mania/evidence/telegraph_account_restored_2026-11-29.json",
         "docs/hackathon-mania/evidence/telegraph_receipt_trust_2026-11-29.json",
         "docs/hackathon-mania/evidence/ecc_native_activation_2026-11-29.json",
-        "docs/hackathon-mania/evidence/telegraph_shipping_2026-11-29.json"
+        "docs/hackathon-mania/evidence/telegraph_shipping_2026-11-29.json",
+        "docs/hackathon-mania/TELEGRAPH_POSTGRES_STORE.md",
+        "docs/hackathon-mania/evidence/telegraph_postgres_2026-11-29.json"
       ],
       "verified_commit": "",
       "blocker": "Useful supported shipping-output workflow, bounded actual transport/durable evidence recovery, account-to-ledger payer/network/token binding, authoritative independent receipt verification and concrete spending authorization remain. Restored balance is not consent or settlement.",
       "next_action": "Complete supported result/accounting capture without paid-state claims; obtain current receipt/proof/ABI/payer verification material, then review one concrete capped request before requesting spending approval.",
-      "latest_local_guard_commit": "690d814a47cfabc477f7e5c0dd051c9f03a83c9e"
+      "latest_local_guard_commit": "54e06f8e39090751671f483108783cffdc35d4b8"
     },
     {
       "id": "QDAY-INVOICE-001",
@@ -177,7 +183,7 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published.",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published. 29 November local packaging verified19 artifact sizes/hashes and six source pins; offline PR draft/manifest prepared without new model calls. Original model evidence/video unchanged; controlling cutoff/dedicated PR destination/publication remain unverified.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
         "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
@@ -187,7 +193,8 @@
         "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
-        "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json"
+        "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+        "docs/hackathon-mania/evidence/cortensor_submission_recheck_2026-11-29.json"
       ],
       "verified_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
       "blocker": "Real sample workflow, fresh local install and local video passed. Operator video review/publication and controlling event cutoff/PR destination/eligibility remain open; no hosted merchant workflow claimed.",

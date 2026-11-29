@@ -1,0 +1,146 @@
+{
+  "recorded_at_utc": "2026-11-29T16:21:43.083925+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "54e06f8e39090751671f483108783cffdc35d4b8",
+  "initial_commit": "62a099f5f41834b11a7e26bdd7b5ba7b56cd3017",
+  "tdd": {
+    "red_commit": "dbc6759",
+    "red_failures": 46,
+    "red_reason": "PostgreSQL adapter absent",
+    "initial_green_passes": 45,
+    "initial_green_failed": 1,
+    "initial_failure_resolution": "Corrected test helper account alias; policy correctly rejected wrong account",
+    "green_commit": "54e06f8",
+    "expanded_intermediate_passes": [
+      51,
+      54
+    ]
+  },
+  "source_sha256": {
+    "integrations/telegraph/postgres_escrow.py": "a362a7f50aa1efdb955b547b723d4480e6065c2308b8fcca3a2555e85eae2d8b",
+    "integrations/telegraph/escrow_ledger.py": "14aea32dd2c77bcf96dd9a66458251585bc711bda7afd5af582e1943ffc96eda",
+    "integrations/telegraph/anjoman_transport.py": "5f29e100abe211d5ecdf3426ddb046b3cb98531b5c0d8f70e112b83601502496",
+    "migrations/015_telegraph_escrow.sql": "9213a1844773f07b6ea45764fe05dde781ebd5041f64ba15d263c5a84ae631b7",
+    "tests/commerce/test_telegraph_postgres_adapter.py": "1583f609e97571d9794f85b38941739a768678f8f3a23421c2a19ffafa7ba570",
+    "tests/integration/test_telegraph_escrow_postgres.py": "23faac06bee6fae060c91ba5772ec4c906bfcb94cabe925fa4badb4875f4cd30",
+    ".github/workflows/ci.yml": "afccf59f1f46b2af8ff55dfca6ed1594defda8e2654959f716607a545e3f1207"
+  },
+  "focused": {
+    "command": "PYTHON_DOTENV_DISABLED=1 TEST_POSTGRES_URL=<isolated loopback fixture> python -m pytest -q tests/commerce/test_telegraph_postgres_adapter.py tests/integration/test_telegraph_escrow_postgres.py --tb=short --cov=integrations.telegraph.postgres_escrow --cov-branch --cov-report=term-missing",
+    "passed": 58,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_seconds": 34.68,
+    "selected_coverage": {
+      "covered_lines": 137,
+      "num_statements": 140,
+      "percent_covered": 96.7032967032967,
+      "percent_covered_display": "97",
+      "missing_lines": 3,
+      "excluded_lines": 0,
+      "percent_statements_covered": 97.85714285714286,
+      "percent_statements_covered_display": "98",
+      "num_branches": 42,
+      "num_partial_branches": 3,
+      "covered_branches": 39,
+      "missing_branches": 3,
+      "percent_branches_covered": 92.85714285714286,
+      "percent_branches_covered_display": "93"
+    },
+    "log_sha256": "c9a7f758921ec897a34ec3b859bf4bdd92a691641ea7409fe62a20bdaca9bffe",
+    "junit_sha256": "9ffd37c4941975e2ca0af7b0f7739ba2609eaaac454ff9a0ea3a71ee8ccc4f17",
+    "revised_snapshot_test": {
+      "passed": 1,
+      "duration_seconds": 1.78,
+      "overlaps_focused_selection": true,
+      "purpose": "Verify revised stdin/stdout snapshot transport using matching local PG17 client tools; CI Docker path remains unexecuted"
+    },
+    "scope_note": "Final58-case run preceded the test-only snapshot stdin/stdout/CI transport revision; that revised snapshot case passed separately and independently on54e06f8, then full exact-source regression passed."
+  },
+  "independent_review": {
+    "remaining_critical_high_findings": 0,
+    "repaired_findings": [
+      "Read context could issue allowlisted writes without canonical lock; adapter mode guard and database read-only mode added.",
+      "Privileged session SET ROLE could disguise login authority; direct current/session identity required.",
+      "NOINHERIT membership could regain dangerous rights; MEMBER closure permission checks and escalation regression added."
+    ],
+    "offline_adapter_passed": 17,
+    "existing_policy_passed": 161,
+    "actual_postgresql_passed": 10,
+    "actual_focused_duration_seconds": 6.24,
+    "actual_restore_duration_seconds": 1.64,
+    "focused_log_sha256": "2660f880ef91245319bc34bc719e65a132a6ae29e22ddbe25ea20ff3a7d3bab1",
+    "restore_log_sha256": "658d21ea5b60c80a17846792b6ebdf8c648bcdc0624ec107758cbceb6d6d1956",
+    "counts_overlap_root": true,
+    "provider_calls": 0,
+    "private_provider_credential_reads": false
+  },
+  "environment": {
+    "python": "3.13.5",
+    "ci_python": "3.14; exact-candidate CI not run",
+    "postgresql": "17.12 UTF8 actual task-owned loopback test cluster",
+    "test_data": "Synthetic account,grant,provider,merchant and wallet values",
+    "database_actions": "Only random expendable fixture schemas and ephemeral roles; local host pg_dump/psql restoration executed"
+  },
+  "static": {
+    "compile": "PASS",
+    "whole_project_ruff": "PASS",
+    "pip_check": "PASS",
+    "requirements_lock_audit": "PASS; no known vulnerabilities",
+    "diff_check": "PASS",
+    "new_commit_gitleaks": "PASS16commits through54e06f8;0findings; final documentation checkpoint to be rescanned",
+    "lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+    "gitleaks_source_report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "full_candidate": {
+    "status": "PASS",
+    "source_commit": "54e06f8e39090751671f483108783cffdc35d4b8",
+    "started_at_utc": "2026-11-29T16:10:56.580052+00:00",
+    "finished_at_utc": "2026-11-29T16:20:44.406788+00:00",
+    "command": "PYTHON_DOTENV_DISABLED=1 [explicit isolated TEST_POSTGRES_URL,EVIDENCE_TEST_POSTGRES_URL,FLAGSMITH_TEST_POSTGRES_URL;provider credentials blank;live opt-ins unset] python -m pytest -q -rs --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term --cov-report=json:<private> --cov-fail-under=80 --junitxml=<private>",
+    "exit_code": 0,
+    "passed": 1913,
+    "failed": 0,
+    "skipped": 5,
+    "warnings": 38,
+    "duration_seconds": 579.83,
+    "overall_line_percent": 88.73618720401151,
+    "coverage_counts": {
+      "covered_lines": 9556,
+      "num_statements": 10769,
+      "percent_covered": 88.73618720401151,
+      "percent_covered_display": "89",
+      "missing_lines": 1213,
+      "excluded_lines": 30,
+      "percent_statements_covered": 88.73618720401151,
+      "percent_statements_covered_display": "89"
+    },
+    "source_changes_during_run": [],
+    "log_sha256": "7da833b8796ab95a535868679bd6a63622d66d1b08c6cf5a8b62f794092e55e4",
+    "junit_sha256": "d50c7eff405adc8a96c2f15602e2e2697053ce191dc4a7cba55c54b63ea05dfe",
+    "coverage_json_sha256": "3ea864af29749fc85263fc2cd63782d1a45947a409d98490d5ef591a06e7af92",
+    "runtime_manifest_sha256": "3686d65b50b1671ca51645a39df3fba62a30bc11092fbc4b95209175f3ff2689",
+    "live_skip_reasons": [
+      "AEVUM_LIVE",
+      "BCH_LIVE",
+      "CORTENSOR_LIVE",
+      "REACTIVE_LIVE",
+      "TELEGRAPH_LIVE"
+    ],
+    "infrastructure": "Actual isolated PostgreSQL17.12 UTF8 and Chromium; synthetic provider,identity,catalog,model and chain boundaries; separate disposable Flagsmith-test DB, no new traffic to frozen experiment",
+    "cleanup": "Only task-owned temporary PostgreSQL stopped after successful tests; data files retained, pre-existing services untouched"
+  },
+  "release_limits": [
+    "Not wired into hosted/public routes; public payments disabled.",
+    "No paid POST, network transfer, deployment, publication or new submission.",
+    "Schema fingerprint assumes trusted DDL owner; runtime role acceptance does not protect against hostile database administrator.",
+    "One canonical database/schema; other stores and SQLite do not share this budget.",
+    "Legacy holds must survive an approved frozen-writer cutover; no automatic import or fallback.",
+    "Snapshot restore cannot exclude later accepted jobs; dispatch freeze and post-snapshot reconciliation required.",
+    "No independent receipt/account-to-ledger binding, supported useful paid result or genuine sponsor settlement.",
+    "Hosted restricted role, migration, backup/restore, monitoring and operator acceptance not performed.",
+    "Flagsmith original results/package/media remain frozen."
+  ],
+  "candidate_ci": "NOT RUN; local-only publication decision preserved",
+  "target_acceptance": "NOT PERFORMED on hosted staging; no deployment or hosted schema/role change"
+}
