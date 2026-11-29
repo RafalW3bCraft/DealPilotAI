@@ -2,6 +2,12 @@
 
 ## Current checkpoint — Toggle Wars Track 01
 
+Operator publication decision (2026-11-29T10:58:30.937369+00:00): **keep everything local**.
+Source/video publication is deferred by the operator. Do not push, upload,
+deploy, change production flags or submit forms without a later explicit
+instruction. The reviewed package at `d8d272c` stays local; published-candidate
+CI and public submission gates remain unmet. No publication action was taken.
+
 Updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
 Runtime implementation: `72884d2`; operator helpers and tests: `68027e6`.
 The approved local Development experiment is running through the official Python

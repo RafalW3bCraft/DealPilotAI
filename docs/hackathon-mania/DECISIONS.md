@@ -436,3 +436,13 @@ Synthetic behavior validates instrumentation, not human preference. Retain the
 actual dashboard's Control-winner label but do not infer business uplift or roll
 out a variant. Keep loopback evaluation, publication and production readiness
 separate. [Evidence and source](submissions/flagsmith/LIVE_EVIDENCE.md).
+
+
+## 2026-11-29T10:58:30.937369+00:00 — publication deferred by operator
+
+The operator answered “Keep everything local” to the reviewed source/video
+publication request. Package checkpoint `d8d272c` remains local. No push, public
+upload, deployment, production flag change or competition submission is authorized
+by this response. Retain all implementation, tests, recordings and evidence;
+resume external publication only on a later explicit instruction. Public-candidate
+CI and actual submission remain open. No runtime or package artifact changed.

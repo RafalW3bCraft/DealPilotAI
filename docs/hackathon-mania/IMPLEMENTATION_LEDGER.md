@@ -756,3 +756,13 @@ fresh pinned environment, generated isolated config and Compose validation pass.
 no exclusions added. No new provider instance, production operation or publication.
 See submissions/flagsmith/evidence/fresh-export.json. Publication approval remains
 pending, with exact public-candidate CI and actual submission still required.
+
+
+## 2026-11-29T10:58:30.937369+00:00 — publication deferred by operator
+
+The operator answered “Keep everything local” to the reviewed source/video
+publication request. Package checkpoint `d8d272c` remains local. No push, public
+upload, deployment, production flag change or competition submission is authorized
+by this response. Retain all implementation, tests, recordings and evidence;
+resume external publication only on a later explicit instruction. Public-candidate
+CI and actual submission remain open. No runtime or package artifact changed.

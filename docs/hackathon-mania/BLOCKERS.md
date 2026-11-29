@@ -2,6 +2,10 @@
 
 ## 2026-11-29 — Toggle Wars publication and submission gates
 
+Operator chose **keep everything local** after reviewing the publication request.
+Publication is intentionally deferred; do not treat it as approved or retry it.
+A later explicit instruction is required for source/video publication.
+
 Local setup, approved A/B implementation, actual event/result pipeline and
 reconciliation now pass. Operator confirmed registration and form access.
 [Track01 package](submissions/flagsmith/README.md) contains the actual local report,
