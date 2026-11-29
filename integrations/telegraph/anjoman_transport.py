@@ -40,6 +40,15 @@ class AnjomanTransport:
         payload = self._ledger.begin_dispatch(attempt_id, actor=actor, merchant=merchant,
                                               symbol=symbol, amount=amount,
                                               credential_id=self._credential_id)
+        return self._submit(attempt_id, actor=actor, merchant=merchant, payload=payload)
+
+    def dispatch_shipping(self, attempt_id, *, actor, merchant, origin, destination, weight_kg, amount):
+        payload = self._ledger.begin_shipping_dispatch(
+            attempt_id, actor=actor, merchant=merchant, origin=origin, destination=destination,
+            weight_kg=weight_kg, amount=amount, credential_id=self._credential_id)
+        return self._submit(attempt_id, actor=actor, merchant=merchant, payload=payload)
+
+    def _submit(self, attempt_id, *, actor, merchant, payload):
         job_id = None
         try:
             response = self._request(
