@@ -246,3 +246,16 @@ def test_additive_upgrade_preserves_legacy_crypto_request(tmp_path):
         assert db.execute('SELECT intent FROM anjoman_grants').fetchone()[0] == 'CRYPTO_PRICE_USD'
     assert upgraded.status(row['id'], **BINDING)['request_json'] is None
     assert upgraded.begin_dispatch(row['id'], **BINDING, symbol='BTC', amount=30000, credential_id=KEY)['intent'] == 'CRYPTO_PRICE_USD'
+
+
+@pytest.mark.parametrize('location', ['WWW.EXAMPLE.ORG', 'mailto:person@example.invalid',
+                                     'javascript:run()', 'Paris\u2028FR', 'Paris\u2029FR',
+                                     'example.org/path', 'Berlin\\DE', 'name@example.org'])
+def test_place_names_exclude_url_and_separator_characters(location):
+    with pytest.raises(anjoman_chat.InvalidChatRequest):
+        prepare(destination=location)
+
+
+@pytest.mark.parametrize('location', ['Île-de-France, FR', "St. John's, CA", 'Baden-Baden (DE)', '東京, JP'])
+def test_international_place_names_are_supported(location):
+    assert prepare(destination=location)['params']['destination'] == location
