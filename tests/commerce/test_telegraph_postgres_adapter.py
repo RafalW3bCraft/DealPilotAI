@@ -27,3 +27,9 @@ def test_unknown_sql_and_argument_mismatch_never_reach_driver(sql, params):
     connection = Mock()
     with pytest.raises(ValueError): backend()._PolicyConnection(connection, 'public').execute(sql, params)
     connection.execute.assert_not_called()
+
+
+@pytest.mark.parametrize('optout', ['false', 'true', 1, None])
+def test_privileged_inspection_optout_requires_literal_boolean(optout):
+    with pytest.raises(ValueError):
+        backend().PostgresEscrowLedger('postgresql+psycopg://user@localhost/db', allow_privileged_role=optout)

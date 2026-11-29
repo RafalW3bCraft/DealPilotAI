@@ -1,3 +1,24 @@
+# 2026-11-29 — PostgreSQL escrow persistence checkpoint
+
+Branch `hackathon-mania`; RED `dbc6759` (46 failures: backend absent).
+Implemented `integrations/telegraph/postgres_escrow.py`, explicit additive
+`migrations/015_telegraph_escrow.sql`, actual PostgreSQL/adapter regressions and
+matching-version CI backup-tool configuration. [Design and recovery](TELEGRAPH_POSTGRES_STORE.md).
+
+Focused58 pass in34.68s,97% rounded selected lines+branches; revised snapshot
+transport test passes separately. Provider/account/authorization values are
+synthetic; the database, concurrency, migration and dump/restore are actual
+isolated PostgreSQL. Independent adapter17 and existing policy161 checks pass;
+counts overlap. Independent review corrected unlocked read-context mutations and
+privileged session/membership escalation; final scoped review has no remaining
+critical/high finding. Runtime role acceptance is enforced by default each
+transaction, with explicit literal-boolean isolated-inspection opt-out.
+
+Preserves shared caps, exact requests, unknown holds, commit-before-HTTP and
+history. No SQLite import, hosted migration/cutover, paid request, publication or
+public activation. Full candidate regression is next; the earlier1,855 full-suite
+result is historical, not this new source's proof. Flagsmith remains frozen.
+
 # 2026-11-29 — Scoped shipping controls and restored account access
 
 Branch `hackathon-mania`; source690d814. Feature RED73e9fbf (49 failures),

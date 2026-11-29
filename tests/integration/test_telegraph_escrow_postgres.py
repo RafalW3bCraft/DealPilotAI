@@ -5,6 +5,7 @@ import importlib
 import json
 import os
 from threading import Barrier, Event
+import time
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -38,7 +39,8 @@ class Context:
         module = backend()
         if migrate:
             module.migrate_escrow(self.url, schema=self.schema)
-        ledger = module.PostgresEscrowLedger(self.url, schema=self.schema, clock=clock)
+        ledger = module.PostgresEscrowLedger(self.url, schema=self.schema, clock=clock,
+                                            allow_privileged_role=True)
         self.ledgers.append(ledger)
         return ledger
 
@@ -183,7 +185,7 @@ def test_parallel_accounts_and_intents_share_one_cap(context):
     def work(index):
         barrier.wait()
         try:
-            if index == 0: reserve(first, one, actor='buyer-one')
+            if index == 0: reserve(first, one, actor='buyer-one', account_ref='alias-one')
             else: second.reserve(two, actor='buyer-two', merchant='shop', workflow='shipping', account_ref='alias-two', key='two', symbol='BTC', amount=30000)
             return True
         except BudgetExceeded: return False
@@ -238,6 +240,13 @@ def test_expiry_is_rechecked_after_lock_wait(context):
         with ThreadPoolExecutor(max_workers=1) as pool:
             future = pool.submit(work)
             assert started.wait(2)
+            deadline = time.monotonic() + 4
+            while time.monotonic() < deadline:
+                if context.sql("SELECT 1 FROM pg_catalog.pg_stat_activity WHERE datname=current_database() AND wait_event='advisory'"):
+                    break
+                time.sleep(0.02)
+            else:
+                pytest.fail('Dispatch did not reach the shared advisory lock')
             clock[0] = 1100
             db.commit()
             future.result(timeout=10)
@@ -309,3 +318,176 @@ def test_revocation_remains_effective_after_restart(context):
     with pytest.raises(AuthorizationDenied): dispatch(reopened, row['id'])
     assert reopened.cancel_reserved(row['id'], **BINDING)
     assert reopened.cancel_reserved(row['id'], **BINDING) is False
+
+
+def test_read_context_cannot_mutate_even_a_reviewed_statement(context):
+    ledger = context.store()
+    ident = grant(ledger)
+    with ledger.connect() as db:
+        with pytest.raises(ValueError):
+            db.execute('UPDATE anjoman_grants SET held=held+? WHERE id=?', (10000, ident))
+    assert context.sql('SELECT held FROM @schema.telegraph_escrow_grants') == [(0,)]
+
+
+def test_default_pool_isolation_cannot_weaken_lock_snapshot(context):
+    ledger = context.store()
+    with ledger.engine.connect().execution_options(isolation_level='REPEATABLE READ') as db:
+        assert db.get_isolation_level() == 'REPEATABLE READ'
+    with ledger.connect(True) as policy:
+        assert policy.connection.get_isolation_level() == 'READ COMMITTED'
+        assert policy.connection.exec_driver_sql('SHOW search_path').scalar_one() == 'pg_catalog'
+
+
+def test_explicit_migration_failure_rolls_back_all_new_objects(context, monkeypatch, tmp_path):
+    module = backend()
+    broken = tmp_path / 'broken.sql'
+    broken.write_text(module._MIGRATION.read_text() + '\nSELECT no_such_migration_function();')
+    monkeypatch.setattr(module, '_MIGRATION', broken)
+    with pytest.raises(module.EscrowStoreUnavailable): module.migrate_escrow(context.url, schema=context.schema)
+    assert context.sql("SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname=:s", {'s': context.schema}) == []
+
+
+def test_lock_timeout_never_reaches_provider(context):
+    ledger = context.store()
+    row, _ = reserve(ledger, grant(ledger))
+    request = Mock()
+    with context.admin.begin() as db:
+        db.execute(text('SELECT pg_catalog.pg_advisory_xact_lock(:key)'), {'key': backend().LOCK_ID})
+        with pytest.raises(backend().EscrowStoreUnavailable):
+            AnjomanTransport('synthetic-key', ledger, request=request).dispatch_shipping(row['id'], **BINDING, **PARAMS, amount=30000)
+    request.assert_not_called()
+    assert ledger.status(row['id'], **BINDING)['state'] == 'reserved'
+
+
+def test_lost_commit_acknowledgement_never_posts_or_releases_hold(context):
+    from sqlalchemy import event
+    from sqlalchemy.exc import OperationalError
+    ledger = context.store()
+    row, _ = reserve(ledger, grant(ledger))
+    def lost_ack(db):
+        db.connection.commit()  # Actual server commit, then lose its acknowledgement.
+        raise OperationalError('sensitive connection details', {}, Exception('sensitive'))
+    event.listen(ledger.engine, 'commit', lost_ack)
+    request = Mock()
+    try:
+        with pytest.raises(backend().EscrowStoreUnavailable) as exc:
+            AnjomanTransport('synthetic-key', ledger, request=request).dispatch_shipping(row['id'], **BINDING, **PARAMS, amount=30000)
+        assert 'sensitive' not in str(exc.value)
+    finally:
+        event.remove(ledger.engine, 'commit', lost_ack)
+    request.assert_not_called()
+    reopened = context.store(migrate=False)
+    assert reopened.status(row['id'], **BINDING)['state'] == 'dispatching'
+    with pytest.raises(PaymentRejected): reopened.cancel_reserved(row['id'], **BINDING)
+    assert context.sql('SELECT held FROM @schema.telegraph_escrow_grants') == [(30000,)]
+
+
+def test_runtime_refuses_migration_owner_by_default(context):
+    context.store()
+    with pytest.raises(backend().EscrowStoreUnavailable):
+        backend().PostgresEscrowLedger(context.url, schema=context.schema)
+
+
+def test_restricted_runtime_can_execute_policy_but_cannot_change_guards(context):
+    from sqlalchemy import event
+    from psycopg import sql
+    import secrets
+    context.store()
+    role = 'escrow_runtime_' + uuid4().hex
+    password = secrets.token_urlsafe(32)
+    with context.admin.begin() as db:
+        with db.connection.cursor() as cursor:
+            cursor.execute(sql.SQL('CREATE ROLE {} LOGIN PASSWORD {} NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS')
+                           .format(sql.Identifier(role), sql.Literal(password)))
+    runtime = None
+    try:
+        context.sql(f'GRANT USAGE ON SCHEMA @schema TO {role}')
+        for table in ('grants', 'attempts', 'cancellations'):
+            context.sql(f'GRANT SELECT,INSERT ON @schema.telegraph_escrow_{table} TO {role}')
+        context.sql(f'GRANT SELECT ON @schema.telegraph_escrow_migration TO {role}')
+        context.sql(f'GRANT UPDATE (held,revoked) ON @schema.telegraph_escrow_grants TO {role}')
+        context.sql(f'GRANT UPDATE (state,updated_at,job_id) ON @schema.telegraph_escrow_attempts TO {role}')
+        # A privileged session must not disguise its authentication with SET ROLE.
+        disguised = context.store(migrate=False)
+        disguised.engine.dispose()
+        def switch_role(connection, _):
+            with connection.cursor() as cursor: cursor.execute(f'SET ROLE {role}')
+            connection.commit()
+        event.listen(disguised.engine, 'connect', switch_role)
+        disguised._restricted = True
+        with pytest.raises(backend().EscrowStoreUnavailable): grant(disguised)
+        disguised.close()
+        runtime = backend().PostgresEscrowLedger(context.url.set(username=role, password=password),
+                                                 schema=context.schema, clock=lambda: 1000)
+        context.ledgers.append(runtime)
+        row, _ = reserve(runtime, grant(runtime))
+        dispatch(runtime, row['id'])
+        runtime.require_review(row['id'], **BINDING, job_id=JOB)
+        assert runtime.status(row['id'], **BINDING)['state'] == 'review'
+        for sql in ('ALTER TABLE @schema.telegraph_escrow_grants DISABLE TRIGGER ALL',
+                    'UPDATE @schema.telegraph_escrow_migration SET checksum=checksum',
+                    'TRUNCATE @schema.telegraph_escrow_attempts CASCADE'):
+            with pytest.raises(DBAPIError):
+                with runtime.engine.begin() as db: db.exec_driver_sql(sql.replace('@schema', context.schema))
+        escalation = 'escrow_escalation_' + uuid4().hex
+        context.sql(f'CREATE ROLE {escalation} NOLOGIN CREATEROLE')
+        try:
+            context.sql(f'GRANT {escalation} TO {role} WITH INHERIT FALSE')
+            with pytest.raises(backend().EscrowStoreUnavailable): grant(runtime)
+        finally:
+            context.sql(f'REVOKE {escalation} FROM {role}')
+            context.sql(f'DROP ROLE {escalation}')
+        # Permission drift is a separate runtime acceptance guard, beyond the
+        # restore-friendly structure hash: granting full UPDATE must fail closed.
+        context.sql(f'GRANT UPDATE ON @schema.telegraph_escrow_grants TO {role}')
+        with pytest.raises(backend().EscrowStoreUnavailable): grant(runtime)
+    finally:
+        if runtime: runtime.close()
+        context.sql(f'DROP OWNED BY {role}')
+        context.sql(f'DROP ROLE {role}')
+
+
+def test_snapshot_restore_retains_unresolved_hold_and_rejects_retry(context, tmp_path):
+    import re
+    import shutil
+    import subprocess
+    container = os.environ.get('TELEGRAPH_TEST_PG_CONTAINER', '')
+    if container and (not re.fullmatch('[a-f0-9]{12,64}', container) or not shutil.which('docker')):
+        pytest.fail('A valid disposable PostgreSQL container/client is required')
+    if not container and (not shutil.which('pg_dump') or not shutil.which('psql')):
+        pytest.skip('PostgreSQL client tools required for isolated snapshot restore')
+    ledger = context.store()
+    row, _ = reserve(ledger, grant(ledger))
+    dispatch(ledger, row['id'])
+    ledger.require_review(row['id'], **BINDING, job_id=JOB)
+    ledger.close()
+    url = context.url
+    child_env = dict(os.environ, PGHOST=url.host, PGPORT=str(url.port or 5432), PGDATABASE=url.database,
+                     PGUSER=url.username, PGPASSWORD=url.password or '', PGCONNECT_TIMEOUT='5')
+    snapshot = tmp_path / 'escrow.sql'
+    prefix = []
+    if container:
+        # CI uses the service's matching-version tools, never the host's older
+        # pg_dump. Credentials are forwarded by name, not embedded in argv.
+        child_env.update(PGHOST='127.0.0.1', PGPORT='5432')
+        prefix = ['docker', 'exec', '-i']
+        for name in ('PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'PGCONNECT_TIMEOUT'):
+            prefix += ['--env', name]
+        prefix += [container]
+    result = subprocess.run(prefix + ['pg_dump', '--schema=' + context.schema, '--no-owner', '--no-acl'],
+                            env=child_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+    assert result.returncode == 0, 'Fixture-only pg_dump failed; credentials omitted'
+    snapshot.write_bytes(result.stdout)
+    snapshot.chmod(0o600)
+    # Only this locally generated fixture schema is dropped, never public/data.
+    context.sql('DROP SCHEMA @schema CASCADE')
+    result = subprocess.run(prefix + ['psql', '-X', '--set=ON_ERROR_STOP=1'], env=child_env,
+                            input=snapshot.read_bytes(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+    assert result.returncode == 0, 'Fixture-only restore failed; credentials omitted'
+    reopened = context.store(migrate=False)
+    status = reopened.status(row['id'], **BINDING)
+    assert status['state'] == 'review' and status['job_id'] == JOB
+    assert status['request_json'] == row['request_json']
+    with pytest.raises(PaymentRejected): dispatch(reopened, row['id'])
+    with pytest.raises(PaymentRejected): reopened.cancel_reserved(row['id'], **BINDING)
+    assert context.sql('SELECT held FROM @schema.telegraph_escrow_grants') == [(30000,)]
