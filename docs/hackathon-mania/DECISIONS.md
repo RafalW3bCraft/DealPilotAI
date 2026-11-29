@@ -513,3 +513,24 @@ upload, deployment, production flag change or competition submission is authoriz
 by this response. Retain all implementation, tests, recordings and evidence;
 resume external publication only on a later explicit instruction. Public-candidate
 CI and actual submission remain open. No runtime or package artifact changed.
+
+## 2026-11-29 — Limited staging publication and honest activation gates
+
+Current operator instruction supersedes local-only publication for reviewed source
+push and existing staging deployment. Deployed runtime is c9117cc, independently
+reviewed at zero traffic before promotion. Preserve old00038 rollback, exact image
+and source provenance, all credentials and frozen Flagsmith originals/results.
+
+Readiness checks enabled account storage and each enabled payment rail without
+constructing services or making provider calls. QDay-only does not depend on
+PayPal; configured checkout with no working installed rail fails closed.
+
+Reuse immutable verified runtime only after dependency lock equality and actual
+image source hashes are verified; record the PyPI fresh-build failure rather than
+claiming it passed. Source CI installs dependencies afresh. No financial schema,
+role or flag is implicitly activated by copying source into the image.
+
+Latest CMC reference200/cache check does not implement an agent or confirm campaign
+eligibility; the present panel aligns more closely with Data/Visualisation.
+Authentic merchant data, agreed token recipient/terms and actual wallet settlement
+remain independent release gates even when public activation is requested.

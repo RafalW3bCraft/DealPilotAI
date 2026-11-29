@@ -1,5 +1,34 @@
 # Hackathon Mania status
 
+## Latest verified hosted checkpoint — 29 November 2026
+
+Source **`c9117cc`** is pushed and deployed to **https://ifdeal.tech**, revision
+**`dealpilotai-staging-00040-geq`**, 100% traffic; Firebase Hosting deployment succeeds.
+Readiness now checks enabled account storage and each configured payment rail.
+49 affected tests pass; selected readiness coverage 100% lines/branches;
+independent review has no blocking finding for the limited staging profile.
+Full local **1,939 passed / 5 live opt-in skips / 45 warnings; 88.68% lines**.
+[Exact-source CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46289712719)
+passes all 7 jobs. Actual domain guest-session/CSRF continuity and desktop/mobile
+checks pass. Backups verified; existing SQL deletion protection enabled.
+
+[Current release, nine-target table and next tasks](HOSTED_RELEASE_2026-11-29.md) ·
+[Exact commands/provenance/results](evidence/staging_release_2026-11-29.json).
+Native ECC guidance and two independent scoped reviews were applied. Chrome
+connector unavailable; actual Playwright Chromium checks passed.
+
+Fresh bounded CMC HTTP 200 and cache reuse are recorded separately; current CMC
+feature is a reference panel, not yet a live-data-to-model agent workflow.
+Public payments remain **disabled** because authentic offerings/token terms,
+reviewed hosted financial cutover, independent receipts/actual chain settlement
+and operating acceptance are missing. No remaining sponsor entry or whole
+platform production readiness is claimed. Frozen Flagsmith results/media and the
+user task note are preserved. No new submission or financial transaction occurred.
+
+The dated entries below are historical where they differ, including earlier
+local-only, no-CI/no-deployment and 00038 observations. The runtime source above
+remains exact even when a later documentation-only commit is published.
+
 ## Latest checkpoint — shared PostgreSQL escrow persistence
 
 Updated 2026-11-29T16:13:22.006526+00:00; source `54e06f8e39090751671f483108783cffdc35d4b8`,

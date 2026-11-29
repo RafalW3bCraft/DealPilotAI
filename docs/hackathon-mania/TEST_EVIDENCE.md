@@ -1,3 +1,38 @@
+# 2026-11-29 — Exact deployed source c9117cc
+
+[Sanitized full evidence](evidence/staging_release_2026-11-29.json) ·
+[Deployment/scope](HOSTED_RELEASE_2026-11-29.md).
+
+- RED:26 readiness failures; GREEN49 affected tests; selected26 tests100% combined
+  line/branch coverage; independent27 tests pass. Counts overlap.
+- Full: `PYTHON_DOTENV_DISABLED=1 [explicit isolated PostgreSQL fixture URLs;
+  provider keys absent;live opt-ins unset] python -m pytest -q -rs --cov=ai
+  --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations
+  --cov-fail-under=80 [private JSON coverage/JUnit]`: exit0, **1939 passed,5 skipped,
+  45 warnings in479.25s**,88.67994% lines. Actual UTF8 PostgreSQL17.12/Chromium;
+  provider,identity,model and chain doubles. The5 live opt-ins were not executed.
+- First full run had2 safety-fixture errors from the wrong Flagsmith test DB name
+  and was interrupted by the operator agent. Corrected isolated fixture2/2 passes;
+  complete full rerun above supersedes it. No frozen experiment traffic generated.
+- Compile,Ruff,pipcheck,requirements.lock vulnerability audit,diffcheck pass.
+  Three new source commits secret-scan0;242 image files verified by SHA256.
+  Four image-directory alerts are generated-manifest hashes, independently
+  recomputed;0 source-file alerts, no suppression added.
+- Exact [CI46289712719](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46289712719):
+  all7 jobs pass. Python3.14 core1799/29skips/36warnings,83.27% lines. Optional SDK,
+  WASI/local EVM/signature, browser and PostgreSQL jobs are separate local evidence.
+- Two fresh container app processes and actual old→new hosted guest session/CSRF
+  continuity pass. Public health/readiness/catalog200; anonymous session401;
+  protected pages302; empty catalogAI409 and checkout503. Desktop/mobile six-page
+  probes before and after promotion show no overflow/uncaught JS error.
+- Fresh CMC: one successful bounded urllib API request, current stable-ID USD
+  validation and cached second read; two prior requests resets retained.
+  [Provider result](evidence/cmc_reference_2026-11-29.json). No inference/payment.
+
+No fresh real hosted login, provider settlement, hosted restore, customer adoption
+or additional submission is inferred. Older checkpoints below retain their own
+source/env limitations.
+
 # Test evidence
 
 ## 2026-11-29 — PostgreSQL escrow persistence candidate

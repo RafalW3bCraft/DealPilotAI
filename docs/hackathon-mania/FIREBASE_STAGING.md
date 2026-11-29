@@ -1,4 +1,18 @@
-# Current staging — 7878875 / revision 00038-kow
+# Firebase staging and hosted releases
+
+## Current staging — c9117cc / 00040-geq
+
+https://ifdeal.tech serves **dealpilotai-staging-00040-geq** at 100% traffic,
+verified 29 November 2026. Firebase Hosting version **1e94dd490f52dbbf** succeeded.
+All 7 exact-source CI jobs pass; no-traffic review, public desktop/mobile and actual
+guest-session/CSRF continuity checks pass. Old **00038-kow** remains the rollback.
+Managed schema 9, existing secret refs/service identity, concurrency 4 and max 1 are
+preserved. No optional financial migration, payment flag or wallet was activated.
+[Release details and limitations](HOSTED_RELEASE_2026-11-29.md) ·
+[sanitized evidence](evidence/staging_release_2026-11-29.json).
+Older 00038/local-only snapshots below are historical where they differ.
+
+## Historical release —7878875 /00038-kow
 
 https://ifdeal.tech serves revision `dealpilotai-staging-00038-kow` at 100%, verified
 2026-11-28 06:33 UTC. Source-only 224-file image/local startup/no-traffic probes and

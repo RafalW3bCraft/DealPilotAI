@@ -1,0 +1,67 @@
+{
+  "recorded_at_utc": "2026-11-29T17:38:06.967601+00:00",
+  "source_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+  "provider": "CoinMarketCap",
+  "endpoint": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest",
+  "parameters": {
+    "id": 1,
+    "convert": "USD"
+  },
+  "request_count": 1,
+  "read_only": true,
+  "max_response_bytes": 65536,
+  "timeout_seconds": 20,
+  "automatic_retries": 0,
+  "redirects": false,
+  "transport": "Bounded standard-library diagnostic using application opener and User-Agent; MarketService unchanged",
+  "response": {
+    "http_status": 200,
+    "body_bytes": 4389,
+    "body_sha256": "0d45bfd38a52da439cc3c5691d02a2072dc0392ae3d7e5da0b8c08f14ffd6915"
+  },
+  "validated_quote": {
+    "id": 1,
+    "symbol": "BTC",
+    "price": "59910.636362567624",
+    "last_updated": "2026-11-29T17:37:05.000Z",
+    "attribution": "CoinMarketCap",
+    "reference_only": true
+  },
+  "second_read_from_cache": true,
+  "transport_failure": null,
+  "error": null,
+  "eligibility_verified": false,
+  "limitations": [
+    "API access does not prove campaign entitlement or originality.",
+    "No price/catalog mutation, executable exchange rate, model inference, hosted CMC activation or submission."
+  ],
+  "previous_attempts": "Two requests-based reads failed before HTTP with connection reset; no auto retry. This independent application-style opener test changes the transport.",
+  "failed_requests_diagnostic": {
+    "recorded_at_utc": "2026-11-29T17:36:01.854349+00:00",
+    "request_count": 1,
+    "response": null,
+    "transport_failure": {
+      "type": "ConnectionError",
+      "message": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+    },
+    "error": {
+      "type": "QuoteUnavailable",
+      "message": "Reference transport failed"
+    }
+  },
+  "total_attempts_this_checkpoint": 3,
+  "source_files_sha256": {
+    "integrations/coinmarketcap/market.py": "60368490866498a101881e4ffe6f1119f153a95efbff84fad2e4e8d7beabab6b",
+    "integrations/coinmarketcap/client.py": "012f3d3e30751ee0806e2421f8aa913f1eb3507bd61ca1a8189b40b16441010e"
+  },
+  "official_rules_url": "https://coinmarketcap.com/api/resources/api-hackathon-2026-11/",
+  "rules_rechecked_utc": "2026-11-29",
+  "track_audit": {
+    "current_feature": "Read-only market reference panel",
+    "code_path": "web/market_references.py",
+    "live_data_to_model_workflow": false,
+    "proposed_track": "AI Agents and Automation",
+    "closest_current_track": "Data and Visualisation",
+    "submission_ready": false
+  }
+}

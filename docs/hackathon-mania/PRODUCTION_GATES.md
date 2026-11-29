@@ -1,5 +1,15 @@
 # Production and submission gates
 
+## Current acceptance — 29 November 2026
+
+Source **c9117cc / 00040-geq** is published and deployed; full local 1939/ 5 live skips
+and all 7 exact-source CI jobs pass. Account-storage/per-rail readiness is repaired.
+Limited staging route/rendering/guest-session persistence passes; backups verified
+and deletion protection enabled. **Payments remain off; merchant-pilot, remaining
+sponsor submissions and live-money production are not accepted.**
+See [current scope and outstanding gates](HOSTED_RELEASE_2026-11-29.md).
+Earlier checkpoints below are historical where they differ.
+
 ## Latest local candidate —54e06f8, PostgreSQL escrow persistence
 
 58 focused checks pass against actual isolated PostgreSQL;96.70% selected

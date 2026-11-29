@@ -1,5 +1,20 @@
 # Current execution queue — 2026-11-29
 
+## Current execution queue —29 November2026
+
+Reviewed sourcec9117cc is pushed/deployed00040-geq; all7 exact-source CI jobs and
+full local1939/5 opt-in-skips pass. [Release and next actions](HOSTED_RELEASE_2026-11-29.md).
+The older publication/00038/local-only checkpoints below are historical.
+
+Next: genuine merchant publication/primary-store selection; official Telegraph
+receipt/payer material and bounded useful paid workflow; reviewed QDay real
+recipient/token/router/hosted cutover and wallet-approved settlement. Continue
+Reactive actual loop, CMC eligibility plus track-matched workflow, Cortensor
+submission destination/video and Terminal3 accepted protected execution. Keep
+AlgoBharat on eligibility hold and closed BCH out of active submission readiness.
+[Open engineering/operating audit](AUDIT_REMEDIATION_2026-11-29.md). Do not force
+payment flags while their mandatory technical acceptance still fails.
+
 ## Active queue after PostgreSQL escrow checkpoint54e06f8
 
 1. Telegraph first: shared PostgreSQL policy backend is locally verified, not

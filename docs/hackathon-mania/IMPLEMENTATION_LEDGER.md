@@ -1,3 +1,27 @@
+# 2026-11-29 — Published and deployed reviewed staging release
+
+Branch `hackathon-mania`; initial1709c66, RED e75de62/b9d2307, GREEN c9117cc.
+Implemented `web/readiness.py` and HTTP integration, with26 failing acceptance
+cases before repair.49 affected passes;100% selected line/branch coverage;
+independent27 passes. Full corrected local1939/5opt-in-skips/45warnings,88.68%
+lines; all7 exact-candidate CI jobs pass. [Evidence](evidence/staging_release_2026-11-29.json).
+
+Source pushed; allowlisted image and immutable-base/dependency hashes reviewed;
+no-traffic candidate accepted then promoted00040-geq at100%. Firebase Hosting
+version1e94dd490f52dbbf succeeds. Guest session/CSRF survive actual domain rollout;
+desktop/mobile probes pass. Same profile, secret refs, managed schema9 and resource
+caps; no optional financial migration. Backups read; SQL deletion protection enabled.
+[Current release and rollback](HOSTED_RELEASE_2026-11-29.md).
+
+Fresh bounded read-only CMC MarketService result/caching succeeds; earlier two
+transport resets retained. No CMC→LLM integration claim. Frozen Flagsmith package,
+private configuration, main and user note preserved. Updated operational guidance
+and explicit readiness/remaining audit findings. Payment activation still fails
+mandatory offering/recipient/token/receipt/settlement/operations gates; no funds used.
+Next: authentic merchant onboarding; Telegraph official proof/result integration;
+reviewed QDay cutover and operator-signed transaction. Remaining external and
+engineering dependencies are [explicit](BLOCKERS.md).
+
 # 2026-11-29 — PostgreSQL escrow persistence checkpoint
 
 Branch `hackathon-mania`; RED `dbc6759` (46 failures: backend absent).

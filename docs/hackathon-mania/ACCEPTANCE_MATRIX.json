@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T16:21:43.083925+00:00",
+  "updated_utc": "2026-11-29T17:50:01.722552+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -140,13 +140,14 @@
         "tests/commerce/test_market_references.py"
       ],
       "test_command": "See TEST_EVIDENCE.md delivery checkpoint",
-      "observed_result": "Read-only BTC asset ID 1 returned an accepted fresh reference on 2026-11-20; this does not establish competition eligibility.",
+      "observed_result": "Fresh29 Nov bounded authenticated urllib opener returnedHTTP200,stableBTC ID1/freshUSD timestamp/Decimal validated by unchangedMarketService;secondreadcached,one successful request. Two prior requests-based reads failed beforeHTTP with connection resets and are retained. No model,price mutation,hosted activation,settlement,campaign entitlement or submission claim.",
       "evidence_paths": [
-        "docs/hackathon-mania/TEST_EVIDENCE.md"
+        "docs/hackathon-mania/TEST_EVIDENCE.md",
+        "docs/hackathon-mania/evidence/cmc_reference_2026-11-29.json"
       ],
-      "verified_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
-      "blocker": "",
-      "next_action": "Verify current campaign entitlement and originality with organizer before submission."
+      "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "blocker": "Campaign/originality ruling,live-data-to-model workflow or explicit matching data track,production transport bound,demo and approved social link remain.",
+      "next_action": "Resolve originality/access;implement meaningful governed data-to-model task or choose Data and Visualisation honestly,then complete demo/package."
     },
     {
       "id": "CMC-ELIGIBILITY-001",
@@ -367,7 +368,7 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims. On29 November,actual guest session and CSRF survived00038\u219200040 promotion;fresh private signin was not repeated.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -375,7 +376,8 @@
         "docs/ACCOUNT_ACCESS.md",
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
         "docs/hackathon-mania/evidence/account_local_session_2026-11-27.json",
-        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json"
+        "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json",
+        "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
       ],
       "verified_commit": "cb58080d913793cc8b720b4328a2ff0b9f059704",
       "blocker": "Authentic merchant publication and real community/support/order workflows, fresh-user hosted email/recovery and production operating gates remain. Real user password login was not repeated on 00027; no authentication code changed.",
@@ -469,7 +471,7 @@
       ],
       "test_files": [],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Source 7878875, revision 00038-kow at 100% ifdeal.tech; all five exact-source CI jobs, source-only 224-file local image, no-traffic and final-domain probes passed. Actual anonymous TLS/mobile/session/CSRF/protected-denial checks; unchanged config/secrets references/schema 9/max 1. Real password sign-in/owner/logout remain historical 75b1eb7 evidence; not repeated on 00038. Catalog 0, financial controls off; no proof/journal migration or optional wallet SDK.",
+      "observed_result": "Sourcec9117cc pushed/deployed00040-geq100%;Firebase Hosting success. All7 exact-source CI jobs pass;full local1939/5live-skips/45warnings88.68%lines. Actual HTTPS health/readiness/catalog200,storage true,emptycatalog;anon401/protected302;guest session/CSRF persist across promotion;desktop/mobile checks pass. No fresh private signin/owner or financial settlement acceptance.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -479,11 +481,12 @@
         "docs/hackathon-mania/evidence/account_affiliate_2026-11-27.json",
         "docs/hackathon-mania/evidence/hosted_accounts_2026-11-27.json",
         "docs/hackathon-mania/evidence/qday_postgres_journal_2026-11-28.json",
-        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json"
+        "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json",
+        "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
       ],
-      "verified_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
-      "blocker": "Authentic merchant publication, real merchant/community/support/order journeys, fresh-user hosted email/recovery and production operating gates remain. Password login was not repeated on 00038; account code/config are unchanged.",
-      "next_action": "Use the enabled merchant application/approval workflow with authentic offerings; preserve explicit guest-order consent and complete remaining pilot/payment gates."
+      "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "blocker": "Authentic merchant data,provider settlement,hosted optional ledgers/restricted roles,restore and operating gates still unpassed;limited staging only.",
+      "next_action": "Follow HOSTED_RELEASE_2026-11-29.md and onboard one authentic merchant offering before financial activation."
     },
     {
       "id": "PLATFORM-FIXTURE-ISOLATION-001",
@@ -1110,6 +1113,48 @@
       "next_action": "Archive receipt/submitted SHA/video URL when available; do not restart or edit the experiment.",
       "submission_status": "SUBMITTED",
       "confirmation_type": "operator_statement"
+    },
+    {
+      "id": "PLATFORM-READINESS-001",
+      "integration": "platform",
+      "requirement": "Enabled accounts/platform require existing commerce DB;all enabled platform checkout rails must be installed independently without provider calls",
+      "source_url": "https://docs.cloud.google.com/run/docs/configuring/healthchecks",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "web/readiness.py",
+        "web_dashboard_clean.py"
+      ],
+      "test_files": [
+        "tests/security/test_readiness_dependencies.py",
+        "tests/commerce/test_web_routes.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/security/test_readiness_dependencies.py tests/commerce/test_web_routes.py",
+      "observed_result": "26 initialRED failures;49 affected passes;selected26tests100%lines/branches;independent27passes. Actual deployed /api/ready200 withcommerce_storage true. Outage/exception and QDay-only rail behavior are deterministic injected tests,not hosted fault injection.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
+      ],
+      "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "blocker": "Probe proves connectivity/installed configuration only;not provider health,schema integrity or settlement.",
+      "next_action": "Retain regression and runtime probe;do not use readiness to bypass financial acceptance."
+    },
+    {
+      "id": "OPS-DB-PROTECTION-001",
+      "integration": "operations",
+      "requirement": "Verify existing staging backups and enable accidental-deletion protection without changing user data or creating paid resources",
+      "source_url": "https://docs.cloud.google.com/sql/docs/postgres/deletion-protection",
+      "status": "TESTED_LIVE",
+      "implementation_files": [
+        "docs/pilot/OPERATIONS.md"
+      ],
+      "test_files": [],
+      "test_command": "gcloud sql instances describe <existing staging> [explicit owner/project,selected non-sensitive fields];gcloud sql backups list <same instance>",
+      "observed_result": "Actual SQL metadata:PostgreSQL17,automatic backups true,7retained,successful recent backups. Deletion protection changedfalse\u2192true and read backtrue. PITRfalse. No hosted restore,role/data/schedule change or new database/service.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
+      ],
+      "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "blocker": "Hosted restore/restricted-role/monitoring/incident acceptance remain independent gates.",
+      "next_action": "Prepare reviewed isolated hosted restore/RPO and least-privilege runtime acceptance before any financial pilot."
     }
   ]
 }

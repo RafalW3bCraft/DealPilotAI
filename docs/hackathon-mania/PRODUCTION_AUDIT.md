@@ -1,5 +1,16 @@
 # Current scoped audit — 29 November 2026
 
+## Current scoped audit — 29 November 2026
+
+Deployed source **c9117cc / 00040-geq** fixes account-storage and per-rail readiness;
+26 selected tests have 100% line/branch coverage; independent source/release review
+has no blocker for unchanged limited staging. Full local 1939/ 5 live skips and all 7
+exact-source CI jobs pass. The [remediation matrix](AUDIT_REMEDIATION_2026-11-29.md)
+records fixed findings and open legacy CSP, CMC track/transport, merchant-data,
+financial-proof and operating gates. [Exact release evidence](evidence/staging_release_2026-11-29.json).
+No repository-wide security certificate or financial acceptance is claimed.
+Earlier dated audit snapshots below retain their own source/deployment scope.
+
 ## Added scoped audit — PostgreSQL escrow54e06f8
 
 Native ECC security/TDD/verification/migration guidance and independent review

@@ -3,8 +3,9 @@
 [Historical snapshot](BLOCKERS_HISTORY_2026-11-29.md) preserves earlier failures.
 Flagsmith Track01 is **SUBMITTED by operator confirmation**, outside the active
 backlog. Receipt, submitted revision and video URL remain unverified; retain its
-original results/media without restarting traffic. Other publication/deployment/
-spending permissions are not granted by this statement.
+original results/media without restarting traffic. The latest operator request separately authorizes reviewed source push and existing
+staging deployment; it does not establish financial acceptance or authorize new
+competition submissions.
 
 ## Next executable engineering
 
@@ -23,13 +24,15 @@ spending permissions are not granted by this statement.
    deployment and model-use authorization. No genuine three-leg loop exists.
    RPC duplicate/nonfinite guards pass112 tests; no real on-chain loop or AI inference.
 3. CMC: preserve real API evidence and merchant-price separation. Resolve campaign
-   entitlement/originality (client predates round opening), then final useful demo,
-   feedback and approved linked social post.
+   entitlement/originality (client predates round opening), then a live-data-to-model workflow or matching Data/Visualisation track, final useful
+   demo, feedback and approved linked social post. Fresh29 Nov bounded API200/cache
+   proof is recorded; two earlier connection resets are retained as failures.
 4. QDay: authentic terms/recipient, reviewed router/asset, legacy cutover and
    hosted migrations/grants/recovery are required before approved wallet transfer.
    Existing EOA funding and local settlement tests are not an invoice payment.
 5. Cortensor: real model-backed SDK runs and local video already exist. Verify
-   controlling deadline/submission PR repository, participation and publication.
+   controlling deadline/submission PR repository, participation and reviewed public video.
+   Source/package are now published throughc9117cc; no PR or video upload is claimed.
    Offline PR draft/manifest prepared;19 artifact hashes and six source pins pass.
    Existing real-model evidence/video retained; do not redo an echo implementation.
 6. Terminal3: preserve provisioned identities. Continue durable dispatcher,
@@ -45,8 +48,9 @@ spending permissions are not granted by this statement.
 - Telegraph account access restored; independently supportable receipt format,
   account-to-ledger payer binding and concrete scoped spending approval remain.
   [Exact trust prerequisites](evidence/telegraph_receipt_trust_2026-11-29.json).
-- Sponsor contract deployment, wallet consent, inference/credits and remote/hosted
-  changes need the respective concrete authorization. No public payment enabled.
+- Sponsor contract deployment, wallet consent and paid inference/credits need the
+  respective concrete scope. Current source push/staging deployment are authorized
+  and completed; no public payment is enabled because mandatory technical gates fail.
 - Hosted backup/restore drill, restricted grants, monitoring/alerts, retention and
   incident/support procedures; historical exposed-credential revocation confirmation.
 - Refund/dispute/shipping operations and authoritative negative-outcome inventory
@@ -61,9 +65,16 @@ spending permissions are not granted by this statement.
 Fresh HTTPS health/readiness/catalog all 200; offering count0. This is route
 availability, not financial, merchant-pilot or sponsor submission acceptance.
 
-Fresh owner-scoped metadata confirms00038-kow at100% traffic, with image digest
-matching recorded7878875 source. Inherited app-git-sha label45d30c7 is stale;
-correct it at the next approved rollout. New local candidate is not deployed.
-Local PostgreSQL candidate54e06f8:58 focused passes; full1,913/5 opt-in skips/
-38warnings,88.74% lines. [Exact evidence](evidence/telegraph_postgres_2026-11-29.json).
-Operating/payment gates remain; older complete regression counts are historical.
+Current hosted source is **c9117cc /00040-geq**,100% traffic; source pushed and
+Firebase Hosting deployed. Account-storage/per-rail readiness fixed; full local
+1939/5opt-in-skips/45warnings,88.68% lines and all7 exact-source CI jobs pass.
+Real guest session/CSRF continuity survives promotion; public browser checks pass.
+SQL backups verified, deletion protection now enabled. No hosted restore/optional
+financial schema/grant acceptance. [Release](HOSTED_RELEASE_2026-11-29.md) ·
+[Evidence](evidence/staging_release_2026-11-29.json).
+
+Open code/operating work: CMC live data is not yet passed into an AI workflow;
+normal CMC transport still needs a production response-size bound before activation;
+legacy storefront enforced CSP migration remains. These are not represented as
+closed by successful staging or read-only provider checks. See the
+[remediation matrix](AUDIT_REMEDIATION_2026-11-29.md).

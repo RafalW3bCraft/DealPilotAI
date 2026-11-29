@@ -1,5 +1,17 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Current deployed candidate — 29 November 2026
+
+Source **c9117cc**, revision **00040-geq**, 100% traffic at https://ifdeal.tech;
+Firebase Hosting succeeded. Rollback: **00038-kow**. Full local **1939 passed /
+5 live-test skips**,88.68% lines; all 7 exact-source CI jobs pass. Runtime/source,
+image digest, resource limits and test provenance are in the
+[current release](HOSTED_RELEASE_2026-11-29.md) and
+[release evidence](evidence/staging_release_2026-11-29.json).
+This accepts limited staging only; public payments and remaining sponsor/production
+gates remain unpassed. Subsequent documentation does not change the runtime pin.
+Earlier dated candidates below are historical where they differ.
+
 ## Latest local candidate —54e06f8, PostgreSQL escrow persistence
 
 58 focused checks pass against actual isolated PostgreSQL;96.70% selected
