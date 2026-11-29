@@ -1,5 +1,6 @@
 """No live requests; simulated provider replies and failures only."""
 from unittest.mock import Mock
+from pathlib import Path
 
 import pytest
 import requests
@@ -7,6 +8,9 @@ import requests
 from integrations.telegraph.anjoman_transport import AnjomanTransport, TransportError
 from integrations.telegraph.errors import AuthorizationDenied, PaymentRejected
 from integrations.telegraph.escrow_ledger import EscrowLedger
+from integrations.telegraph.credentials import credential_id
+
+CREDENTIAL = credential_id('secret')
 
 JOB = '2f9a0000-0000-4000-8000-000000000001'
 
@@ -15,7 +19,7 @@ JOB = '2f9a0000-0000-4000-8000-000000000001'
 def attempt(tmp_path):
     ledger = EscrowLedger(tmp_path / 'ledger.sqlite', clock=lambda: 1000)
     grant = ledger.authorize(actor='buyer', merchant='shop', workflow='advisor',
-                             account_ref='account-1', expires=1100, budget=50000)
+                             account_ref='account-1', expires=1100, budget=50000, credential_id=CREDENTIAL)
     row, _ = ledger.reserve(grant, actor='buyer', merchant='shop', workflow='advisor',
                             account_ref='account-1', key='one', symbol='BTC', amount=30000)
     return ledger, row['id']
@@ -105,9 +109,31 @@ def test_job_persistence_failure_cannot_retry(attempt, monkeypatch):
 
 def test_wrong_configured_key_never_dispatches(attempt):
     ledger, ident = attempt
+    ledger = EscrowLedger(ledger.path, clock=lambda: 1001)
     request = Mock(return_value=response())
     transport = AnjomanTransport('different-secret', ledger, request=request)
     with pytest.raises(AuthorizationDenied):
         transport.dispatch(ident, actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    request.assert_not_called()
+    assert ledger.status(ident, actor='buyer', merchant='shop')['state'] == 'reserved'
+
+
+def test_normalized_credential_matches_exact_authorization_header(attempt):
+    ledger, ident = attempt
+    request = Mock(return_value=response())
+    transport = AnjomanTransport('  secret  ', ledger, request=request)
+    transport.dispatch(ident, actor='buyer', merchant='shop', symbol='BTC', amount=30000)
+    assert request.call_args.kwargs['headers']['Authorization'] == 'Bearer secret'
+    with ledger.connect() as db:
+        assert db.execute('SELECT credential_id FROM anjoman_grants').fetchone()[0] == CREDENTIAL
+    assert b'secret' not in Path(ledger.path).read_bytes()
+
+
+@pytest.mark.parametrize('api_key', [None, '', ' ', 'bad\nkey', 'bad\rkey', 'bad\tkey', 'bad key', 'caf\u00e9'])
+def test_invalid_configured_credentials_never_call_provider(attempt, api_key):
+    ledger, ident = attempt
+    request = Mock()
+    with pytest.raises(TransportError):
+        AnjomanTransport(api_key, ledger, request=request)
     request.assert_not_called()
     assert ledger.status(ident, actor='buyer', merchant='shop')['state'] == 'reserved'

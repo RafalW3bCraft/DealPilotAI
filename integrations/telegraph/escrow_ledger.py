@@ -12,6 +12,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 from .anjoman_chat import prepare_price_request
+from .credentials import is_credential_id
 from .errors import AuthorizationDenied, BudgetExceeded, PaymentRejected
 
 
@@ -30,31 +31,36 @@ class EscrowLedger:
             raise ValueError('A durable database path is required')
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.clock = clock
-        with self.connect() as db:
-            db.executescript('''
+        with self.connect(True) as db:
+            # execute(), unlike executescript(), preserves the migration lock.
+            statements = ('''
                 CREATE TABLE IF NOT EXISTS anjoman_grants (
                     id TEXT PRIMARY KEY, actor TEXT NOT NULL, merchant TEXT NOT NULL,
                     workflow TEXT NOT NULL, account_ref TEXT NOT NULL,
                     expires INTEGER NOT NULL, budget INTEGER NOT NULL CHECK(budget>0),
                     held INTEGER NOT NULL DEFAULT 0 CHECK(held>=0 AND held<=budget),
-                    revoked INTEGER NOT NULL DEFAULT 0);
+                    revoked INTEGER NOT NULL DEFAULT 0, credential_id TEXT)''', '''
                 CREATE TABLE IF NOT EXISTS anjoman_attempts (
                     id TEXT PRIMARY KEY, grant_id TEXT NOT NULL REFERENCES anjoman_grants(id),
                     actor TEXT NOT NULL, merchant TEXT NOT NULL, request_key TEXT NOT NULL,
                     digest TEXT NOT NULL, amount INTEGER NOT NULL CHECK(amount>0 AND amount<=50000),
                     state TEXT NOT NULL CHECK(state IN ('reserved','dispatching','review')),
                     created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL,
-                    UNIQUE(actor, merchant, request_key));
+                    UNIQUE(actor, merchant, request_key))''', '''
                 CREATE TABLE IF NOT EXISTS anjoman_cancellations (
                     attempt_id TEXT PRIMARY KEY REFERENCES anjoman_attempts(id),
-                    cancelled_at INTEGER NOT NULL);
+                    cancelled_at INTEGER NOT NULL)''', '''
                 CREATE TRIGGER IF NOT EXISTS anjoman_cancellations_no_update
                 BEFORE UPDATE ON anjoman_cancellations
-                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END;
+                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END''', '''
                 CREATE TRIGGER IF NOT EXISTS anjoman_cancellations_no_delete
                 BEFORE DELETE ON anjoman_cancellations
-                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END;
-            ''')
+                BEGIN SELECT RAISE(ABORT, 'Cancellation is immutable'); END''')
+            for statement in statements:
+                db.execute(statement)
+            grant_columns = {row[1] for row in db.execute('PRAGMA table_info(anjoman_grants)')}
+            if 'credential_id' not in grant_columns:
+                db.execute('ALTER TABLE anjoman_grants ADD COLUMN credential_id TEXT')
             columns = {row[1] for row in db.execute('PRAGMA table_info(anjoman_attempts)')}
             if 'job_id' not in columns:
                 db.execute('ALTER TABLE anjoman_attempts ADD COLUMN job_id TEXT')
@@ -89,7 +95,9 @@ class EscrowLedger:
             raise AuthorizationDenied('Grant or attempt not found')
         return row
 
-    def authorize(self, *, actor, merchant, workflow, account_ref, expires, budget):
+    def authorize(self, *, actor, merchant, workflow, account_ref, expires, budget, credential_id):
+        if not is_credential_id(credential_id):
+            raise ValueError('A canonical credential digest is required')
         for value in (actor, merchant, workflow, account_ref):
             self._binding(value)
         if type(expires) is not int or not self.clock() < expires <= self.clock() + 86400:
@@ -99,8 +107,8 @@ class EscrowLedger:
         identifier = uuid4().hex
         with self.connect(True) as db:
             db.execute('INSERT INTO anjoman_grants '
-                       '(id,actor,merchant,workflow,account_ref,expires,budget) VALUES (?,?,?,?,?,?,?)',
-                       (identifier, actor, merchant, workflow, account_ref, expires, budget))
+                       '(id,actor,merchant,workflow,account_ref,expires,budget,credential_id) VALUES (?,?,?,?,?,?,?,?)',
+                       (identifier, actor, merchant, workflow, account_ref, expires, budget, credential_id))
         return identifier
 
     def revoke(self, grant_id, *, actor, merchant):
@@ -131,10 +139,9 @@ class EscrowLedger:
                 raise AuthorizationDenied('Grant expired or revoked')
             if grant['held'] + amount > grant['budget']:
                 raise BudgetExceeded('Aggregate grant exhausted')
-            account_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants WHERE account_ref=?',
-                                      (account_ref,)).fetchone()[0]
-            if account_held + amount > 50000:
-                raise BudgetExceeded('Shared account reservation ceiling is 0.05 USDC')
+            total_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants').fetchone()[0]
+            if total_held + amount > 50000:
+                raise BudgetExceeded('Global reservation ceiling is 0.05 USDC')
             identifier, now = uuid4().hex, int(self.clock())
             db.execute('''INSERT INTO anjoman_attempts
                        (id,grant_id,actor,merchant,request_key,digest,amount,state,created_at,updated_at)
@@ -143,7 +150,7 @@ class EscrowLedger:
             db.execute('UPDATE anjoman_grants SET held=held+? WHERE id=?', (amount, grant_id))
             return dict(db.execute('SELECT * FROM anjoman_attempts WHERE id=?', (identifier,)).fetchone()), True
 
-    def begin_dispatch(self, attempt_id, *, actor, merchant, symbol, amount):
+    def begin_dispatch(self, attempt_id, *, actor, merchant, symbol, amount, credential_id=None):
         """Record the boundary before I/O; never take over an interrupted attempt."""
         payload, digest = _request(symbol, amount)
         with self.connect(True) as db:
@@ -156,12 +163,13 @@ class EscrowLedger:
             if attempt['digest'] != digest or attempt['amount'] != amount:
                 raise AuthorizationDenied('Dispatch payload differs from reserved request')
             grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?', (attempt['grant_id'],)).fetchone()
+            if not is_credential_id(credential_id) or grant['credential_id'] != credential_id:
+                raise AuthorizationDenied('Configured credential does not match grant')
             if grant['revoked'] or grant['expires'] <= self.clock():
                 raise AuthorizationDenied('Grant expired or revoked before dispatch')
-            account_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants WHERE account_ref=?',
-                                      (grant['account_ref'],)).fetchone()[0]
-            if account_held > 50000:
-                raise BudgetExceeded('Shared account reservation ceiling exceeded; reconciliation required')
+            total_held = db.execute('SELECT COALESCE(SUM(held), 0) FROM anjoman_grants').fetchone()[0]
+            if total_held > 50000:
+                raise BudgetExceeded('Global reservation ceiling exceeded; reconciliation required')
             db.execute("UPDATE anjoman_attempts SET state='dispatching',updated_at=? WHERE id=?",
                        (int(self.clock()), attempt_id))
         return payload

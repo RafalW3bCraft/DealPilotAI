@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from .anjoman_balance import _unique_pairs
+from .credentials import credential_id, normalize_api_key
 
 _URL = 'https://backend.telegraphprotocol.com/agent/chat'
 _MAX_BYTES = 65536
@@ -25,18 +26,20 @@ class SubmittedJob:
 
 class AnjomanTransport:
     def __init__(self, api_key, ledger, *, request=None):
-        if (not isinstance(api_key, str) or not api_key.strip()
-                or any(c in api_key for c in '\r\n')):
-            raise TransportError('Invalid Anjoman API key configuration')
+        try:
+            self._key = normalize_api_key(api_key)
+        except ValueError:
+            raise TransportError('Invalid Anjoman API key configuration') from None
         if not callable(request):
             raise TransportError('No transport is configured; paid execution is disabled')
-        self._key = api_key.strip()
+        self._credential_id = credential_id(self._key)
         self._ledger = ledger
         self._request = request
 
     def dispatch(self, attempt_id, *, actor, merchant, symbol, amount):
         payload = self._ledger.begin_dispatch(attempt_id, actor=actor, merchant=merchant,
-                                              symbol=symbol, amount=amount)
+                                              symbol=symbol, amount=amount,
+                                              credential_id=self._credential_id)
         job_id = None
         try:
             response = self._request(
