@@ -17,7 +17,7 @@ const run = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/b
   { cwd: temporary, encoding: 'utf8', timeout: 30000 });
 function clone(name) {
   const target = output(name);
-  execFileSync('git', ['clone', '--quiet', '--no-hardlinks', '--', library, target]);
+  execFileSync('git', ['-c', 'init.defaultBranch=main', 'clone', '--quiet', '--no-hardlinks', '--', library, target]);
   return target;
 }
 
@@ -31,6 +31,8 @@ test('CLI builds reproducible genuine artifacts with explicit runtime template l
   const record = JSON.parse(fs.readFileSync(first));
   assert.equal(record.library_revision, '3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8');
   assert.equal(record.compiler.version, '0.8.39+commit.ce47f2c8.Emscripten.clang');
+  assert.match(record.compiler.soljson_sha256, /^[0-9a-f]{64}$/);
+  assert.match(record.settings_sha256, /^[0-9a-f]{64}$/);
   assert.equal(record.settings.evmVersion, 'shanghai');
   assert.equal(record.contracts.length, 3);
   assert.ok(record.sources.every(source => /^[0-9a-f]{64}$/.test(source.sha256)));
@@ -49,6 +51,7 @@ test('CLI builds reproducible genuine artifacts with explicit runtime template l
 });
 
 test('existing output, leaf symlink and symlink parent are rejected without alteration', () => {
+  const build = builder().build;
   const existing = output('existing.json');
   fs.writeFileSync(existing, 'preserved');
   const symlink = output('leaf.json');
@@ -58,13 +61,14 @@ test('existing output, leaf symlink and symlink parent are rejected without alte
   const linkedParent = output('linked-parent');
   fs.symlinkSync(realParent, linkedParent);
   for (const target of [existing, symlink, path.join(linkedParent, 'new.json')]) {
-    assert.throws(() => builder().build({ library, output: target }));
+    assert.throws(() => build({ library, output: target }));
   }
   assert.equal(fs.readFileSync(existing, 'utf8'), 'preserved');
   assert.deepEqual(fs.readdirSync(realParent), []);
 });
 
 test('wrong revision, dirty tracked sources and ignored/untracked sources fail before output', () => {
+  const build = builder().build;
   const wrong = clone('wrong-revision');
   execFileSync('git', ['-C', wrong, '-c', 'user.name=Build Test', '-c', 'user.email=build@example.invalid',
     '-c', 'commit.gpgsign=false', 'commit', '--quiet', '--allow-empty', '-m', 'wrong revision']);
@@ -77,7 +81,7 @@ test('wrong revision, dirty tracked sources and ignored/untracked sources fail b
   fs.writeFileSync(path.join(untracked, 'src/untracked.sol'), 'pragma solidity ^0.8.29;');
   for (const [index, checkout] of [wrong, dirty, ignored, untracked].entries()) {
     const target = output(`rejected-${index}.json`);
-    assert.throws(() => builder().build({ library: checkout, output: target }));
+    assert.throws(() => build({ library: checkout, output: target }));
     assert.equal(fs.existsSync(target), false);
   }
 });
@@ -110,4 +114,14 @@ test('CLI rejects unknown options and omits partial output after failure', () =>
   const result = run('--library', library, '--output', target, '--broadcast');
   assert.notEqual(result.status, 0);
   assert.equal(fs.existsSync(target), false);
+});
+
+test('library-configured fsmonitor helpers never execute', () => {
+  const checkout = clone('configured-helper');
+  const marker = output('helper-ran');
+  const helper = path.join(checkout, 'helper.sh');
+  fs.writeFileSync(helper, `#!/bin/sh\ntouch '${marker}'\n`, { mode: 0o700 });
+  execFileSync('git', ['-C', checkout, 'config', 'core.fsmonitor', helper]);
+  builder().createImporter(checkout)('@reactive/src/base/AbstractReactive.sol');
+  assert.equal(fs.existsSync(marker), false);
 });

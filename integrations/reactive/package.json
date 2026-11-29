@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "description": "Offline tests for DealPilotAI Reactive Omni contracts",
   "scripts": {
-    "test": "cd ../.. && NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs"
+    "test": "cd ../.. && NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs",
+    "test:build": "node --test ../../tests/commerce/reactive_build.cjs",
+    "build": "node ../../scripts/build_reactive.cjs"
   },
   "devDependencies": {
     "@nomicfoundation/edr": "0.26.0",
