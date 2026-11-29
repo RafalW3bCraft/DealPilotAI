@@ -1,0 +1,199 @@
+{
+  "created_at_utc": "2026-11-29T12:14:47.894034+00:00",
+  "source_checkpoint": "aa32f9f89b355b97f18834e26261d7b0bfc6592c",
+  "scope": "Narration, presentation and local media package only; no application, provider allocation, event data or financial authority changes.",
+  "elevenlabs": {
+    "service": "ElevenLabs",
+    "flow_id": "NjAQ3ktFmb3AINyaAsOT",
+    "speech_node_id": "WwYbJnFLGKVFFQP2nIQg",
+    "speech_generation_id": "mQqFqFZKmathHXfc6Rv1",
+    "model_id": "eleven_v4",
+    "voice_id": "09A6pRiVqoyvb0aGCjup",
+    "voice_name": "Jacob L. - Clear eLearning & Explainers",
+    "takes_generated": 1,
+    "price": {
+      "credits": 2266,
+      "price_cents": 22.66,
+      "cost_fiat_currency": "usd"
+    },
+    "speech_duration_seconds": 129.68,
+    "transcription_model": "eleven_scribe_v1",
+    "transcription_generation_id": "YCucVUxCyfSiClaLHKDg",
+    "transcript_word_count": 330,
+    "scope": "Sanitized narration script only; original app recording was not uploaded. No public publication authorized."
+  },
+  "editor": {
+    "package": "imageio-ffmpeg",
+    "version": "0.8.1",
+    "binary_sha256": "0d709a0bed1a43f24cd2c420878c63afea4580671b6949ad19ed124572f3bc3d",
+    "private_build_script_sha256": "997e8991c71eb20c5030bf16d473f2fec19cefae25aa6338fedfc9196b3f4b52"
+  },
+  "editing": {
+    "canvas": "1920x1080",
+    "nominal_fps": 25,
+    "chapters": [
+      {
+        "name": "intro",
+        "start": 0,
+        "duration": 16.04
+      },
+      {
+        "name": "scope",
+        "start": 16.04,
+        "duration": 13.08
+      },
+      {
+        "name": "control",
+        "start": 29.12,
+        "duration": 4.2
+      },
+      {
+        "name": "treatment",
+        "start": 33.32,
+        "duration": 11.44
+      },
+      {
+        "name": "quote",
+        "start": 44.76,
+        "duration": 14.16
+      },
+      {
+        "name": "config",
+        "start": 58.92,
+        "duration": 9.04
+      },
+      {
+        "name": "pipeline",
+        "start": 67.96,
+        "duration": 9.04
+      },
+      {
+        "name": "numbers",
+        "start": 77.0,
+        "duration": 5.92
+      },
+      {
+        "name": "results",
+        "start": 82.92,
+        "duration": 11.4
+      },
+      {
+        "name": "interpretation",
+        "start": 94.32,
+        "duration": 14.72
+      },
+      {
+        "name": "safety",
+        "start": 109.04,
+        "duration": 10.8
+      },
+      {
+        "name": "finish",
+        "start": 119.84,
+        "duration": 12.84
+      }
+    ],
+    "quote_excerpt_original_seconds": [
+      8,
+      20
+    ],
+    "quote_excerpt_policy": "Actual 12-second browser segment, followed by a held frame. Source recording not uploaded to ElevenLabs.",
+    "stills": "Actual control, treatment and provider screenshots/frames; explanatory title, event-path and interpretation graphics. No fabricated UI or results.",
+    "audio_processing": "One-second opening lead; two-pass EBU loudness normalization, AAC 48kHz mono; ending hold. No background music.",
+    "captions": "39 visible, burned English caption blocks from Scribe word timestamps, plus separate SRT. Extra embedded subtitle stream removed to avoid duplicate display."
+  },
+  "verification": {
+    "full_final_video_and_audio_decode": "FFmpeg -xerror, map video and audio, null output: exit 0",
+    "browser": {
+      "browser": "Playwright Chromium",
+      "viewer": "WATCH.html local file",
+      "metadata": {
+        "duration": 132.68,
+        "width": 1920,
+        "height": 1080,
+        "error": null,
+        "readyState": 4
+      },
+      "playback_progressed": true,
+      "seeks": [
+        {
+          "seek_seconds": 3,
+          "ready_state": 4,
+          "error": null
+        },
+        {
+          "seek_seconds": 38,
+          "ready_state": 4,
+          "error": null
+        },
+        {
+          "seek_seconds": 52,
+          "ready_state": 4,
+          "error": null
+        },
+        {
+          "seek_seconds": 86,
+          "ready_state": 4,
+          "error": null
+        },
+        {
+          "seek_seconds": 125,
+          "ready_state": 4,
+          "error": null
+        }
+      ],
+      "network_scope": "local package files only; no application/experiment requests"
+    },
+    "transcript": "All 330 recognized words exactly match the spoken script; monotonic word timestamps.",
+    "audio_integrated_lufs": -16.29,
+    "audio_true_peak_dbtp": -1.26,
+    "clipping_gate": "Passed: true peak <= -1 dBTP.",
+    "visual_review": "Twelve layout frames inspected; encoded caption, actual quote and final browser treatment/result/end frames reviewed. Native controls can overlay captions while visible; controls hide during normal playback.",
+    "application_tests": "Not rerun for media-only work; earlier application test evidence remains separately scoped.",
+    "public_package_secret_scan": "Gitleaks dir: ~20.30 MB scanned; exit 0; no leaks found. Private download URLs remain ignored."
+  },
+  "preserved_originals": {
+    "silent_edit": "DEMO.mp4 unchanged",
+    "actual_capture": "evidence/walkthrough.webm unchanged",
+    "private_original_capture_sha256": "f0b6d7f5032b0cdeb20601f0e4831a1ebb2090d56c3f50a0d36f964690e89de2",
+    "private_original_speech_sha256": "90f55247a1b823326cc792cf7a4e586421b595dee2f338a2201139f27676e057"
+  },
+  "failures_and_resolutions": [
+    {
+      "error": "AssertionError: intro",
+      "diagnosis": "Decorative background extended 100 pixels beyond the canvas.",
+      "resolution": "Background constrained; all 12 slide overflow checks passed."
+    },
+    {
+      "error": "Batch encoder process exited 143",
+      "diagnosis": "SIGTERM interruption; external trigger not independently established. Completed early clips fully decoded.",
+      "resolution": "Original/intermediate files preserved; separate per-scene caption encodes all exited 0, followed by successful assembly."
+    },
+    {
+      "error": "JSONDecodeError: Extra data: line 13 column 1 (char 263)",
+      "diagnosis": "FFmpeg appended summary output after its loudness JSON object.",
+      "resolution": "Bounded JSON raw_decode verified against the recorded log; final assembly and independent loudness check passed. Pre-assembly missing-output checks were not treated as successful verification."
+    }
+  ],
+  "delivery": {
+    "preferred_video": "DEMO_NARRATED.mp4",
+    "local_viewer": "WATCH.html",
+    "duration_seconds": 132.68,
+    "bytes": 5453518,
+    "published": false,
+    "competition_submitted": false,
+    "production_deployed": false
+  },
+  "hashes": {
+    "docs/hackathon-mania/submissions/flagsmith/DEMO_NARRATED.mp4": "d3d995d87f0e7af4068669845428a7c094a2b98c4f77bd111a4687f0426d86ba",
+    "docs/hackathon-mania/submissions/flagsmith/DEMO_NARRATED.srt": "ccb50d2bb5f000c089b41b14fc60b0d21ae0f0c5e9978662d5e1a643fef9f988",
+    "docs/hackathon-mania/submissions/flagsmith/NARRATION.md": "5026daadc93381213d751f64bbe416ae7aa9427a4f720fd3a15a7bc1a6f9ce51",
+    "docs/hackathon-mania/submissions/flagsmith/WATCH.html": "bbd078b5262b01d1eb8710c9da325b23c0052f15b57e9bdcee6c7e314b5754b3",
+    "docs/hackathon-mania/submissions/flagsmith/DEMO_POSTER.png": "70ed1302be5080128e484542cc68b33f4a96df8f0e8d99326542589a0a1a302d",
+    "docs/hackathon-mania/submissions/flagsmith/DEMO.mp4": "0a499c03599d806069f361367dd5ca19820e510c7ff2ff986d195d35220564ff",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/browser-traffic-control.png": "e68b60ef8f6cf59bf5cd35c1de335b156e79e49c9e0b5dfbdeb766309722e789",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/dashboard-results.png": "d73bca6a2b477c6c14905c8277533e0ebde747fb323af9da633b5a968ff8ecac",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/walkthrough.webm": "817816d2ed6a98fa250ad07474f1eceb5f9a5e34fda1c4fc01137f12092589f2",
+    "docs/hackathon-mania/submissions/flagsmith/evidence/narration-word-timings.json": "592bd43dde6973fee3d97d2e152d46ae6fddacdc94bda24a84c90ef759310735"
+  }
+}

@@ -1,0 +1,1984 @@
+{
+  "words": [
+    {
+      "text": "Deal",
+      "type": "word",
+      "start": 0.0,
+      "end": 0.24
+    },
+    {
+      "text": "Pilot",
+      "type": "word",
+      "start": 0.32,
+      "end": 0.64
+    },
+    {
+      "text": "A",
+      "type": "word",
+      "start": 0.72,
+      "end": 0.88
+    },
+    {
+      "text": "I",
+      "type": "word",
+      "start": 0.96,
+      "end": 1.12
+    },
+    {
+      "text": "helps",
+      "type": "word",
+      "start": 1.2,
+      "end": 1.44
+    },
+    {
+      "text": "shoppers",
+      "type": "word",
+      "start": 1.52,
+      "end": 1.84
+    },
+    {
+      "text": "explore",
+      "type": "word",
+      "start": 1.96,
+      "end": 2.24
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 2.28,
+      "end": 2.32
+    },
+    {
+      "text": "merchant\u2019s",
+      "type": "word",
+      "start": 2.4,
+      "end": 2.72
+    },
+    {
+      "text": "catalog",
+      "type": "word",
+      "start": 2.8,
+      "end": 3.28
+    },
+    {
+      "text": "while",
+      "type": "word",
+      "start": 3.36,
+      "end": 3.52
+    },
+    {
+      "text": "keeping",
+      "type": "word",
+      "start": 3.6,
+      "end": 3.84
+    },
+    {
+      "text": "prices",
+      "type": "word",
+      "start": 3.92,
+      "end": 4.32
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 4.4,
+      "end": 4.48
+    },
+    {
+      "text": "purchasing",
+      "type": "word",
+      "start": 4.56,
+      "end": 4.96
+    },
+    {
+      "text": "authority",
+      "type": "word",
+      "start": 5.2,
+      "end": 5.44
+    },
+    {
+      "text": "under",
+      "type": "word",
+      "start": 5.52,
+      "end": 5.76
+    },
+    {
+      "text": "server",
+      "type": "word",
+      "start": 5.92,
+      "end": 6.16
+    },
+    {
+      "text": "control.",
+      "type": "word",
+      "start": 6.24,
+      "end": 6.92
+    },
+    {
+      "text": "For",
+      "type": "word",
+      "start": 7.2,
+      "end": 7.36
+    },
+    {
+      "text": "Toggle",
+      "type": "word",
+      "start": 7.52,
+      "end": 7.68
+    },
+    {
+      "text": "Wars,",
+      "type": "word",
+      "start": 7.76,
+      "end": 8.24
+    },
+    {
+      "text": "we",
+      "type": "word",
+      "start": 8.32,
+      "end": 8.4
+    },
+    {
+      "text": "tested",
+      "type": "word",
+      "start": 8.6,
+      "end": 8.8
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 8.88,
+      "end": 8.96
+    },
+    {
+      "text": "practical",
+      "type": "word",
+      "start": 9.04,
+      "end": 9.44
+    },
+    {
+      "text": "question:",
+      "type": "word",
+      "start": 9.52,
+      "end": 10.24
+    },
+    {
+      "text": "does",
+      "type": "word",
+      "start": 10.32,
+      "end": 10.4
+    },
+    {
+      "text": "clearer",
+      "type": "word",
+      "start": 10.48,
+      "end": 10.8
+    },
+    {
+      "text": "budget",
+      "type": "word",
+      "start": 10.88,
+      "end": 11.12
+    },
+    {
+      "text": "information",
+      "type": "word",
+      "start": 11.2,
+      "end": 11.76
+    },
+    {
+      "text": "help",
+      "type": "word",
+      "start": 11.84,
+      "end": 12.0
+    },
+    {
+      "text": "shoppers",
+      "type": "word",
+      "start": 12.08,
+      "end": 12.48
+    },
+    {
+      "text": "move",
+      "type": "word",
+      "start": 12.56,
+      "end": 12.72
+    },
+    {
+      "text": "from",
+      "type": "word",
+      "start": 12.8,
+      "end": 12.88
+    },
+    {
+      "text": "recommendations",
+      "type": "word",
+      "start": 12.96,
+      "end": 13.76
+    },
+    {
+      "text": "to",
+      "type": "word",
+      "start": 13.84,
+      "end": 13.92
+    },
+    {
+      "text": "quote",
+      "type": "word",
+      "start": 14.0,
+      "end": 14.16
+    },
+    {
+      "text": "review?",
+      "type": "word",
+      "start": 14.24,
+      "end": 14.8
+    },
+    {
+      "text": "This",
+      "type": "word",
+      "start": 15.04,
+      "end": 15.28
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 15.36,
+      "end": 15.44
+    },
+    {
+      "text": "an",
+      "type": "word",
+      "start": 15.52,
+      "end": 15.6
+    },
+    {
+      "text": "isolated",
+      "type": "word",
+      "start": 15.68,
+      "end": 16.16
+    },
+    {
+      "text": "evaluation",
+      "type": "word",
+      "start": 16.52,
+      "end": 16.88
+    },
+    {
+      "text": "with",
+      "type": "word",
+      "start": 16.96,
+      "end": 17.12
+    },
+    {
+      "text": "synthetic",
+      "type": "word",
+      "start": 17.24,
+      "end": 17.52
+    },
+    {
+      "text": "products",
+      "type": "word",
+      "start": 17.6,
+      "end": 18.0
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 18.08,
+      "end": 18.16
+    },
+    {
+      "text": "scripted",
+      "type": "word",
+      "start": 18.24,
+      "end": 18.64
+    },
+    {
+      "text": "browser",
+      "type": "word",
+      "start": 18.72,
+      "end": 19.04
+    },
+    {
+      "text": "traffic.",
+      "type": "word",
+      "start": 19.28,
+      "end": 19.68
+    },
+    {
+      "text": "Recommendation",
+      "type": "word",
+      "start": 19.84,
+      "end": 20.56
+    },
+    {
+      "text": "ranking",
+      "type": "word",
+      "start": 20.76,
+      "end": 20.96
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 21.0,
+      "end": 21.04
+    },
+    {
+      "text": "deterministic",
+      "type": "word",
+      "start": 21.12,
+      "end": 21.84
+    },
+    {
+      "text": "here.",
+      "type": "word",
+      "start": 21.96,
+      "end": 22.4
+    },
+    {
+      "text": "It",
+      "type": "word",
+      "start": 22.48,
+      "end": 22.52
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 22.56,
+      "end": 22.72
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 22.8,
+      "end": 22.96
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 23.04,
+      "end": 23.12
+    },
+    {
+      "text": "live",
+      "type": "word",
+      "start": 23.24,
+      "end": 23.36
+    },
+    {
+      "text": "model",
+      "type": "word",
+      "start": 23.44,
+      "end": 23.68
+    },
+    {
+      "text": "demonstration,",
+      "type": "word",
+      "start": 23.72,
+      "end": 24.56
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 24.6,
+      "end": 24.64
+    },
+    {
+      "text": "these",
+      "type": "word",
+      "start": 24.72,
+      "end": 24.88
+    },
+    {
+      "text": "identities",
+      "type": "word",
+      "start": 24.96,
+      "end": 25.52
+    },
+    {
+      "text": "do",
+      "type": "word",
+      "start": 25.6,
+      "end": 25.68
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 25.76,
+      "end": 25.92
+    },
+    {
+      "text": "represent",
+      "type": "word",
+      "start": 26.0,
+      "end": 26.4
+    },
+    {
+      "text": "real",
+      "type": "word",
+      "start": 26.56,
+      "end": 26.72
+    },
+    {
+      "text": "customers.",
+      "type": "word",
+      "start": 26.8,
+      "end": 27.92
+    },
+    {
+      "text": "First,",
+      "type": "word",
+      "start": 28.12,
+      "end": 28.48
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 28.52,
+      "end": 28.56
+    },
+    {
+      "text": "control",
+      "type": "word",
+      "start": 28.64,
+      "end": 28.96
+    },
+    {
+      "text": "presents",
+      "type": "word",
+      "start": 29.04,
+      "end": 29.36
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 29.4,
+      "end": 29.44
+    },
+    {
+      "text": "recommendation",
+      "type": "word",
+      "start": 29.68,
+      "end": 30.24
+    },
+    {
+      "text": "without",
+      "type": "word",
+      "start": 30.44,
+      "end": 30.64
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 30.68,
+      "end": 30.72
+    },
+    {
+      "text": "additional",
+      "type": "word",
+      "start": 30.92,
+      "end": 31.12
+    },
+    {
+      "text": "budget",
+      "type": "word",
+      "start": 31.2,
+      "end": 31.44
+    },
+    {
+      "text": "summary.",
+      "type": "word",
+      "start": 31.52,
+      "end": 32.24
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 32.32,
+      "end": 32.4
+    },
+    {
+      "text": "treatment",
+      "type": "word",
+      "start": 32.44,
+      "end": 32.88
+    },
+    {
+      "text": "adds",
+      "type": "word",
+      "start": 32.96,
+      "end": 33.12
+    },
+    {
+      "text": "transparent",
+      "type": "word",
+      "start": 33.2,
+      "end": 33.68
+    },
+    {
+      "text": "information",
+      "type": "word",
+      "start": 33.76,
+      "end": 34.32
+    },
+    {
+      "text": "from",
+      "type": "word",
+      "start": 34.4,
+      "end": 34.48
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 34.56,
+      "end": 34.64
+    },
+    {
+      "text": "same",
+      "type": "word",
+      "start": 34.72,
+      "end": 34.88
+    },
+    {
+      "text": "authoritative",
+      "type": "word",
+      "start": 34.96,
+      "end": 35.6
+    },
+    {
+      "text": "catalog.",
+      "type": "word",
+      "start": 35.88,
+      "end": 36.48
+    },
+    {
+      "text": "With",
+      "type": "word",
+      "start": 36.56,
+      "end": 36.64
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 36.72,
+      "end": 36.8
+    },
+    {
+      "text": "thirty",
+      "type": "word",
+      "start": 36.84,
+      "end": 36.96
+    },
+    {
+      "text": "dollar",
+      "type": "word",
+      "start": 37.12,
+      "end": 37.28
+    },
+    {
+      "text": "budget",
+      "type": "word",
+      "start": 37.36,
+      "end": 37.76
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 37.84,
+      "end": 37.92
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 37.973,
+      "end": 38.027
+    },
+    {
+      "text": "lamp",
+      "type": "word",
+      "start": 38.08,
+      "end": 38.32
+    },
+    {
+      "text": "priced",
+      "type": "word",
+      "start": 38.4,
+      "end": 38.64
+    },
+    {
+      "text": "at",
+      "type": "word",
+      "start": 38.68,
+      "end": 38.72
+    },
+    {
+      "text": "twenty",
+      "type": "word",
+      "start": 38.8,
+      "end": 38.96
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 39.04,
+      "end": 39.2
+    },
+    {
+      "text": "dollars",
+      "type": "word",
+      "start": 39.28,
+      "end": 39.6
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 39.68,
+      "end": 39.76
+    },
+    {
+      "text": "ninety",
+      "type": "word",
+      "start": 39.8,
+      "end": 40.0
+    },
+    {
+      "text": "nine",
+      "type": "word",
+      "start": 40.04,
+      "end": 40.08
+    },
+    {
+      "text": "cents,",
+      "type": "word",
+      "start": 40.24,
+      "end": 40.8
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 40.84,
+      "end": 40.88
+    },
+    {
+      "text": "remaining",
+      "type": "word",
+      "start": 41.12,
+      "end": 41.36
+    },
+    {
+      "text": "budget",
+      "type": "word",
+      "start": 41.52,
+      "end": 41.68
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 41.76,
+      "end": 41.92
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 42.0,
+      "end": 42.08
+    },
+    {
+      "text": "dollars",
+      "type": "word",
+      "start": 42.24,
+      "end": 42.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 42.72,
+      "end": 42.8
+    },
+    {
+      "text": "one",
+      "type": "word",
+      "start": 42.88,
+      "end": 42.96
+    },
+    {
+      "text": "cent.",
+      "type": "word",
+      "start": 43.04,
+      "end": 43.68
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 43.76,
+      "end": 43.84
+    },
+    {
+      "text": "shopper",
+      "type": "word",
+      "start": 43.96,
+      "end": 44.16
+    },
+    {
+      "text": "can",
+      "type": "word",
+      "start": 44.24,
+      "end": 44.32
+    },
+    {
+      "text": "select",
+      "type": "word",
+      "start": 44.4,
+      "end": 44.64
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 44.72,
+      "end": 44.8
+    },
+    {
+      "text": "item",
+      "type": "word",
+      "start": 44.88,
+      "end": 45.2
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 45.24,
+      "end": 45.28
+    },
+    {
+      "text": "create",
+      "type": "word",
+      "start": 45.36,
+      "end": 45.6
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 45.68,
+      "end": 45.76
+    },
+    {
+      "text": "real,",
+      "type": "word",
+      "start": 45.84,
+      "end": 46.16
+    },
+    {
+      "text": "persisted",
+      "type": "word",
+      "start": 46.4,
+      "end": 46.72
+    },
+    {
+      "text": "quote.",
+      "type": "word",
+      "start": 46.8,
+      "end": 47.52
+    },
+    {
+      "text": "That",
+      "type": "word",
+      "start": 47.6,
+      "end": 47.68
+    },
+    {
+      "text": "successful",
+      "type": "word",
+      "start": 47.76,
+      "end": 48.24
+    },
+    {
+      "text": "server",
+      "type": "word",
+      "start": 48.32,
+      "end": 48.64
+    },
+    {
+      "text": "action",
+      "type": "word",
+      "start": 48.72,
+      "end": 48.96
+    },
+    {
+      "text": "records",
+      "type": "word",
+      "start": 49.04,
+      "end": 49.52
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 49.56,
+      "end": 49.6
+    },
+    {
+      "text": "conversion",
+      "type": "word",
+      "start": 49.84,
+      "end": 50.08
+    },
+    {
+      "text": "event:",
+      "type": "word",
+      "start": 50.24,
+      "end": 50.72
+    },
+    {
+      "text": "cart",
+      "type": "word",
+      "start": 50.84,
+      "end": 50.96
+    },
+    {
+      "text": "quote",
+      "type": "word",
+      "start": 51.04,
+      "end": 51.28
+    },
+    {
+      "text": "created.",
+      "type": "word",
+      "start": 51.36,
+      "end": 52.24
+    },
+    {
+      "text": "A",
+      "type": "word",
+      "start": 52.32,
+      "end": 52.4
+    },
+    {
+      "text": "quote",
+      "type": "word",
+      "start": 52.48,
+      "end": 52.72
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 52.8,
+      "end": 52.88
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 52.96,
+      "end": 53.0
+    },
+    {
+      "text": "review",
+      "type": "word",
+      "start": 53.04,
+      "end": 53.36
+    },
+    {
+      "text": "step,",
+      "type": "word",
+      "start": 53.44,
+      "end": 53.92
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 54.0,
+      "end": 54.16
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 54.187,
+      "end": 54.213
+    },
+    {
+      "text": "completed",
+      "type": "word",
+      "start": 54.24,
+      "end": 54.64
+    },
+    {
+      "text": "purchase.",
+      "type": "word",
+      "start": 54.72,
+      "end": 55.52
+    },
+    {
+      "text": "No",
+      "type": "word",
+      "start": 55.6,
+      "end": 55.76
+    },
+    {
+      "text": "funds",
+      "type": "word",
+      "start": 55.84,
+      "end": 56.16
+    },
+    {
+      "text": "move",
+      "type": "word",
+      "start": 56.24,
+      "end": 56.48
+    },
+    {
+      "text": "in",
+      "type": "word",
+      "start": 56.52,
+      "end": 56.56
+    },
+    {
+      "text": "this",
+      "type": "word",
+      "start": 56.64,
+      "end": 56.72
+    },
+    {
+      "text": "workflow.",
+      "type": "word",
+      "start": 56.8,
+      "end": 57.6
+    },
+    {
+      "text": "Flagsmith",
+      "type": "word",
+      "start": 57.92,
+      "end": 58.4
+    },
+    {
+      "text": "assigns",
+      "type": "word",
+      "start": 58.6,
+      "end": 58.84
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 58.88,
+      "end": 58.92
+    },
+    {
+      "text": "experience",
+      "type": "word",
+      "start": 58.96,
+      "end": 59.52
+    },
+    {
+      "text": "using",
+      "type": "word",
+      "start": 59.6,
+      "end": 59.84
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 59.92,
+      "end": 60.0
+    },
+    {
+      "text": "fifty",
+      "type": "word",
+      "start": 60.04,
+      "end": 60.24
+    },
+    {
+      "text": "fifty",
+      "type": "word",
+      "start": 60.4,
+      "end": 60.64
+    },
+    {
+      "text": "rollout.",
+      "type": "word",
+      "start": 60.72,
+      "end": 61.52
+    },
+    {
+      "text": "Its",
+      "type": "word",
+      "start": 61.6,
+      "end": 61.68
+    },
+    {
+      "text": "Python",
+      "type": "word",
+      "start": 61.76,
+      "end": 62.16
+    },
+    {
+      "text": "S",
+      "type": "word",
+      "start": 62.24,
+      "end": 62.32
+    },
+    {
+      "text": "D",
+      "type": "word",
+      "start": 62.4,
+      "end": 62.48
+    },
+    {
+      "text": "K",
+      "type": "word",
+      "start": 62.6,
+      "end": 62.72
+    },
+    {
+      "text": "records",
+      "type": "word",
+      "start": 62.8,
+      "end": 63.12
+    },
+    {
+      "text": "exposure",
+      "type": "word",
+      "start": 63.2,
+      "end": 63.76
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 63.8,
+      "end": 63.84
+    },
+    {
+      "text": "conversion",
+      "type": "word",
+      "start": 63.92,
+      "end": 64.48
+    },
+    {
+      "text": "against",
+      "type": "word",
+      "start": 64.64,
+      "end": 64.8
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 64.88,
+      "end": 64.96
+    },
+    {
+      "text": "same",
+      "type": "word",
+      "start": 65.04,
+      "end": 65.28
+    },
+    {
+      "text": "pseudonymous",
+      "type": "word",
+      "start": 65.36,
+      "end": 65.92
+    },
+    {
+      "text": "identity.",
+      "type": "word",
+      "start": 66.0,
+      "end": 66.72
+    },
+    {
+      "text": "Events",
+      "type": "word",
+      "start": 66.96,
+      "end": 67.28
+    },
+    {
+      "text": "flow",
+      "type": "word",
+      "start": 67.36,
+      "end": 67.6
+    },
+    {
+      "text": "into",
+      "type": "word",
+      "start": 67.68,
+      "end": 67.84
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 67.88,
+      "end": 67.92
+    },
+    {
+      "text": "connected",
+      "type": "word",
+      "start": 68.16,
+      "end": 68.4
+    },
+    {
+      "text": "PostgreSQL",
+      "type": "word",
+      "start": 68.48,
+      "end": 69.36
+    },
+    {
+      "text": "experimentation",
+      "type": "word",
+      "start": 69.64,
+      "end": 70.24
+    },
+    {
+      "text": "warehouse.",
+      "type": "word",
+      "start": 70.32,
+      "end": 70.96
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 71.12,
+      "end": 71.2
+    },
+    {
+      "text": "interface,",
+      "type": "word",
+      "start": 71.28,
+      "end": 72.0
+    },
+    {
+      "text": "event",
+      "type": "word",
+      "start": 72.16,
+      "end": 72.32
+    },
+    {
+      "text": "ledger",
+      "type": "word",
+      "start": 72.4,
+      "end": 72.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 72.8,
+      "end": 72.96
+    },
+    {
+      "text": "provider",
+      "type": "word",
+      "start": 73.04,
+      "end": 73.44
+    },
+    {
+      "text": "results",
+      "type": "word",
+      "start": 73.64,
+      "end": 73.84
+    },
+    {
+      "text": "are",
+      "type": "word",
+      "start": 73.92,
+      "end": 74.08
+    },
+    {
+      "text": "independently",
+      "type": "word",
+      "start": 74.16,
+      "end": 74.8
+    },
+    {
+      "text": "inspectable.",
+      "type": "word",
+      "start": 75.0,
+      "end": 75.72
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 76.0,
+      "end": 76.08
+    },
+    {
+      "text": "recorded",
+      "type": "word",
+      "start": 76.24,
+      "end": 76.48
+    },
+    {
+      "text": "snapshot",
+      "type": "word",
+      "start": 76.56,
+      "end": 77.04
+    },
+    {
+      "text": "contains",
+      "type": "word",
+      "start": 77.12,
+      "end": 77.6
+    },
+    {
+      "text": "two",
+      "type": "word",
+      "start": 77.68,
+      "end": 77.76
+    },
+    {
+      "text": "hundred",
+      "type": "word",
+      "start": 77.84,
+      "end": 78.0
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 78.08,
+      "end": 78.16
+    },
+    {
+      "text": "five",
+      "type": "word",
+      "start": 78.24,
+      "end": 78.32
+    },
+    {
+      "text": "exposed",
+      "type": "word",
+      "start": 78.4,
+      "end": 78.88
+    },
+    {
+      "text": "identities",
+      "type": "word",
+      "start": 78.96,
+      "end": 79.52
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 79.6,
+      "end": 79.76
+    },
+    {
+      "text": "one",
+      "type": "word",
+      "start": 79.84,
+      "end": 80.0
+    },
+    {
+      "text": "hundred",
+      "type": "word",
+      "start": 80.08,
+      "end": 80.24
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 80.32,
+      "end": 80.36
+    },
+    {
+      "text": "two",
+      "type": "word",
+      "start": 80.4,
+      "end": 80.48
+    },
+    {
+      "text": "quote",
+      "type": "word",
+      "start": 80.64,
+      "end": 80.88
+    },
+    {
+      "text": "conversions.",
+      "type": "word",
+      "start": 80.96,
+      "end": 81.6
+    },
+    {
+      "text": "Control",
+      "type": "word",
+      "start": 81.92,
+      "end": 82.32
+    },
+    {
+      "text": "converted",
+      "type": "word",
+      "start": 82.4,
+      "end": 82.8
+    },
+    {
+      "text": "at",
+      "type": "word",
+      "start": 82.88,
+      "end": 82.96
+    },
+    {
+      "text": "about",
+      "type": "word",
+      "start": 83.08,
+      "end": 83.2
+    },
+    {
+      "text": "fifty",
+      "type": "word",
+      "start": 83.28,
+      "end": 83.52
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 83.68,
+      "end": 83.92
+    },
+    {
+      "text": "nine",
+      "type": "word",
+      "start": 84.0,
+      "end": 84.08
+    },
+    {
+      "text": "percent;",
+      "type": "word",
+      "start": 84.16,
+      "end": 84.88
+    },
+    {
+      "text": "treatment",
+      "type": "word",
+      "start": 84.96,
+      "end": 85.36
+    },
+    {
+      "text": "at",
+      "type": "word",
+      "start": 85.44,
+      "end": 85.6
+    },
+    {
+      "text": "forty",
+      "type": "word",
+      "start": 85.72,
+      "end": 85.88
+    },
+    {
+      "text": "eight",
+      "type": "word",
+      "start": 85.92,
+      "end": 86.0
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 86.16,
+      "end": 86.4
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 86.44,
+      "end": 86.48
+    },
+    {
+      "text": "percent.",
+      "type": "word",
+      "start": 86.64,
+      "end": 87.44
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 87.48,
+      "end": 87.52
+    },
+    {
+      "text": "estimated",
+      "type": "word",
+      "start": 87.6,
+      "end": 88.0
+    },
+    {
+      "text": "treatment",
+      "type": "word",
+      "start": 88.08,
+      "end": 88.4
+    },
+    {
+      "text": "lift",
+      "type": "word",
+      "start": 88.48,
+      "end": 88.72
+    },
+    {
+      "text": "is",
+      "type": "word",
+      "start": 88.8,
+      "end": 88.88
+    },
+    {
+      "text": "negative",
+      "type": "word",
+      "start": 88.96,
+      "end": 89.36
+    },
+    {
+      "text": "four",
+      "type": "word",
+      "start": 89.44,
+      "end": 89.52
+    },
+    {
+      "text": "point",
+      "type": "word",
+      "start": 89.6,
+      "end": 89.84
+    },
+    {
+      "text": "nine",
+      "type": "word",
+      "start": 89.92,
+      "end": 90.0
+    },
+    {
+      "text": "percent,",
+      "type": "word",
+      "start": 90.08,
+      "end": 90.64
+    },
+    {
+      "text": "with",
+      "type": "word",
+      "start": 90.72,
+      "end": 90.8
+    },
+    {
+      "text": "an",
+      "type": "word",
+      "start": 90.84,
+      "end": 90.88
+    },
+    {
+      "text": "uncertainty",
+      "type": "word",
+      "start": 91.0,
+      "end": 91.44
+    },
+    {
+      "text": "interval",
+      "type": "word",
+      "start": 91.64,
+      "end": 91.84
+    },
+    {
+      "text": "that",
+      "type": "word",
+      "start": 91.92,
+      "end": 92.0
+    },
+    {
+      "text": "crosses",
+      "type": "word",
+      "start": 92.08,
+      "end": 92.48
+    },
+    {
+      "text": "zero.",
+      "type": "word",
+      "start": 92.56,
+      "end": 93.28
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 93.32,
+      "end": 93.36
+    },
+    {
+      "text": "dashboard",
+      "type": "word",
+      "start": 93.44,
+      "end": 94.0
+    },
+    {
+      "text": "favors",
+      "type": "word",
+      "start": 94.08,
+      "end": 94.4
+    },
+    {
+      "text": "control.",
+      "type": "word",
+      "start": 94.48,
+      "end": 95.36
+    },
+    {
+      "text": "We",
+      "type": "word",
+      "start": 95.44,
+      "end": 95.52
+    },
+    {
+      "text": "do",
+      "type": "word",
+      "start": 95.6,
+      "end": 95.68
+    },
+    {
+      "text": "not",
+      "type": "word",
+      "start": 95.8,
+      "end": 95.92
+    },
+    {
+      "text": "claim",
+      "type": "word",
+      "start": 96.04,
+      "end": 96.16
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 96.24,
+      "end": 96.32
+    },
+    {
+      "text": "demonstrated",
+      "type": "word",
+      "start": 96.4,
+      "end": 96.88
+    },
+    {
+      "text": "improvement",
+      "type": "word",
+      "start": 96.96,
+      "end": 97.36
+    },
+    {
+      "text": "in",
+      "type": "word",
+      "start": 97.44,
+      "end": 97.52
+    },
+    {
+      "text": "customer",
+      "type": "word",
+      "start": 97.68,
+      "end": 97.84
+    },
+    {
+      "text": "behavior,",
+      "type": "word",
+      "start": 97.92,
+      "end": 98.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 98.68,
+      "end": 98.72
+    },
+    {
+      "text": "we",
+      "type": "word",
+      "start": 98.8,
+      "end": 98.88
+    },
+    {
+      "text": "made",
+      "type": "word",
+      "start": 98.96,
+      "end": 99.2
+    },
+    {
+      "text": "no",
+      "type": "word",
+      "start": 99.28,
+      "end": 99.36
+    },
+    {
+      "text": "winning",
+      "type": "word",
+      "start": 99.44,
+      "end": 99.76
+    },
+    {
+      "text": "rollout.",
+      "type": "word",
+      "start": 99.92,
+      "end": 100.8
+    },
+    {
+      "text": "This",
+      "type": "word",
+      "start": 100.88,
+      "end": 100.96
+    },
+    {
+      "text": "synthetic",
+      "type": "word",
+      "start": 101.04,
+      "end": 101.44
+    },
+    {
+      "text": "run",
+      "type": "word",
+      "start": 101.52,
+      "end": 101.84
+    },
+    {
+      "text": "verifies",
+      "type": "word",
+      "start": 101.92,
+      "end": 102.4
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 102.48,
+      "end": 102.52
+    },
+    {
+      "text": "measurement",
+      "type": "word",
+      "start": 102.56,
+      "end": 102.88
+    },
+    {
+      "text": "pipeline;",
+      "type": "word",
+      "start": 102.96,
+      "end": 103.76
+    },
+    {
+      "text": "real",
+      "type": "word",
+      "start": 103.84,
+      "end": 104.08
+    },
+    {
+      "text": "adoption",
+      "type": "word",
+      "start": 104.2,
+      "end": 104.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 104.68,
+      "end": 104.72
+    },
+    {
+      "text": "a",
+      "type": "word",
+      "start": 104.8,
+      "end": 104.84
+    },
+    {
+      "text": "human",
+      "type": "word",
+      "start": 104.88,
+      "end": 105.2
+    },
+    {
+      "text": "traffic",
+      "type": "word",
+      "start": 105.36,
+      "end": 105.52
+    },
+    {
+      "text": "experiment",
+      "type": "word",
+      "start": 105.6,
+      "end": 106.16
+    },
+    {
+      "text": "remain",
+      "type": "word",
+      "start": 106.4,
+      "end": 106.64
+    },
+    {
+      "text": "separate",
+      "type": "word",
+      "start": 106.72,
+      "end": 107.04
+    },
+    {
+      "text": "steps.",
+      "type": "word",
+      "start": 107.24,
+      "end": 107.92
+    },
+    {
+      "text": "Both",
+      "type": "word",
+      "start": 108.04,
+      "end": 108.16
+    },
+    {
+      "text": "variants",
+      "type": "word",
+      "start": 108.4,
+      "end": 108.64
+    },
+    {
+      "text": "preserve",
+      "type": "word",
+      "start": 108.84,
+      "end": 109.04
+    },
+    {
+      "text": "catalog",
+      "type": "word",
+      "start": 109.12,
+      "end": 109.52
+    },
+    {
+      "text": "prices,",
+      "type": "word",
+      "start": 109.76,
+      "end": 110.24
+    },
+    {
+      "text": "stock",
+      "type": "word",
+      "start": 110.44,
+      "end": 110.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 110.72,
+      "end": 110.8
+    },
+    {
+      "text": "authorization.",
+      "type": "word",
+      "start": 110.88,
+      "end": 112.0
+    },
+    {
+      "text": "Durable",
+      "type": "word",
+      "start": 112.08,
+      "end": 112.4
+    },
+    {
+      "text": "event",
+      "type": "word",
+      "start": 112.48,
+      "end": 112.72
+    },
+    {
+      "text": "claims",
+      "type": "word",
+      "start": 112.8,
+      "end": 113.12
+    },
+    {
+      "text": "guard",
+      "type": "word",
+      "start": 113.2,
+      "end": 113.44
+    },
+    {
+      "text": "against",
+      "type": "word",
+      "start": 113.52,
+      "end": 113.76
+    },
+    {
+      "text": "duplicates,",
+      "type": "word",
+      "start": 113.8,
+      "end": 114.56
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 114.6,
+      "end": 114.64
+    },
+    {
+      "text": "an",
+      "type": "word",
+      "start": 114.72,
+      "end": 114.8
+    },
+    {
+      "text": "unavailable",
+      "type": "word",
+      "start": 114.88,
+      "end": 115.36
+    },
+    {
+      "text": "experimentation",
+      "type": "word",
+      "start": 115.44,
+      "end": 116.24
+    },
+    {
+      "text": "service",
+      "type": "word",
+      "start": 116.32,
+      "end": 116.72
+    },
+    {
+      "text": "preserves",
+      "type": "word",
+      "start": 116.8,
+      "end": 117.28
+    },
+    {
+      "text": "the",
+      "type": "word",
+      "start": 117.36,
+      "end": 117.44
+    },
+    {
+      "text": "core",
+      "type": "word",
+      "start": 117.52,
+      "end": 117.68
+    },
+    {
+      "text": "quote",
+      "type": "word",
+      "start": 117.76,
+      "end": 118.0
+    },
+    {
+      "text": "flow.",
+      "type": "word",
+      "start": 118.08,
+      "end": 118.8
+    },
+    {
+      "text": "The",
+      "type": "word",
+      "start": 118.84,
+      "end": 118.88
+    },
+    {
+      "text": "submission",
+      "type": "word",
+      "start": 119.12,
+      "end": 119.36
+    },
+    {
+      "text": "includes",
+      "type": "word",
+      "start": 119.6,
+      "end": 119.84
+    },
+    {
+      "text": "actual",
+      "type": "word",
+      "start": 120.04,
+      "end": 120.24
+    },
+    {
+      "text": "captures,",
+      "type": "word",
+      "start": 120.52,
+      "end": 121.04
+    },
+    {
+      "text": "result",
+      "type": "word",
+      "start": 121.2,
+      "end": 121.36
+    },
+    {
+      "text": "exports,",
+      "type": "word",
+      "start": 121.44,
+      "end": 122.16
+    },
+    {
+      "text": "tests",
+      "type": "word",
+      "start": 122.4,
+      "end": 122.64
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 122.72,
+      "end": 122.88
+    },
+    {
+      "text": "reproduction",
+      "type": "word",
+      "start": 122.96,
+      "end": 123.44
+    },
+    {
+      "text": "instructions.",
+      "type": "word",
+      "start": 123.52,
+      "end": 124.4
+    },
+    {
+      "text": "Deal",
+      "type": "word",
+      "start": 124.64,
+      "end": 124.8
+    },
+    {
+      "text": "Pilot",
+      "type": "word",
+      "start": 124.88,
+      "end": 125.2
+    },
+    {
+      "text": "A",
+      "type": "word",
+      "start": 125.28,
+      "end": 125.36
+    },
+    {
+      "text": "I",
+      "type": "word",
+      "start": 125.44,
+      "end": 125.68
+    },
+    {
+      "text": "makes",
+      "type": "word",
+      "start": 125.8,
+      "end": 125.92
+    },
+    {
+      "text": "commerce",
+      "type": "word",
+      "start": 126.0,
+      "end": 126.32
+    },
+    {
+      "text": "experimentation",
+      "type": "word",
+      "start": 126.4,
+      "end": 127.2
+    },
+    {
+      "text": "visible,",
+      "type": "word",
+      "start": 127.28,
+      "end": 127.92
+    },
+    {
+      "text": "auditable",
+      "type": "word",
+      "start": 128.0,
+      "end": 128.48
+    },
+    {
+      "text": "and",
+      "type": "word",
+      "start": 128.72,
+      "end": 128.88
+    },
+    {
+      "text": "honest.",
+      "type": "word",
+      "start": 129.04,
+      "end": 129.76
+    }
+  ]
+}

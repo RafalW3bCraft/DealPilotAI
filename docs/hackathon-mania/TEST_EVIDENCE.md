@@ -1555,3 +1555,23 @@ fresh pinned environment, generated isolated config and Compose validation pass.
 no exclusions added. No new provider instance, production operation or publication.
 See submissions/flagsmith/evidence/fresh-export.json. Publication approval remains
 pending, with exact public-candidate CI and actual submission still required.
+
+## 2026-11-29 — Narrated media candidate
+
+Starting source `aa32f9f`; media/documentation changes only. One ElevenLabs
+eleven_v4 speech take completed; Scribe transcription matches all 330 words of
+NARRATION.md. Caption timing is monotonic, with 39 blocks of at most two lines.
+All twelve layout bounds checks and per-scene encoders passed after documented
+local editing repairs. The final video/audio FFmpeg decode with `-xerror` exited0.
+Chromium loaded WATCH.html, advanced playback and sought to 3/38/52/86/125 seconds;
+all returned readyState4 and no media error. Final container: H.264/AAC,
+1920×1080,132.68s. Narration: −16.29 LUFS integrated, −1.26 dBTP true peak.
+The original silent edit retains SHA256
+`0a499c03599d806069f361367dd5ca19820e510c7ff2ff986d195d35220564ff`.
+
+No application test rerun, new experiment traffic, publication, deployment or
+submission is claimed. [Media provenance](submissions/flagsmith/evidence/narrated-video-provenance.json)
+records inputs, output hashes, voice/model, transcript, exact checks and failures.
+Gitleaks scanned the public submission directory (~20.30MB), exit0, no leaks.
+Private signed download URLs are ignored. Package artifact/provenance hashes
+and unchanged silent-video hash were independently recomputed and passed.

@@ -4,7 +4,9 @@ Toggle Wars **Track 01 — Test Something Real**. One question: does showing the
 recommended basket's authoritative prices, budget and remainder help shoppers
 reach quote review? The event is `cart_quote_created`, never a payment claim.
 
-[Demo video](DEMO.mp4) · [Results](RESULTS.html) · [genuine local evidence](LIVE_EVIDENCE.md) ·
+[Narrated demo video](DEMO_NARRATED.mp4) · [Local video player](WATCH.html) · [Captions](DEMO_NARRATED.srt) ·
+[Narration script](NARRATION.md) · [Original silent edit](DEMO.mp4) ·
+[Results](RESULTS.html) · [genuine local evidence](LIVE_EVIDENCE.md) ·
 [implementation](IMPLEMENTATION.md) · [tests](TEST_REPORT.md) ·
 [submission checklist](SUBMISSION_CHECKLIST.md) · [judge guide](JUDGE_GUIDE.md) ·
 [release gates](FINAL_RELEASE_GATE.md).

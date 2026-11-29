@@ -1,0 +1,180 @@
+1
+00:00:01,000 --> 00:00:05,540
+Deal Pilot A I helps shoppers explore a
+merchant’s catalog while keeping prices and
+
+2
+00:00:05,560 --> 00:00:07,980
+purchasing authority under server control.
+
+3
+00:00:08,200 --> 00:00:13,060
+For Toggle Wars, we tested a practical question:
+does clearer budget information help
+
+4
+00:00:13,080 --> 00:00:15,860
+shoppers move from recommendations to quote
+review?
+
+5
+00:00:16,040 --> 00:00:20,740
+This is an isolated evaluation with synthetic
+products and scripted browser traffic.
+
+6
+00:00:20,840 --> 00:00:23,460
+Recommendation ranking is deterministic here.
+
+7
+00:00:23,480 --> 00:00:27,780
+It is not a live model demonstration, and these
+identities do not represent real
+
+8
+00:00:27,800 --> 00:00:28,980
+customers.
+
+9
+00:00:29,120 --> 00:00:33,300
+First, the control presents the recommendation
+without the additional budget summary.
+
+10
+00:00:33,320 --> 00:00:37,540
+The treatment adds transparent information from
+the same authoritative catalog.
+
+11
+00:00:37,560 --> 00:00:41,140
+With a thirty dollar budget and a lamp priced at
+twenty four dollars and ninety nine
+
+12
+00:00:41,240 --> 00:00:44,740
+cents, the remaining budget is five dollars and
+one cent.
+
+13
+00:00:44,760 --> 00:00:48,580
+The shopper can select the item and create a
+real, persisted quote.
+
+14
+00:00:48,600 --> 00:00:53,300
+That successful server action records the
+conversion event: cart quote created.
+
+15
+00:00:53,320 --> 00:00:56,580
+A quote is a review step, not a completed
+purchase.
+
+16
+00:00:56,600 --> 00:00:58,660
+No funds move in this workflow.
+
+17
+00:00:58,920 --> 00:01:02,580
+Flagsmith assigns the experience using a fifty
+fifty rollout.
+
+18
+00:01:02,600 --> 00:01:06,980
+Its Python S D K records exposure and conversion
+against the same pseudonymous
+
+19
+00:01:07,000 --> 00:01:07,780
+identity.
+
+20
+00:01:07,960 --> 00:01:12,020
+Events flow into the connected PostgreSQL
+experimentation warehouse.
+
+21
+00:01:12,120 --> 00:01:16,780
+The interface, event ledger and provider results
+are independently inspectable.
+
+22
+00:01:17,000 --> 00:01:21,300
+The recorded snapshot contains two hundred and
+five exposed identities and one hundred
+
+23
+00:01:21,320 --> 00:01:22,660
+and two quote conversions.
+
+24
+00:01:22,920 --> 00:01:27,540
+Control converted at about fifty point nine
+percent; treatment at forty eight point four
+
+25
+00:01:27,640 --> 00:01:28,470
+percent.
+
+26
+00:01:28,480 --> 00:01:32,500
+The estimated treatment lift is negative four
+point nine percent, with an uncertainty
+
+27
+00:01:32,640 --> 00:01:34,310
+interval that crosses zero.
+
+28
+00:01:34,320 --> 00:01:36,420
+The dashboard favors control.
+
+29
+00:01:36,440 --> 00:01:40,820
+We do not claim a demonstrated improvement in
+customer behavior, and we made no winning
+
+30
+00:01:40,920 --> 00:01:41,860
+rollout.
+
+31
+00:01:41,880 --> 00:01:46,580
+This synthetic run verifies the measurement
+pipeline; real adoption and a human traffic
+
+32
+00:01:46,600 --> 00:01:48,980
+experiment remain separate steps.
+
+33
+00:01:49,040 --> 00:01:53,060
+Both variants preserve catalog prices, stock and
+authorization.
+
+34
+00:01:53,080 --> 00:01:57,300
+Durable event claims guard against duplicates,
+and an unavailable experimentation
+
+35
+00:01:57,320 --> 00:01:59,830
+service preserves the core quote flow.
+
+36
+00:01:59,840 --> 00:02:04,500
+The submission includes actual captures, result
+exports, tests and reproduction
+
+37
+00:02:04,520 --> 00:02:05,460
+instructions.
+
+38
+00:02:05,640 --> 00:02:09,940
+Deal Pilot A I makes commerce experimentation
+visible, auditable and
+
+39
+00:02:10,040 --> 00:02:10,820
+honest.

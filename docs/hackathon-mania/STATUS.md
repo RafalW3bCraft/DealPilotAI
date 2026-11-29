@@ -8,7 +8,17 @@ deploy, change production flags or submit forms without a later explicit
 instruction. The reviewed package at `d8d272c` stays local; published-candidate
 CI and public submission gates remain unmet. No publication action was taken.
 
-Updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
+Narrated presentation checkpoint, 2026-11-29: the preferred local video is now
+[DEMO_NARRATED.mp4](submissions/flagsmith/DEMO_NARRATED.mp4), 132.68 seconds at
+1080p, with one ElevenLabs English voiceover and 39 visible caption blocks.
+Twelve presentation chapters use actual app/provider captures and explanatory
+graphics. Full video/audio decode, Chromium playback/five seeks, exact 330-word
+transcription and loudness checks pass. The earlier silent edit is unchanged.
+[Local player](submissions/flagsmith/WATCH.html) ·
+[media provenance](submissions/flagsmith/evidence/narrated-video-provenance.json).
+No runtime code, experiment events, financial controls or publication changed.
+
+Runtime verification updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
 Runtime implementation: `72884d2`; operator helpers and tests: `68027e6`.
 The approved local Development experiment is running through the official Python
 SDK 6.3.0 and a connected PostgreSQL warehouse. Flagsmith and the durable ledger
@@ -19,7 +29,8 @@ The synthetic run does not establish a winner or human conversion improvement.
 
 [Package](submissions/flagsmith/README.md) · [actual results](submissions/flagsmith/evidence/flagsmith-results.json) ·
 [reconciliation](submissions/flagsmith/evidence/reconciliation.json) ·
-[126.96-second video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
+[Narrated video](submissions/flagsmith/DEMO_NARRATED.mp4) ·
+[original silent video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
 
 Verification: 99 focused tests pass with 94.12% scoped line-and-branch coverage
 in a fresh environment. Broad regression at `376ba87`: 1,439 passed, 246 skipped,

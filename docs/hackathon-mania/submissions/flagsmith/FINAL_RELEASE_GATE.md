@@ -30,5 +30,8 @@ The optional billing usage error and uncomputed separate exposure chart remain
 disclosed; primary metric results and exact exposure totals are verified.
 
 Final offline helper68027e6 passes99 focused checks; full376ba87 regression passed
-1,439 checks. Original runtime72884d2 remains frozen. Actual video126.96 seconds
-fully decodes; all sampled pages are reviewed. Publication and CI remain gates.
+1,439 checks. Original runtime72884d2 remains frozen. The final narrated video is
+132.68 seconds, 1080p, with an ElevenLabs English voiceover and visible captions.
+Full video/audio decode and Chromium playback/seeks pass. The original silent
+126.96-second edit is preserved. Publication and CI remain gates; adding narration
+does not establish human adoption, payment success or production readiness.

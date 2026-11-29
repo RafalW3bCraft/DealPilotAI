@@ -766,3 +766,28 @@ upload, deployment, production flag change or competition submission is authoriz
 by this response. Retain all implementation, tests, recordings and evidence;
 resume external publication only on a later explicit instruction. Public-candidate
 CI and actual submission remain open. No runtime or package artifact changed.
+
+## 2026-11-29 — ElevenLabs narrated final presentation
+
+Starting checkpoint: `aa32f9f89b355b97f18834e26261d7b0bfc6592c`, branch
+`hackathon-mania`. User explicitly requested ElevenLabs narration and presentation
+enhancement. One final take generated using the actually listed Jacob explainer
+voice and eleven_v4. Only sanitized script/audio were processed by ElevenLabs;
+the original app recording was not uploaded. No public video upload occurred.
+
+Delivered DEMO_NARRATED.mp4, 132.68s/1920×1080, with twelve chapters, actual
+captures, normalized English narration and 39 visible caption blocks. Added
+WATCH.html, poster, SRT, exact script, sanitized word timings and provenance.
+Updated package links, checklist and evidence manifest. Original silent MP4,
+actual source captures, private intermediate outputs and user task note preserved.
+
+Verification: Scribe's 330 words match the script exactly; all slide bounds pass;
+all scene encodes and final assembly exit0; full packaged video/audio decode
+passes; Chromium playback and five seeks pass; audio −16.29 LUFS / −1.26 dBTP.
+Layout overflow, interrupted batch and FFmpeg JSON parsing failures/resolutions
+are retained in the media provenance. No extra take or speech retry was charged.
+Application tests remain the earlier recorded results; no app source changed.
+
+Publication remains deferred by operator. Exact public-candidate CI, public video
+URL and competition submission remain open. This media edit does not change
+production, financial, adoption or other hackathon readiness.

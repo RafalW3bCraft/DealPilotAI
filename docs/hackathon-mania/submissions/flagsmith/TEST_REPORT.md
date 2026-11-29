@@ -73,3 +73,20 @@ commerce.env or operator credentials. Using the fresh pinned environment,
 configuration generation and Compose validation passed, then116 focused/bootstrap
 checks passed in17.44s. No second provider stack was started. A final history
 scan covered178 commits with no leaks found. [Fresh export evidence](evidence/fresh-export.json).
+
+## Narrated media verification — 2026-11-29
+
+Media changes only; no application regression or published-candidate CI is
+claimed for this edit. The one ElevenLabs speech take completed successfully.
+Scribe transcription exactly matches all 330 script words; 39 caption blocks have
+monotonic timestamps and at most two lines each. All twelve slide layouts fit
+the canvas. Each scene encoder and final assembly exited 0 after the recorded
+editing failures were repaired.
+
+The final H.264/AAC MP4 is 1920×1080 and 132.68 seconds. Full FFmpeg video/audio
+decode with `-xerror` passed. Chromium loaded WATCH.html, advanced playback and
+successfully sought to 3, 38, 52, 86 and 125 seconds with no media error. Final
+audio measures −16.29 LUFS and −1.26 dBTP; no clipping detected. The original
+silent video and provider captures retain their earlier hashes. No experiment
+events, public upload, rollout or submission were generated during editing.
+See [narrated provenance](evidence/narrated-video-provenance.json).
