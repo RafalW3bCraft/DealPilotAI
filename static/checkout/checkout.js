@@ -107,18 +107,52 @@
     });
   }
 
+  var acknowledgedExposures = new Set();
+  function acknowledgeRenderedExperiment(container, experiment) {
+    var token = experiment.exposure_token;
+    if (experiment.enrolled !== true ||
+        (experiment.variant !== 'control' && experiment.variant !== 'transparent_budget') ||
+        typeof token !== 'string' || !token || token.length > 512) { return; }
+    var card = container.querySelector('.dp-ai-card');
+    if (!card) { return; }
+    // Give the variation a paint opportunity, and ignore closed/replaced results.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (document.hidden || !card.isConnected || !card.getClientRects().length ||
+            container.querySelector('.dp-ai-card') !== card ||
+            acknowledgedExposures.has(token) || acknowledgedExposures.size >= 20) { return; }
+        acknowledgedExposures.add(token);
+        // Telemetry is one attempt per opaque token and never blocks shopping.
+        postJson('/api/shop/experiment/exposure', { token: token }).catch(function () {});
+      });
+    });
+  }
+
   function renderRecommendations(container, response) {
     container.replaceChildren();
+    var experiment = response.experiment || {};
+    var transparentBudget = experiment.enrolled === true && experiment.variant === 'transparent_budget';
     if (response.ai_disclaimer) {
       appendText(container, 'p', 'dp-alert dp-alert-warn dp-ai-disclaimer', response.ai_disclaimer);
     }
     var items = Array.isArray(response.items) ? response.items : [];
+    if (transparentBudget && items.length) {
+      renderBudgetBreakdown(container, experiment.transparency || {});
+    }
     items.forEach(function (item) {
       var card = document.createElement('article');
       card.className = 'dp-ai-card';
       appendText(card, 'h3', '', item.sku || 'Catalog product');
-      appendText(card, 'p', 'dp-card-price', (item.price || '') + ' ' + (item.currency || ''));
-      appendText(card, 'p', 'dp-card-reason', item.reason || '');
+      var price = appendText(card, 'p', 'dp-card-price', '');
+      if (transparentBudget) {
+        appendText(price, 'span', 'dp-price-label', 'Current catalog price');
+      }
+      appendText(price, 'span', '', (item.price || '') + ' ' + (item.currency || ''));
+      var reason = appendText(card, 'p', 'dp-card-reason', '');
+      if (transparentBudget) {
+        appendText(reason, 'strong', 'dp-reason-label', 'Why this fits: ');
+      }
+      appendText(reason, 'span', '', item.reason || '');
       var checkbox = Array.from(document.querySelectorAll('#dp-quote-form input[name="sel"]'))
         .find(function (input) { return input.value === item.sku && !input.disabled; });
       if (checkbox) {
@@ -151,6 +185,30 @@
     if (!items.length && !response.tradeoffs && !response.ai_disclaimer) {
       appendText(container, 'p', 'dp-muted', 'No catalog matches yet. Try a different description.');
     }
+    acknowledgeRenderedExperiment(container, experiment);
+  }
+
+  function renderBudgetBreakdown(container, summary) {
+    var panel = document.createElement('section');
+    panel.className = 'dp-budget-breakdown';
+    panel.setAttribute('aria-label', 'Recommendation budget breakdown');
+    appendText(panel, 'h3', '', 'Your recommendation budget');
+    var currency = typeof summary.currency === 'string' ? summary.currency : '';
+    var details = document.createElement('dl');
+    [['Your budget', summary.budget], ['Recommended basket', summary.total], ['Budget remaining', summary.remaining]]
+      .forEach(function (entry) {
+        if (!currency || typeof entry[1] !== 'string' || !entry[1]) { return; }
+        var row = document.createElement('div');
+        appendText(row, 'dt', '', entry[0]);
+        appendText(row, 'dd', '', entry[1] + ' ' + currency);
+        details.appendChild(row);
+      });
+    if (details.childElementCount) { panel.appendChild(details); }
+    if (!currency || typeof summary.remaining !== 'string' || !summary.remaining) {
+      appendText(panel, 'p', 'dp-budget-hint', 'Budget remaining is unavailable. Enter an optional budget; a breakdown requires prices in one catalog currency.');
+    }
+    appendText(panel, 'p', 'dp-budget-hint', 'These server-calculated amounts describe the recommended basket and are informational. Your cart is priced separately. This is not a quote, currency conversion, or settlement amount.');
+    container.appendChild(panel);
   }
 
   function bindAssistant(formId, queryId, resultsId) {
@@ -173,7 +231,12 @@
       output.replaceChildren();
       appendText(output, 'p', 'dp-muted', 'Searching the merchant catalog…');
 
-      postJson('/api/ai/recommend', { query: query })
+      var requestBody = { query: query };
+      var budgetInput = aiForm.querySelector('input[name="budget"]');
+      if (budgetInput && budgetInput.value.trim()) {
+        requestBody.budget = budgetInput.value.trim();
+      }
+      postJson('/api/ai/recommend', requestBody)
         .then(function (result) {
           if (!result.ok) {
             output.replaceChildren();

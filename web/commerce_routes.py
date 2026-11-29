@@ -490,6 +490,8 @@ def _populate_services(config, app, ext):
     ext['checkout_service'] = checkout_service
 
     ext['rate_bucket'] = _RateBucket(limit_per_minute=20)
+    from web.experimentation import configure_experiment
+    ext['experiment_workflow'] = configure_experiment(config, storage)
     ext['services_built'] = True
     return ext
 
@@ -693,13 +695,15 @@ def create_commerce_blueprint(config):
         if budget is not None:
             from decimal import Decimal, InvalidOperation
             try:
-                if isinstance(budget, bool) or not isinstance(budget, (int, float, str)):
+                if (isinstance(budget, bool) or not isinstance(budget, (int, float, str))
+                        or len(str(budget)) > 32):
                     raise ValueError('invalid budget')
                 budget = Decimal(str(budget))
-                if not budget.is_finite() or budget < 0:
+                if (not budget.is_finite() or budget < 0 or budget > Decimal('1000000000')
+                        or budget.as_tuple().exponent < -2):
                     raise ValueError('invalid budget')
             except (ValueError, InvalidOperation):
-                return jsonify({'error': 'budget must be a finite nonnegative amount'}), 400
+                return jsonify({'error': 'budget must be a finite nonnegative amount up to 1000000000 with at most two decimal places'}), 400
         try:
             if (not getattr(config, 'DEMO_MODE', False)
                     and not svc['catalog'].list_products()):
@@ -736,6 +740,8 @@ def create_commerce_blueprint(config):
         }
         if fallback:
             out['ai_disclaimer'] = 'deterministic ranking, not AI'
+        from web.experimentation import recommendation_experiment
+        recommendation_experiment(actor, out, svc.get('catalog'), budget)
         # Redacted agent session record (input hash only, no raw query).
         storage = svc.get('storage')
         if storage is not None and hasattr(storage, 'record_agent_session'):
@@ -749,6 +755,22 @@ def create_commerce_blueprint(config):
             except Exception as e:
                 logger.debug(f'agent session record failed: {e}')
         return jsonify(out)
+
+    @bp.route('/api/shop/experiment/exposure', methods=['POST'])
+    def experiment_exposure():
+        if not verify_csrf():
+            return jsonify(error='invalid or missing CSRF token'), 403
+        workflow = _services().get('experiment_workflow')
+        if workflow is None:
+            return jsonify(status='not_recorded')
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or set(data) != {'token'}:
+            return jsonify(error='An exposure token is required'), 400
+        try:
+            status = workflow.expose(current_actor_id(), data['token'])
+        except Exception:
+            return jsonify(status='delivery_unconfirmed'), 503
+        return jsonify(status=status)
 
     @bp.route('/api/intelligence/telegraph', methods=['POST'])
     def telegraph_intelligence():
@@ -900,6 +922,8 @@ def create_commerce_blueprint(config):
             quote_id = quote.get('quote_id')
         else:
             quote_id = getattr(quote, 'quote_id', None)
+        from web.experimentation import quote_conversion
+        quote_conversion(actor, quote_id)
         if _wants_json():
             return jsonify({'quote_id': quote_id, 'redirect': url_for('commerce.cart', quote_id=quote_id)})
         return redirect(url_for('commerce.cart', quote_id=quote_id))

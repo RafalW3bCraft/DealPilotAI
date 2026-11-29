@@ -47,8 +47,13 @@
       <label class="dp-visually-hidden" for="dp-ai-query">{{ labels.search }}</label>
       <input type="text" id="dp-ai-query" name="query" maxlength="500" required
              placeholder="Try “a compact desk lamp under $30”" autocomplete="off">
+      <label class="dp-assistant-budget" for="dp-ai-budget">Budget (optional)
+        <input type="number" id="dp-ai-budget" name="budget" min="0" step="0.01" inputmode="decimal"
+               aria-describedby="dp-ai-budget-hint" placeholder="30.00">
+      </label>
       <button type="submit" class="dp-btn dp-btn-primary">{{ labels.ask_ai }} <span aria-hidden="true">→</span></button>
     </form>
+    <p id="dp-ai-budget-hint" class="dp-assistant-hint">Optional budget uses the merchant catalog currency. No currency conversion is applied.</p>
     <p class="dp-assistant-hint">Recommendations are suggestions, not a purchase. Prices and availability are confirmed by the merchant catalog.</p>
     {% if not ai_provider_configured %}<p class="dp-assistant-hint" role="status">AI is not configured yet. Catalog-only suggestions remain available.</p>{% endif %}
     <div id="dp-ai-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
@@ -123,8 +128,13 @@
   <form id="dp-popup-form" class="dp-assistant-form">
     <label class="dp-visually-hidden" for="dp-popup-query">Describe what you need</label>
     <input type="text" id="dp-popup-query" name="query" maxlength="500" required placeholder="A desk lamp under $30" autocomplete="off">
+    <label class="dp-assistant-budget" for="dp-popup-budget">Budget (optional)
+      <input type="number" id="dp-popup-budget" name="budget" min="0" step="0.01" inputmode="decimal"
+             aria-describedby="dp-popup-budget-hint" placeholder="30.00">
+    </label>
     <button type="submit" class="dp-btn dp-btn-primary">Find options</button>
   </form>
+  <p id="dp-popup-budget-hint" class="dp-assistant-hint">Optional budget uses the merchant catalog currency. No currency conversion is applied.</p>
   <div id="dp-popup-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
 </dialog>
 {% endblock %}

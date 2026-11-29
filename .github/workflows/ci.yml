@@ -373,3 +373,54 @@ jobs:
           path: cortensor-contracts.xml
           if-no-files-found: warn
           retention-days: 14
+
+  flagsmith-experiment:
+    name: Flagsmith presentation experiment (synthetic SDK, real PostgreSQL, browser)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: dealpilot
+          POSTGRES_PASSWORD: ephemeral-flagsmith-test-password
+          POSTGRES_DB: dealpilot_flagsmith_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dealpilot -d dealpilot_flagsmith_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PYTHON_DOTENV_DISABLED: "1"
+      FLAGSMITH_TEST_POSTGRES_URL: postgresql://dealpilot:ephemeral-flagsmith-test-password@127.0.0.1:5432/dealpilot_flagsmith_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install and check pinned optional SDK
+        run: |
+          python -m pip install -r requirements-dev.txt -r requirements-flagsmith.txt
+          python -m pip check
+          python -m pip_audit -r requirements-flagsmith.txt
+          python -m playwright install --with-deps chromium
+      - name: Test event isolation, failure recovery, PostgreSQL and rendered presentation
+        run: >-
+          python -m pytest -q tests/commerce/test_flagsmith_experiment.py
+          tests/commerce/test_flagsmith_workflow.py
+          tests/commerce/test_flagsmith_workflow_adversarial.py
+          tests/commerce/test_flagsmith_routes.py tests/commerce/test_flagsmith_runner.py
+          tests/integration/test_flagsmith_postgres.py
+          tests/e2e/test_flagsmith_experience.py
+          --cov=integrations.flagsmith --cov=web.experimentation --cov-branch
+          --cov-fail-under=85 --cov-report=term-missing
+          --cov-report=xml:flagsmith-coverage.xml --junitxml=flagsmith-junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flagsmith-local-contract-evidence
+          path: |
+            flagsmith-coverage.xml
+            flagsmith-junit.xml
+          if-no-files-found: warn
+          retention-days: 14

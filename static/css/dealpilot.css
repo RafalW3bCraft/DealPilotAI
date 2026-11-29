@@ -324,7 +324,10 @@ select:focus-visible, textarea:focus-visible {
   font-weight: 680;
   white-space: nowrap;
 }
-.dp-assistant-form { display: flex; gap: .65rem; }
+.dp-assistant-form { display: flex; align-items: flex-end; gap: .65rem; }
+.dp-assistant-form > input { flex: 1; }
+.dp-assistant-budget { display: flex; flex: 0 1 12rem; flex-direction: column; gap: .35rem; min-width: 0; color: var(--dp-muted); font-size: .78rem; }
+.dp-assistant-form .dp-btn { min-height: 3rem; }
 .dp-assistant-form input, .dp-form-stack input {
   width: 100%;
   min-width: 0;
@@ -353,6 +356,15 @@ select:focus-visible, textarea:focus-visible {
 .dp-ai-card h3 { margin: 0; font-size: 1rem; }
 .dp-ai-card .dp-card-reason { grid-column: 1 / -1; margin: 0; color: var(--dp-muted); font-size: .88rem; }
 .dp-ai-card .dp-card-price { grid-column: 2; grid-row: 1; }
+.dp-price-label { display: block; margin-bottom: .2rem; color: var(--dp-muted); font-size: .72rem; font-weight: 500; }
+.dp-reason-label { color: var(--dp-ink); }
+.dp-budget-breakdown { min-width: 0; border: 1px solid #c9c6ec; border-radius: .85rem; padding: 1rem; background: #f4f3ff; overflow-wrap: anywhere; }
+.dp-budget-breakdown h3 { margin: 0 0 .75rem; font-size: 1rem; }
+.dp-budget-breakdown dl { display: grid; gap: .5rem; margin: 0; }
+.dp-budget-breakdown dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; }
+.dp-budget-breakdown dt { color: var(--dp-muted); font-size: .88rem; }
+.dp-budget-breakdown dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dp-budget-hint { margin: .75rem 0 0; color: var(--dp-muted); font-size: .78rem; line-height: 1.6; }
 .dp-ai-extra { margin: .2rem 0 0; color: #4d5870; font-size: .87rem; }
 .dp-ai-missing { margin: 0; padding-left: 1.2rem; color: var(--dp-muted); font-size: .85rem; }
 
@@ -561,6 +573,7 @@ select:focus-visible, textarea:focus-visible {
   .dp-section-heading h2 { font-size: 1.4rem; }
   .dp-assistant-tag { font-size: .66rem; padding: .3rem .5rem; }
   .dp-assistant-form { flex-direction: column; }
+  .dp-assistant-form > input, .dp-assistant-budget { width: 100%; flex: auto; }
   .dp-assistant-form .dp-btn { width: 100%; }
   .dp-grid { grid-template-columns: 1fr; gap: .75rem; }
   .dp-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: .8rem; padding: .7rem; }

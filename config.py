@@ -92,6 +92,10 @@ class Config:
         # Feature gates
         self.ENABLE_MERCHANT_CHECKOUT = os.getenv('ENABLE_MERCHANT_CHECKOUT', 'true').lower() in ('1', 'true', 'yes')
         self.ENABLE_EXTERNAL_AFFILIATE = os.getenv('ENABLE_EXTERNAL_AFFILIATE', 'false').lower() in ('1', 'true', 'yes')
+        self.FLAGSMITH_EXPERIMENT_ENABLED = os.getenv('FLAGSMITH_EXPERIMENT_ENABLED', 'false').lower() == 'true'
+        self.FLAGSMITH_IDENTITY_SECRET = os.getenv('FLAGSMITH_IDENTITY_SECRET', '').strip()
+        if self.FLAGSMITH_EXPERIMENT_ENABLED and len(self.FLAGSMITH_IDENTITY_SECRET) < 32:
+            raise RuntimeError('FLAGSMITH_IDENTITY_SECRET must be private and at least 32 characters')
         self.ENABLE_AMAZON_CREATORS = os.getenv('ENABLE_AMAZON_CREATORS', 'false').lower() == 'true'
         self.DISABLE_UNVERIFIED_AMAZON_SCRAPING = os.getenv('DISABLE_UNVERIFIED_AMAZON_SCRAPING', 'true').lower() in ('1', 'true', 'yes')
 
