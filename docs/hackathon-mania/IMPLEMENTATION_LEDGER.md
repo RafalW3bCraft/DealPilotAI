@@ -1,3 +1,25 @@
+# 2026-11-29 — Reactive response guards and reproducible offline compiler
+
+Branch hackathon-mania; source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`. RED18ad7e0→GREEN4fa3f11;
+compiler RED08255d3→GREENd43848e. Recursive duplicate keys, NaN/infinities and
+exponent overflow now rejected in RPC evidence, preserving Ethereum type guards.
+Compiler emits source-pinned review artifacts with constructor immutable/link
+references; templates cannot be deployed runtime identities. Read-only methods,
+financial authority and existing Omni contracts remain unchanged.
+
+Tests: Reactive112/91.65% selected lines+branches, independent runtime35; actual
+compiler6+independent6, local EVM suite and npm audit0. Final all-database Python:
+1,794/5 opt-in skips/38warnings/88.59% lines. [Evidence](evidence/post_flagsmith_candidate_2026-11-29.json).
+Independent merchant-scope review38 existing tests passes after interpreter repair;
+supplementary inline smoke18 not retained. No all-file production certification.
+
+Owner-scoped service/revision reads confirm00038 at100% traffic and recorded image
+digest; stale45d30c7 inherited source label noted. No hosted change. Added accurate
+unpaid Telegraph developer tutorial and isolated sample input; no paid inference.
+Native ECC/cache verified, fresh session activation pending; Flagsmith frozen as
+operator-confirmed submitted. User note/private env/main preserved. Remaining
+engineering plus external dependencies stay visible in BLOCKERS and dashboard.
+
 # 2026-11-29 — Post-Flagsmith credential/HTTP guards and submission reconciliation
 
 Branch `hackathon-mania`; verified runtime `face066b4557eae68ace39b614810e882501f90b`.

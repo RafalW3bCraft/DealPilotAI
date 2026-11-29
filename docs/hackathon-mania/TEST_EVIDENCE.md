@@ -1,5 +1,35 @@
 # Test evidence
 
+## 2026-11-29 — Final local candidate and Reactive offline build
+
+Source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`; Python code unchanged from4fa3f11 while separately tested
+CJS build landed. Final full command with all three explicitly disposable DB URLs:
+**1,794 passed /5 skipped /38 warnings,537.58s,88.59% lines**. The five skips are
+Aevum/BCH/Cortensor/Reactive/Telegraph opt-in genuine-provider probes. Actual
+PostgreSQL17.12/UTF8 and Chromium; synthetic identities/catalog/payment/model
+boundaries. [Commands, hashes and limits](evidence/post_flagsmith_candidate_2026-11-29.json).
+
+Reactive six-module Python112 passes with91.65% selected line+branch coverage;
+independent runtime35 passes plus adversarial checks. Compiler6 actual pinned-lib
+checks, independent6, local EVM suite, node syntax and npm audit pass. Guarded
+artifacts match separate invocations byte-for-byte; no deployed-runtime claim.
+[Build source/hash evidence](evidence/reactive_local_build_2026-11-29.json).
+
+Whole-project Ruff/compilation/pipcheck pass. Requirements.lock audit and Reactive
+npm audit report no known vulnerabilities. Exact-candidate CI remains unrun. Real
+x402 optional signer SDK compatibility is not verified; warnings are not hidden.
+One own-cluster restart failed because task socket/port options were omitted;
+dependent run interrupted, explicit options/connectivity verified, then final
+successful run. This did not stop any preexisting service or use hosted data.
+
+Scoped merchant review: original mixed selection34 passes/4 environment errors;
+correct interpreter rerun of those4 passes. Additional18 inline synthetic smoke
+assertions were not retained as a script; not presented as a reproducible artifact.
+[Independent review record](evidence/merchant_scoped_review_2026-11-29.json).
+
+Fresh read-only Cloud Run revision/digest corroborates the historical deployment;
+its inherited SHA label is stale. No deploy/push/spend/post/experiment traffic.
+
 ## 2026-11-29 — Telegraph credential and HTTP hardening
 
 Runtime source `face066b4557eae68ace39b614810e882501f90b`, local Python3.13.5. [Exact commands/results](evidence/telegraph_hardening_2026-11-29.json).

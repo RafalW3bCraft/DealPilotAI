@@ -1,3 +1,35 @@
+# Current scoped audit — 29 November 2026
+
+Runtime work: Telegraph `41b40c9`/`face066`, Reactive `4fa3f11`, offline build
+`d43848e`. Reviewed source is local, not deployed. Native ECC2.2.3 installed/cache
+verified; current-session guidance and independent review were applied; fresh
+native skill activation remains unverified. No claim that every repository file
+or function received a new independent audit.
+
+| Finding / scope | Evidence | Remediation and status |
+|---|---|---|
+| TG-01 high: configured key not bound to grant | Wrong-key synthetic regression | Digest of actual normalized header key checked before state mutation/HTTP; fixed and independently reviewed |
+| TG-02 high: aliases could partition held ceiling | Alias/key/legacy/revoked hold cases | Global sum across one canonical ledger; fixed, separate databases remain a deployment limitation |
+| TG-03 medium: migration lock lost by executescript | Concurrent legacy upgrade / failed DDL rollback | Individual statements under BEGIN IMMEDIATE; fixed |
+| TG-04 medium: ambiguous/unbounded provider input | Duplicate/nonfinite/deep/oversized/stream tests | Strict decoder and bounded closed response; fixed; optional x402 compatibility not exercised |
+| RX-01 medium: duplicate/nonfinite RPC evidence accepted | Eight failing RED cases, expanded nested/overflow checks | Recursive duplicate and nonfinite/overflow rejection;112 focused pass,91.65% scope coverage, independent35 pass |
+| RX-02 build prerequisite: compiled outputs discarded | Existing compilation only embedded in local EVM test | New pinned, deterministic offline artifact CLI;6 actual compiler tests, independent6; template is not deployed runtime |
+| Merchant publication / quote ownership | Directory/catalog/reservation/platform/auth source and tests | No material bypass found in this subset.38 existing tests pass after correcting review interpreter;18 additional synthetic HTTP assertions. Not a live Firebase/merchant audit |
+| Paid sponsor execution / operations | No independently verified Telegraph purchase or Reactive chain loop | Open release gates; source tests cannot supply genuine transaction, user adoption or operating acceptance |
+
+[Telegraph details](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md) ·
+[Reactive build evidence](evidence/reactive_local_build_2026-11-29.json) ·
+[Latest gates](PRODUCTION_GATES.md) · [Status](STATUS.md).
+
+Current hosted routes are available with empty catalog. Genuine provider trust,
+merchant data, deployment/permissions, refunds/disputes/shipping, negative-outcome
+inventory recovery, monitoring/restore and historical secret revocation remain.
+Local regression warnings and skipped genuine-provider tests are disclosed, not
+suppressed. Flagsmith is operator-confirmed submitted and frozen; no other entry
+is declared ready. The dated sections below are preserved historical snapshots.
+
+---
+
 # Current audit scope — 2026-11-27
 
 Limited account staging is deployed at ifdeal.tech on 45d30c7/revision 00033.

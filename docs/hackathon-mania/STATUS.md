@@ -1,6 +1,51 @@
 # Hackathon Mania status
 
-## Current checkpoint — post-Flagsmith Telegraph hardening
+## Latest checkpoint — Reactive build and full PostgreSQL regression
+
+Updated 2026-11-29T13:20:23.280536+00:00; branch `hackathon-mania`, source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`.
+Local checkpoints: Telegraph guards `41b40c9`/`face066`, Reactive RPC `4fa3f11`,
+reviewed offline compiler `d43848e`. No push or deployment; user note preserved.
+
+Final full Python: **1,794 passed /5 opt-in live skips /38 warnings in537.58s;
+88.59% overall lines**, actual disposable PostgreSQL17.12/UTF8 and Chromium.
+Focused Telegraph189/90.30% selected lines+branches; Reactive112/91.65%; genuine
+pinned compiler6 tests plus independent6 and existing local EVM checks pass.
+[Exact candidate evidence](evidence/post_flagsmith_candidate_2026-11-29.json).
+Python source was unchanged while the separately tested offline CJS build landed;
+no exact-candidate CI or real x402 signing compatibility is claimed.
+
+Reactive RPC now rejects ambiguous duplicate/nonfinite/overflow values. Offline
+build exports deterministic ABI/creation bytecode/runtime templates, immutables
+and compiler/library/source hashes, with guarded imports/new-only output.
+[Build evidence](evidence/reactive_local_build_2026-11-29.json). Templates are not
+deployed runtime pins. No actual origin→Reactive→callback or runtime AI evidence.
+Independent [merchant-scope review](evidence/merchant_scoped_review_2026-11-29.json)
+passed38 existing tests after resolving the stale review interpreter; no material
+bypass found in that subset. This is not a repository-wide production certificate.
+
+Fresh owner-scoped read confirms **00038-kow,100% traffic**, image digest matching
+the recorded7878875 release. The inherited app-git-sha label45d30c7 is stale;
+[metadata evidence](evidence/hosted_metadata_2026-11-29_post_flagsmith.json). First
+CLI metadata attempt failed; explicit previously authorized owner lookup succeeded without changing the default account or hosted configuration. Public
+HTTPS health/readiness/catalog200, catalog0. None of this local code is deployed.
+
+Flagsmith remains **SUBMITTED, operator-confirmed**, with exact receipt/submitted
+SHA/video pending and all package/media/results frozen. Native ECC installed and
+cache verified; new-session activation unverified. Telegraph still has account401,
+no useful paid selected-intent runtime or independent receipt. The fictional cable
+is isolated evaluation input; authentic merchant offerings remain unavailable.
+Three Creators API settings remain absent; affiliate offers cannot become stock.
+A truthful [discovery tutorial draft](submissions/telegraph/DEVELOPER_TUTORIAL.md)
+is prepared without claims of inference/payment or public posting.
+
+Next executable queue: [blockers](BLOCKERS.md), [Telegraph plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md),
+[all nine targets](SUBMISSION_DASHBOARD.md). Useful paid adapters, sponsor runtime/
+settlement, reviewed deployments and operations still require work and external
+inputs. Telegraph’s **1 December,23:59 UTC** cutoff is at risk while account access and
+qualifying paid execution remain unresolved. **Do not call the remaining
+submissions or platform production-ready.**
+
+## Earlier same-day checkpoint — Telegraph hardening
 
 Updated 2026-11-29T13:04:13.306525+00:00. Branch `hackathon-mania`, runtime source
 `face066b4557eae68ace39b614810e882501f90b`. No push or deployment; user task note preserved.

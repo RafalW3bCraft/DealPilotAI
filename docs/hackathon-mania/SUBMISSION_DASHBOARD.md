@@ -9,7 +9,7 @@ unsubmitted. [Previous dashboard](SUBMISSION_DASHBOARD_HISTORY_2026-11-29.md).
 | Priority / entry | Code and genuine evidence | Remaining qualifying work / state |
 |---|---|---|
 | P0 Telegraph | Capped experimental transport, bound credential/global ledger holds, atomic migrations and strict HTTP/schema preflight;189 focused tests90.30%. Current public schemas verified, account read 401. | BLOCKED qualification: selected useful intent runtime, trusted receipt verification, working account access, concrete authorized paid execution and demo. [Execution plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md). Engineering estimate2–5 days after provider evidence format/access, subject to review. |
-| P1 Reactive | Existing contracts and governed, durable three-leg AI advice worker locally tested/reviewed; no genuine loop | BLOCKED evidence: reviewed Omni build/deployment, authorized origin→Reactive→callback transactions, mapped catalog, actual AI result and <3min video. Rough2–4 engineering days plus deployment/faucet/operator dependencies. |
+| P1 Reactive | Existing contracts/advice worker plus strict RPC guards112 tests91.65% and reproducible offline compiler6+independent6/local EVM pass; no genuine loop | BLOCKED evidence: reviewed Omni deployment/runtime configuration, authorized origin→Reactive→callback transactions, mapped catalog, actual AI result and <3min video. Rough2–4 engineering days plus deployment/faucet/operator dependencies. |
 | P1 CMC | Historical actual authorized market-data response; deterministic merchant prices; integration/UI/tests present | BLOCKED eligibility: campaign-issued access and originality ruling, final useful agent demo/endpoints/API feedback and approved linked X post. Rough1–2 engineering days after ruling/access. |
 | P1 QDay | Protected quote/control-proof/consent/unsigned plan/receipt/stock/manual fulfillment UI locally tested; funded EOA observed | BLOCKED evidence: authentic offering/token terms/recipient, reviewed deployed asset/router, hosted cutover/grants/restore and actual buyer-approved tUSD8 payment. Rough2–4 engineering days plus operator/network work. |
 | P2 Cortensor | TESTED LIVE: two genuine model-backed SDK sample runs87dddde; findings and local video already exist | BLOCKED submission: controlling cutoff/official PR destination, final reproduction, operator review/publication. Rough0.5–1 engineering day after destination. Do not replace working SDK with echo. |
@@ -26,6 +26,6 @@ completion percentage. None of the remaining eight targets is SUBMISSION READY.
 
 Hosted HTTPS health/readiness/catalog all 200 at the fresh check; catalog 0. Real
 accounts were verified earlier by the operator; no new sign-in is fabricated.
-Latest deployment revision remains historical00038-kow/source7878875 unless
-independently re-inspected. New local source is not hosted. No push, deployment,
+Fresh owner-scoped metadata confirms00038-kow,100% traffic and recorded7878875 image
+digest. The inherited source label is stale; metadata is not a new deployment. New local source is not hosted. No push, deployment,
 public post, new contract, wallet action, credit transfer or submission performed.

@@ -1,0 +1,125 @@
+{
+  "checked_at_utc": "2026-11-29T13:14:31.499475+00:00",
+  "branch": "hackathon-mania",
+  "rpc_source_commit": "4fa3f11",
+  "build_source_commit": "d43848e",
+  "red_checkpoints": [
+    "18ad7e0",
+    "08255d3"
+  ],
+  "verification": {
+    "reactive_python_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/security/test_reactive_runtime.py tests/commerce/test_reactive.py tests/commerce/test_reactive_advisor.py tests/commerce/test_reactive_callback_evidence.py tests/commerce/test_reactive_replay_journal.py tests/commerce/test_reactive_verified_loop.py --cov=integrations.reactive --cov-branch --cov-report=term-missing --cov-fail-under=85",
+    "reactive_python_exit": 0,
+    "reactive_python_passed": 112,
+    "scoped_line_and_branch_coverage_percent": 91.65,
+    "runtime_module_coverage_percent": 98,
+    "independent_runtime_passed": 35,
+    "build_tests_command": "REACTIVE_LIB=/tmp/dealpilot-reactive-build-nov29-lib npm run test:build --prefix integrations/reactive",
+    "build_tests_passed": 6,
+    "independent_build_passed": 6,
+    "node_syntax": "both new CJS files pass node --check",
+    "local_evm_command": "REACTIVE_LIB=/tmp/dealpilot-reactive-build-nov29-lib npm test --prefix integrations/reactive",
+    "local_evm_exit": 0,
+    "local_evm_scope": "Existing synthetic system/callback/local in-memory EVM; not deployed chain evidence",
+    "npm_audit_command": "npm audit --prefix integrations/reactive --audit-level=low",
+    "npm_audit_exit": 0,
+    "npm_known_vulnerabilities": 0
+  },
+  "artifact": {
+    "sha256": "46a3fcd28ac42ab8e0fdee007b9029c28a8c9c8d8afe90f7fbabe5faa7baac37",
+    "bytes": 52352,
+    "matches_independent_build_bytes": true,
+    "compiler": {
+      "soljson_sha256": "90e9187293b8beac835a1e4809dd1d0b4d504965f3a6a84402d71ca7aed2b8c3",
+      "version": "0.8.39+commit.ce47f2c8.Emscripten.clang"
+    },
+    "settings_sha256": "466a6870b11d0a56d5bce9ac771877f41db45026c46a1b750be57a1e1d9f96aa",
+    "library_revision": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+    "source_hashes": [
+      {
+        "path": "integrations/reactive/contracts/PriceGuardCallback.sol",
+        "sha256": "0b984030ca3aaf3ab66ab6330276c35fa0d5eaf564e25d9614dd65099162ed53"
+      },
+      {
+        "path": "integrations/reactive/contracts/PriceGuardOrigin.sol",
+        "sha256": "3a4ea9ba7db25060021bab3567ad7cb7d1af4a26bfbd6698bbd6764c94a7a9e8"
+      },
+      {
+        "path": "integrations/reactive/contracts/PriceGuardReactive.sol",
+        "sha256": "aca802703407648f88126cf06a505272f5f7275077290e4316dd3b3d390e5e08"
+      }
+    ],
+    "import_hashes": [
+      {
+        "path": "@reactive/src/base/AbstractCallback.sol",
+        "sha256": "f8166bb9db209a4acdf7414e44be310f035c372a0193b171e39ce6d4e34eb658"
+      },
+      {
+        "path": "@reactive/src/base/AbstractPayer.sol",
+        "sha256": "95cc4bd413abbdd8ffa9e4d5e79d065738edd76c3a64d91e718cb74facc1fcf8"
+      },
+      {
+        "path": "@reactive/src/base/AbstractReactive.sol",
+        "sha256": "7959c24d24212a3bf2c28cb81d17c0f6e4afd7b686afca651458f454c3d5955b"
+      },
+      {
+        "path": "@reactive/src/interfaces/IPayable.sol",
+        "sha256": "a252de80e36106b3282639b0332ab3b2b3ec9c5988c1c50143fcaae23243af0b"
+      },
+      {
+        "path": "@reactive/src/interfaces/IPayer.sol",
+        "sha256": "f2cecd6b908e6309d0e05659813880f1b39f776ad2405442da4f23e417bb5803"
+      },
+      {
+        "path": "@reactive/src/interfaces/IReactive.sol",
+        "sha256": "be393dff0a45cf3573baa65445863efebbec6f57386dbbfd7b2f6eecd5b1f7b7"
+      },
+      {
+        "path": "@reactive/src/interfaces/ISubscriptionService.sol",
+        "sha256": "37dd66df40359371790c3ae94a5578747cdaf61d9a9a8a3cbb2e10c5abf2e1d2"
+      },
+      {
+        "path": "@reactive/src/interfaces/ISystemContract.sol",
+        "sha256": "d225610b491235444336626c65c2ab8b29f356d9e562edfbe7beac66e06f015c"
+      }
+    ],
+    "contracts": [
+      {
+        "name": "PriceGuardCallback",
+        "creation_bytecode_bytes": 2962,
+        "runtime_template_bytes": 2228,
+        "has_immutable_references": true,
+        "deployed_runtime_pin": false
+      },
+      {
+        "name": "PriceGuardOrigin",
+        "creation_bytecode_bytes": 644,
+        "runtime_template_bytes": 616,
+        "has_immutable_references": false,
+        "deployed_runtime_pin": false
+      },
+      {
+        "name": "PriceGuardReactive",
+        "creation_bytecode_bytes": 5380,
+        "runtime_template_bytes": 4256,
+        "has_immutable_references": true,
+        "deployed_runtime_pin": false
+      }
+    ]
+  },
+  "review_scope": [
+    "Strict RPC duplicate/nonfinite/overflow parsing; fixed read-only endpoints and downstream Ethereum validation preserved",
+    "Genuine pinned-library compiler, trusted import paths, clean/pinned Git blobs, exclusive0600 output and deterministic metadata",
+    "Runtime immutable templates are never promoted to deployed runtime pins; constructor/chain/deployed code must be verified independently"
+  ],
+  "limitations": [
+    "Output parent directories must be operator-controlled; no concurrent parent-directory replacement isolation is promised.",
+    "Offline build does not audit deployed code, configure recipients or deploy contracts.",
+    "No origin/Reactive/callback transactions, genuine runtime AI result or hackathon completion follows."
+  ],
+  "genuine_network_transactions": false,
+  "deployed": false,
+  "funds_spent": false,
+  "rpc_called_by_build": false,
+  "full_python_regression": "1794 passed,5 opt-in live skips,38 warnings;88.59% lines. See post_flagsmith_candidate_2026-11-29.json."
+}

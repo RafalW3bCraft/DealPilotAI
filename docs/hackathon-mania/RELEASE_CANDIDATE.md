@@ -1,5 +1,22 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Latest verified local source — d43848e
+
+Final Python1794 passed/5 opt-in live skips/38 warnings,88.59% overall lines;
+actual disposable PostgreSQL/Chromium. Telegraph189/90.30% scoped lines+branches,
+Reactive112/91.65%; offline compiler6+independent6 and local EVM suite pass.
+[Exact source/test limits](evidence/post_flagsmith_candidate_2026-11-29.json).
+No current-candidate CI/push/deploy, genuine sponsor purchase or actual chain loop.
+
+Fresh Cloud Run metadata confirms00038-kow at100% traffic with saved7878875 image
+digest; inherited45d30c7 label is stale. Hosted health/readiness/catalog200/catalog0.
+[Read-only evidence](evidence/hosted_metadata_2026-11-29_post_flagsmith.json).
+Fictional sample remains isolated; merchant-pilot/live-money and remaining sponsor
+submission gates stay open. Flagsmith is frozen/operator-confirmed SUBMITTED; exact
+submission artifacts unverified. Native ECC installed/cache verified; current-session
+activation unverified. The previous paragraphs below are historical checkpoints.
+
+
 ## Current local post-Flagsmith checkpoint
 
 Runtime source `face066b4557eae68ace39b614810e882501f90b`; unpromoted, no current-candidate CI.189 focused

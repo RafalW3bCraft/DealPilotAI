@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:01:35.398442+00:00",
+  "updated_utc": "2026-11-29T13:21:08.540054+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -240,7 +240,8 @@
         "integrations/reactive/advisor.py",
         "scripts/reactive_advice.py",
         "migrations/014_reactive_advice.sql",
-        "requirements-reactive.txt"
+        "requirements-reactive.txt",
+        "scripts/build_reactive.cjs"
       ],
       "test_files": [
         "tests/commerce/test_reactive.py",
@@ -250,19 +251,23 @@
         "tests/commerce/reactive_contracts.cjs",
         "tests/commerce/test_reactive_verified_loop.py",
         "tests/integration/test_reactive_advice_postgres.py",
-        "tests/security/test_reactive_runtime.py"
+        "tests/security/test_reactive_runtime.py",
+        "tests/commerce/reactive_build.cjs"
       ],
       "test_command": "",
-      "observed_result": "Reviewed local EVM contracts plus new runtime-pinned origin/Lasna/callback correlation and scoped durable AI worker; 122 focused synthetic-RPC/model checks (real PG/restore), independent 121+8 probes+restore. Fresh read-only public RPC chain IDs match all three testnets. No actual deployed transaction loop or genuine associated model run.",
+      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop.",
       "evidence_paths": [
         "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
-        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json"
+        "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
+        "docs/hackathon-mania/evidence/reactive_local_build_2026-11-29.json",
+        "docs/hackathon-mania/evidence/post_flagsmith_candidate_2026-11-29.json"
       ],
       "verified_commit": "",
       "blocker": "Genuine deployed loop/runtime pins, authentic merchant mapping, authorized inference, coordinated hosted DB/grants/restore/monitoring and event submission/recording remain.",
-      "next_action": "Prepare reviewed testnet deployment/unsigned operator plan, obtain specific wallet/deployment authorization, then verify actual receipts and an approved capped model run."
+      "next_action": "Prepare reviewed deployment/constructor/runtime manifests using compiled artifacts; obtain required Testnet deployment/inference approvals and authentic mapped catalog, then execute/verify a genuine correlated loop.",
+      "latest_local_guard_commit": "d43848e6d9ff846e7a63ddf7ad0946a43568b429"
     },
     {
       "id": "ALGO-EVENT-001",

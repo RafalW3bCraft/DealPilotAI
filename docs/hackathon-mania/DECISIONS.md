@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-11-29 — Compile artifacts separately from deployed evidence
+
+Reactive RPC evidence rejects duplicate fields recursively and non-finite/overflow
+numbers; Ethereum quantity/type validation remains independent. Keep fixed read
+methods/endpoints and do not treat an HTTP reply as a trusted on-chain event alone.
+
+Use a pinned clean Omni source and compiler to export deterministic ABI/creation
+bytecode/runtime templates with source/import/settings hashes. Guard file imports
+and new-only output, use trusted local parent directories and label constructor
+immutable templates explicitly. Never copy a template hash into deployed runtime
+policy. Future chain deployment/constructor/runtime-code checks require separate
+review and authorization. Preserve the operator-confirmed submitted experiment.
+
 ## 2026-11-29 — Freeze confirmed submission; fail closed on escrow and provider input
 
 Record Flagsmith SUBMITTED only as an operator statement until receipt/artifacts

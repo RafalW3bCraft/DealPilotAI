@@ -12,9 +12,10 @@ spending permissions are not granted by this statement.
    Credential binding/global cap, migrations and response parsing are repaired.
    The useful intent runtime, independent receipt verification and bounded actual
    transport are still incomplete. Account payment-method read remains401.
-2. Reactive: preserve the existing governed advice worker; finalize reviewed Omni
-   deployment/configuration and full event correlation before asking for testnet
+2. Reactive: preserve the existing governed advice worker; offline pinned compiler artifacts now pass6 tests and independent6; finalize
+   reviewed deployment/configuration and full event correlation before asking for testnet
    deployment and model-use authorization. No genuine three-leg loop exists.
+   RPC duplicate/nonfinite guards pass112 tests; no real on-chain loop or AI inference.
 3. CMC: preserve real API evidence and merchant-price separation. Resolve campaign
    entitlement/originality (client predates round opening), then final useful demo,
    feedback and approved linked social post.
@@ -50,3 +51,8 @@ spending permissions are not granted by this statement.
 
 Fresh HTTPS health/readiness/catalog all 200; offering count0. This is route
 availability, not financial, merchant-pilot or sponsor submission acceptance.
+
+Fresh owner-scoped metadata confirms00038-kow at100% traffic, with image digest
+matching recorded7878875 source. Inherited app-git-sha label45d30c7 is stale;
+correct it at the next approved rollout. New local candidate is not deployed.
+Final local Python1794/5 live skips/38warnings88.59%; operating/payment gates remain.
