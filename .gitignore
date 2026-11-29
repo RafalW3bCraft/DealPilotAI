@@ -28,3 +28,8 @@ test-results/
 .config/.semgrep/
 # Optional JavaScript integration dependencies; commit lockfiles, not packages.
 node_modules/
+
+# Local Flagsmith credentials and private bootstrap evidence.
+/flagsmith/.env
+/flagsmith/flagsmith.env
+/flagsmith/private/

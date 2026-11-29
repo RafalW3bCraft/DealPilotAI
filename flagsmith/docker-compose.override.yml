@@ -1,0 +1,30 @@
+x-local-environment: &local-environment
+  DATABASE_URL: postgresql://postgres:${LOCAL_FLAGSMITH_DB_PASSWORD:?}@postgres:5432/flagsmith
+  DJANGO_SECRET_KEY: ${LOCAL_FLAGSMITH_DJANGO_SECRET:?}
+  WAREHOUSE_CREDENTIALS_SECRET: ${LOCAL_FLAGSMITH_WAREHOUSE_SECRET:?}
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,flagsmith,flagsmith-task-processor
+  FLAGSMITH_DOMAIN: localhost:8000
+  EXPERIMENTATION_ENABLED: 'true'
+
+services:
+  postgres:
+    image: ${LOCAL_FLAGSMITH_POSTGRES_IMAGE:?}
+    container_name: dealpilot_flagsmith_postgres
+    environment:
+      POSTGRES_PASSWORD: ${LOCAL_FLAGSMITH_DB_PASSWORD:?}
+  migrate-db:
+    image: ${LOCAL_FLAGSMITH_IMAGE:?}
+    environment:
+      <<: *local-environment
+  flagsmith:
+    image: ${LOCAL_FLAGSMITH_IMAGE:?}
+    environment:
+      <<: *local-environment
+    ports: !override
+      - '127.0.0.1:8000:8000'
+  flagsmith-task-processor:
+    image: ${LOCAL_FLAGSMITH_IMAGE:?}
+    environment:
+      <<: *local-environment
+    ports: !override
+      - '127.0.0.1:8001:8000'

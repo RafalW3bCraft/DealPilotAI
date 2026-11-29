@@ -1,6 +1,7 @@
 .git
 **/node_modules
 **/target
+flagsmith/
 .cursor
 .venv
 .env*
