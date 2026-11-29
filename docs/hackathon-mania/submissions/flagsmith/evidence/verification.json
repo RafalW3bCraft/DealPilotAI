@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-11-29T09:12:05.047279+00:00",
+  "source_commit": "376ba87b6da7ca1845a1da5741d882a029fa19b9",
+  "runtime_commit": "72884d2a960e0b849d4a39cd5ecc30b296acab31",
+  "checks": [
+    {
+      "name": "focused_flagsmith",
+      "observed_result": "93 passed in25.49s;94.12% combined scoped line/branch",
+      "scope": "native SDK protocol mocked",
+      "raw_log_sha256": "9aff0bf56c461c1dd1b005f522885e729eb027581d8e10b6eb9f182a762421f3"
+    },
+    {
+      "name": "full_candidate",
+      "observed_result": "1439 passed246 skipped6 warnings in865.50s",
+      "scope": "actual application regression including browser tests; provider boundaries mocked",
+      "raw_log_sha256": "f4e90f1f2c53c9d654a9f67599a154f094473dd25d88078fa2ad3189c4b16178"
+    },
+    {
+      "name": "fresh_pinned_install",
+      "observed_result": "Pinned installation and pipcheck passed",
+      "scope": "new isolated virtual environment",
+      "raw_log_sha256": "f24a95d690896212e24a50122827d84f855033df30d0ee479c7c4592efdca0e4"
+    },
+    {
+      "name": "fresh_focused",
+      "observed_result": "93 passed in12.16s",
+      "scope": "same source in clean virtual environment",
+      "raw_log_sha256": "2fee54a6a7c537b86b254d9ae41ff53daa5941896886a59882de02133a41945d"
+    },
+    {
+      "name": "core_lock_audit",
+      "observed_result": "No known vulnerabilities found",
+      "scope": "requirements.lock",
+      "raw_log_sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+    },
+    {
+      "name": "history_secret_scan",
+      "observed_result": "176 commits scanned; no leaks found",
+      "scope": "existing historical exclusions unchanged",
+      "raw_log_sha256": "8500dcf6a5131125a4e803ba59c71cdaf6f1461cc32187fce8e36d3d93cb3473"
+    },
+    {
+      "name": "final_focused_with_recording_guards",
+      "observed_result": "99 passed in12.11s;94.12% scoped coverage",
+      "scope": "final68027e6; clean installed environment; experiment runtime72884d2 unchanged",
+      "raw_log_sha256": "185af31bfe3a6b7ae36dc1d14842e054956d60eeab189e0d2e6bd4d1c6a45e1a"
+    }
+  ],
+  "other_verified_checks": [
+    "Compilation of ai commerce paypal_checkout web core scripts tests integrations",
+    "Whole-repository Ruff",
+    "JavaScript node --check static/checkout/checkout.js",
+    "Shell syntax sh -n flagsmith/compose",
+    "Main and clean virtual-environment pipcheck",
+    "Scoped independent source review and28 browser tests; see TEST_REPORT.md",
+    "Disposable PostgreSQL2 tests; see postgresql.json",
+    "Credential-source exclusion passed70 candidate files; no values printed"
+  ],
+  "limits": [
+    "246 skips are not passed tests.",
+    "Six legacy UTC deprecations remain; none suppressed.",
+    "No exact published-candidate CI result yet.",
+    "No production settlement or human adoption claimed."
+  ],
+  "final_helper_commit": "68027e6567de3e34b53ae808e5392fdd35af3690"
+}

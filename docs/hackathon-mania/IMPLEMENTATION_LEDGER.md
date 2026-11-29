@@ -712,3 +712,40 @@ post-commit lost-response recovery, not mid-commit crash or hosted settlement.
 No runtime/image change from 45d30c7. All source/test/evidence paths in the 25-criterion
 registry resolve. Public controls remain unchanged; tracked checkpoint is committed
 separately from the operator's untracked task note.
+
+
+## 2026-11-29 — verified Track01 experiment and actual provider results
+
+Branch hackathon-mania; runtime72884d2; helper/test376ba87. Official SDK6.3.0,
+durable identity/scoped claims, render acknowledgment, deterministic authoritative
+budget treatment and server persisted-quote conversions implemented. Independent
+security review repaired namespace/schema/transport/Decimal/secret-init findings.
+93 focused checks pass with94.12% scoped combined coverage; independent UI28,
+disposable PostgreSQL2, broad working suite1428 passed/244 skipped/6 warnings.
+Actual local Flagsmith205 exposures/102 conversions reconcile with durable ledger
+and102 quotes. Main200 browser contexts plus4 diagnostic and1 video identities.
+No event deletion or forced assignment; diagnostic failures preserved. Real
+results show no demonstrated winner; traffic/catalog/ranking are synthetic.
+
+The helper's status display misread the results envelope;4 new regressions and
+actual GET verify the correction, raw responses retained. Registration and form
+access operator-confirmed. Actual recording/report/package prepared. Public
+candidate/video approval, CI and actual submission remain. Hosted merchant,
+financial and production operations unchanged. See submissions/flagsmith/README.md.
+
+Final source376ba87 rerun:1,439 passed/246 skipped/6 warnings in865.50s.
+Fresh isolated dependency install/pipcheck plus93 focused passes in12.16s;
+core and optional lock audits report no known vulnerabilities. Gitleaks scanned
+176 commits and submission assets without findings. Credential-source exclusion
+passed70 candidate files; a prior generic key-field match was only the public
+variation enum. Actual dashboard confirms flag/50-50 rollout/exposure totals;
+its billing-period404 and uncomputed separate chart are disclosed. No settings,
+refresh or rollout controls were clicked. See Track01 evidence for limitations.
+
+Final offline artifact guard68027e6 preserves existing evidence, uses per-output
+JSON and validates WebM containers;6 new guards pass and the full focused99-test
+suite passes in12.11s with94.12% coverage in the clean environment. No runtime
+experiment/commerce change since72884d2. The reviewed MP4 is126.96 seconds; full
+decode and app/control/quote/dashboard/report frame review passed. Original and
+intermediate recordings are retained; no new experiment events were generated.
+Source/video publication approval, exact-candidate CI and submission still pending.

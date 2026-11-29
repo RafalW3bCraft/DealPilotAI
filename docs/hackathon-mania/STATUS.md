@@ -1,6 +1,41 @@
 # Hackathon Mania status
 
-## Completed local checkpoint — Flagsmith setup
+## Current checkpoint — Toggle Wars Track 01
+
+Updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
+Runtime implementation: `72884d2`; operator helpers and tests: `68027e6`.
+The approved local Development experiment is running through the official Python
+SDK 6.3.0 and a connected PostgreSQL warehouse. Flagsmith and the durable ledger
+agree: control 112 exposures / 57 quote conversions; treatment 93 / 45. All 102
+quotes are persisted. Main traffic used 200 browser contexts; four diagnostic
+identities and one recorded walkthrough remain included in the total of 205.
+The synthetic run does not establish a winner or human conversion improvement.
+
+[Package](submissions/flagsmith/README.md) · [actual results](submissions/flagsmith/evidence/flagsmith-results.json) ·
+[reconciliation](submissions/flagsmith/evidence/reconciliation.json) ·
+[126.96-second video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
+
+Verification: 99 focused tests pass with 94.12% scoped line-and-branch coverage
+in a fresh environment. Broad regression at `376ba87`: 1,439 passed, 246 skipped,
+six legacy UTC deprecations; the later helper change only protects recording
+artifacts. Independent Chromium checks: 28 passed; disposable PostgreSQL: two
+passed. Compilation, Ruff, JavaScript/shell syntax, pipcheck, both dependency
+audits and secret scans pass. Dashboard flag/allocation/results are captured;
+its billing-period 404 and separate uncomputed chart are disclosed. No controls
+were clicked. Exact published-candidate CI is pending.
+
+Operator confirms registration and submission-form access. Remaining: reviewed
+source/video publication approval, candidate CI, accessible video URL and actual
+submission before **2026-11-29 14:30 UTC**. Nothing was submitted, pushed or publicly
+published in this checkpoint. Hosted financial controls and merchant data are
+unchanged. Local evaluation does not certify commercial production readiness.
+
+Installed ECC security-review, verification-loop and production-audit guidance
+was applied manually; native ECC CLI is unavailable. Independent scoped review
+completed and material findings were repaired. Root `.env`, private credentials,
+historical failures and the operator's untracked task note are preserved.
+
+## Historical local setup checkpoint — superseded for experiment status
 
 Updated 2026-11-29T07:22:33.548836+00:00, branch `hackathon-mania`. Verified implementation
 `7aed5a6bcad94e7533fecff008e96439798e43c1`; two local-only setup commits, no push or hosted deployment.

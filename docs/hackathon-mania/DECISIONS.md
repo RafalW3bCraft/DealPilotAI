@@ -422,3 +422,17 @@ one parameterized JOIN snapshot, and project list state/version from that
 validated row. Avoid historical-read locks across network activity. The repair
 passed 66 affected tests, independent 7 race cases plus 1 listing probe, and the
 exact-source optional CI job175/0. No double debit or funds loss was observed.
+
+
+## 2026-11-29 — Track01 collection and interpretation
+
+Use the official SDK and native keyed experiment; keep environment, experiment
+and identity configuration frozen. Claims are persisted before dispatch and
+uncertain attempts are not automatically replayed. Exposures follow rendering;
+conversion follows persisted quote success. Neither controls financial authority.
+
+Preserve interrupted diagnostics and show their events in the205/102 total.
+Synthetic behavior validates instrumentation, not human preference. Retain the
+actual dashboard's Control-winner label but do not infer business uplift or roll
+out a variant. Keep loopback evaluation, publication and production readiness
+separate. [Evidence and source](submissions/flagsmith/LIVE_EVIDENCE.md).

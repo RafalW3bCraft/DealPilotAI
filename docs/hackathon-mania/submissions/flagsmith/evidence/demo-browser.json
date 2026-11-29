@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "purpose": "one additional recorded walkthrough, always quote independent of variant",
+  "observed_at_utc": "2026-11-29T08:46:26.244859+00:00",
+  "variant": "transparent_budget",
+  "exposures": 1,
+  "quote_conversions": 1,
+  "payments": 0,
+  "report_included": true
+}

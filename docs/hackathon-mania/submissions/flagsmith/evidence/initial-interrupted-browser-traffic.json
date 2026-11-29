@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "started_at_utc": "2026-11-29T07:48:43.045101+00:00",
+  "observed_at_utc": "2026-11-29T07:48:56.795443+00:00",
+  "application_origin": "http://127.0.0.1:5058",
+  "scenario": "Every identity requests desk lamp with30USD budget. Quote action selected before assignment by SHA256(toggle-wars-neutral-v1:index) firstbyte<140.",
+  "limits": "Rendered DOM exposure, not proof of attention. Deterministic catalog ranking; synthetic goods; no payments.",
+  "requested_sessions": 200,
+  "completed_sessions": 1,
+  "counts": {
+    "control_exposures": 1,
+    "control_conversions": 0
+  },
+  "sessions": [
+    {
+      "index": 0,
+      "variant": "control",
+      "quote_created": false
+    }
+  ],
+  "error": "Error"
+}

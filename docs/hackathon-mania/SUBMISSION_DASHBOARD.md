@@ -6,7 +6,10 @@ fails; no actual protected agent/adoption evidence. This improves technical dept
 but does not qualify an entry. Registration/ACL/consent/dispatcher/runtime and
 legitimate user evidence remain. No public grant/funding/post/submission occurred.
 
-No entry is ready to submit. Limited public account/platform routes are now deployed; real hosted sign-in/owner/logout passed, while authentic merchant data remains pending. This activation
+Toggle Wars Track01 has a working real SDK/event/results pipeline and an actual
+local video; registration/form access operator-confirmed. Its [package](submissions/flagsmith/README.md)
+still needs approved source/video publication, exact-candidate CI and actual form
+submission. No entry is yet declared submitted or ready to submit. Limited public account/platform routes are now deployed; real hosted sign-in/owner/logout passed, while authentic merchant data remains pending. This activation
 does not satisfy a sponsor's mandatory runtime or transaction evidence.
 Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
 
@@ -20,6 +23,7 @@ signed-manifest/DKG checks. No new hosted feature, payment or submission.
 
 | Entry | Intended track | Outstanding qualifying evidence |
 |---|---|---|
+| Toggle Wars | Track01 — Test Something Real | Technical local workflow verified:205 exposures/102 quotes; synthetic traffic, no winner. Public reviewed source/video, candidate CI and actual submission remain |
 | Telegraph | Apps & Agents / Consumer Automation | Authorized capped purchase, trustworthy consumption/settlement receipt, useful paid result and recovery |
 | Reactive | Reactive Meets AI | Local contracts and new pinned three-leg correlation → PostgreSQL governed AI worker pass synthetic tests, independent review and restore/replay. [Preparation package](submissions/reactive/README.md) exists. Not deployed: actual origin/request/callback transactions, authentic mapped catalog, approved genuine inference, hosted operations and recording remain |
 | CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |

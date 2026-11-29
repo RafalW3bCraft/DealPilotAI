@@ -1,0 +1,75 @@
+{
+  "source": "Flagsmith local Development experiment 1; official CLI GET results",
+  "synthetic_traffic": true,
+  "results": {
+    "as_of": "2026-11-29T08:47:33.692547Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T08:47:33.230613Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "control": {
+              "n": 112,
+              "sum": 57.0,
+              "sum_squares": 57.0
+            },
+            "transparent_budget": {
+              "n": 93,
+              "sum": 45.0,
+              "sum_squares": 45.0
+            }
+          },
+          "inference": {
+            "transparent_budget": {
+              "lift": -0.04923599320882843,
+              "ci_low": -0.31465430100326874,
+              "ci_high": 0.21618231458561188,
+              "chance_to_win": 0.35808585287992556
+            }
+          },
+          "metric_id": 1,
+          "conversions_timeseries": {
+            "points": [
+              {
+                "bucket": "2026-11-29T07:00:00+00:00",
+                "converted_identities": {
+                  "transparent_budget": 1
+                }
+              },
+              {
+                "bucket": "2026-11-29T08:00:00+00:00",
+                "converted_identities": {
+                  "control": 57,
+                  "transparent_budget": 44
+                }
+              }
+            ],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-29T07:00:00+00:00",
+            "new_identities": {
+              "control": 1,
+              "transparent_budget": 1
+            }
+          },
+          {
+            "bucket": "2026-11-29T08:00:00+00:00",
+            "new_identities": {
+              "control": 111,
+              "transparent_budget": 92
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": false
+  }
+}

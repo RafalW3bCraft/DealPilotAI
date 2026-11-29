@@ -11,6 +11,19 @@ against an isolated sample catalog on source `87dddde`. See the
 These results do not publish merchant inventory or complete a hackathon submission;
 limited hosted account activation is recorded separately.
 
+## Toggle Wars — Track 01
+
+The optional [recommendation transparency experiment](docs/hackathon-mania/submissions/flagsmith/README.md)
+uses the official Flagsmith Python SDK and a self-hosted Experimentation warehouse.
+It compares existing recommendation cards with a server-calculated budget panel;
+quote creation is the conversion. Explicit activation, pseudonymous identity,
+CSRF, durable deduplication and conservative uncertain-outcome handling preserve
+commerce controls. The isolated evaluation uses synthetic catalog data and
+clearly labelled deterministic ranking; it does not enable payments or publish
+merchant stock. [Current evidence and remaining submission gates](docs/hackathon-mania/STATUS.md)
+are authoritative. A working local experiment is separate from hosted production
+and other sponsor submissions.
+
 ## Platform workflow
 
 Verified accounts apply for a merchant store at `/workspace`. The platform owner reviews applications at `/owner`. Approved merchants publish their own catalog; the same database records feed the storefront and AI. Shoppers can request a service, ask public questions at `/community`, and contact the merchant privately through `/messenger`. Service fulfillment is independent of payment settlement.

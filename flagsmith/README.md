@@ -3,7 +3,8 @@
 Status: **local setup verified complete** on 2026-11-29 UTC.
 [Sanitized evidence](setup-evidence.json) records source hashes, pinned images,
 checks and earlier failures. This evaluation instance is separate from the hosted
-DealPilotAI application. No public deployment or experiment was activated.
+DealPilotAI application. No public deployment was activated. The later approved local Development
+experiment is now running; see the Track01 evidence linked below.
 
 ## Access
 
@@ -88,10 +89,17 @@ Delete the stack and its database volume (**destructive**):
 ./flagsmith/compose down -v
 ```
 
-## Remaining experiment work
+## Verified experiment checkpoint
 
-No flag, experiment, exposure, conversion, result or submission is verified.
-The later A/B test must bind a real application identity to both exposure and
-`cart_quote_created`, use the official SDK, verify events/results, and obtain the
-required approval before the planned application changes and experiment start.
-Local setup success does not establish hackathon or production readiness.
+The operator approved the local Development experiment. Official Python SDK6.3.0
+now drives one running keyed multivariate experiment, browser-render exposures
+and persisted quote conversions. The actual warehouse/results snapshot contains
+205 exposures and102 conversions, using explicitly synthetic traffic; this is not
+human adoption or a demonstrated winning variant. Both local environments still
+have connected evaluation warehouses; the experiment runs only in Development.
+
+[Track01 package, reproducible setup, results and actual recording](../docs/hackathon-mania/submissions/flagsmith/README.md).
+Source implementation:72884d2; later helper reporting fix is documented in the
+package. Registration/form access was operator-confirmed. Public candidate CI,
+source/video publication approval and actual submission remain independent gates.
+No hosted financial control or production setting was changed.
