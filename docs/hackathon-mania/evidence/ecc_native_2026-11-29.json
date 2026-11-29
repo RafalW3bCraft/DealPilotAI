@@ -1,0 +1,136 @@
+{
+  "checked_at_utc": "2026-11-29T12:47:30.106227+00:00",
+  "result": "native_plugin_installed_and_cache_verified_restart_required",
+  "tooling": {
+    "cli_version": "codex-cli 0.164.0",
+    "cli_path": "/tmp/dealpilot-ecc-native/node_modules/.bin/codex",
+    "npm_package": "@openai/codex@0.164.0",
+    "isolated_from_host_cli": true,
+    "install_flags": [
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "main_and_platform_packages_have_no_lifecycle_scripts": true,
+    "npm_integrities": {
+      "node_modules/@openai/codex": "sha512-TWj7UGyPRe3Pj/A3ddNAxs1te3a/W/xAd+J0LHrrFTmsSfahGMOLF/vn88D3QCIgAT3B1rm1y/Z3NYE0rx6cZQ==",
+      "node_modules/@openai/codex-darwin-arm64": "sha512-pDizgOUAtq3/k3AbUFHbaU19WpYKCja+oFpNSTLKrDQj4lTUNSDuTPJip4uQVn2/1EipQdpQrGMOQBVuI1znAA==",
+      "node_modules/@openai/codex-darwin-x64": "sha512-lIe+udnguPGzBezkgbkj2Eaz0YqOhNXT7jja136Fj0sXfI+UKNS2icmaK14GcoRAgeVEpDTtC1ftamWBPmD1zg==",
+      "node_modules/@openai/codex-linux-arm64": "sha512-LL5iTQjyDL4YRX44EWqhIfEQ5uGnmgxkQBJSxjZSeJ8L1Og83pdlzUJW/PRJ76oaVwOVgh6HXwuPEiBNEHU4lg==",
+      "node_modules/@openai/codex-linux-x64": "sha512-XLAoaWsGOT2khzl+P4FYDPTkzAr9W0VFXFaVkqlFdkM0soa1gH/4S0wSD57Ek3HHwkirAEGz2/Mwehseh+l5Mg==",
+      "node_modules/@openai/codex-win32-arm64": "sha512-Zkzt8HNmB/vOnlDo5D7IOlrt5rHaxYQB7iGbNP7bHcXZtrk6gaD7UriwaieGYJpcf8DqAT/0tqzY4xbs8ZwbmQ==",
+      "node_modules/@openai/codex-win32-x64": "sha512-urWPhwh9YavuoAPIkmVYKBTtd5OtGVL4Ki0Fb28dhK/Mz6Pt4LSy+gbRrZFz5+RXrw9ubvXuXDCcd8beYcWhDg=="
+    }
+  },
+  "official_source": {
+    "url": "https://github.com/affaan-m/ECC.git",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "native_instructions": "https://github.com/affaan-m/ECC/blob/main/.codex-plugin/README.md"
+  },
+  "installed_plugin": {
+    "id": "ecc@ecc",
+    "version": "2.2.3",
+    "cache_path": "/home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3",
+    "active_entry": {
+      "pluginId": "ecc@ecc",
+      "name": "ecc",
+      "marketplaceName": "ecc",
+      "version": "2.2.3",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "/home/watcher/.codex/.tmp/marketplaces/ecc"
+      },
+      "marketplaceSource": {
+        "sourceType": "git",
+        "source": "https://github.com/affaan-m/ECC.git"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_INSTALL"
+    },
+    "skills_count": 328,
+    "role_templates": [
+      "docs-researcher.toml",
+      "explorer.toml",
+      "reviewer.toml"
+    ],
+    "role_templates_installed_as_project_roles": false,
+    "bundled_mcp_servers": [
+      "chrome-devtools"
+    ],
+    "bundled_hook_events": [
+      "SessionStart"
+    ]
+  },
+  "validation": {
+    "plugin_cache_checker_exit_code": 0,
+    "plugin_cache_checker_output": [
+      "[ecc-codex] Codex plugin cache check",
+      "[ecc-codex] Codex home: /home/watcher/.codex",
+      "[ecc-codex] Plugin cache: /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3",
+      "[ecc-codex] Manifest: /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/.codex-plugin/plugin.json",
+      "[ecc-codex] [OK] skills -> /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/skills",
+      "[ecc-codex] [OK] mcpServers -> /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/.mcp.json",
+      "[ecc-codex] [OK] hooks -> /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/hooks/codex-hooks.json",
+      "[ecc-codex] [OK] interface.composerIcon -> /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/assets/ecc-icon.svg",
+      "[ecc-codex] [OK] interface.logo -> /home/watcher/.codex/plugins/cache/ecc/ecc/2.2.3/assets/hero.png",
+      "[ecc-codex] All cached manifest references resolve."
+    ],
+    "runtime_dependency_install_flags": [
+      "--omit=dev",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--no-bin-links"
+    ],
+    "runtime_dependencies_load": [
+      "js-yaml",
+      "@iarna/toml",
+      "ajv",
+      "sql.js",
+      "zod"
+    ],
+    "runtime_dependency_versions": {
+      "js-yaml": "5.5.0",
+      "@iarna/toml": "2.2.5",
+      "ajv": "8.20.0",
+      "sql.js": "1.16.0",
+      "zod": "4.6.7"
+    },
+    "node_modules_symlink_count": 0,
+    "unfiltered_plugin_list": {
+      "status": "stopped_after_more_than_60_seconds_without_output",
+      "fallback": "plugin list --marketplace ecc --json succeeded"
+    }
+  },
+  "preservation": {
+    "existing_config_settings_preserved": true,
+    "added_config_sections": [
+      "marketplaces",
+      "plugins"
+    ],
+    "config_backup": "/tmp/dealpilot-ecc-native/config.before.toml",
+    "config_before_sha256": "ee5fc8b47f5e94713b8cc3f206f78bf31eb4a83e8c93e7907e25f9cc0b37836e",
+    "config_after_sha256": "d83ae8f52d68acb27fb145dea2de7cdd706bd3efee8562fa68605eac183d4cce",
+    "existing_plugin_manifests_checked": 17,
+    "existing_plugin_manifest_changes": [],
+    "project_files_edited": false
+  },
+  "execution_boundaries": {
+    "hooks_trusted": false,
+    "hooks_executed": false,
+    "mcp_processes_started": false,
+    "direct_mcp_settings_changed": false,
+    "model_sessions_started": false,
+    "auth_files_read_or_printed": false
+  },
+  "activation_limitations": [
+    "Current conversation skill/tool catalog has not been refreshed.",
+    "Restart Codex or ChatGPT desktop and inspect ECC skills in a new session.",
+    "Hook trust remains a separate user review in /hooks.",
+    "Project native role templates are bundled but have not been configured in DealPilotAI.",
+    "Plugin bundles Chrome DevTools MCP; its next-session availability has not been exercised.",
+    "CLI tooling lives in /tmp and is temporary."
+  ]
+}

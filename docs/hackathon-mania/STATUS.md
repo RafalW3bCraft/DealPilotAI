@@ -1,5 +1,55 @@
 # Hackathon Mania status
 
+## Current checkpoint — post-Flagsmith Telegraph hardening
+
+Updated 2026-11-29T13:04:13.306525+00:00. Branch `hackathon-mania`, runtime source
+`face066b4557eae68ace39b614810e882501f90b`. No push or deployment; user task note preserved.
+
+Flagsmith Track01 is **SUBMITTED by operator confirmation**. Receipt, submitted
+revision and video URL remain unverified. The original package/media/results are
+unchanged; no traffic was generated. Historical pre-submission statements below
+are snapshots superseded by [this confirmation](evidence/flagsmith_operator_submission_2026-11-29.json).
+
+Implemented two reviewed financial-safety increments: actual-key-bound escrow
+hold/dispatch with a global0.05-USDC ceiling inside one ledger and atomic additive
+migrations; strict bounded HTTP/JSON plus active canonical intent/schema preflight.
+RED commits `cbd9a9f` / `78f1147`, GREEN `41b40c9` / `face066`.
+[File-specific plan and review matrix](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
+
+Verification: **189 focused passes,90.30% selected lines/branches**; **1,542 full
+passes /246 skips /38 warnings,80.43% overall lines**; **232 actual disposable
+PostgreSQL passes**. Counts overlap. Compilation/Ruff/pipcheck/locked dependency
+audit/new-commit secret scan/diff checks pass. Existing warnings retained.
+Initial SQL_ASCII and dedicated-DB fixture failures were diagnosed and corrected;
+[exact evidence](evidence/telegraph_hardening_2026-11-29.json). Independent reviewers
+found no material issue in the scoped final changes. No real x402 SDK compatibility,
+paid transaction, all-language final verification or new candidate CI is claimed.
+
+Native official ECC2.2.3 installed/enabled via Codex0.164.0,328 skills and cache
+references verified. Five bundled runtime dependencies load; existing settings
+preserved. New-session activation remains to be checked; no hooks trusted/run.
+Current-session work used installed security/verification/production guidance and
+independent reviewers, not imaginary native commands. [Installation evidence](evidence/ecc_native_2026-11-29.json).
+
+Fresh public GET preflight: product-authenticity and shipping schemas active/served.
+URL scan timed out initially; a later schema-only read succeeded. No intelligence
+was bought. Replacement account key still fails payment-method read401; balance
+unavailable. Network/token/account binding is not proven by a displayed balance.
+
+Hosted HTTPS health/readiness/catalog all200, **catalog0**. Fictional operator-
+requested [evaluation cable](submissions/telegraph/EVALUATION_INPUT.json) is kept
+outside the runtime catalog, with no stock/sale/payment claim. Real merchant data
+must come through approved publishing. Accounts were already operator-verified
+hosted; no new login or role is fabricated.
+
+Next: resolve Telegraph account access and authoritative evidence format, then
+implement the useful selected-intent adapter/recovery before presenting a concrete
+bounded paid-run approval. Continue existing Reactive deployment preparation and
+other [ranked tasks](SUBMISSION_DASHBOARD.md) while external gates remain.
+**Platform, merchant pilot, live-money release and remaining submissions are incomplete.**
+
+## Historical checkpoints below — superseded where current status differs
+
 ## Current checkpoint — Toggle Wars Track 01
 
 Operator publication decision (2026-11-29T10:58:30.937369+00:00): **keep everything local**.

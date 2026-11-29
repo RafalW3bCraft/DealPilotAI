@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-11-29T12:56:01.693810+00:00",
+  "scope": "HTTPS read-only routes; no account or financial action",
+  "routes": [
+    {
+      "path": "/api/health",
+      "http_status": 200
+    },
+    {
+      "path": "/api/ready",
+      "http_status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "http_status": 200,
+      "offering_count": 0
+    }
+  ]
+}

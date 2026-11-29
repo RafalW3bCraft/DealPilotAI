@@ -2,6 +2,29 @@
 
 Status: **not complete**. A real purchase has not settled.
 
+## Current source checkpoint — 29 November 2026
+
+Read the [current execution plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md) before
+historical examples below. Runtime `face066` repairs credential binding, global
+held ceilings, atomic migrations and strict HTTP/schema parsing.189 focused tests
+pass with90.30% selected lines/branches; no paid purchase or genuine receipt.
+
+Current API-key account payment-method read returns401 after the saved replacement;
+balance is unavailable. Account escrow and dev-node wallet escrow are distinct
+rails. Current wallet documentation names a new Diamond and `X-PAYMENT`; do not
+reuse an older example recipient, substitute a header blindly, or assume a balance
+migration/account linkage. The existing exact-rail signer is not a completed
+wallet-escrow adapter and is not enabled by this checkpoint.
+
+Public active shipping/authenticity schemas were read successfully. A useful
+selected-intent workflow, trustworthy epoch receipt/root verification and actual
+bounded authorized execution still require implementation/evidence. Existing
+crypto-price filtering alone is not claimed to complete Consumer Automation.
+A synthetic requested cable is isolated in the [evaluation input](submissions/telegraph/EVALUATION_INPUT.json),
+not published stock. No paid request, wallet signature, deployment or submission.
+
+### Historical observations and earlier application descriptions
+
 ## Current paid-path clarification — 2026-11-21
 
 The application behavior below is historical and does not describe the current

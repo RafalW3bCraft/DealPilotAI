@@ -1,49 +1,31 @@
-# Submission dashboard — 2026-11-29
+# Submission dashboard — 29 November 2026 UTC
 
-New Terminal3 [private quote gate](TERMINAL3_PROTECTED_PROCUREMENT.md) is locally
-implemented, built and independently reviewed. Real public TLS attestation still
-fails; no actual protected agent/adoption evidence. This improves technical depth
-but does not qualify an entry. Registration/ACL/consent/dispatcher/runtime and
-legitimate user evidence remain. No public grant/funding/post/submission occurred.
+**Flagsmith Track01: SUBMITTED by operator confirmation.** [Confirmation record](evidence/flagsmith_operator_submission_2026-11-29.json)
+retains unknown receipt/SHA/video fields. Package originals/results remain frozen;
+112/57 control and93/45 treatment are synthetic traffic, not human preference or
+adoption. Do not restart, republish or change the experiment. Other events remain
+unsubmitted. [Previous dashboard](SUBMISSION_DASHBOARD_HISTORY_2026-11-29.md).
 
-Toggle Wars Track01 has a working real SDK/event/results pipeline and an actual
-local video; registration/form access operator-confirmed. Its [package](submissions/flagsmith/README.md)
-still needs approved source/video publication, exact-candidate CI and actual form
-submission. No entry is yet declared submitted or ready to submit. Limited public account/platform routes are now deployed; real hosted sign-in/owner/logout passed, while authentic merchant data remains pending. This activation
-does not satisfy a sponsor's mandatory runtime or transaction evidence.
-Use ELIGIBILITY_MATRIX.md and ACCEPTANCE_MATRIX.json for source-linked gates.
-
-Latest local work adds bounded access maintenance and a minimal T3 identity
-policy,26/34 focused checks respectively. Exact-source e1f0a2d passed all6 CI jobs.
-Genuine Testnet developer authentication/org/admin/private-agent/card now pass;
-[onboarding evidence](evidence/terminal3_provisioning_2026-11-28.json). No agent
-funding/delegation, useful business protected workflow or adoption. Optional
-TLS-key attestation remains unavailable; required encrypted admin sessions retain
-signed-manifest/DKG checks. No new hosted feature, payment or submission.
-
-| Entry | Intended track | Outstanding qualifying evidence |
+| Priority / entry | Code and genuine evidence | Remaining qualifying work / state |
 |---|---|---|
-| Toggle Wars | Track01 — Test Something Real | Technical local workflow verified:205 exposures/102 quotes; synthetic traffic, no winner. Public reviewed source/video, candidate CI and actual submission remain |
-| Telegraph | Apps & Agents / Consumer Automation | Authorized capped purchase, trustworthy consumption/settlement receipt, useful paid result and recovery |
-| Reactive | Reactive Meets AI | Local contracts and new pinned three-leg correlation → PostgreSQL governed AI worker pass synthetic tests, independent review and restore/replay. [Preparation package](submissions/reactive/README.md) exists. Not deployed: actual origin/request/callback transactions, authentic mapped catalog, approved genuine inference, hosted operations and recording remain |
-| CMC | AI Agents and Automation | Campaign/originality ruling, final feature demo, actual endpoint evidence and approved submission-linked post |
-| QDay | Invoice Payments | Optional atomic goods/stock/settlement backend plus protected wallet/fulfillment UI implemented in `efdc841` and locally tested (synthetic wallet/RPC). Still requires authentic merchant/token recipient approval, reviewed deployed router/asset, legacy ownership/cutover, hosted migration/grants/restore/operations and genuine buyer-approved transaction. Not activated or submission-ready |
-| Cortensor | OpenMinion catalog advisor | Two real model-backed sample runs passed on 87dddde; package/findings drafted in submissions/cortensor. Fresh install and final CI pass; actual local video recorded. Operator video review/publication and controlling PR destination/eligibility remain |
-| Terminal 3 | Trusted procurement agent | Official stateless SDK reads now implemented/tested with synthetic HTTP; [scope](TERMINAL3_SDK_READS.md). Actual developer/org/admin/private-agent setup is verified. Agent delegation, reviewed useful protected operation/accepted confidential transport, merchant binding, runtime recovery and genuine adoption/usage evidence remain |
-| AlgoBharat | Agentic Commerce | Named eligible event/access and an authorized official Algorand x402 payment flow |
-| BCH | Mainnet Track, historical target | Build window ended; organizer acceptance of any late entry would be required |
+| P0 Telegraph | Capped experimental transport, bound credential/global ledger holds, atomic migrations and strict HTTP/schema preflight;189 focused tests90.30%. Current public schemas verified, account read 401. | BLOCKED qualification: selected useful intent runtime, trusted receipt verification, working account access, concrete authorized paid execution and demo. [Execution plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md). Engineering estimate2–5 days after provider evidence format/access, subject to review. |
+| P1 Reactive | Existing contracts and governed, durable three-leg AI advice worker locally tested/reviewed; no genuine loop | BLOCKED evidence: reviewed Omni build/deployment, authorized origin→Reactive→callback transactions, mapped catalog, actual AI result and <3min video. Rough2–4 engineering days plus deployment/faucet/operator dependencies. |
+| P1 CMC | Historical actual authorized market-data response; deterministic merchant prices; integration/UI/tests present | BLOCKED eligibility: campaign-issued access and originality ruling, final useful agent demo/endpoints/API feedback and approved linked X post. Rough1–2 engineering days after ruling/access. |
+| P1 QDay | Protected quote/control-proof/consent/unsigned plan/receipt/stock/manual fulfillment UI locally tested; funded EOA observed | BLOCKED evidence: authentic offering/token terms/recipient, reviewed deployed asset/router, hosted cutover/grants/restore and actual buyer-approved tUSD8 payment. Rough2–4 engineering days plus operator/network work. |
+| P2 Cortensor | TESTED LIVE: two genuine model-backed SDK sample runs87dddde; findings and local video already exist | BLOCKED submission: controlling cutoff/official PR destination, final reproduction, operator review/publication. Rough0.5–1 engineering day after destination. Do not replace working SDK with echo. |
+| P2 Terminal3 | Real developer/org/private-agent provisioning; SDK and Rust/WASI private quote component with local PG/SDK/capability tests | BLOCKED protected execution: attested transport 400, merchant↔DID consent, bounded dispatcher/recovery, reviewed ABI/map ACLs/permission/credit approvals and actual protected use. Genuine adoption cannot be manufactured;3–6 engineering days plus provider/real-user dependencies. |
+| Hold AlgoBharat | Official AVM/x402 compatibility metadata observed; no protected endpoint/settlement | BLOCKED eligibility: specific participant event/access then useful official SDK/payment workflow and authorized TestNet evidence. Effort unknown until requirements confirmed. |
+| Closed BCH | Preserve chain observer/source and historical tests | CLOSED: no late entry without explicit organizer acceptance; not active delivery backlog. |
+| Frozen Flagsmith | Real local SDK/event/storage/results; original/narrated video; operator confirms submission | SUBMITTED (operator statement). Archive receipt/submitted SHA/video URL when available. No experiment edits or further traffic. |
 
-The current platform contributes reusable merchant identity, catalog integrity,
-service workflows, immutable goods quotes, stock holds, reviewed sandbox order recovery/manual fulfillment, community and support. These do not replace the sponsor
-technology in any entry. Judge demonstrations must identify genuine evidence,
-reused code and limitations. No public post, video or submission form was sent.
+These rough effort ranges describe remaining engineering, not guaranteed time to
+qualification, real adoption, provider access or winning. Eligibility/deadlines
+and mandatory evidence: [matrix](ELIGIBILITY_MATRIX.md). Machine-readable
+[acceptance criteria](ACCEPTANCE_MATRIX.json) track narrow gates, not a whole-project
+completion percentage. None of the remaining eight targets is SUBMISSION READY.
 
-Latest limited staging is 7878875 / 00038-kow, including owner operational views; financial controls remain off. See [evidence](evidence/qday_wallet_proofs_2026-11-28.json). Local contract execution and read-only metadata never replace a track's actual network evidence.
-# 2026-11-28 QDay engineering update — not submission-ready
-
-New source d3f1499 adds internally reviewed goods order/consent/settlement and
-fulfillment accounting. Independent47 focused tests+5 probes, synthetic RPC;
-full1,318 passed/6 skipped. A funded buyer balance is independently observed,
-not an invoice payment. [QDay boundary](QDAY_GOODS_ORDERS.md). Public wallet UI,
-merchant terms, hosted/legacy cutover, reviewed network deployment and genuine
-settlement/demo evidence remain; no event becomes READY_TO_SUBMIT.
+Hosted HTTPS health/readiness/catalog all 200 at the fresh check; catalog 0. Real
+accounts were verified earlier by the operator; no new sign-in is fabricated.
+Latest deployment revision remains historical00038-kow/source7878875 unless
+independently re-inspected. New local source is not hosted. No push, deployment,
+public post, new contract, wallet action, credit transfer or submission performed.

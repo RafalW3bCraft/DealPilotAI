@@ -1,5 +1,19 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Current local post-Flagsmith checkpoint
+
+Runtime source `face066b4557eae68ace39b614810e882501f90b`; unpromoted, no current-candidate CI.189 focused
+passes90.30% selected lines/branches; full1,542/246skips/38warnings80.43%; separate
+actual disposable PostgreSQL232. [Exact evidence](evidence/telegraph_hardening_2026-11-29.json).
+Native ECC installed; fresh-session activation unverified. Flagsmith SUBMITTED by
+operator confirmation, exact receipt/revision/video pending; original package frozen.
+No other entry is submission-ready. Hosted fresh HTTPS health/readiness/catalog200,
+catalog0; no new image, deployment, schema, permissions, traffic or financial change.
+Merchant-pilot/live-money gates stay open; real account data, approved sponsor
+execution/settlement, operations and historical credential revocation remain.
+
+### Historical checkpoints below
+
 ## Verified Terminal 3 checkpoint — 9afb513
 
 Source `9afb5139c4e229f2f0ec0ffa9760fe212e68ca92` passed all six

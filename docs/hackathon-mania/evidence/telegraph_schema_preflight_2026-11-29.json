@@ -1,0 +1,168 @@
+{
+  "checked_at_utc": "2026-11-29T12:56:00.609361+00:00",
+  "source_commit": "face066b4557eae68ace39b614810e882501f90b",
+  "scope": "Unauthenticated GET discovery/schema preflight only",
+  "paid_request": false,
+  "signing": false,
+  "results": [
+    {
+      "intent": "URL_SCAN_VERDICT",
+      "result": "preflight_failed",
+      "error": "Telegraph request timed out"
+    },
+    {
+      "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+      "result": "active_canonical_schema_verified",
+      "miner_count": 13,
+      "request_fields": [
+        {
+          "name": "product",
+          "type": "string",
+          "required": true,
+          "description": "Product, serial number or listing"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "product",
+          "description": "The product checked",
+          "type": "string",
+          "off_chain": true
+        },
+        {
+          "name": "verdict",
+          "description": "Authenticity verdict",
+          "type": "enum",
+          "allowed": [
+            "Authentic",
+            "Likely authentic",
+            "Likely counterfeit",
+            "Counterfeit",
+            "Inconclusive"
+          ],
+          "processed": true
+        },
+        {
+          "name": "authentic",
+          "description": "Whether the product is judged authentic",
+          "type": "bool",
+          "true_when": [
+            "true",
+            "yes",
+            "authentic",
+            "genuine"
+          ],
+          "false_when": [
+            "false",
+            "no",
+            "0",
+            "not authentic",
+            "counterfeit",
+            "fake",
+            "likely counterfeit"
+          ],
+          "scored": true
+        },
+        {
+          "name": "evidence",
+          "description": "Evidence behind the verdict",
+          "type": "list",
+          "off_chain": true
+        }
+      ]
+    },
+    {
+      "intent": "SHIP_RATE_ETA_GENERAL",
+      "result": "active_canonical_schema_verified",
+      "miner_count": 21,
+      "request_fields": [
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true,
+          "description": "Origin"
+        },
+        {
+          "name": "destination",
+          "type": "string",
+          "required": true,
+          "description": "Destination"
+        },
+        {
+          "name": "weight_kg",
+          "type": "number",
+          "required": true,
+          "description": "Parcel weight",
+          "min": 0,
+          "max": 100000,
+          "unit": "kg"
+        }
+      ],
+      "response_fields": [
+        {
+          "name": "carrier",
+          "description": "Carrier and service quoted",
+          "type": "string",
+          "off_chain": true
+        },
+        {
+          "name": "rate",
+          "description": "Shipping rate quoted",
+          "type": "number",
+          "unit": "currency units",
+          "range": [
+            0,
+            10000000
+          ],
+          "scored": true,
+          "decimals": 6
+        },
+        {
+          "name": "currency",
+          "description": "Currency of the rate",
+          "type": "string",
+          "off_chain": true
+        },
+        {
+          "name": "transit_days",
+          "description": "Estimated transit time, days",
+          "type": "number",
+          "unit": "days",
+          "range": [
+            0,
+            365
+          ],
+          "decimals": 0,
+          "off_chain": true
+        },
+        {
+          "name": "eta",
+          "description": "Estimated delivery date",
+          "type": "date",
+          "off_chain": true
+        }
+      ]
+    }
+  ],
+  "follow_up": {
+    "recorded_at_utc": "2026-11-29T13:05:35.113502+00:00",
+    "observed_at_utc": null,
+    "scope": "Separate bounded unauthenticated GET schema-only inspection after initial preflight timeout",
+    "source_commit": "face066b4557eae68ace39b614810e882501f90b",
+    "url": "https://devnode.telegraphprotocol.com/engine/v1/intents/URL_SCAN_VERDICT",
+    "request_fields_observed": [
+      {
+        "name": "url",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "response_fields_observed": [
+      {
+        "name": "safe",
+        "type": "bool"
+      }
+    ],
+    "limitation": "Schema fields were returned and inspected. HTTP status/timestamp were not retained by that diagnostic; this is not a fresh complete catalog-plus-schema preflight, intelligence result or payment."
+  }
+}

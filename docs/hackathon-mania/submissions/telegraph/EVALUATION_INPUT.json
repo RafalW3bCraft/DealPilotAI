@@ -1,0 +1,27 @@
+{
+  "scope": "SYNTHETIC LOCAL EVALUATION INPUT ONLY",
+  "merchant_owned": false,
+  "publishable": false,
+  "checkout_allowed": false,
+  "fulfillable": false,
+  "source": "Generated evaluation example requested by operator; not scraped or a real merchant offering.",
+  "offering": {
+    "id": "EVAL-CABLE-001",
+    "name": "USB-C charging cable \u2014 evaluation sample",
+    "description": "A fictional one-metre cable used to exercise shopping logic. No brand, authenticity or stock claim.",
+    "reference_price": "12.00",
+    "currency": "USD",
+    "quantity_for_scenario": 1,
+    "delivery_terms": "No actual sale, shipping or fulfillment."
+  },
+  "shipping_scenario": {
+    "origin": "Berlin, Germany",
+    "destination": "Paris, France",
+    "weight_kg": "0.2"
+  },
+  "notes": [
+    "This file is not read by catalog startup or publication workflows.",
+    "A real paid shipping/reference result would remain advisory and cannot change catalog prices or authorize payment.",
+    "Never import this as authentic inventory or claim it was sold."
+  ]
+}

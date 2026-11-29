@@ -1,0 +1,122 @@
+{
+  "checked_at_utc": "2026-11-29T13:04:13.306525+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "face066b4557eae68ace39b614810e882501f90b",
+  "python_version": "3.13.5",
+  "dependency_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "commands": {
+    "focused": {
+      "command": "PYTHON_DOTENV_DISABLED=1 /tmp/dealpilot-verify-nov29/bin/python -m pytest -q tests/commerce/test_telegraph_http_bounds.py tests/commerce/test_telegraph.py tests/commerce/test_telegraph_security.py tests/commerce/test_anjoman_credentials.py tests/commerce/test_anjoman_escrow_ledger.py tests/commerce/test_anjoman_transport.py --cov=integrations.telegraph.client --cov=integrations.telegraph.purchasing --cov=integrations.telegraph.credentials --cov=integrations.telegraph.escrow_ledger --cov=integrations.telegraph.anjoman_transport --cov-branch --cov-report=term-missing --cov-fail-under=85",
+      "exit": 0,
+      "passed": 189,
+      "failed": 0,
+      "coverage_percent": 90.3,
+      "coverage_scope": "combined selected module lines and branches; synthetic provider/chain/signature doubles"
+    },
+    "full_python": {
+      "command": "PYTHON_DOTENV_DISABLED=1 /tmp/dealpilot-verify-nov29/bin/python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term --cov-fail-under=80",
+      "exit": 0,
+      "passed": 1542,
+      "skipped": 246,
+      "warnings": 38,
+      "duration_seconds": 441.52,
+      "coverage_percent": 80.43,
+      "coverage_scope": "overall line coverage",
+      "limitations": [
+        "No TEST_POSTGRES_URL configured in this run; separate real PostgreSQL run below.",
+        "Optional SDKs and live provider tests are not all installed/enabled.",
+        "Browser journeys in normal collection use real Chromium and synthetic identity/payment/model boundaries.",
+        "Warnings include unclosed SQLite resources and legacy UTC deprecations; not suppressed."
+      ]
+    },
+    "postgres": {
+      "command": "Explicit isolated TEST_POSTGRES_URL/EVIDENCE_TEST_POSTGRES_URL=loopback dealpilot_test; FLAGSMITH_TEST_POSTGRES_URL=separate dealpilot_flagsmith_test; python -m pytest -xq <all 15 tests/integration/*postgres.py modules>",
+      "exit": 0,
+      "passed": 232,
+      "duration_seconds": 116.98,
+      "database_version": "PostgreSQL 17.12",
+      "encoding": "UTF8",
+      "scope": "actual local database/schema/transaction/concurrency behavior; synthetic provider/merchant/payment inputs",
+      "overlap_note": "Selections overlap normal tests; do not add counts into a unique whole-project test total."
+    },
+    "compile": {
+      "command": "python -m compileall -q ai commerce paypal_checkout web core scripts tests integrations",
+      "exit": 0
+    },
+    "ruff": {
+      "command": "python -m ruff check .",
+      "exit": 0,
+      "result": "All checks passed"
+    },
+    "pip_check": {
+      "command": "python -m pip check",
+      "exit": 0,
+      "result": "No broken requirements found"
+    },
+    "pip_audit": {
+      "command": "python -m pip_audit -r requirements.lock",
+      "exit": 0,
+      "result": "No known vulnerabilities found"
+    },
+    "new_commits_secret_scan": {
+      "command": "gitleaks git . --log-opts=origin/hackathon-mania..HEAD --redact --no-banner --log-level warn",
+      "exit": 0,
+      "scope": "four local runtime/test commits through face066; final documentation follow-up scanned separately"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  },
+  "red_checkpoints": [
+    {
+      "commit": "cbd9a9f",
+      "scope": "credential binding/global held cap/legacy grant dispatch",
+      "failures": 3
+    },
+    {
+      "commit": "78f1147",
+      "scope": "HTTP JSON bounds/schema preflight",
+      "failed": 25,
+      "passed": 2
+    }
+  ],
+  "green_checkpoints": [
+    "41b40c9",
+    "face066b4557eae68ace39b614810e882501f90b"
+  ],
+  "independent_reviews": [
+    {
+      "reviewer": "ecc_native_review",
+      "scope": "credential normalization/dispatch, global cap including legacy/revoked holds, migration serialization, unknown outcomes",
+      "result": "80 passed; no material finding; one canonical SQLite file only; key equality is not ownership proof"
+    },
+    {
+      "reviewer": "remaining_rules",
+      "scope": "HTTP/depth/numeric/schema/expiry/extension behavior",
+      "result": "108 focused passed before final extension case, then1 new extension case passed; no material remaining finding in scoped change"
+    }
+  ],
+  "failed_environment_attempts": [
+    {
+      "scope": "additional PG regression",
+      "error": "TypeError: cannot use a string pattern on a bytes-like object",
+      "cause": "new SQL_ASCII test cluster yielded bytes server_version",
+      "resolution": "recreated only new disposable database with template0/UTF8; verified encoding"
+    },
+    {
+      "scope": "additional Flagsmith PG regression",
+      "result": "96 passed,1 error",
+      "error": "Refusing database that is not the dedicated loopback Flagsmith test database",
+      "resolution": "created separate new UTF8 dealpilot_flagsmith_test, corrected explicit fixture URL; original experiment untouched"
+    }
+  ],
+  "live_paid_actions": false,
+  "deployed": false,
+  "pushed": false,
+  "candidate_ci": "not run; remote publication not authorized",
+  "standalone_typecheck": "not run; no configured project type gate/pyright in verification environment",
+  "real_x402_sdk": "not installed; no parser/signature compatibility claim",
+  "remaining_gates": "See BLOCKERS.md and TELEGRAPH_EXECUTION_PLAN_2026-11-29.md",
+  "test_infrastructure_cleanup": "Stopped only newly created /tmp/dealpilot-post-flagsmith/pg-data cluster after final232 passes; existing containers/databases and submitted experiment untouched."
+}

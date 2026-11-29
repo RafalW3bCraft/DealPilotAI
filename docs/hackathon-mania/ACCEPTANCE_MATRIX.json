@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T10:58:30.937369+00:00",
+  "updated_utc": "2026-11-29T13:01:35.398442+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -33,7 +33,9 @@
         "integrations/telegraph/network_check.py",
         "integrations/telegraph/escrow_ledger.py",
         "integrations/telegraph/anjoman_jobs.py",
-        "integrations/telegraph/anjoman_transport.py"
+        "integrations/telegraph/anjoman_transport.py",
+        "integrations/telegraph/credentials.py",
+        "integrations/telegraph/client.py"
       ],
       "test_files": [
         "tests/integration/test_telegraph_live.py",
@@ -41,16 +43,22 @@
         "tests/commerce/test_telegraph_network.py",
         "tests/commerce/test_anjoman_escrow_ledger.py",
         "tests/commerce/test_anjoman_jobs.py",
-        "tests/commerce/test_anjoman_transport.py"
+        "tests/commerce/test_anjoman_transport.py",
+        "tests/commerce/test_anjoman_credentials.py",
+        "tests/commerce/test_telegraph_http_bounds.py"
       ],
       "test_command": "TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q",
-      "observed_result": "Authenticated Anjoman balance: 1 USDC; dev-node wallet-ledger for supplied smart wallet: zero available; documentation does not establish that this is the API-key account balance. Public RPC confirms documented Sepolia Diamond and test token but does not establish which environment backs the API account. No paid purchase. A locally tested escrow ledger holds ambiguous attempts; an experimental injected transport is mocked only and not enabled.",
+      "observed_result": "No paid purchase. Replacement key still yields read-only payment-method401; balance unavailable. Credential-bound dispatch/global held ceiling and atomic migration tests pass. Public intent/schema preflight passes for two useful intents; URL-scan preflight timed out. Existing experimental transport is injected-only, and actual useful selected-intent runtime/receipt verification remain incomplete.",
       "evidence_paths": [
-        "docs/hackathon-mania/TELEGRAPH_INTEGRATION.md"
+        "docs/hackathon-mania/TELEGRAPH_INTEGRATION.md",
+        "docs/hackathon-mania/TELEGRAPH_EXECUTION_PLAN_2026-11-29.md",
+        "docs/hackathon-mania/evidence/telegraph_account_recheck_2026-11-29.json",
+        "docs/hackathon-mania/evidence/telegraph_schema_preflight_2026-11-29.json"
       ],
       "verified_commit": "",
-      "blocker": "Authenticated settlement and consumption verification, trusted consent and account/key binding, no-retry transport, recovery and independent review remain unresolved; exact account-to-contract mapping is not independently established.",
-      "next_action": "Verify provider receipt authentication and implement a fail-closed verifier before considering an authorized funded test."
+      "blocker": "Account access401; independently supported receipt trust format, useful generic intent runtime, actual bounded transport/recovery and concrete spending authorization are still required.",
+      "next_action": "Follow TELEGRAPH_EXECUTION_PLAN_2026-11-29.md; resolve authoritative account/evidence prerequisites without weakening financial gates.",
+      "latest_local_guard_commit": "face066b4557eae68ace39b614810e882501f90b"
     },
     {
       "id": "QDAY-INVOICE-001",
@@ -88,7 +96,7 @@
         "tests/integration/test_qday_goods_orders_postgres.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Public wallet/merchant-term UI, hosted/legacy cutover and real network evidence remain.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
@@ -948,7 +956,7 @@
       ],
       "test_files": [],
       "test_command": "Isolated pinned full SDK5.44.1: verified encrypted admin session; myOrgs/createOrganisation/amIAdmin/listAgents/createAgent/agentCardGet. Local operator scripts and hashes in evidence; no secret-bearing reproduction command.",
-      "observed_result": "2026-11-28 12:02–12:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
+      "observed_result": "2026-11-28 12:02\u201312:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
       ],
@@ -1027,7 +1035,7 @@
       ],
       "verified_commit": "7aed5a6bcad94e7533fecff008e96439798e43c1",
       "blocker": "",
-      "next_action": "Review proposed A/B app changes with operator before edits and experiment start; preserve unrelated drafts and verify actual exposures/conversions/results separately."
+      "next_action": "Preserve existing local setup and submitted-package evidence; no experiment restart, new traffic or configuration changes."
     },
     {
       "id": "FLAGSMITH-EXPERIMENT-001",
@@ -1062,25 +1070,28 @@
       ],
       "verified_commit": "68027e6567de3e34b53ae808e5392fdd35af3690",
       "blocker": "",
-      "next_action": "Keep collection configuration frozen; publication/submission gate is tracked separately."
+      "next_action": "Freeze existing allocation, identities, results and original/narrated media; retain genuine synthetic-traffic provenance without generating additional events."
     },
     {
       "id": "FLAGSMITH-SUBMISSION-001",
       "integration": "flagsmith",
       "requirement": "Publish reviewed source and short actual video, verify candidate CI, then submit registered Track01 entry",
       "source_url": "https://www.wemakedevs.org/hackathons/flagsmith/submit",
-      "status": "BLOCKED",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "implementation_files": [],
       "test_files": [],
       "test_command": "",
-      "observed_result": "Operator confirms registered and submission form opens; local package and video prepared. Nothing submitted or publicly published. Operator declined publication and requested everything remain local; no push, public upload, deployment or form submission occurred.",
+      "observed_result": "Operator confirms Track01 submitted. Existing local package/media/results preserved; no new traffic. Exact receipt, submitted revision and public video URL not independently verified.",
       "evidence_paths": [
         "docs/hackathon-mania/submissions/flagsmith/SUBMISSION_CHECKLIST.md",
-        "docs/hackathon-mania/submissions/flagsmith/ELIGIBILITY.md"
+        "docs/hackathon-mania/submissions/flagsmith/ELIGIBILITY.md",
+        "docs/hackathon-mania/evidence/flagsmith_operator_submission_2026-11-29.json"
       ],
-      "verified_commit": "68027e6567de3e34b53ae808e5392fdd35af3690",
-      "blocker": "Operator explicitly chose to keep everything local. Publication is deferred; public candidate CI, video URL and actual submission remain unverified.",
-      "next_action": "Retain the reviewed local package. Resume publication or submission only after a later explicit operator instruction."
+      "verified_commit": "",
+      "blocker": "No independent submission receipt or exact submitted artifacts supplied; this is reconciliation, not an active submission task.",
+      "next_action": "Archive receipt/submitted SHA/video URL when available; do not restart or edit the experiment.",
+      "submission_status": "SUBMITTED",
+      "confirmation_type": "operator_statement"
     }
   ]
 }

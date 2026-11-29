@@ -1,3 +1,31 @@
+# 2026-11-29 — Post-Flagsmith credential/HTTP guards and submission reconciliation
+
+Branch `hackathon-mania`; verified runtime `face066b4557eae68ace39b614810e882501f90b`.
+RED/GREEN: `cbd9a9f`→`41b40c9`, `78f1147`→`face066`.
+
+Implemented actual credential-bound dispatch, one-ledger global held ceiling,
+atomic additive migration, bounded strict provider response/challenge parsing and
+unpaid canonical intent/schema preflight. Independent financial and HTTP reviews
+passed after fixes;189 focused/90.30%, full1,542/246skips/38warnings/80.43%, separate
+actual disposable PG232. [Evidence](evidence/telegraph_hardening_2026-11-29.json).
+
+Installed native official ECC2.2.3/328 skills; cache/runtime dependency checks pass,
+current-session activation awaits restart, hooks untrusted/unexecuted. Recorded
+operator-confirmed Flagsmith submission without altering results or media; exact
+receipt/submitted revision/video still unknown. Refreshed nine-target source-linked
+eligibility/dashboard, acceptance and blocker records; preserved prior snapshots.
+
+Actual evidence: two useful public schemas pass preflight; URL scan first timeout,
+separate schema read success. Account payment-method401 after saved key; no paid
+execution. Hosted health/readiness/catalog200/catalog0. Added fictional evaluation
+cable only under Telegraph submission inputs; no catalog publication or real stock.
+No financial authority weakened; no push/deploy/new wallet action/post/submission.
+
+Next executable work: [Telegraph plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md),
+selected-intent runtime and evidence verifier, followed by existing Reactive/CMC/
+QDay workflows and operating gates. Some source work remains unimplemented; do
+not describe every remaining task as externally blocked or the project complete.
+
 # 2026-11-29 — Local Flagsmith setup completed
 
 Date/time: 2026-11-29T07:22:33.548836+00:00. Branch: `hackathon-mania`.

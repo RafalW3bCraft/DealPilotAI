@@ -1,5 +1,35 @@
 # Test evidence
 
+## 2026-11-29 — Telegraph credential and HTTP hardening
+
+Runtime source `face066b4557eae68ace39b614810e882501f90b`, local Python3.13.5. [Exact commands/results](evidence/telegraph_hardening_2026-11-29.json).
+
+- Credential binding/global hold cap/migration suite:80 passes, independent80 passes.
+- Focused combined suite:189 passes in4.84s;90.30% selected lines/branches.
+- Full normal suite with core+integration line coverage:1,542 passes /246 skips /
+  38 warnings in441.52s;80.43%. Real browser journeys use synthetic provider data.
+- Separate actual PostgreSQL17.12/UTF8 regression:232 passes in116.98s,15 modules,
+  isolated loopback `dealpilot_test` and `dealpilot_flagsmith_test`; original
+  Flagsmith experiment is never used. Selections overlap; do not sum counts.
+- Compilation, whole-project Ruff, dependency consistency, requirements.lock audit,
+  new-commit Gitleaks and diff validation pass. Tracked archive scanner initially
+  reports12 historical non-secrets; unscoped directory includes20 ignored private
+  matches. [Classification](evidence/secret_review_2026-11-29_post_flagsmith.json),
+  not an assertion of a zero-finding unscoped scan or historical key revocation.
+- Independent scoped review repaired explicit nesting bounds, unusual Decimal
+  exponent handling and fractional extension behavior. Fractional timestamp test
+  uses a signer double, not a real x402 SDK; unknown numeric extensions fail closed.
+- Additional PG run first failed SQL_ASCII driver decoding, then dedicated fixture
+  name protection (96 pass/1error). Only new disposable databases were corrected;
+  final232 passes. Initial interrupted/error attempts are not counted as passes.
+- Current public schema GETs and hosted route GETs are genuine read-only evidence.
+  Paid transport remains off; replacement key's payment-method401 is retained.
+  No inference, wallet signature, provider purchase, deployment, push or post.
+
+No standalone type check/all-language rebuild/real-provider settlement/current CI
+claim. The38 warnings include existing SQLite resource and UTC deprecation debt.
+Historical 1,557-test optional-environment results below are separate checkpoints.
+
 ## 2026-11-29 — Verified isolated Flagsmith setup
 
 Implementation `7aed5a6bcad94e7533fecff008e96439798e43c1`; local evaluation only.

@@ -1,5 +1,27 @@
 # Decisions
 
+## 2026-11-29 — Freeze confirmed submission; fail closed on escrow and provider input
+
+Record Flagsmith SUBMITTED only as an operator statement until receipt/artifacts
+are supplied. Preserve pre-submission manifests as historical evidence and never
+rewrite experiment results. Publication/deployment/spending limits for other work
+remain unchanged. A synthetic requested product belongs in isolated evaluation
+input, never authentic merchant inventory or checkout.
+
+Bind grants to the normalized actual credential using a domain-separated digest;
+account aliases are not identities. Count all held funds globally within the
+canonical ledger, including revoked/legacy attempts. Persist dispatch before HTTP;
+no timeout automatically releases authority or authorizes a retry. Legacy unbound
+grants remain readable/cancellable but cannot dispatch. Additive migrations retain
+an explicit write lock and roll back on failure.
+
+Use strict bounded exact JSON for provider/challenge data. Reject ambiguous keys,
+non-finite/unsupported metadata rather than rounding. Intent/schema discovery is
+unpaid and does not certify settlement. Document account API escrow separately
+from wallet escrow; do not invent their network/account linkage or Merkle verifier.
+Native ECC plugin installation does not retroactively inject skills into this
+session or authorize hooks. [Evidence and plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
+
 ## 2026-11-29 — Private eligibility is fixed to one quote and cannot spend
 
 Use server-owned buyer-held quote commitments and bounded integer money in the
