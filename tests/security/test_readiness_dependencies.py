@@ -7,7 +7,7 @@ import pytest
 
 
 def checks(**changes):
-    defaults = dict(ENABLE_MERCHANT_CHECKOUT=False, ENABLE_PLATFORM=False,
+    defaults = dict(ENABLE_MERCHANT_CHECKOUT=False, ENABLE_PLATFORM=False, ENABLE_MERCHANT_ACCOUNTS=False,
                     ENABLE_SHOPPER_ACCOUNTS=False, ENABLE_TENANT_PAYPAL_SANDBOX=False,
                     ENABLE_QDAY_TESTNET_CHECKOUT=False, paypal_configured=False)
     return SimpleNamespace(**(defaults | changes))
@@ -17,7 +17,7 @@ def evaluate(config, storage=None, *, qday=None, paypal=None):
     return import_module('web.readiness').commerce_readiness(config, storage, qday=qday, paypal=paypal)
 
 
-@pytest.mark.parametrize('feature', ['ENABLE_PLATFORM', 'ENABLE_SHOPPER_ACCOUNTS', 'ENABLE_MERCHANT_CHECKOUT'])
+@pytest.mark.parametrize('feature', ['ENABLE_PLATFORM', 'ENABLE_SHOPPER_ACCOUNTS', 'ENABLE_MERCHANT_ACCOUNTS', 'ENABLE_MERCHANT_CHECKOUT'])
 @pytest.mark.parametrize('failure', ['missing', 'false', 'exception'])
 def test_required_database_failure_is_not_ready(feature, failure):
     storage = None if failure == 'missing' else Mock()
@@ -86,3 +86,32 @@ def test_legacy_checkout_keeps_its_paypal_requirement(credential):
     storage = Mock();storage.ready.return_value = True
     config = checks(ENABLE_MERCHANT_CHECKOUT=True, paypal_configured=credential)
     assert evaluate(config, storage)[0] is credential
+
+
+def test_http_account_database_outage_and_recovery_without_payments(monkeypatch, tmp_path):
+    from tests.commerce.test_web_routes import _make_app
+    app = _make_app(monkeypatch, tmp_path, ENABLE_MERCHANT_CHECKOUT='false')
+    config = app.extensions['dealpilot']['config']
+    config.ENABLE_SHOPPER_ACCOUNTS = True
+    storage = Mock();storage.ready.side_effect = [False, True]
+    app.commerce_storage = storage
+    with app.test_client() as client:
+        failed = client.get('/api/ready')
+        assert failed.status_code == 503 and failed.json['ready'] is False
+        assert failed.json['checks']['commerce_storage'] is False
+        recovered = client.get('/api/ready')
+        assert recovered.status_code == 200 and recovered.json['ready'] is True
+
+
+def test_http_qday_only_profile_is_ready_without_paypal(monkeypatch, tmp_path):
+    from tests.commerce.test_web_routes import _make_app
+    app = _make_app(monkeypatch, tmp_path)
+    config = app.extensions['dealpilot']['config']
+    config.ENABLE_PLATFORM = True
+    config.ENABLE_QDAY_TESTNET_CHECKOUT = True
+    app.extensions['qday_orders'] = Mock()
+    with app.test_client() as client:
+        result = client.get('/api/ready')
+        assert result.status_code == 200 and result.json['ready'] is True
+        assert result.json['checks']['qday_checkout'] is True
+        assert result.json['checks']['paypal_credentials_present'] is False
