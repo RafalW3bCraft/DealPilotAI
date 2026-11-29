@@ -1,0 +1,139 @@
+{
+  "format_version": 1,
+  "status": "LOCAL_ONLY_NOT_SUBMITTED",
+  "application_source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "packaging_baseline_commit": "62a099f5f41834b11a7e26bdd7b5ba7b56cd3017",
+  "hash_algorithm": "SHA-256",
+  "artifacts": [
+    {
+      "path": "integrations/cortensor/advisor.py",
+      "bytes": 8357,
+      "sha256": "c73d1f703dfea8192b5c4ecf5079ee88f0bc2f1d6c84dfcd19909a71e8b25277",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "integrations/cortensor/output.py",
+      "bytes": 3719,
+      "sha256": "f41eecf363b5e990fa3f58095fcc7b80862fe15b0492b2021f2468ae00b46550",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "scripts/cortensor_model_smoke.py",
+      "bytes": 11389,
+      "sha256": "346c87325503b5f0cbdc7813fc0c4bdd882130778489b62944cee31d8e8ece4b",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "requirements-cortensor.txt",
+      "bytes": 888,
+      "sha256": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 2137,
+      "sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "bytes": 88,
+      "sha256": "42a76c37f5c661de2da9268f080d7365c89b94a950f66785fe4991f4fab2d1f3",
+      "kind": "pinned_application_or_requirements",
+      "source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+      "bytes": 3083,
+      "sha256": "6ce36c77955fe0a3501bc108b6f2f16abb1dec0378bf856599d6e29463444aeb",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+      "bytes": 1271,
+      "sha256": "90d9509334dd712104a16e02e7b2fc83f59dc1249709b1a93c49a0bf0b06cfeb",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+      "bytes": 1168,
+      "sha256": "a6f59df9fce1dd3f9639d391aed1620bfcd79ab8a6c29a0a856b78b3329a1d2b",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+      "bytes": 1626,
+      "sha256": "7c55d74deaa5dbf90f483730b49ef19210faa9bc191328a8e135cf5265e6c868",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+      "bytes": 1577,
+      "sha256": "e32d76e769904b9868127c5ad757d04752049f50d863a6dc11f3203252e3b514",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+      "bytes": 1045,
+      "sha256": "32b72136ff36823efc5801a1164684b64962daee983a622a00201908a2e50afd",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+      "bytes": 2213,
+      "sha256": "59b80c488316dbc18135eb5c49a0ae18236f8e155d99396afbb7ed33421d8a94",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json",
+      "bytes": 1206,
+      "sha256": "2958defae2f7e5b883b68ed759290d5d3e1f921a6c16537a3db459d2398f0c15",
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/README.md",
+      "bytes": 7469,
+      "sha256": "383d4d3d7d64d1eb05759105098e7a58a748f79fdbfb45a400b9ed67625f4594",
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md",
+      "bytes": 3282,
+      "sha256": "b91eb6bfa6926ceb78aad8f75c700be8292db397855d13e888748573b1e683d3",
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/DEMO_AND_SUBMISSION.md",
+      "bytes": 4670,
+      "sha256": "b0dd0caba69f5711584ac3f8ec614a6dd040ab77456da3e0c392bf79449ba376",
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
+      "bytes": 4727,
+      "sha256": "7715603d78a81bd04264748497e860cb7743cfc6a648bc4fa4a132b42332c172",
+      "kind": "local_submission_document"
+    },
+    {
+      "path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
+      "bytes": 8387109,
+      "sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+      "kind": "private_local_review_video",
+      "publicly_available": false,
+      "recorded_duration_seconds": 110.8,
+      "recorded_source_commit": "00dd90de4f88143c3d50ce38634e1c341d213aa0"
+    }
+  ],
+  "limitations": [
+    "Checksums identify current local bytes; they are not proof of organizer acceptance, publication, provider attestation or production readiness.",
+    "The original video remains ignored local review media; no public video URL exists. Its duration is historical recorded metadata, not remeasured during packaging.",
+    "Recorded real runs and video remain historical evidence; no new inference or runtime tests executed during this packaging recheck.",
+    "Application revision predates the evidence/package documents.",
+    "Manifest excludes itself and the separate recheck record to avoid circular hashes."
+  ]
+}

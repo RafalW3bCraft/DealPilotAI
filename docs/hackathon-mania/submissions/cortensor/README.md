@@ -1,7 +1,9 @@
 # DealPilotAI OpenMinion catalog advisor
 
 Status: **real sample workflow verified; submission preparation incomplete**.
-Application source: `87dddde` on `hackathon-mania`, 2026-11-27.
+Application source: [`87dddde9f0818355182ecaa12f9cdcda48c42ebc`](https://github.com/RafalW3bCraft/DealPilotAI/tree/87dddde9f0818355182ecaa12f9cdcda48c42ebc),
+2026-11-27. The application, smoke script and optional dependency file are unchanged
+between that revision and the packaging baseline `62a099f5f41834b11a7e26bdd7b5ba7b56cd3017`.
 
 The agent retrieves an approved catalog through an actual OpenMinion 0.1.22
 read-only tool, chooses an exact SKU, and returns a server-calculated quote.
@@ -12,14 +14,20 @@ OpenMinion demonstration and currently has no published merchant inventory.
 
 ## Judge reproduction
 
-Use Python 3.13, install the repository's core dependencies first, then the
-constrained optional SDK dependencies. The tested environment used Python 3.13.5.
+Use a new checkout pinned to the recorded application revision and an isolated
+Python 3.13 environment. Install core dependencies before the constrained optional
+SDK dependencies. The recorded fresh environment used Python 3.13.5; the packaging
+recheck below did not reinstall packages or repeat model inference.
 
 ```bash
-git switch hackathon-mania
-python -m pip install -r requirements-dev.txt
-python -m pip install -r requirements-cortensor.txt
-python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py -q
+git clone --no-checkout https://github.com/RafalW3bCraft/DealPilotAI.git DealPilotAI-cortensor-review
+git -C DealPilotAI-cortensor-review checkout --detach 87dddde9f0818355182ecaa12f9cdcda48c42ebc
+cd DealPilotAI-cortensor-review
+python3.13 -m venv .venv
+. .venv/bin/activate
+PYTHON_DOTENV_DISABLED=1 python -m pip install -r requirements-dev.txt
+PYTHON_DOTENV_DISABLED=1 python -m pip install -r requirements-cortensor.txt
+PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py -q
 ```
 
 Those automated provider responses are local doubles. For a real model run, put
@@ -64,6 +72,12 @@ capture or fulfillment tool is exposed.
 - [Runtime history and limitations](../../CORTENSOR_RUNTIME.md).
 - [Building blocks and findings](BUILDING_BLOCKS_AND_LEARNINGS.md).
 - [Video and submission checklist](DEMO_AND_SUBMISSION.md).
+- [Offline PR body](PR_BODY_DRAFT.md), with unresolved destination/publication fields.
+- [Artifact checksums](ARTIFACT_MANIFEST.json) and [29 November packaging recheck](../../evidence/cortensor_submission_recheck_2026-11-29.json).
+
+The pinned application checkout predates these evidence/package documents. Use
+this package for the retained evidence and its manifest; do not expect these newer
+documents or the ignored video to appear in the application revision's checkout.
 
 A third real run was recorded in a 110.8-second local review video; see
 [recording provenance](../../evidence/cortensor_recording_2026-11-27.json). No
@@ -77,11 +91,22 @@ in the central [test evidence](../../TEST_EVIDENCE.md).
 ## Rules and prior work
 
 [Organizer requirements](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
-were checked on 2026-11-27. They require a useful SDK workflow, real model demo,
+were rechecked on 2026-11-29. They require a useful SDK workflow, real model demo,
 findings and a dedicated-repository PR, with a 1–5 minute video. That page still
 lists dates and the submission repository as TBD. The user-supplied DoraHacks
 cutoff converts to 2026-12-19 07:59 UTC; confirm the controlling destination and
 cutoff before submitting. No guessed PR destination is used.
+The [official overview](https://docs-v2.cortensor.network/ecosystem/hackathons-and-contributors/)
+also leaves dates to be announced. [DoraHacks 2418](https://dorahacks.io/hackathon/2418/detail)
+returned 405 and the linked official X announcement returned 403 to research
+tooling. Public GitHub searches did not establish a dedicated Hackathon #5
+repository. These access limits do not prove that no destination exists.
+
+Participation steps in the official page remain unverified for this team: fork,
+clone and star [OpenMinion](https://github.com/OpenMinion/openminion); follow
+[OpenMinion](https://github.com/OpenMinion) and [Cortensor](https://github.com/cortensor)
+on GitHub and their [OpenMinion X](https://x.com/OpenMinion) / [Cortensor X](https://x.com/cortensor)
+accounts. No such account action was performed by this packaging recheck.
 
 DealPilotAI's catalog, Flask application, checkout and deterministic quote logic
 pre-exist this integration. Initial isolated OpenMinion work is visible at

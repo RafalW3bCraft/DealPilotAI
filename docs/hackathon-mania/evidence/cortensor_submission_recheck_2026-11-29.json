@@ -1,0 +1,83 @@
+{
+  "recorded_at_utc": "2026-11-29T16:00:25.862615+00:00",
+  "scope": "Local Cortensor submission packaging and preceding same-day official-source research. No new inference, account action or publication.",
+  "packaging_baseline_commit": "62a099f5f41834b11a7e26bdd7b5ba7b56cd3017",
+  "head_at_local_checks": "62a099f5f41834b11a7e26bdd7b5ba7b56cd3017",
+  "application_source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "preservation": {
+    "application_and_requirements_match_pinned_revision": [
+      "integrations/cortensor/advisor.py",
+      "integrations/cortensor/output.py",
+      "scripts/cortensor_model_smoke.py",
+      "requirements-cortensor.txt",
+      "requirements.lock",
+      "requirements-dev.txt"
+    ],
+    "historical_evidence_files_unchanged": [
+      "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+      "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json"
+    ],
+    "original_video_exists": true,
+    "original_video_sha256_matches_recording": true,
+    "video_sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+    "video_bytes": 8387109,
+    "recorded_video_duration_seconds": 110.8,
+    "duration_basis": "Historical recording metadata; unchanged bytes verified. ffprobe unavailable in this shell, so duration was not remeasured.",
+    "new_model_runs": 0,
+    "new_echo_runs": 0
+  },
+  "verification": {
+    "manifest_path": "docs/hackathon-mania/submissions/cortensor/ARTIFACT_MANIFEST.json",
+    "manifest_sha256": "e65204568d219102521f2090b942b02cebe4c6e5bb110133f83ca3583f558cbe",
+    "artifact_checksums_verified": 19,
+    "relative_links": "All current relative package Markdown targets checked for existence and repository containment; final pass includes this new recheck record. External links not fetched again by packaging pass.",
+    "runtime_tests": "Not rerun; docs/evidence only. Historical fresh-install96-case and source-matched CI results remain in cortensor_checkpoint_2026-11-27.json.",
+    "build_types": "Not applicable; no runtime/build/type files changed.",
+    "target_acceptance": "NOT PERFORMED; official submission channel/eligibility/video publication remain open.",
+    "local_markdown_links_verified": 22
+  },
+  "official_research": {
+    "checked_date_utc": "2026-11-29",
+    "organizer_page": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+    "organizer_observation": "Deadline and dedicated submission PR repository URL remain TBD. Requires useful meaningful OpenMinion0.1 workflow, public setup/source, real-model demo,1-5minute video and findings; Portal/Gemma4 optional.",
+    "overview_url": "https://docs-v2.cortensor.network/ecosystem/hackathons-and-contributors/",
+    "overview_observation": "Hackathon#5 dates still to be announced.",
+    "dorahacks_url": "https://dorahacks.io/hackathon/2418/detail",
+    "dorahacks_observation": "HTTP405 in research tooling; controlling contents not independently retrieved.",
+    "official_x_url": "https://x.com/cortensor/status/2123658955692061102",
+    "official_x_observation": "HTTP403 in research tooling; mirror summaries not treated as controlling official proof.",
+    "github_observation": "Public repository/code searches scoped to cortensor/OpenMinion did not establish the dedicated H5 PR repository; this does not prove none exists.",
+    "generic_community_repository": "https://github.com/cortensor/community-projects",
+    "generic_community_limitation": "General contribution hub; not established as H5 PR destination.",
+    "supplied_cutoff_utc": "2026-12-19T07:59:00Z",
+    "cutoff_provenance": "Previously user-supplied DoraHacks UTC-5 display; controlling exact cutoff remains unverified."
+  },
+  "participation_steps": {
+    "source_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/#how-to-participate",
+    "required": [
+      "Fork, clone and star https://github.com/OpenMinion/openminion",
+      "Follow https://github.com/OpenMinion and https://github.com/cortensor",
+      "Follow https://x.com/OpenMinion and https://x.com/cortensor"
+    ],
+    "team_completion": "Unverified; no account action performed."
+  },
+  "remaining_gates": [
+    "Confirm controlling deadline, event eligibility and dedicated PR repository.",
+    "Operator reviews footage and approves original video/final-package publication.",
+    "Verify required fork/star/follow steps and license/reuse disclosure.",
+    "Replace relative PR-body links with approved immutable public package links before copying to another repository.",
+    "Actual separately authorized submission and genuine confirmation URL."
+  ],
+  "actions_not_performed": [
+    "No private credential files read.",
+    "No repeated inference, echo run, paid call, runtime change or original-media edit.",
+    "No push, upload, public post, PR, submission or central-ledger edit.",
+    "No commit; root coordinates final checkpoint."
+  ]
+}
