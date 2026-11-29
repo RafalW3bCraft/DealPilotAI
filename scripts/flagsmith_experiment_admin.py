@@ -168,8 +168,11 @@ class Admin:
         state = bootstrap.read_private(STATE)
         result = self.api('GET', f"experiments/{state['experiment_id']}/results/")
         bootstrap.write_private(PRIVATE / 'experiment-results.json', result)
-        print('Results retrieved; payload available:', result.get('payload') is not None,
-              'provider error present:', result.get('last_error_at') is not None)
+        results = result.get('results')
+        if not isinstance(results, dict):
+            raise ValueError('Result response lacks the documented results envelope')
+        print('Results retrieved; payload available:', results.get('payload') is not None,
+              'provider error present:', results.get('last_error_at') is not None)
 
 
 if __name__ == '__main__':
