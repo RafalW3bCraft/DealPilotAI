@@ -411,6 +411,7 @@ jobs:
           tests/commerce/test_flagsmith_workflow_adversarial.py
           tests/commerce/test_flagsmith_routes.py tests/commerce/test_flagsmith_runner.py
           tests/commerce/test_flagsmith_admin.py
+          tests/commerce/test_flagsmith_demo.py
           tests/integration/test_flagsmith_postgres.py
           tests/e2e/test_flagsmith_experience.py
           --cov=integrations.flagsmith --cov=web.experimentation --cov-branch

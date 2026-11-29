@@ -10,12 +10,26 @@ import time
 from playwright.sync_api import sync_playwright
 
 
+def prepare_artifacts(output):
+    """Preserve existing recordings/evidence and describe the real container."""
+    if output.suffix.lower() != '.webm':
+        raise ValueError('The browser records webm; choose a .webm output')
+    evidence = output.parent / 'evidence' / (output.stem + '-browser.json')
+    if any(path.exists() or path.is_symlink() for path in (output, evidence)):
+        raise ValueError('Recording or evidence already exists; preserved')
+    evidence.parent.mkdir(parents=True, exist_ok=True)
+    return evidence
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
     args=parser.parse_args()
-    if args.output.exists():parser.error('Video output already exists; preserved')
+    try:
+        evidence = prepare_artifacts(args.output)
+    except ValueError as error:
+        parser.error(str(error))
     private=Path(__file__).resolve().parents[1]/'flagsmith/private/demo-video'
     private.mkdir(mode=0o700,exist_ok=True)
     with sync_playwright() as pw:
@@ -43,8 +57,8 @@ def main():
         artifact={'synthetic':True,'purpose':'one additional recorded walkthrough, always quote independent of variant',
                   'observed_at_utc':datetime.now(UTC).isoformat(),'variant':data['experiment']['variant'],
                   'exposures':1,'quote_conversions':1,'payments':0,'report_included':False}
-        evidence=args.output.parent/'evidence/demo-browser.json'
-        evidence.write_text(json.dumps(artifact,indent=2)+'\n')
+        with evidence.open('x') as file:
+            file.write(json.dumps(artifact,indent=2)+'\n')
         print('DEMO_QUOTE_CREATED_WAITING_FOR_REPORT',flush=True)
         deadline=time.monotonic()+240
         while not args.report.exists() and time.monotonic()<deadline:time.sleep(1)
