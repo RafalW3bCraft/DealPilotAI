@@ -1,23 +1,35 @@
 # Hackathon Mania status
 
-## Active priority — Flagsmith Track 01, awaiting configuration/confirmation
+## Completed local checkpoint — Flagsmith setup
 
-The new master prompt makes Toggle Wars the immediate priority. Official site
-cutoff is November 29 14:30 UTC; a reported organizer announcement says 06:30 UTC.
-Actual signed-in portal availability and registration are unconfirmed. No
-Flagsmith environment key or existing local configuration was found. The official
-wizard's environment choice and code-plan confirmation are pending with the owner.
-Native ECC cannot be activated in this shell (`codex: command not found`, exit127);
-existing project-local configure/security/verification/browser guidance was read,
-with no duplicate adapter or hooks installed.
+Updated 2026-11-29T07:22:33.548836+00:00, branch `hackathon-mania`. Verified implementation
+`7aed5a6bcad94e7533fecff008e96439798e43c1`; two local-only setup commits, no push or hosted deployment.
 
-Draft changes prepared under the preceding implementation authorization remain
-uncommitted and are paused after the newer confirmation instruction. UI: 14 mocked
-browser checks pass. Pinned SDK draft: 22 pass / 1 fails because its expected test
-endpoint differs from the actual SDK event URL; not repaired while edits are paused.
-These drafts have no backend event/quote binding yet. No flag, warehouse, metric,
-experiment, live event, account, traffic, result, video or submission is claimed.
-The green checkpoint below applies to 9afb513, not the later draft worktree.
+Rootless Podman/Compose isolated project is running, migration exited0,
+PostgreSQL healthy, app and task processor running. Dashboard and both liveness
+endpoints HTTP200. Generated secrets remain ignored/mode0600, ports only localhost.
+Verified expected bootstrap administrator; organization DealPilotAI, project
+DealPilotAI Toggle Wars; local Development and Production environments each have
+one connected built-in PostgreSQL warehouse. Official CLIv2.0.0 installed with
+release checksum verification and no shell startup modifications.
+
+Recovered the previously saved CLI key after fixing the export writer. Exactly
+one named administrator key exists; no duplicate key created. Host-scoped CLI auth
+and expected project listing pass. Private operator handoff and export file are
+ignored/mode0600. [Setup, private handoff location and commands](../../flagsmith/README.md).
+Seventeen synthetic regression tests, compilation, Ruff, shell syntax, diff and
+actual-secret exclusion checks pass. Independent source rereview found no
+material issue in the export repair. Earlier socket/export errors are retained
+in [sanitized evidence](../../flagsmith/setup-evidence.json).
+
+Next: review the proposed A/B application changes with the operator before edits
+and experiment start. No flag, experiment, exposure, conversion, result, video or
+submission is verified. Existing unrelated UI/SDK drafts and user task notes stay
+preserved; their historical results are14 mocked UI checks and22 SDK passes/1
+known expectation failure, with backend binding pending. Full application tests
+were not rerun for this scoped local setup. Native ECC CLI is unavailable;
+installed security/verification guidance applied manually. Hosted application and
+commerce/payment configuration are unchanged.
 
 ## Verified Terminal 3 checkpoint — 9afb513
 

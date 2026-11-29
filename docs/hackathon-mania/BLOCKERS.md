@@ -1,5 +1,19 @@
 # Current blockers — 2026-11-29 UTC
 
+## 2026-11-29 — Flagsmith scope boundary
+
+Local setup is verified complete: health/migrations, both evaluation warehouses,
+CLI auth/project access and private handoff. The socket and credential-export
+failures are resolved with history preserved in [evidence](../../flagsmith/setup-evidence.json).
+
+A/B application approval/implementation, flags/metric/experiment, real exposure
+and conversion delivery, result refresh and competition access/submission remain
+separate unverified tasks. Existing application drafts are not a deployed
+experiment. No hosted rollout or automatic experiment start is authorized by the
+local setup checkpoint. The local instance has no email provider and is not
+assessed as an Internet-facing production service.
+
+
 ## Engineering still required
 
 - Full regression passes with 38 warnings, including unclosed SQLite connections

@@ -1,3 +1,58 @@
+# 2026-11-29 — Local Flagsmith setup completed
+
+Date/time: 2026-11-29T07:22:33.548836+00:00. Branch: `hackathon-mania`.
+Verified implementation: `7aed5a6bcad94e7533fecff008e96439798e43c1`.
+Active requirement: isolated local stack, connected warehouses and authenticated CLI.
+
+Fixed the unsupported Path.open opener call using built-in exclusive mode0600
+creation. Added a separate cli-export recovery stage with no remote calls;
+saved organization matching, quoting, fsync and no overwrite/symlink behavior.
+Added two regression tests; fixed fixture CLI isolation. Recovered existing key,
+created no duplicate. CLI auth returns master credential via host-scoped variable;
+project listing matches expected ID/name. Independent rereview: no material finding.
+
+Tests:17 synthetic regressions pass, Ruff/compile/shell/diff checks pass. Actual
+local evidence: migration0, DB healthy, app/processor running, two health200 and
+dashboard200; both built-in PostgreSQL warehouses connected; unique CLI admin key
+confirmed. Private mode0600 handoff/export saved; actual-secret scan and ignore
+checks pass. Official CLIv2.0.0 release checksum verified; shell startup unchanged.
+[Machine evidence](../../flagsmith/setup-evidence.json).
+
+Remaining: later A/B app approval/implementation, flag/metric/experiment creation,
+actual exposure/conversion/results and submission gates. No experiment activation,
+application deployment, financial action or broad production readiness claimed.
+Preserved all unrelated drafts and private/user files. Local commits only.
+
+# 2026-11-29 — Local Flagsmith bootstrap verified; CLI export failure
+
+Parent `1e1aaf0`, branch `hackathon-mania`. Resumed after owner instruction with
+Podman API socket active. Pulled/pinned official images; started only scoped
+project. Migration exit0, DB healthy, app/processor running; dashboard and both
+health endpoints200. Created and verified expected superuser, org/project and
+Development/Production local environments; both built-in PostgreSQL warehouses
+retrieved as connected. Independent review repaired token/warehouse validation
+and error disclosure; 15 synthetic tests and Ruff pass. Official CLIv2.0.0 installed
+with release checksum verification and no startup-file changes.
+
+First subsequent failure: `python flagsmith/bootstrap.py cli-key`, exit1,
+`TypeError: Path.open() got an unexpected keyword argument 'opener'`. Key already
+saved privately/mode0600, no export file. Stopped dependent work; no CLI auth or
+project list run. Preserve key; next repair writer and recover it without duplicate
+creation. [Exact setup evidence](../../flagsmith/setup-evidence.json).
+No experiment activation/events/results/submission or hosted deployment claimed.
+Unrelated application/SDK/UI drafts and user notes preserved.
+
+# 2026-11-29 — Isolated Flagsmith configuration; pull blocked
+
+Parent1e1aaf0, hackathon-mania. Corrected the earlier patch context after owner
+said proceed. Downloaded/hash-verified official compose, generated private local
+secrets, added a reviewed localhost-only override and explicit-env Compose wrapper.
+Compose config, ignore/mode checks and diff check pass. First image pull exited1
+because the existing user Podman API socket is inactive. Stopped dependent setup;
+no startup/account/warehouse/CLI operation. [Sanitized evidence](../../flagsmith/setup-evidence.json).
+Next start user socket and resume, preserving secrets and all unrelated drafts.
+No test result, genuine experiment activity or submission readiness is inferred.
+
 # 2026-11-29 — Private procurement component and confidential discovery gate
 
 ## Verified Terminal 3 checkpoint — 9afb513

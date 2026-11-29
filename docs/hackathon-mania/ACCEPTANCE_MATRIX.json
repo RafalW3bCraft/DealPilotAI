@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T06:25:32.749173+00:00",
+  "updated_utc": "2026-11-29T07:22:33.548836+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -1002,6 +1002,32 @@
       "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
       "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
       "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
+    },
+    {
+      "id": "FLAGSMITH-LOCAL-SETUP-001",
+      "integration": "flagsmith",
+      "requirement": "Isolated local evaluation stack with successful migration, connected built-in warehouses and authenticated CLI; excludes A/B experiment and submission",
+      "source_url": "https://docs.flagsmith.com/experimentation/self-hosting",
+      "status": "VERIFIED_COMPLETE",
+      "implementation_files": [
+        "flagsmith/docker-compose.yml",
+        "flagsmith/docker-compose.override.yml",
+        "flagsmith/compose",
+        "flagsmith/bootstrap.py"
+      ],
+      "test_files": [
+        "flagsmith/test_bootstrap.py"
+      ],
+      "test_command": "python -m pytest -q flagsmith/test_bootstrap.py",
+      "observed_result": "17 synthetic regressions pass; actual local migration0 and health200, Development/Production built-in PostgreSQL warehouses connected, CLIv2.0.0 auth and expected project list pass; saved key recovered without duplicate. No experiment events/results or deployment claimed.",
+      "evidence_paths": [
+        "flagsmith/setup-evidence.json",
+        "flagsmith/README.md",
+        "docs/hackathon-mania/TEST_EVIDENCE.md"
+      ],
+      "verified_commit": "7aed5a6bcad94e7533fecff008e96439798e43c1",
+      "blocker": "",
+      "next_action": "Review proposed A/B app changes with operator before edits and experiment start; preserve unrelated drafts and verify actual exposures/conversions/results separately."
     }
   ]
 }

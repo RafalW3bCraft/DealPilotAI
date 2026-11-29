@@ -1,5 +1,30 @@
 # Test evidence
 
+## 2026-11-29 — Verified isolated Flagsmith setup
+
+Implementation `7aed5a6bcad94e7533fecff008e96439798e43c1`; local evaluation only.
+
+- `/tmp/dealpilot-verify-nov29/bin/python -m pytest -q flagsmith/test_bootstrap.py`:
+  **17 passed in0.42s**. Synthetic; no provider/event claims. Two new export tests
+  failed before implementation, then passed with secure recovery.
+- Same interpreter Ruff on both helper/test files: pass. Compilation, wrapper shell
+  syntax, diff and actual-secret exclusion checks: pass.
+- `./flagsmith/compose ps -a`: migration exited0, three services running, DB healthy.
+  Both port8000/8001 liveness200, dashboardHTML200; loopback-only publications.
+- Official CLIv2.0.0 installer verified release checksum; no startup file edits.
+  `flagsmith auth status --json` exit0 (master, host-scoped credential source).
+  `flagsmith project list --json` exit0 and expected project ID/name match.
+- Actual local API: expected admin identity/privilege, unique named CLI admin key,
+  and both warehouse states/configurations independently retrieved and verified.
+- Independent source review repaired/checks recovery and credential handling;
+  final export rereview reports no material findings. No real private data read by
+  reviewer. Private handoff and all secrets ignored/mode0600.
+
+Previous runtime failures remain in [setup evidence](../../flagsmith/setup-evidence.json).
+No flag, exposure, conversion, experiment result or submission readiness is proved.
+Broader application tests and unrelated draft SDK/UI changes were not rerun here.
+
+
 ## Verified Terminal 3 checkpoint — 9afb513
 
 Source `9afb5139c4e229f2f0ec0ffa9760fe212e68ca92` passed all six
