@@ -95,10 +95,12 @@ def test_transport_rejects_ambiguous_or_unbounded_responses(body):
     b'{"jsonrpc":"2.0","id":2,"id":1,"result":"0x1"}',
     b'{"jsonrpc":"2.0","id":1,"result":"0x0","result":"0x1"}',
     b'{"jsonrpc":"2.0","id":1,"result":{"status":"0x0","status":"0x1"}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"logs":[{"status":"0x0","status":"0x1"}]}}',
     b'{"jsonrpc":"2.0","id":1,"result":{"extra":NaN}}',
     b'{"jsonrpc":"2.0","id":1,"result":{"extra":Infinity}}',
     b'{"jsonrpc":"2.0","id":1,"result":{"extra":-Infinity}}',
     b'{"jsonrpc":"2.0","id":1,"result":{"extra":1e999}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":-1e999}}',
 ])
 def test_transport_rejects_duplicate_keys_and_nonfinite_rpc_values(body):
     rpc = PublicTestnetRPC(5318007)
