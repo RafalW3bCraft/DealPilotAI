@@ -16,6 +16,17 @@ This engineering work and shared-store cutover remain incomplete independently
 of the external receipt/payer proof dependency. No renewed key request or paid
 execution was made.
 
+## Read-only recovery increment — 30 November
+
+[Bounded job recovery](TELEGRAPH_JOB_RECOVERY.md) now retains optional private
+answers and opaque source JSON, using the owned persisted job and original key
+fingerprint. Expired/revoked spending grants permit reads only.221 focused tests
+pass (100% selected jobs lines+branches);46 actual isolated PostgreSQL tests pass.
+No dispatch, financial state, schema or hosted activation changes. Full answer
+persistence is still missing; provider content is not an independently verified
+receipt or typed shipping price. Full candidate/regression acceptance is recorded
+separately when complete, not inferred from these focused counts.
+
 ## New persistence increment —54e06f8
 
 The request/grant source690d814 below remains unchanged. New PostgreSQL backend

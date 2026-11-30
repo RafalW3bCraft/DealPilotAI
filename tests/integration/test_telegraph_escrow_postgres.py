@@ -491,3 +491,38 @@ def test_snapshot_restore_retains_unresolved_hold_and_rejects_retry(context, tmp
     with pytest.raises(PaymentRejected): dispatch(reopened, row['id'])
     with pytest.raises(PaymentRejected): reopened.cancel_reserved(row['id'], **BINDING)
     assert context.sql('SELECT held FROM @schema.telegraph_escrow_grants') == [(30000,)]
+
+
+def test_read_only_owned_job_recovery_survives_restart_revocation_expiry(context):
+    from integrations.telegraph.anjoman_jobs import AnjomanJobClient
+    ledger = context.store()
+    ident = grant(ledger)
+    row, _ = reserve(ledger, ident)
+    dispatch(ledger, row['id'])
+    ledger.require_review(row['id'], **BINDING, job_id=JOB)
+    ledger.revoke(ident, **BINDING)
+    reopened = context.store(migrate=False, clock=lambda: 1200)
+    before = reopened.status(row['id'], **BINDING)
+    reply = Mock(status_code=200)
+    reply.iter_content.return_value = iter([json.dumps(dict(
+        jobId=JOB, status='complete', costUsd='0.06',
+        answer='Provider advice; not a settlement receipt.', sources=[])).encode()])
+    request = Mock(return_value=reply)
+    report = AnjomanJobClient('synthetic-key', request=request).get_job_for_attempt(
+        reopened, row['id'], **BINDING)
+    assert report.job_id == JOB and report.answer.startswith('Provider advice')
+    assert reopened.status(row['id'], **BINDING) == before
+    assert context.sql('SELECT held FROM @schema.telegraph_escrow_grants') == [(30000,)]
+    with pytest.raises(PaymentRejected): reopened.cancel_reserved(row['id'], **BINDING)
+
+
+@pytest.mark.parametrize('binding,key', [({'actor':'other','merchant':'shop'},KEY),
+    ({'actor':'buyer','merchant':'other'},KEY), (BINDING,credential_id('rotated')),
+    (BINDING,None)])
+def test_recovery_job_lookup_checks_principal_and_original_credential(context, binding, key):
+    ledger = context.store()
+    row, _ = reserve(ledger, grant(ledger))
+    dispatch(ledger, row['id'])
+    ledger.require_review(row['id'], **BINDING, job_id=JOB)
+    with pytest.raises(AuthorizationDenied):
+        ledger.lookup_job(row['id'], **binding, credential_id=key)

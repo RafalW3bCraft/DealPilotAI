@@ -258,6 +258,20 @@ class EscrowLedger:
             db.execute("UPDATE anjoman_attempts SET state='review',updated_at=?,job_id=? WHERE id=?",
                        (int(self.clock()), job_id, attempt_id))
 
+    def lookup_job(self, attempt_id, *, actor, merchant, credential_id):
+        """Return a correlated job for read-only recovery, never spending authority."""
+        with self.connect() as db:
+            attempt = self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',
+                                             (attempt_id,)).fetchone(), actor, merchant)
+            grant = db.execute('SELECT * FROM anjoman_grants WHERE id=?',
+                               (attempt['grant_id'],)).fetchone()
+            if (not is_credential_id(credential_id) or grant is None
+                    or grant['credential_id'] != credential_id):
+                raise AuthorizationDenied('Configured credential does not match grant')
+            if attempt['state'] != 'review' or not attempt['job_id']:
+                raise PaymentRejected('No correlated job is available; reconcile manually')
+            return attempt['job_id']
+
     def status(self, attempt_id, *, actor, merchant):
         with self.connect() as db:
             result = dict(self._owned(db.execute('SELECT * FROM anjoman_attempts WHERE id=?',

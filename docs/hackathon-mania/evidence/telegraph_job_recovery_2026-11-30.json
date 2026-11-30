@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-11-30T05:06:36.061310+00:00",
+  "status": "FOCUSED_VERIFIED_FULL_PENDING",
+  "base_commit": "dbec718",
+  "source_sha256": {
+    "integrations/telegraph/anjoman_jobs.py": "765722d1cefe4615983d1f0ade72d666686a6feaf1561bd8f3ffe0bb198a790d",
+    "integrations/telegraph/escrow_ledger.py": "37224f78b5147707482d3235606fef9e1b8db75193d4c70a07ca264db2b2ce6b"
+  },
+  "official_source_url": "https://anjoman.ai/docs/using/api-keys",
+  "implementation": "Internal GET-only recovery derives owned job ID and original credential fingerprint from canonical SQLite/PostgreSQL ledger. Captures optional bounded answer, source count and private raw bytes; no source-item schema invented. No dispatch, migration, grant, hold or settlement mutations.",
+  "red": {
+    "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_anjoman_job_results.py",
+    "failed": 26,
+    "passed": 6,
+    "phase": "Before implementation; missing output, credential and recovery behavior"
+  },
+  "focused": {
+    "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_anjoman_job_results.py tests/commerce/test_anjoman_jobs.py tests/commerce/test_anjoman_escrow_ledger.py tests/commerce/test_anjoman_transport.py tests/commerce/test_anjoman_credentials.py tests/commerce/test_anjoman_shipping.py tests/commerce/test_telegraph_postgres_adapter.py --cov=integrations.telegraph.anjoman_jobs --cov-branch",
+    "passed": 221,
+    "seconds": 10.26,
+    "coverage": {
+      "module": "integrations/telegraph/anjoman_jobs.py",
+      "lines": 94,
+      "covered_lines": 94,
+      "branches": 34,
+      "covered_branches": 34,
+      "combined_percent": 100
+    }
+  },
+  "actual_postgres": {
+    "command": "Isolated loopback TEST_POSTGRES_URL: python -m pytest -q -rs tests/integration/test_telegraph_escrow_postgres.py",
+    "version": "17.12 UTF8",
+    "passed": 46,
+    "seconds": 40.15,
+    "provider_data": "Synthetic; no genuine provider job or paid execution",
+    "prior_harness_failure": {
+      "errors": 46,
+      "seconds": 14.7,
+      "reason": "Task-owned pg_ctl restart omitted custom port/socket; default socket lock permission denied. No cluster started; tests connection-failed. Corrected explicit loopback52749/task-owned socket, then reran suite. No production data touched."
+    }
+  },
+  "independent_review": {
+    "result": "No material findings in scoped code/authorization/response limits",
+    "focused_passed": 140,
+    "result_parser_file_passed": 43,
+    "actual_postgres_recovery_cases_passed": 5,
+    "additional_exact_size_probes": 2,
+    "counts_overlap": true,
+    "no_provider_calls_or_shared_edits": true
+  },
+  "static": {
+    "compileall": "PASS",
+    "ruff": "PASS",
+    "pip_check": "PASS",
+    "diff_check": "PASS"
+  },
+  "limits": [
+    "No new real provider GET/POST or chain transaction",
+    "Raw answer is transient private data, not persisted full evidence",
+    "Existing durable job/request correlation remains held for review",
+    "No receipt verification, typed shipping quote or paid-state claim",
+    "No public route/financial activation or new deployment in this increment; hosted4d943dc/00044 unchanged",
+    "Full regression/CI pending at initial checkpoint"
+  ]
+}
