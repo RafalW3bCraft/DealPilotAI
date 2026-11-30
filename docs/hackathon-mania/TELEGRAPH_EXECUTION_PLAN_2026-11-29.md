@@ -27,6 +27,34 @@ persistence is still missing; provider content is not an independently verified
 receipt or typed shipping price. Full candidate/regression acceptance is recorded
 separately when complete, not inferred from these focused counts.
 
+### Next executable increment: durable private result snapshots
+
+Read-only recovery does not close the full-answer durability gate. Keep the paid
+transport disabled while implementing/reviewing this separately:
+
+1. Preserve published `015_telegraph_escrow.sql` and its existing checksum guard.
+   Design an explicit additive migration and tested upgrade/version handshake;
+   never silently alter an existing migration or migrate during runtime startup.
+2. Add immutable private result snapshots linked to the exact owned attempt/job,
+   original credential fingerprint and persisted request digest. Store bounded
+   raw bytes, SHA256 and capture metadata; provider status/cost/answer remain
+   assertions. Repeated identical reads deduplicate; differing later provider
+   reads append evidence instead of overwriting history or claiming consistency.
+3. In `postgres_escrow.py`, extend only reviewed closed SQL mappings and restricted
+   role checks. Reads/capture require the canonical shared store; no file/SQLite
+   fallback in hosted mode. Retain all unresolved legacy holds during cutover.
+4. Test existing/fresh database migration, concurrent reads/captures, denied tenant/
+   key access, unknown commit acknowledgement, restart, immutable data, restricted
+   permissions and actual dump/restore. No capture operation may POST, cancel,
+   release a hold, authorize a new request or mark a job settled.
+5. Define private-data retention and an explicit sanitized evidence projection;
+   raw provider JSON must not enter public logs, HTML, model tools or submission
+   files. Independently review before enabling any hosted reader/dispatcher.
+
+Independent receipt/payer proof, meaningful downstream task, concrete capped
+spending approval and actual paid evidence remain additional gates, not substitutes
+for implementing this shared-store work.
+
 ## New persistence increment —54e06f8
 
 The request/grant source690d814 below remains unchanged. New PostgreSQL backend
