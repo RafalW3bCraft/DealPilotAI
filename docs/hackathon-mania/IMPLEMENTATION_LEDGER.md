@@ -23,9 +23,12 @@ and external gates. New independent review is pending: delegated reviewers retur
 a workspace credit error. Native ECC skills work; standalone Codex CLI and the
 Chrome MCP executable remain unavailable. Playwright is the installed browser QA path.
 
-Full candidate regressions are running; an earlier full run was intentionally
-interrupted after the cutover regression exposed superseded source and is not
-counted as passed. No new source push, deployment, funding, wallet signature,
+Final full local regressions pass on both actual Python versions: 2,151 passed,
+8 skipped and 44 warnings each; line coverage 89.07% (3.13) / 88.99% (3.14).
+Each includes 86 browser cases. Three skipped database cases subsequently pass
+separately on both interpreters; five live opt-in checks remain unrun.
+[Final verification](evidence/reactive_candidate_verification_2026-11-30.json).
+An earlier superseded full run was interrupted and is not counted as passed. No new source push, deployment, funding, wallet signature,
 external model call, sponsor transaction or Flagsmith experiment traffic occurred.
 Hosted 4d943dc/00044 remains unchanged; public payments remain disabled.
 

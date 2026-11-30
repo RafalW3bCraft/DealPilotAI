@@ -910,11 +910,12 @@
         "tests/commerce/test_reactive_discovery.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "Local operating epochs, exact SKU/provider/model scope, atomic queue/claim/quota, restricted direct LOGIN roles and inert row-lock permissions are implemented. Mapped catalog is rechecked after post-model chain verification. Retained operating grants fence old in-memory workers. 104 focused PostgreSQL cases passed before final cutover addition; final affected integration scope15 passes. Discovery28 passes87.69% lines+branches; synthetic discovery-to-dispatch/restart retains one model attempt. No real chain/model calls in these checks.",
+      "observed_result": "Local operating epochs, exact SKU/provider/model scope, atomic queue/claim/quota, restricted direct LOGIN roles and inert row-lock permissions are implemented. Mapped catalog is rechecked after post-model chain verification. Retained operating grants fence old in-memory workers. 104 focused PostgreSQL cases passed before final cutover addition; final affected integration scope15 passes. Discovery28 passes87.69% lines+branches; synthetic discovery-to-dispatch/restart retains one model attempt. No real chain/model calls in these checks. Final full actual3.13/3.14 suites:2,151 passed/8 skipped/44 warnings each,86 browser cases each; three additional isolated database checks pass per version. Five genuine-provider opt-ins remain unrun.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
-        "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json"
+        "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json",
+        "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json"
       ],
       "verified_commit": "36fdfe6e576264e913e8e8bf459b125273d53185",
       "blocker": "Mandatory genuine transactions/inference, foreground orchestration and private interface remain absent; no sponsor completion or hosted activation.",

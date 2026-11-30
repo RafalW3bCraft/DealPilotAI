@@ -6,7 +6,10 @@ Runtime source `36fdfe6` is local on `hackathon-mania`, not pushed or deployed.
 Canonical dependencies, unsigned deployment preparation, operating grants and
 bounded discovery are implemented. [Checkpoint](evidence/reactive_operating_checkpoint_2026-11-30.json)
 records focused checks, actual isolated PostgreSQL/restore scope and synthetic
-chain/model boundaries. Full 3.13/3.14 regressions are pending completion here.
+chain/model boundaries. Full actual Python 3.13/3.14 regressions each pass 2,151 tests with 8 skips /44 warnings;
+coverage 89.07%/ 88.99%. Each includes 86 browser cases; three missing database cases
+also pass separately per interpreter, leaving five live opt-ins unrun.
+[Final verification](evidence/reactive_candidate_verification_2026-11-30.json).
 No new exact-candidate CI, independent operating/discovery acceptance, hosted
 migration, wallet signature or external model result is claimed. The complete
 foreground/setup/dashboard workflow remains engineering work; this is not a

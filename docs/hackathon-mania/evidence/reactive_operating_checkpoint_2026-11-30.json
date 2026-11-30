@@ -74,6 +74,7 @@
     "Private result UI and isolated sample application profile",
     "L2 surcharge-aware spend preflight and actual deployed subscription/reserve verification",
     "Approved genuine transactions and bounded real AI evidence",
-    "Fresh full regressions/exact-candidate CI and submission artifacts"
-  ]
+    "Exact-candidate remote CI and final submission artifacts"
+  ],
+  "final_verification": "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json"
 }

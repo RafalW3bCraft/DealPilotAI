@@ -7,7 +7,11 @@ passed 28 at 87.69% selected lines+branches, and the offline unsigned planner pa
 local EVM tests. Earlier broader 104 tests passed at 87.54% selected lines+branches
 before the final legacy-worker fence; these suites overlap and must not be summed.
 See [exact commands and failure history](../../evidence/reactive_operating_checkpoint_2026-11-30.json).
-Full final-candidate regressions/independent review are separate pending gates.
+Full actual Python 3.13/3.14 suites each pass 2,151 tests/8 skips /44 warnings,
+including 86 browser cases; line coverage 89.07%/ 88.99%. Three skipped database cases
+subsequently pass separately on both interpreters. Five live opt-ins remain unrun.
+[Final local verification](../../evidence/reactive_candidate_verification_2026-11-30.json).
+New independent review, remote CI and target execution remain separate gates.
 
 Dependency consolidation preserves 160 exact pins. Fresh actual Python 3.13.5 and
 3.14.9 installs pass 224 SDK/projection tests each and dependency consistency.
