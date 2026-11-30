@@ -1,5 +1,15 @@
 # Hackathon Mania status
 
+## 30 November — explicit cross-version CMC depth bound
+
+Exact-source CI46354067749 caught a Python3.14 mismatch:30k nesting parsed
+successfully although3.13 rejected it. Added iterative container-depth limit32
+and explicit32/33/429boundary regressions.90 scoped tests pass,91.72% combined
+coverage;6 standalone real Python3.14.9 parser probes pass. Old full run was
+interrupted at1509passes because its runtime was superseded, not marked complete.
+Old candidate00043-wif stays zero-traffic;00040-geq remains live pending corrected
+CI/full acceptance. No financial/provider/hosted flag is enabled.
+
 ## 30 November 2026 — Public tools and CMC safety candidate
 
 Implemented `/tools` with three free original MIT ZIP resources, fixed download

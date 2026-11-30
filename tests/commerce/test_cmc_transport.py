@@ -52,11 +52,29 @@ def test_exact_body_limit_parses_and_preserves_decimal(monkeypatch):
 
 
 @pytest.mark.parametrize('body', [b'\xff', b'{broken', b'{"a":1,"a":2}', b'[' * 30000 + b']' * 30000])
-def test_malformed_or_recursive_body_is_a_safe_provider_failure(monkeypatch, body):
+def test_malformed_or_overdeep_body_is_a_safe_provider_failure(monkeypatch, body):
     client, stream = transport(monkeypatch, body)
     with pytest.raises(QuoteUnavailable) as error:
         client.send('https://pro-api.coinmarketcap.com/test', {})
     assert str(error.value) == 'CoinMarketCap did not return a quote'
+    assert stream.closed
+
+
+@pytest.mark.parametrize('depth,allowed', [(32, True), (33, False)])
+def test_explicit_depth_boundary_independent_of_python_parser_recursion(monkeypatch, depth, allowed):
+    client, stream = transport(monkeypatch, b'[' * depth + b']' * depth)
+    if allowed:
+        status, _ = client.send('https://pro-api.coinmarketcap.com/test', {})
+        assert status == 200
+    else:
+        with pytest.raises(QuoteUnavailable):
+            client.send('https://pro-api.coinmarketcap.com/test', {})
+    assert stream.closed
+
+
+def test_rate_limit_with_excessive_nesting_still_throttles(monkeypatch):
+    client, stream = transport(monkeypatch, b'[' * 33 + b']' * 33, 429, True)
+    assert client.send('https://pro-api.coinmarketcap.com/test', {}) == (429, {})
     assert stream.closed
 
 

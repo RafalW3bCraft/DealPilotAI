@@ -25,6 +25,7 @@ ATTRIBUTION_URL = "https://coinmarketcap.com/"
 RATE_LIMIT_CODES = {1008, 1009, 1010, 1011}
 MAX_RESPONSE_BYTES = 65536
 MAX_PRICE_DIGITS = 64
+MAX_RESPONSE_DEPTH = 32
 
 
 class CmcClient:
@@ -85,6 +86,19 @@ def _unique_pairs(pairs):
     return result
 
 
+def _validate_depth(body):
+    # CPython versions differ in which nesting depths json.loads accepts. Apply
+    # our own fixed container-depth bound without recursively walking the tree.
+    pending = [(body, 1)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > MAX_RESPONSE_DEPTH:
+            raise ValueError('JSON container depth exceeds supported limit')
+        children = value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()
+        pending.extend((child, depth + 1) for child in children
+                       if isinstance(child, (dict, list)))
+
+
 class UrllibTransport:
     """Used only when a real campaign key is present. Tests inject their own transport."""
 
@@ -117,6 +131,7 @@ class UrllibTransport:
             raise QuoteUnavailable("CoinMarketCap did not return a quote")
         try:
             body = json.loads(raw.decode(), parse_float=Decimal, parse_int=int, object_pairs_hook=_unique_pairs)
+            _validate_depth(body)
         except (UnicodeDecodeError, ValueError, RecursionError, InvalidOperation):
             if status == 429:
                 return status, {}

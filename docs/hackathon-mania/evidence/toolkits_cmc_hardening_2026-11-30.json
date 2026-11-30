@@ -2,7 +2,7 @@
   "recorded_at_utc": "2026-11-30T04:33:37.540977+00:00",
   "branch": "hackathon-mania",
   "parent_commit": "2cd8a35",
-  "source_commit": "PENDING_CHECKPOINT",
+  "source_commit": "1b87b02aa90ea355c0b1a13ae7850fb493502119",
   "scope": "Public original resources and bounded read-only CMC parsing; no financial activation",
   "local": {
     "focused_command": "PYTHON_DOTENV_DISABLED=1 /tmp/dealpilot-verify-nov29/bin/python -m pytest -q tests/commerce/test_cmc_transport.py tests/commerce/test_cmc_transport_security.py tests/commerce/test_coinmarketcap.py tests/commerce/test_market_references.py tests/commerce/test_market_panel.py tests/commerce/test_toolkits.py --cov=web.toolkits --cov=integrations.coinmarketcap --cov-branch --cov-report=term-missing --cov-fail-under=80",
@@ -53,5 +53,31 @@
     "QDay remains physical-goods only; genuine settlement/recipient/terms still blocked",
     "CMC activation/agent workflow/competition originality remain separate gates",
     "Full candidate and exact-source CI pending"
-  ]
+  ],
+  "ci_initial": {
+    "run": 46354067749,
+    "status": "FAILED",
+    "reason": "Python3.14 accepted30k-deep JSON; prior regression relied on parser recursion instead of an explicit protocol depth bound",
+    "passed": 1839,
+    "failed": 1,
+    "skipped": 29,
+    "coverage_lines_percent": 83.41
+  },
+  "full_initial": {
+    "status": "INTERRUPTED_OBSOLETE_CANDIDATE",
+    "passed_before_interrupt": 1509,
+    "skipped": 3,
+    "warnings": 28,
+    "seconds": 481.81,
+    "exit_code": 2
+  },
+  "repair": {
+    "implementation": "Explicit iterative JSON container depth32, valid boundary32/invalid33 and429cases",
+    "focused_passed": 90,
+    "focused_seconds": 5.13,
+    "scoped_line_branch_percent": 91.72,
+    "actual_python314_parser_probes": 6,
+    "probe_correction": "Initial standalone probe incorrectly expected every429body to be empty. Corrected to require empty fallback only for invalid/deep bodies, and reran all6. Product status behavior unchanged.",
+    "candidate_promotion": "BLOCKED until corrected exact-source CI/full checks pass"
+  }
 }
