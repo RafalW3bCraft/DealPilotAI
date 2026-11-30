@@ -60,6 +60,18 @@ def test_operating_worker_cannot_skip_queue_lease(operating):
         assert conn.execute(select(runs)).first() is None
 
 
+def test_legacy_worker_cannot_bypass_new_operating_grant_epochs(operating):
+    service, rpcs, refs, calls, *_ = operating
+    legacy = ReactiveAdvice(service.directory, service.policy, service.grant,
+        config=service.config, provider=service.provider, clock=service.clock)
+    with pytest.raises(PermissionError, match='operating grant'):
+        legacy.run(rpcs, refs, inference_authorized=True)
+    assert not calls
+    with service.engine.connect() as conn:
+        assert conn.execute(select(runs)).first() is None
+        assert conn.execute(select(usage)).first() is None
+
+
 def test_operating_queue_link_failure_rolls_back_billing_claim(operating, monkeypatch):
     service, _, _, calls, *_, operations, _, _ = operating
     def fail(*args):
@@ -129,3 +141,34 @@ def test_expired_lease_cannot_debit_attempt(operating):
     assert not operating[3]
     with operating[0].engine.connect() as conn:
         assert conn.execute(select(usage)).first() is None
+
+
+def test_discovery_to_verified_dispatch_shares_read_budget_and_restart_claim(operating):
+    """Actual PostgreSQL, synthetic three-chain logs/model; no live evidence."""
+    from integrations.reactive.discovery import ReadBudget, discover_origins, correlate_candidate
+    service, rpcs, _, calls, _, _, operations, grant, lease = operating
+    origin = rpcs[0].responses
+    origin['eth_blockNumber'] = '0x90'
+    origin['eth_getTransactionReceipt']['blockNumber'] = '0x64'
+    origin['eth_getTransactionReceipt']['logs'][0]['blockNumber'] = '0x64'
+    origin['eth_getBlockByNumber']['number'] = '0x64'
+    for rpc in rpcs:
+        rpc.responses['eth_getLogs'] = rpc.responses['eth_getTransactionReceipt']['logs']
+    budget = ReadBudget()
+    readers = tuple(budget.wrap(rpc) for rpc in rpcs)
+    queued = discover_origins(operations, grant['id'], service.policy, readers[0],
+        start_block=100, sku_hashes=set(service.grant.sku_bindings))
+    assert len(queued) == 1 and queued[0]['id'] == lease['id']
+    refs = correlate_candidate(service.policy, json.loads(queued[0]['event_json']), readers,
+                               {'reactive': (0, 99), 'destination': (0, 99)})
+    result = service.run(readers, refs, inference_authorized=True,
+        discovery_lease={'id': lease['id'], 'lease_token': lease['lease_token']})
+    assert result['state'] == 'COMPLETED' and result['evidence_kind'] == 'synthetic-model'
+    assert budget.calls == 43 and len(calls) == 1
+    restarted = ReactiveAdvice.from_operating_grant(operations, grant['id'], actor='merchant',
+        organization_id=grant['organization_id'], config=service.config, provider=service.provider,
+        clock=service.clock)
+    replay = restarted.run(readers, refs, inference_authorized=True,
+        discovery_lease={'id': lease['id'], 'lease_token': lease['lease_token']})
+    assert replay['replayed'] and replay['id'] == result['id'] and len(calls) == 1
+    assert budget.calls == 61
