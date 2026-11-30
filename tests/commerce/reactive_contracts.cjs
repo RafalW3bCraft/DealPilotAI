@@ -43,6 +43,27 @@ async function main() {
   await provider.send('hardhat_setCode', [systemAddress, '0x' + mock.evm.deployedBytecode.object]);
   const system = new ethers.Contract(systemAddress, mock.abi, owner);
   async function deploy(file, name, args) { const a=artifact(file,name); const c=await new ethers.ContractFactory(a.abi,a.evm.bytecode.object,owner).deploy(...args); await c.waitForDeployment(); return c; }
+  const signal = await deploy('PriceGuardOrigin.sol','PriceGuardOrigin',[]);
+  const sku = ethers.id('DEMO-CABLE-001');
+  await assert.rejects(signal.connect(stranger).trip(sku,100,150));
+  await assert.rejects(signal.trip(ethers.ZeroHash,100,150));
+  await assert.rejects(signal.trip(sku,100,100));
+  const initial = await (await signal.trip(sku,100,150)).wait();
+  const published = signal.interface.parseLog(initial.logs[0]);
+  assert.equal(published.name,'PriceGuardTripped');
+  assert.equal(published.args.sku,sku);
+  assert.equal(await signal.publisher(),await owner.getAddress());
+  assert.equal(await signal.COOLDOWN_SECONDS(),60n);
+  await assert.rejects(signal.trip(sku,100,160));
+  // A different SKU has its own clock; Base block counts are not elapsed time.
+  await (await signal.trip(ethers.id('DEMO-CABLE-002'),100,150)).wait();
+  const start = (await provider.getBlock(initial.blockNumber)).timestamp;
+  await provider.send('evm_setNextBlockTimestamp',[start+59]);
+  await assert.rejects(signal.trip(sku,100,160,{gasLimit:500000}));
+  await provider.send('evm_setNextBlockTimestamp',[start+60]);
+  const cooled = await (await signal.trip(sku,100,160,{gasLimit:500000})).wait();
+  assert.equal(cooled.logs.length,1);
+  assert.equal(await signal.lastPublishedAt(sku),BigInt(start+60));
   const origin = await stranger.getAddress();
   const reactive = await deploy('PriceGuardReactive.sol','PriceGuardReactive',[84532,origin,42]);
   const callback = await deploy('PriceGuardCallback.sol','PriceGuardCallback',[await proxy.getAddress(),await reactive.getAddress()]);
