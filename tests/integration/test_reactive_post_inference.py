@@ -3,6 +3,7 @@ from sqlalchemy import select
 
 from commerce.reactive_advice import runs, usage
 from tests.integration.test_reactive_advice_postgres import workflow, run  # noqa: F401
+from tests.integration.test_tenant_reservations_postgres import postgres_inventory  # noqa: F401
 
 
 def test_reorg_during_model_withholds_result_and_preserves_claim(workflow):
