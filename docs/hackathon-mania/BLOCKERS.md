@@ -1,4 +1,4 @@
-# Current blockers — 29 November 2026 UTC
+# Current blockers — 30 November 2026 UTC
 
 [Historical snapshot](BLOCKERS_HISTORY_2026-11-29.md) preserves earlier failures.
 Flagsmith Track01 is **SUBMITTED by operator confirmation**, outside the active
@@ -25,7 +25,7 @@ competition submissions.
    RPC duplicate/nonfinite guards pass112 tests; no real on-chain loop or AI inference.
 3. CMC: preserve real API evidence and merchant-price separation. Resolve campaign
    entitlement/originality (client predates round opening), then a live-data-to-model workflow or matching Data/Visualisation track, final useful
-   demo, feedback and approved linked social post. Fresh29 Nov bounded API200/cache
+   demo, feedback and approved linked social post. Fresh30 Nov hardened application API200/cache
    proof is recorded; two earlier connection resets are retained as failures.
 4. QDay: authentic terms/recipient, reviewed router/asset, legacy cutover and
    hosted migrations/grants/recovery are required before approved wallet transfer.
@@ -65,16 +65,14 @@ competition submissions.
 Fresh HTTPS health/readiness/catalog all 200; offering count0. This is route
 availability, not financial, merchant-pilot or sponsor submission acceptance.
 
-Current hosted source is **c9117cc /00040-geq**,100% traffic; source pushed and
-Firebase Hosting deployed. Account-storage/per-rail readiness fixed; full local
-1939/5opt-in-skips/45warnings,88.68% lines and all7 exact-source CI jobs pass.
-Real guest session/CSRF continuity survives promotion; public browser checks pass.
-SQL backups verified, deletion protection now enabled. No hosted restore/optional
-financial schema/grant acceptance. [Release](HOSTED_RELEASE_2026-11-29.md) ·
-[Evidence](evidence/staging_release_2026-11-29.json).
+Current hosted source is **4d943dc /00044-ber**,100% traffic; published source,
+all7 exact-source CI jobs and full local1983/5live-skips/44warnings/88.87% lines.
+Actual downloads/session continuity/browser checks pass. Free resources are not
+merchant stock. [Release](HOSTED_RELEASE_2026-11-30.md) ·
+[Evidence](evidence/staging_release_2026-11-30.json).
 
 Open code/operating work: CMC live data is not yet passed into an AI workflow;
-normal CMC response-size/numeric bounds are repaired locally on30Nov and await candidate release verification;
+CMC response-size/numeric/depth bounds are repaired and hosted-verification passed on30Nov (CMC flag remains off);
 legacy storefront enforced CSP migration remains. These are not represented as
 closed by successful staging or read-only provider checks. See the
 [remediation matrix](AUDIT_REMEDIATION_2026-11-29.md).

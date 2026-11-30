@@ -117,3 +117,14 @@ tests, bounded verification transport, diagnostics and compatible tool prompts.
 Disclose the existing platform and all dependencies; do not present it as newly
 written for this event. OpenMinion is an Apache-2.0 dependency installed from the
 pinned package, not copied into this repository.
+
+## Official destination recheck — 30 November
+
+[Official Hackathon5 documentation](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+still describes a dedicated PR destination to be announced and TBD timing. The
+linked official X announcement returned403 and DoraHacks detail returned405 in
+this check. The supplied19 December07:59UTC cutoff remains user-provided, not an
+independently established controlling deadline. The general community-projects
+hub is not verified as the dedicated destination. Preserve existing model/video
+artifacts; obtain the official PR repository and actual cutoff before submission.
+No new model request, PR or public video was created by this recheck.

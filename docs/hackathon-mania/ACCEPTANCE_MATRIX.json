@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T17:50:01.722552+00:00",
+  "updated_utc": "2026-11-30T04:59:49.265827+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -134,19 +134,23 @@
       "status": "TESTED_LIVE",
       "implementation_files": [
         "integrations/coinmarketcap/market.py",
-        "web/market_references.py"
+        "web/market_references.py",
+        "integrations/coinmarketcap/client.py"
       ],
       "test_files": [
-        "tests/commerce/test_market_references.py"
+        "tests/commerce/test_market_references.py",
+        "tests/commerce/test_cmc_transport.py"
       ],
       "test_command": "See TEST_EVIDENCE.md delivery checkpoint",
-      "observed_result": "Fresh29 Nov bounded authenticated urllib opener returnedHTTP200,stableBTC ID1/freshUSD timestamp/Decimal validated by unchangedMarketService;secondreadcached,one successful request. Two prior requests-based reads failed beforeHTTP with connection resets and are retained. No model,price mutation,hosted activation,settlement,campaign entitlement or submission claim.",
+      "observed_result": "30 Nov exact-source hardened transport returned genuine authenticatedHTTP200 forBTC ID1/USD, freshness/Decimal validated; second read cached, one HTTP request.64KiB/depth32/numeric guards pass3.13+3.14 tests. No model, merchant-price mutation, hosted CMC activation, settlement or campaign qualification claimed.",
       "evidence_paths": [
         "docs/hackathon-mania/TEST_EVIDENCE.md",
-        "docs/hackathon-mania/evidence/cmc_reference_2026-11-29.json"
+        "docs/hackathon-mania/evidence/cmc_reference_2026-11-29.json",
+        "docs/hackathon-mania/evidence/cmc_reference_2026-11-30.json",
+        "docs/hackathon-mania/evidence/staging_release_2026-11-30.json"
       ],
-      "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
-      "blocker": "Campaign/originality ruling,live-data-to-model workflow or explicit matching data track,production transport bound,demo and approved social link remain.",
+      "verified_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+      "blocker": "Campaign/originality ruling, live-data-to-model workflow or explicit matching data track, demo and approved linked social post remain.",
       "next_action": "Resolve originality/access;implement meaningful governed data-to-model task or choose Data and Visualisation honestly,then complete demo/package."
     },
     {

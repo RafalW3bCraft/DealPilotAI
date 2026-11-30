@@ -1,5 +1,18 @@
 # Production and submission gates
 
+## Current verified release — 30 November 2026
+
+Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
+Free original toolkit downloads and bounded CMC parsing are released. Full local
+**1983 passed /5 explicit live skips /44 warnings,88.87% lines**; all7 exact-source
+CI jobs pass. Actual domain downloads, responsive browser states and old-to-new
+guest session/CSRF continuity pass. Independent scoped release review is clear.
+[Current release and remaining engineering](HOSTED_RELEASE_2026-11-30.md) ·
+[Exact evidence](evidence/staging_release_2026-11-30.json).
+Payments/hosted CMC remain off; catalog0. No remaining sponsor submission or
+whole-platform production readiness is claimed. Earlier dated entries below are
+historical where they differ. Runtime remains pinned even after docs-only commits.
+
 ## Current acceptance — 29 November 2026
 
 Source **c9117cc / 00040-geq** is published and deployed; full local 1939/ 5 live skips

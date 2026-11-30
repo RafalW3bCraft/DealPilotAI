@@ -1,0 +1,263 @@
+{
+  "recorded_utc": "2026-11-30T04:59:49.265827+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+  "status": "LIMITED_STAGING_VERIFIED",
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "domain": "https://ifdeal.tech",
+    "traffic": [
+      {
+        "percent": 100,
+        "revisionName": "dealpilotai-staging-00044-ber"
+      }
+    ],
+    "rollback_revision": "dealpilotai-staging-00040-geq",
+    "firebase_hosting": "Existing unchanged Cloud Run rewrite; no new Hosting version created",
+    "temporary_review_tags_removed": true,
+    "runtime_spec_except_image_unchanged": true,
+    "infrastructure_annotations_unchanged": true,
+    "schema_version": 9,
+    "no_migration_or_grant_changes": true,
+    "revision": "dealpilotai-staging-00044-ber",
+    "image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:8bc7314bb2e6eba1fd62960dbfb4a44e72de121c0595109b7fa58d8a4f6d2ff1",
+    "actual_revision_digest_matches_pushed_image": true,
+    "in_image_files_recomputed": 247,
+    "in_image_hash_verification": "PASS",
+    "source_manifest_sha256": "2b70993cf341d4da91e520c7c1d16f5c892f98c667a73f05a96243e1f6cbd29b",
+    "dependency_locks_unchanged": true
+  },
+  "build_context": {
+    "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+    "file_count": 247,
+    "base_image_id": "ca17a137eb91eea6705b7f1e0adc6cf9525988bef3591d7034cd61e1b3a6d537",
+    "unchanged_dependencies": true,
+    "toolkit_zip_count": 3,
+    "manifest_sha256": "2b70993cf341d4da91e520c7c1d16f5c892f98c667a73f05a96243e1f6cbd29b"
+  },
+  "verification": {
+    "full": {
+      "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+      "python": "3.13.5",
+      "started_epoch": 1796013780.9098914,
+      "command": "isolated disposable PostgreSQL + no provider keys: python -m pytest -q -rs --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-fail-under=80 [private JSON/JUnit]",
+      "exit_code": 0,
+      "seconds": 658.87,
+      "passed": 1983,
+      "failed": 0,
+      "skipped": 5,
+      "warnings": 44,
+      "pytest_seconds": 652.24,
+      "coverage_type": "line",
+      "coverage_percent": 88.86945313938502,
+      "covered_lines": 9653,
+      "statements": 10862,
+      "branch_coverage": false,
+      "disposable_postgresql": "17.12 UTF8; actual integration tests, no PostgreSQL fixture skips",
+      "browser": "Actual Chromium via existing Playwright suite",
+      "live_opt_in_skips": [
+        "AEVUM",
+        "BCH",
+        "CORTENSOR",
+        "REACTIVE",
+        "TELEGRAPH"
+      ],
+      "provider_boundaries": "Deterministic mocks except separately recorded read-only CMC request",
+      "disposable_cluster_stopped": true
+    },
+    "focused": {
+      "passed": 90,
+      "seconds": 5.13,
+      "selected_lines_plus_branches_percent": 91.72,
+      "toolkits_percent": 100,
+      "scope": [
+        "web/toolkits.py",
+        "integrations/coinmarketcap"
+      ],
+      "note": "Overlapping selections; do not sum with full suite"
+    },
+    "cross_version": "Six native Python3.14.9 JSON parser/depth probes passed; CI uses3.14",
+    "static": {
+      "compileall": "PASS",
+      "ruff": "PASS",
+      "pip_check": "PASS",
+      "diff_check": "PASS",
+      "pip_audit_requirements_lock": "No known vulnerabilities found",
+      "separate_type_checker": "Not configured/not executed"
+    },
+    "secret_review": {
+      "source_findings": 0,
+      "manifest_hash_findings": [
+        {
+          "file": "SOURCE_MANIFEST.json",
+          "line": 13,
+          "classification": "Recomputed source SHA256, not a credential",
+          "rule": "generic-api-key"
+        },
+        {
+          "file": "SOURCE_MANIFEST.json",
+          "line": 113,
+          "classification": "Recomputed source SHA256, not a credential",
+          "rule": "generic-api-key"
+        },
+        {
+          "file": "SOURCE_MANIFEST.json",
+          "line": 232,
+          "classification": "Recomputed source SHA256, not a credential",
+          "rule": "generic-api-key"
+        },
+        {
+          "file": "SOURCE_MANIFEST.json",
+          "line": 242,
+          "classification": "Recomputed source SHA256, not a credential",
+          "rule": "generic-api-key"
+        }
+      ]
+    },
+    "ci": {
+      "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46354980095",
+      "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+      "status": "success",
+      "jobs": [
+        {
+          "name": "Terminal 3 SDK and private procurement component (local only, no credits)",
+          "conclusion": "success"
+        },
+        {
+          "name": "QDay invoice protocol (local EVM only)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+          "conclusion": "success"
+        },
+        {
+          "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pinned OpenMinion SDK contracts (no external inference)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python 3.14 checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Flagsmith presentation experiment (synthetic SDK, real PostgreSQL, browser)",
+          "conclusion": "success"
+        }
+      ],
+      "core_summary": [
+        "2026-11-30T04:48:11.5884122Z Required test coverage of 80% reached. Total coverage: 83.43%",
+        "2026-11-30T04:48:11.5884794Z 1843 passed, 29 skipped, 36 warnings in 238.63s (0:03:58)",
+        "2026-11-30T04:48:16.8422379Z Required test coverage of 85% reached. Total coverage: 100.00%",
+        "2026-11-30T04:48:31.2294020Z Required test coverage of 85% reached. Total coverage: 100.00%"
+      ]
+    },
+    "independent_review": "CLEAR for toolkit/CMC source, packaging and limited staging acceptance only; reviewer recomputed247 hashes, ZIP provenance and cross-version probes. No whole-platform or financial certification."
+  },
+  "public_http": [
+    {
+      "check": "Actual old-to-new domain guest session/CSRF continuity",
+      "pass": true
+    },
+    {
+      "route": "/api/health",
+      "status": 200
+    },
+    {
+      "route": "/api/ready",
+      "status": 200
+    },
+    {
+      "route": "/api/catalog",
+      "status": 200,
+      "product_count": 0
+    },
+    {
+      "route": "/tools",
+      "status": 200
+    },
+    {
+      "route": "/shop",
+      "status": 200
+    },
+    {
+      "route": "/shopper/account",
+      "status": 200
+    },
+    {
+      "route": "/community",
+      "status": 200
+    },
+    {
+      "download": "catalog-starter",
+      "status": 200,
+      "sha256_verified": true,
+      "bytes": 5390
+    },
+    {
+      "download": "purchase-comparison",
+      "status": 200,
+      "sha256_verified": true,
+      "bytes": 5306
+    },
+    {
+      "download": "merchant-operations",
+      "status": 200,
+      "sha256_verified": true,
+      "bytes": 5850
+    },
+    {
+      "check": "Anonymous identity remains unauthenticated",
+      "status": 401
+    },
+    {
+      "check": "Empty merchant catalog does not invent AI products",
+      "status": 409
+    }
+  ],
+  "public_browser": [
+    {
+      "width": 320,
+      "status": 200,
+      "overflow": false,
+      "js_errors": 0,
+      "checksum_panels": 3
+    },
+    {
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "js_errors": 0,
+      "checksum_panels": 3
+    },
+    {
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "js_errors": 0,
+      "checksum_panels": 3
+    }
+  ],
+  "historical_failed_candidate": {
+    "source_commit": "1b87b02aa90ea355c0b1a13ae7850fb493502119",
+    "revision": "dealpilotai-staging-00043-wif",
+    "ci_url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46354067749",
+    "failure": "Python3.14 accepted30k nested JSON; explicit iterative depth32 fixed in4d943dc, original regression retained",
+    "ci_counts": "1failed/1839passed/29skipped",
+    "superseded_local_run": "Interrupted at1509passed/3skipped; not a complete pass",
+    "promoted": false
+  },
+  "genuine_provider_evidence": "docs/hackathon-mania/evidence/cmc_reference_2026-11-30.json",
+  "scope_limits": [
+    "Merchant catalog remains empty; free tools are not merchant inventory",
+    "CMC remains disabled hosted; reference evidence is not model-backed agent qualification",
+    "No new private sign-in or buyer approval test claimed",
+    "No paid Telegraph job, wallet signature, chain transaction, live payment activation or new competition submission",
+    "Shared financial-store cutover, trustworthy receipts, genuine sponsor runtime and production operating acceptance remain unfinished",
+    "Flagsmith submitted package/results frozen; no new experiment traffic"
+  ]
+}

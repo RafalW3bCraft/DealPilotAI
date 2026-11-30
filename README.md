@@ -2,10 +2,12 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Latest verified release:** source `c9117cc`, Cloud Run `00040-geq`, published and
-serving https://ifdeal.tech. All seven exact-source CI jobs pass; local regression:
-1,939 passed /5 live-test skips. Account-storage and per-rail readiness are fixed;
-actual guest sessions survive the rollout. [Release, evidence and remaining gates](docs/hackathon-mania/HOSTED_RELEASE_2026-11-29.md).
+**Latest verified release:** source `4d943dc`, Cloud Run `00044-ber`, serving
+https://ifdeal.tech. All seven exact-source CI jobs pass; local regression:
+1,983 passed /5 live-provider opt-in skips,88.87% line coverage. Free original
+[DealPilot Tools](https://ifdeal.tech/tools) downloads are available. CMC parsing
+and response limits are hardened; public payments remain off.
+[Release, evidence and remaining gates](docs/hackathon-mania/HOSTED_RELEASE_2026-11-30.md).
 
 **Current status:** https://ifdeal.tech has limited staging accounts, merchant applications, community and private-support routes enabled. Real hosted sign-in, session read, owner access and logout passed; current release details and evidence are recorded below. The merchant catalog is empty until authentic offerings are published. New purchases, crypto transfers and affiliate fetching remain disabled. Runtime readiness is 200; production and hackathon submission gates remain open. See [current status](docs/hackathon-mania/STATUS.md), [activation record](docs/hackathon-mania/HOSTED_ACCOUNTS_2026-11-27.md) and [test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
 

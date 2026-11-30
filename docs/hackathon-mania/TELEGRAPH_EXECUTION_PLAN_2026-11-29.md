@@ -1,5 +1,21 @@
 # Telegraph execution and remaining gates — 29 November 2026
 
+## 30 November targeted trust recheck
+
+Official final cutoff remains1December23:59UTC. Independent primary-source
+review found no new verifier package in the unchanged docs tree. MCP withdrawal
+selector checking is not delivery verification; the example EpochSubmitted ABI
+uses an older Base Sepolia deployment and must not be substituted for current
+Ethereum Sepolia trust. Exact pins, limits and four required provider artifacts:
+[recheck evidence](evidence/telegraph_trust_recheck_2026-11-30.json).
+
+The next code task remains bounded narrative/provider-output capture and durable
+correlation in `anjoman_transport.py`/`anjoman_jobs.py`, without interpreting
+narrative shipping prices as executable charges or marking provider claims paid.
+This engineering work and shared-store cutover remain incomplete independently
+of the external receipt/payer proof dependency. No renewed key request or paid
+execution was made.
+
 ## New persistence increment —54e06f8
 
 The request/grant source690d814 below remains unchanged. New PostgreSQL backend

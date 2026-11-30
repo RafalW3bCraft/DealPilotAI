@@ -17,10 +17,9 @@
     "wallet_transaction_created": false
   },
   "approvals_needed": [
-    "Merchant/store identity and right to offer packaged materials",
-    "Proposed prices and exact scope",
-    "Delivery channel, support contact, date/capacity and customer terms",
-    "Explicit publication and acceptance of service requests"
+    "Approved merchant organization and accountable operating contact before any commercial listing",
+    "Defined commercial service/delivery capacity and customer terms before accepting service requests",
+    "Suitable reviewed payment/digital-delivery implementation and authorization before charging"
   ],
   "catalog_import": {
     "csv": "catalog-drafts.csv",
@@ -146,5 +145,16 @@
         }
       ]
     }
-  ]
+  ],
+  "public_library": {
+    "name": "DealPilot Tools",
+    "route": "/tools",
+    "authorization": "Operator delegated remaining product choices; chosen public delivery is free MIT resources",
+    "delivery": "Immediate reviewed ZIP download; no account or payment",
+    "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+    "deployment_status": "LIVE_VERIFIED",
+    "commercial_catalog_changed": false,
+    "url": "https://ifdeal.tech/tools",
+    "revision": "dealpilotai-staging-00044-ber"
+  }
 }

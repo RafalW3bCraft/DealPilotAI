@@ -29,3 +29,13 @@ Draft demonstration: show the disabled/missing-key state; configure authorized t
 Draft social post, not published: “Exploring merchant market references in DealPilotAI with CoinMarketCap data. Catalog prices remain authoritative; market references show source and freshness. #BuildwithCMC”
 
 Checklist: [x] authenticated BTC response [ ] campaign key eligibility [ ] clean browser workflow [ ] rate-limit and failure demo [ ] disclosure [ ] demo recording [ ] required social post [ ] submission. No external publication has occurred.
+
+## 30 November hardened application verification
+
+Exact application source4d943dc made one real authenticatedHTTP200BTC/USD request;
+MarketService validated it and reused cache on the second read. The production
+transport now enforces64KiB and depth32, bounded Decimal/status representation,
+response closure and safe malformed429 handling. [Sanitized capture](../../evidence/cmc_reference_2026-11-30.json).
+The hardened source is hosted in00044 with CMC disabled.90 scoped tests and all7
+exact-source CI jobs pass; [release limits](../../HOSTED_RELEASE_2026-11-30.md).
+No data-to-model agent, eligibility, paid settlement or submission claim is added.

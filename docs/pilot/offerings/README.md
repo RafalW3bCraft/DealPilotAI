@@ -79,3 +79,7 @@ stock. No merchant was automatically applied/approved or assigned another user's
 identity. Support feedback can use the existing community; no staffed response SLA
 is claimed. Hosted availability is recorded in the current release evidence, not
 inferred from the existence of these files.
+
+Live verified30 November: https://ifdeal.tech/tools, source4d943dc/revision00044-ber.
+[Release and exact limitations](../../hackathon-mania/HOSTED_RELEASE_2026-11-30.md).
+Commercial drafts remain inactive and separate from the free library.
