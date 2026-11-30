@@ -42,3 +42,25 @@ def test_publication_checks_chains_after_model(workflow, monkeypatch):
     result = run(workflow)
     assert order == ['verify', 'model', 'verify']
     assert result['state'] == 'COMPLETED' and result['fresh_chain_check'] is True
+
+
+def test_catalog_change_during_post_model_chain_check_withholds_stale_result(workflow, monkeypatch):
+    from tests.commerce.test_merchant_catalog import product
+    service, _, _, calls, _, catalog = workflow
+    original = service._verify
+    checks = []
+
+    def verify(*args):
+        verified = original(*args)
+        checks.append(True)
+        if len(checks) == 2:
+            catalog.upsert('merchant', [product(price='20.00', version=1, stock=1)])
+        return verified
+
+    monkeypatch.setattr(service, '_verify', verify)
+    result = run(workflow)
+    assert len(checks) == 2 and len(calls) == 1
+    assert result['state'] == 'REVIEW' and result['result'] is None
+    assert result['fresh_chain_check'] is False
+    with service.engine.connect() as conn:
+        assert conn.execute(select(usage.c.attempts)).scalar_one() == 1
