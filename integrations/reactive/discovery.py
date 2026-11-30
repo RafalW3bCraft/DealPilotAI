@@ -21,6 +21,10 @@ TOPICS = {
 }
 
 
+class ReadBudgetExceeded(LoopUnverified):
+    """Scheduling budget exhausted, not evidence of an invalid chain event."""
+
+
 def _range(first, last):
     if (type(first) is not int or type(last) is not int
             or not 0 <= first <= last < 2**63 or last - first >= 100):
@@ -53,11 +57,11 @@ class ReadBudget:
                 with budget._lock:
                     if (method not in READS | {'eth_getLogs'} or not isinstance(params, list)
                             or budget._calls >= budget.limit or budget.clock() >= budget.deadline):
-                        raise LoopUnverified('Foreground read budget exceeded')
+                        raise ReadBudgetExceeded('Foreground read budget exceeded')
                     budget._calls += 1
                 result = rpc.call(method, params)
                 if budget.clock() >= budget.deadline:
-                    raise LoopUnverified('Foreground read budget exceeded')
+                    raise ReadBudgetExceeded('Foreground read budget exceeded')
                 return result
         return Reader()
 

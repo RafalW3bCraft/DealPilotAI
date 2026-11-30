@@ -195,7 +195,7 @@ class _InferenceConfig:
 
 class ReactiveAdvice:
     def __init__(self, directory, policy, grant, *, config, provider=None, clock=time.time,
-                 operations=None, operating_grant_id=None):
+                 operations=None, operating_grant_id=None, foreground_fence=None):
         if not isinstance(policy, LoopPolicy) or not isinstance(grant, AdviceGrant):
             raise ValueError('Reviewed loop policy and explicit inference grant required')
         if directory.engine.dialect.name != 'postgresql':
@@ -219,6 +219,9 @@ class ReactiveAdvice:
                 raise ValueError('Operating store must share the advice transaction engine')
             _id(operating_grant_id)
         self.operations, self.operating_grant_id = operations, operating_grant_id
+        if foreground_fence is not None and operations is None:
+            raise ValueError('A foreground fence requires retained operating authority')
+        self.foreground_fence = foreground_fence
         with self.engine.connect() as conn:
             _verify_schema(conn)
 
@@ -285,6 +288,8 @@ class ReactiveAdvice:
             raise PermissionError('Current approved merchant inference authority required')
         if self.operations is not None and fresh:
             self._operating_authority(conn, phase=phase)
+            from commerce.reactive_foreground_store import assert_worker_fence
+            assert_worker_fence(conn, self.grant.organization_id, self.foreground_fence, clock=self.clock)
         elif fresh and inspect(conn).has_table('reactive_operating_grants'):
             # Cutover also fences old processes holding an in-memory grant.
             # The storefront lock serializes this check with grant issuance;

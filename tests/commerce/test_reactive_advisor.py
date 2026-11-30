@@ -42,6 +42,9 @@ def test_callback_triggers_grounded_ai_advice_without_purchase():
     assert calls
     assert advice.catalog_price == '25.00'
     assert advice.signal_observed_cents == 150
+    assert advice.recommendation['items'][0]['price'] == '25.00'
+    assert 'cart_proposal' not in advice.recommendation
+    assert advice.provider == 'injected'
 
 
 def test_sample_disclosure_label_is_preserved_but_not_used_as_product_search_term():
@@ -60,9 +63,6 @@ def test_disclosure_only_title_is_not_a_useful_shopping_query():
     service=AIShoppingService(None,catalog,provider=Mock())
     with pytest.raises(AdviceUnavailable,match='search term'):
         advise_callback(EVENT,sku_bindings={SKU_HASH:'HP-1'},catalog=catalog,shopping_service=service,actor_id='buyer')
-    assert advice.recommendation['items'][0]['price'] == '25.00'
-    assert 'cart_proposal' not in advice.recommendation
-    assert advice.provider == 'injected'
 
 
 def test_unmapped_or_inactive_product_never_invokes_model():

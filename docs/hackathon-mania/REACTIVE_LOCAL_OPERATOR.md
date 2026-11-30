@@ -1,0 +1,148 @@
+# Reactive PriceGuard local operator guide
+
+This is the isolated **Reactive Meets AI** preparation workflow. It does not
+activate `ifdeal.tech`, enable payments, publish an entry or establish a genuine
+chain-to-model demonstration. The sample catalog is labelled synthetic and is
+not for sale. Keep production commerce configuration out of this profile.
+
+## Local profile and private dashboard
+
+Install the canonical pinned `requirements.txt` in a separate Python environment.
+Use a separately created UTF-8 PostgreSQL database named
+`dealpilot_reactive_sample` on loopback. The profile rejects other database names
+and remote database hosts. Its database administrator connection is permitted
+only for this local isolated profile; it is not an approved hosted runtime role.
+
+Prepare an owner-readable private environment file outside the repository,
+with directory mode `700` and file mode `600`. Explicitly configure
+`COMMERCE_DATABASE_URL`, a generated `FLASK_SECRET_KEY` of at least 32 characters,
+`FIREBASE_PROJECT_ID` and the Firebase web configuration required by
+`commerce/reactive_sample.py`. Never copy provider keys, wallet secrets or the
+commerce `.env` into this file. The scripts do not discover or load `.env`.
+
+The current task-owned profile is saved at
+`~/.local/state/dealpilot-reactive/profile.env`. Its initialized organization ID
+is `33a9c13d-104d-41c1-8950-3284b21ae667`. Do not recreate the profile or reset its
+stock at startup. Initialization is an explicit, one-time operation on a fresh
+database and verifies the existing owner's enabled, email-verified Firebase UID:
+
+```sh
+source ~/.local/state/dealpilot-reactive/profile.env
+python scripts/run_reactive_profile.py initialize --owner-uid "$OWNER_UID"
+python scripts/run_reactive_profile.py serve --port 5061
+```
+
+For the already initialized task profile, run **only** the `serve` command.
+Visit `http://127.0.0.1:5061/shopper/account`, sign in yourself, then open
+`http://127.0.0.1:5061/workspace/reactive`. Use the same hostname throughout.
+Check `/api/shopper/session` for the resulting authenticated state; a successful
+Firebase Admin identity lookup is not proof of this browser sign-in.
+
+The dashboard shows retained discovery, correlation, inference and review states
+for the current authorized owner/operator. Historical recommendations explicitly
+have no fresh chain check. Invalidated results are withheld. No HTTP action can
+issue an inference grant, approve a wallet preflight or mark a transaction paid.
+The ordinary sample AI endpoint deliberately returns unavailable; genuine model
+execution belongs to the separately authorized foreground worker below.
+
+## Reviewed wallet intents
+
+Reproduce compiler artifacts and the six-step unsigned plan using the pinned
+Omni checkout and `integrations/reactive/deployment.cjs`; see the
+[contract build instructions](../../integrations/reactive/README.md).
+Review the actual wallet, nonces, constructors, source/artifact digest, predicted
+addresses, execution gas, reserve deposits and each chain's aggregate allowance.
+Predicted runtime hashes are not verified deployments.
+
+`WalletJournal.prepare(actor_uid, plan, approved_plan_sha256=...)` imports only an
+exact reviewed plan into a private absolute SQLite path. It reserves its nonces
+and leaves signing disabled. The actor is the verified Firebase UID; the wallet
+address is the separate `plan.actor` value. Restrict the journal directory to
+`700` and file to `600`. Preserve its WAL and database together when backing up.
+
+Before calling the internal `approve_preflight`, independently obtain and review
+fresh chain IDs, EOA status, pending nonces, balances, gas estimates, system/proxy
+configuration, prior canonical receipts/runtime code, and L2 data/operator fees.
+This method validates a supplied report's scope and limits; it does **not** prove
+that those assertions came from an authentic chain. There is deliberately no
+HTTP approval route. Do not fill the report with unobserved `true` values.
+The automated trusted aggregate preflight and its concrete operator approval
+remain activation gates. Nonzero unsupported OP operator-fee configurations fail
+closed. L2 fee estimates are not network-enforced maximum fees.
+
+After those gates pass, start the same profile with its explicit reviewed journal:
+
+```sh
+python scripts/run_reactive_profile.py serve --port 5061 \
+  --wallet-journal "$PRIVATE_JOURNAL" --wallet-id "$REVIEWED_PLAN_ID"
+```
+
+Each browser step requires a checkbox and a separate wallet confirmation. The
+journal records `UNKNOWN` before prompting and treats a returned hash as
+`SUBMITTED_UNVERIFIED`. Rejection, account/network changes and ambiguity lock the
+plan; no automatic resend, replacement or nonce release exists. Internal
+`verify_receipt` checks the actual canonical transaction, receipt, runtime and
+fees before `confirm_receipt` can advance it. A fresh reviewed preflight is
+required after each confirmed step. Recovery accepts only a fresh verified
+receipt, retains the original attempt and requires another explicit approval;
+absence of a receipt never authorizes a resend.
+
+## Foreground inference
+
+Migration `017_reactive_foreground.sql` is additive after 014 and 016. It retains
+worker fence epochs and append-only search progress, and tightens the existing
+revocation-pair constraint. A half-revoked existing grant blocks migration rather
+than being silently repaired. No migration runs at normal application startup.
+For this isolated profile, verify the owner and explicitly apply/check it:
+
+```sh
+python scripts/reactive_foreground.py migrate --actor "$OWNER_UID" \
+  --organization "$SAMPLE_ORGANIZATION" --output "$NEW_PRIVATE_MIGRATION_JSON"
+```
+
+Only after actual deployments and review, retain a policy through
+`ReactiveOperations.register_deployment`. Its exact fields are `loop` (the
+origin/reactive/destination `LoopPolicy` deployments) and `sku_bindings`
+(on-chain SKU hashes to exact sample SKUs). Then use `issue_grant` with the exact
+`sku_versions`, `provider`, `model`, `expires_at` and `max_daily_calls` payload.
+The grant expires within one hour, permits at most two attempts per organization
+per UTC day and supersedes older epochs. These are trusted internal operator
+methods, not public authentication or authorization endpoints.
+
+Save reviewed deployment starting blocks in a private JSON file containing
+exact integer `origin`, `reactive` and `destination` fields. Export only the
+explicitly approved `AI_PROVIDER`, `AI_MODEL`, corresponding provider key and
+optional `AI_RESPONSE_FORMAT` in the operator terminal. Never put keys into a
+manifest, source, shell history or evidence. Commit/review the entire candidate
+before an authorized model run:
+
+```sh
+python scripts/reactive_foreground.py run --actor "$OWNER_UID" \
+  --organization "$SAMPLE_ORGANIZATION" --grant-id "$REVIEWED_GRANT_ID" \
+  --start-blocks "$PRIVATE_START_BLOCKS_JSON" --authorize-inference \
+  --output "$NEW_PRIVATE_RUN_JSON"
+```
+
+The foreground process polls every 10 seconds for at most 15 minutes and 500
+total RPC reads, including verification and post-model checks. PostgreSQL fences
+one worker per organization; lock loss or takeover blocks later publication.
+Search progress survives restart, and only unbilled discovery leases can renew.
+The worker reserves verification/time headroom before dispatch. It debits shared
+attempt quota before invoking the model; failed, interrupted and ambiguous calls
+consume allowance and are never retried automatically. The provider must have
+its own approved spending limit: attempt limits are not a dollar guarantee.
+
+Stop the foreground process to roll back operation. Preserve grants, fence epochs,
+wallet attempts, claims, quota and observations. Never clear them to obtain a
+retry. Hosted scheduling, restricted runtime credentials, monitored recovery and
+actual hosted restore remain separate production gates.
+
+## Evidence required before recording or submission
+
+Retain actual origin, Reactive and destination transaction hashes, contract
+addresses, runtime pins, canonical log indices, timestamps, configuration and
+the useful nonfallback catalog-grounded model result. Repeat only within the
+approved allowance. Record the private authenticated walkthrough in under three
+minutes and disclose the sample catalog and prior code. Local EVM/RPC/model
+doubles, funded balances, prepared manifests and UI screenshots cannot replace
+the genuine event-to-callback-to-model evidence.

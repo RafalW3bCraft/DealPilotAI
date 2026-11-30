@@ -1,0 +1,29 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Reactive PriceGuard · DealPilotAI{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">PRIVATE MERCHANT INTELLIGENCE</p>
+    <h1>Reactive PriceGuard</h1><p>Inspect event-driven procurement advice and its retained chain observations.</p>
+  </div><a class="dp-text-link" href="/workspace">Merchant workspace →</a></section>
+  {% if report.sample_profile %}<aside class="dp-panel" role="note"><h2>Isolated sample profile</h2><p>Sample cable products are evaluation data, not commercial inventory. This private profile is separate from the hosted catalog.</p></aside>{% endif %}
+  {% if wallet_url %}<section class="dp-panel"><h2>Private deployment journal</h2><p>Review the retained unsigned plan and its limits. Signing remains unavailable until its separate concrete preflight and operator approval pass.</p><a class="dp-btn dp-btn-secondary" href="{{ wallet_url }}">Review wallet plan</a></section>{% endif %}
+  <section class="dp-panel"><h2>Evidence before action</h2><p>No purchase or payment is authorized by this page. Prices in recommendations were server-owned catalog facts at the recorded time; event signals are unverified price observations.</p><p><strong>Historical observation:</strong> opening this page does not refresh chain canonicality, inventory, authority or model output. No inference, transaction or automatic retry runs here.</p></section>
+  {% if organizations %}<form class="dp-panel" method="get"><label for="reactive-organization">Merchant organization</label><select id="reactive-organization" name="organization">{% for item in organizations %}<option value="{{ item.organization_id }}"{% if item.organization_id == selected %} selected{% endif %}>{{ item.name }}</option>{% endfor %}</select><button class="dp-btn dp-btn-secondary" type="submit">View history</button></form>{% else %}<section class="dp-panel"><h2>No approved merchant access</h2><p>Sign in with the verified account that owns an approved merchant organization.</p></section>{% endif %}
+  {% for deployment in report.deployments %}<details class="dp-panel"><summary>Retained deployment policy</summary><p>Configured addresses only. This page does not verify current deployed code, subscription, reserves or debt.</p><dl class="dp-dl">{% for chain in deployment.chains %}<dt>{{ chain.role }} · chain {{ chain.chain_id }}</dt><dd>{{ chain.contract }}</dd>{% endfor %}</dl></details>{% endfor %}
+  <p>Showing at most 25 recent discovery and inference records. All timestamps and references are historical observations.</p>
+  <section aria-label="Retained event history">
+  {% for event in report.events %}<article class="dp-panel">
+    <p class="dp-eyebrow">{{ event.state }} · {{ event.evidence_kind }}</p><h2>Procurement observation</h2>
+    <dl class="dp-dl"><dt>Recorded at (UTC)</dt><dd>{{ event.created_at }}</dd><dt>Run identifier</dt><dd>{{ event.id }}</dd><dt>Retained inference state</dt><dd>{{ event.recorded_state }}</dd></dl>
+    {% if not event.inference_attempt_recorded %}<p>{% if event.state == 'INVALIDATED' %}A retained observation invalidated this discovery hint. It requires inspection before further action.{% elif event.state == 'REVIEW' %}The retained discovery progress requires review; it is not proof of a successful callback.{% elif event.state == 'UNAVAILABLE' %}The latest retained observation reports unavailable chain data. No verified recommendation is available.{% elif event.recorded_state == 'LEASED' %}Retained discovery lease; correlation may be paused or awaiting inspection.{% else %}Discovery is pending.{% endif %} These references are unverified hints; no model attempt is recorded for this event yet.</p>
+    {% elif event.state == 'INVALIDATED' %}<p role="status">Later evidence invalidated this observation. Its original inference record and attempt count remain retained; the recommendation is withheld.</p>
+    {% elif event.recommendation %}<p>{{ event.recommendation.summary }}</p><p>{{ event.recommendation.tradeoffs }}</p><ul>{% for item in event.recommendation['items'] %}<li><strong>{{ item.sku }} · {{ item.currency }} {{ item.price }}</strong><p>{{ item.reason }}</p></li>{% endfor %}</ul>
+    {% elif event.recorded_state == 'CLAIMED' %}<p>Processing or uncertain inference outcome. It must not be automatically retried; provider costs may already have occurred.</p>
+    {% elif event.state == 'REVIEW' %}<p>Review required. No publishable recommendation is available; the original attempt remains charged to its quota.</p>
+    {% else %}<p>No publishable model result is retained. The attempt is preserved and will not automatically retry.</p>{% endif %}
+    <details><summary>Correlated transaction references</summary><p>References identify retained observations. This page makes no fresh network or finality claim.</p><ul>{% for tx in event.transactions %}<li>{{ tx.role }} · chain {{ tx.chain_id }}<p class="dp-toolkit-hash"><a href="{{ tx.url }}" rel="noopener noreferrer" target="_blank">{{ tx.tx_hash }}</a></p></li>{% endfor %}</ul></details>
+    {% if event.provenance %}<details><summary>Bounded model provenance</summary><dl class="dp-dl">{% for name,value in event.provenance.items() %}<dt>{{ name }}</dt><dd>{{ value }}</dd>{% endfor %}</dl><p>Provider metadata is not an independently verified bill or receipt.</p></details>{% endif %}
+  </article>{% else %}<section class="dp-panel"><h2>No retained inference events</h2><p>A configured foreground worker must discover and verify the origin, Reactive execution and destination callback before any separately approved model attempt. This page cannot trigger that workflow.</p></section>{% endfor %}
+  </section>
+</main>
+{% endblock %}

@@ -57,7 +57,7 @@ def _hex(value, length):
     return value.lower()
 
 
-def _constraints():
+def _constraints(*, foreground=False):
     expected = {}
     def add(table, suffix, definition):
         expected[(_PREFIX + table, _PREFIX + table + '_' + suffix)] = definition
@@ -73,7 +73,8 @@ def _constraints():
     add('deployments', 'created_at_check', 'CHECK ((created_at >= 0))')
     add('grants', 'epoch_check', 'CHECK ((epoch > 0))')
     add('grants', 'check', 'CHECK ((expires_at > created_at))')
-    add('grants', 'check1', 'CHECK ((((revoked_at IS NULL) AND (revoked_by IS NULL)) OR ((revoked_at >= created_at) AND (revoked_by IS NOT NULL))))')
+    add('grants', 'check1', ('CHECK ((((revoked_at IS NULL) AND (revoked_by IS NULL)) OR ((revoked_at IS NOT NULL) AND (revoked_at >= created_at) AND (revoked_by IS NOT NULL))))'
+        if foreground else 'CHECK ((((revoked_at IS NULL) AND (revoked_by IS NULL)) OR ((revoked_at >= created_at) AND (revoked_by IS NOT NULL))))'))
     add('grants', 'organization_id_epoch_key', 'UNIQUE (organization_id, epoch)')
     add('cursors', 'chain_id_check', 'CHECK ((chain_id > 0))')
     add('cursors', 'next_block_check', 'CHECK ((next_block >= 0))')
@@ -98,11 +99,15 @@ def _verify(conn):
     expected = hashlib.sha256(_MIGRATION.read_bytes()).hexdigest()
     if conn.execute(text('SELECT version,checksum FROM reactive_operating_schema')).all() != [(1, expected)]:
         raise RuntimeError('Reactive operations migration checksum mismatch')
+    foreground = inspect(conn).has_table('reactive_foreground_schema')
+    if foreground:
+        from commerce.reactive_foreground_store import _verify_foreground
+        _verify_foreground(conn, verify_operations=False)
     constraints = conn.execute(text("""SELECT t.relname,x.conname,pg_get_constraintdef(x.oid),
         x.convalidated,x.condeferrable FROM pg_constraint x JOIN pg_class t ON t.oid=x.conrelid
         JOIN pg_namespace n ON n.oid=t.relnamespace WHERE n.nspname=current_schema()
         AND t.relname LIKE 'reactive_operating_%' """)).all()
-    if ({(table, name): _canonical_check(definition) for table, name, definition, _, _ in constraints} != _constraints()
+    if ({(table, name): _canonical_check(definition) for table, name, definition, _, _ in constraints} != _constraints(foreground=foreground)
             or any(not validated or deferred for _, _, _, validated, deferred in constraints)):
         raise RuntimeError('Reactive operations constraints differ')
     for table, ddl in re.findall(r'CREATE TABLE (reactive_operating_\w+) \((.*?)\n\);', _MIGRATION.read_text(), re.DOTALL):
@@ -223,8 +228,10 @@ class ReactiveOperations:
             'reactive_operating_grants': {'revoked_at', 'revoked_by'},
             'reactive_operating_cursors': {'next_block'},
             'reactive_operating_queue': {'state', 'lease_token', 'lease_until', 'worker', 'advice_run_id'},
+            'reactive_foreground_fences': {'token', 'epoch', 'grant_id', 'backend_pid', 'created_at', 'expires_at', 'active'},
         }
-        inserts = {'reactive_advice_runs', 'reactive_advice_usage', *(
+        inserts = {'reactive_advice_runs', 'reactive_advice_usage',
+            'reactive_foreground_fences', 'reactive_foreground_progress', *(
             _PREFIX + name for name in _TABLES if name != 'schema')}
         columns = conn.execute(text('''SELECT c.relname,a.attname,
             has_column_privilege(current_user,c.oid,a.attnum,'INSERT'),
@@ -334,7 +341,7 @@ class ReactiveOperations:
             {'org': grant['organization_id']}).scalar_one()
         grant = conn.execute(text('SELECT * FROM reactive_operating_grants WHERE id=:id FOR UPDATE'),
             {'id': grant_id}).mappings().one()
-        if (latest != grant['epoch'] or grant['revoked_at'] is not None
+        if (latest != grant['epoch'] or grant['revoked_at'] is not None or grant['revoked_by'] is not None
                 or int(self.clock()) >= grant['expires_at'] or _sha(grant['grant_json']) != grant['grant_digest']):
             raise PermissionError('Stale, expired or revoked inference authority')
         deployment = self.get_deployment(grant['deployment_id'], conn=conn)

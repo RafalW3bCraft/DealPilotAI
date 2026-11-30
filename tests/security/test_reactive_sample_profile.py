@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from commerce.reactive_sample import validate_sample_url, sample_products, profile_environment, initialize_sample
+from commerce.reactive_sample import validate_sample_url, sample_products, profile_environment, initialize_sample, sample_request_policy
 
 
 @pytest.mark.parametrize('url', [
@@ -47,6 +47,7 @@ def test_profile_closes_financial_and_external_paths_without_fake_auth():
     values = profile_environment(configured(), port=5061)
     assert values['COMMERCE_DATABASE_URL'] == configured()['COMMERCE_DATABASE_URL']
     assert values['ENABLE_PLATFORM'] == 'true' and values['ENABLE_SHOPPER_ACCOUNTS'] == 'true'
+    assert values['ENABLE_MERCHANT_CHECKOUT'] == 'false'
     assert values['PLATFORM_SCHEMA_MANAGED'] == 'true' and values['PYTHON_DOTENV_DISABLED'] == '1'
     assert values['APP_BASE_URL'] == 'http://127.0.0.1:5061'
     for field in ('OPENAI_API_KEY','FEATHERLESS_API_KEY','PAYPAL_CLIENT_ID','PAYPAL_CLIENT_SECRET','TELEGRAM_BOT_TOKEN'):
@@ -72,3 +73,31 @@ def test_initialization_verifies_uid_before_any_database_mutation(monkeypatch):
     initialize_sample(configured()['COMMERCE_DATABASE_URL'], 'operator-uid',
         verify_identity=lambda uid:SimpleNamespace(uid=uid,email_verified=True,disabled=False))
     assert len(touched) == 1
+
+
+@pytest.mark.parametrize('path', ['/api/ai/recommend','/cart/quote','/checkout/create',
+    '/api/goods/quotes/one/order','/api/stores/sample/goods/quotes','/api/merchant/applications',
+    '/api/community/buying-help/threads','/api/workspace/reactive/organization/infer'])
+def test_all_non_account_write_paths_are_disabled(path):
+    assert sample_request_policy('POST',path)[0] in {403,503}
+
+
+def test_only_existing_verified_session_flows_are_allowed_to_write():
+    assert sample_request_policy('POST','/api/shopper/session') is None
+    assert sample_request_policy('POST','/api/shopper/logout') is None
+    assert sample_request_policy('GET','/workspace/reactive') is None
+    assert sample_request_policy('GET','/api/ai/recommend')[0] == 503
+
+
+@pytest.mark.parametrize('action',['begin','submitted','lock'])
+def test_wallet_journal_posts_require_the_explicit_protected_blueprint(action):
+    path='/api/workspace/reactive/wallet/'+'a'*32+'/'+action
+    assert sample_request_policy('POST',path)[0] == 403
+    assert sample_request_policy('POST',path,wallet_registered=True) is None
+    assert sample_request_policy('POST',path,wallet_registered='true')[0] == 403
+
+
+@pytest.mark.parametrize('action',['prepare','approve-preflight','confirm-receipt','send','infer'])
+def test_no_public_activation_or_execution_route_is_enabled(action):
+    path='/api/workspace/reactive/wallet/'+'a'*32+'/'+action
+    assert sample_request_policy('POST',path,wallet_registered=True)[0]==403

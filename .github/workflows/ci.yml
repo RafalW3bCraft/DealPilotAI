@@ -61,6 +61,8 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements.txt
           python -m pip check
           python -m pip_audit -r requirements.txt
+      - name: Install Chromium for private operator journeys
+        run: python -m playwright install --with-deps chromium
       - name: Verify correlation, governed inference, restart and authorization
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
@@ -73,10 +75,24 @@ jobs:
           tests/integration/test_reactive_operations_postgres.py
           tests/integration/test_reactive_operating_advice.py
           tests/integration/test_reactive_post_inference.py
+          tests/integration/test_reactive_foreground.py
+          tests/integration/test_reactive_foreground_store.py
+          tests/integration/test_reactive_workspace.py
+          tests/security/test_reactive_foreground_cli.py
+          tests/security/test_reactive_sample_profile.py
+          tests/security/test_reactive_wallet_rpc.py
+          tests/commerce/test_reactive_wallet.py
+          tests/commerce/test_reactive_wallet_routes.py
+          tests/e2e/test_reactive_wallet_ui.py
+          tests/e2e/test_reactive_workspace_browser.py
           --cov=integrations.reactive.verified_loop --cov=integrations.reactive.runtime
           --cov=integrations.reactive.advisor --cov=commerce.reactive_advice
           --cov=integrations.reactive.discovery --cov=commerce.reactive_operations
-          --cov=scripts.reactive_advice --cov-fail-under=85
+          --cov=commerce.reactive_foreground --cov=commerce.reactive_foreground_store
+          --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc
+          --cov=web.reactive_workspace --cov=web.reactive_wallet
+          --cov=scripts.reactive_advice --cov=scripts.reactive_foreground
+          --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:reactive-workflow-coverage.xml
           --junitxml=reactive-workflow-junit.xml -q
       - uses: actions/upload-artifact@v4
@@ -142,7 +158,8 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install core pins and optional verifier
-        run: python -m pip install --only-binary=:all: -r requirements.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
       - name: Check optional dependency consistency and vulnerabilities
         run: |
           python -m pip check
@@ -214,7 +231,8 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install pinned dependencies and test tools
-        run: python -m pip install --only-binary=:all: -r requirements.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
 
       - name: Compile
         run: python -m compileall -q .
