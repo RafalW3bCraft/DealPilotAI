@@ -1,5 +1,22 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Active priority override: Reactive Meets AI
+
+The approved [Reactive-first plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) supersedes
+the historical priority labels in the table below. Local source `36fdfe6` adds
+publisher controls, unsigned deployment preparation, operating epochs/dispatch
+binding and bounded discovery. Final affected integration scope 15 passes;
+discovery 28 passes; actual PG restore/role tests and offline EVM checks are
+recorded in [checkpoint evidence](evidence/reactive_operating_checkpoint_2026-11-30.json).
+This remains **BLOCKED for submission**, with foreground/setup/result interfaces,
+independent review, genuine chain/model loops and final artifacts still required.
+Registration/form access is operator-confirmed. December 5 event end is verified;
+the exact 20:00 UTC cutoff still needs the controlling portal check. Telegraph's
+December 1 deadline is at risk. Flagsmith remains frozen/submitted by operator
+confirmation. No new publication, hosted activation or competition submission.
+
+## Earlier dashboard and deployed baseline
+
 Source4d943dc is public and deployed as limited staging00044-ber; all7
 exact-source CI jobs pass. [Release/limits](HOSTED_RELEASE_2026-11-30.md).
 Publishing source does not supply missing sponsor execution or submission proof.

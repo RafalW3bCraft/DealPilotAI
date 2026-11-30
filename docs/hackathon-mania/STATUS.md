@@ -1,5 +1,36 @@
 # Hackathon Mania status
 
+## Reactive operating checkpoint — 30 November 2026
+
+Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies
+now contain 160 unchanged pins. Fresh actual Python 3.13.5 and 3.14.9 installations
+pass dependency consistency and 224 SDK/projection contracts each. Runtime images
+still project the original 114 core pins (131 with QDay). Projection contracts 22
+pass at 97.22% selected line/branch coverage; known-vulnerability audit is clear.
+
+Implemented immutable operating deployments, expiring/revocable grant epochs,
+atomic discovery cursors and leases, append-only observations/reconciliation, and
+claim/queue/quota binding. Fixed runtime role/catalog write privileges, stale
+catalog publication after post-model checks, and legacy-worker cutover bypass.
+The operating schema is additive 016; 014 is unchanged. Actual disposable PG 17
+backup/restore and direct restricted LOGIN tests pass. Final affected integration
+scope: 15 passes; discovery: 28 passes at 87.69% selected line/branch coverage.
+[Commands, earlier failures, hashes and limits](evidence/reactive_operating_checkpoint_2026-11-30.json).
+
+Discovery uses bounded fixed endpoint/contract/topic filters and a shared 500-read,
+15-minute soft budget. These are components, not a completed foreground watcher.
+Scheduling/search progress, private wallet setup and result UI, isolated sample
+profile, L2 surcharge preflight and genuine authorized execution remain engineering
+and external gates. New independent review is pending: delegated reviewers returned
+a workspace credit error. Native ECC skills work; standalone Codex CLI and the
+Chrome MCP executable remain unavailable. Playwright is the installed browser QA path.
+
+Full candidate regressions are running; an earlier full run was intentionally
+interrupted after the cutover regression exposed superseded source and is not
+counted as passed. No new source push, deployment, funding, wallet signature,
+external model call, sponsor transaction or Flagsmith experiment traffic occurred.
+Hosted 4d943dc/00044 remains unchanged; public payments remain disabled.
+
 ## Reactive-first execution — 30 November 2026
 
 Approved [execution plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) now takes priority.

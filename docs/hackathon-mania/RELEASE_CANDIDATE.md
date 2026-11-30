@@ -1,5 +1,17 @@
 # Release candidates and deployed staging — 2026-11-29
 
+## Local Reactive engineering candidate — 30 November 2026
+
+Runtime source `36fdfe6` is local on `hackathon-mania`, not pushed or deployed.
+Canonical dependencies, unsigned deployment preparation, operating grants and
+bounded discovery are implemented. [Checkpoint](evidence/reactive_operating_checkpoint_2026-11-30.json)
+records focused checks, actual isolated PostgreSQL/restore scope and synthetic
+chain/model boundaries. Full 3.13/3.14 regressions are pending completion here.
+No new exact-candidate CI, independent operating/discovery acceptance, hosted
+migration, wallet signature or external model result is claimed. The complete
+foreground/setup/dashboard workflow remains engineering work; this is not a
+submission-ready or production-ready release. Deployed staging below is unchanged.
+
 ## Current verified release — 30 November 2026
 
 Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.

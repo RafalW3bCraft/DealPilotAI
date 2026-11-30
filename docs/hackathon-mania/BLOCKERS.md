@@ -9,6 +9,30 @@ competition submissions.
 
 ## Next executable engineering
 
+The operator-approved [Reactive-first plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md)
+supersedes the older queue order below. Current local source `36fdfe6` completes
+the operating-store/dependency/discovery components, not the complete application:
+
+1. Implement bounded foreground scheduling and durable cross-chain search progress.
+2. Complete isolated sample profile, private wallet-intent journal/setup and
+   authenticated result views; verify rejected/unknown wallet outcomes.
+3. Include L2 data surcharges in concrete aggregate spend preflight; independently
+   review the new authority/discovery code. Review agents currently return a
+   workspace credit error; no new independent acceptance is claimed.
+4. Obtain explicit concrete wallet/model approval, execute and independently
+   verify genuine deployed loops, then record the under-three-minute walkthrough.
+5. Confirm the portal cutoff, public artifacts and submission approval/receipt.
+
+Native ECC skills are usable. The standalone `codex` command is absent and Chrome
+MCP still expects missing `/opt/google/chrome/chrome`; installed Playwright Chromium
+is available for browser QA. No managed plugin cache or untrusted hook was changed.
+Telegraph's December 1 deadline remains at risk under the approved priority change.
+
+The operating extension has no hosted migration, source push, deployment or public
+payment activation. [Local commands and limits](evidence/reactive_operating_checkpoint_2026-11-30.json).
+
+### Earlier per-integration prerequisites
+
 1. Telegraph: see [file-specific plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
    Credential binding/global cap, migrations and response parsing are repaired.
    Shipping request preparation/scoped grants/durable input/dispatch boundaries

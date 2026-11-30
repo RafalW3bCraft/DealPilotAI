@@ -48,7 +48,8 @@ Next: sanitized shape diagnostics or a documented structured-output path, with
 local negative tests before another authorized provider attempt.
 
 2026-11-27. Source `849b1aa`, OpenMinion 0.1.22, optional dependencies pinned in
-`requirements.txt` (canonical `cortensor` profile). SDK and official requirements references:
+`requirements-cortensor.txt` at that historical revision. Current installs use
+canonical `requirements.txt` and its `cortensor` profile. SDK and official requirements references:
 
 - https://docs-v2.cortensor.network/ecosystem/hackathon-5/
 - https://www.openminion.com/docs/getting-started/quickstart-programmatic/

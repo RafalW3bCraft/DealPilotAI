@@ -1,5 +1,67 @@
 # Reactive commerce advice worker
 
+## Current local operating extension — 30 November 2026
+
+Source `36fdfe6` adds the optional `016_reactive_operations.sql` migration; apply
+014 first. Neither migration runs automatically at startup. No hosted schema,
+foreground scheduler or private web interface is activated by this source.
+
+`ReactiveOperations` retains deployment policies, organization-wide grant epochs,
+per-chain discovery cursors, unique logical-event queue entries, 60-second leases,
+and append-only observations/reconciliation. A new epoch supersedes all older
+ones; expiration or revocation never restores an older epoch. Grants bind exact
+SKU versions and provider/model, expire within one hour and allow at most two
+attempts per organization per UTC day. Failed and uncertain calls count. Existing
+`ReactiveAdvice` remains the sole quota debit and at-most-once dispatch boundary.
+Queue binding commits in that same transaction. No billed claim is reclaimable.
+Once an organization has an operating grant, legacy in-memory workers cannot
+dispatch or publish through the older path. Retained history remains readable by
+its current authorized actor using `from_operating_grant` and its retained policy.
+
+The runtime database role must authenticate directly as a restricted LOGIN:
+administrator connections using SET ROLE are rejected. Every operating transaction
+rechecks effective privileges, ownership, dangerous inherited roles and schema
+creation. Grant SELECT and only the documented journal INSERT/UPDATE columns;
+never grant DDL, DELETE, TRUNCATE, TRIGGER or application role/catalog writes.
+016 adds an inert `reactive_lock_marker` column to `platform_memberships`,
+`merchant_storefronts` and `tenant_products`. UPDATE on those markers alone enables
+PostgreSQL row locking; UPDATE on roles, approval, versions or product content is
+rejected. The worker never updates a marker. Use a separate migration principal.
+This scoped worker-role check does not certify the rest of the application's roles.
+Rollback stops the worker and retains its claims, quotas and optional schema;
+never erase records or lower counters to retry an uncertain model dispatch.
+
+`integrations/reactive/discovery.py` adds fixed-endpoint log discovery and a shared
+read budget. Origin scans cover at most 88 new plus 12 overlapping blocks and move
+the cursor only after the complete response is validated and queued atomically.
+Filters bind the reviewed contract/topic, with at most 100 blocks, 500 logs and 1 MiB
+per response. Indexed correlation yields candidate references only; successful
+canonical receipts, runtime pins and all three leg checks remain mandatory.
+Wrap **every** discovery and verification reader in the same `ReadBudget` to count
+all reads, including post-model checks, toward 500 attempts over at most 900 seconds.
+The deadline is soft and checked around bounded transport I/O, not a hard wall-time
+guarantee. No polling scheduler or durable cross-chain search progress exists yet.
+
+Mapped catalog facts are locked/rechecked during final publication after the
+post-model chain checks. Stale facts yield REVIEW without resetting the billed
+claim. Completion metadata is optional, bounded and server-observed; it contains
+model/response identifiers, usage and an output digest, not prompts or reasoning.
+It is provenance, not an independent provider bill or on-chain transaction receipt.
+
+The unsigned deployment planner recompiles artifacts against the pinned checkout,
+predicts CREATE addresses, patches constructor immutables, and prepares six ordered
+transaction intents. Its runtime hashes are predictions, never deployed evidence.
+Its value-plus-execution-gas limits exclude separately assessed L2 data surcharges;
+signing must remain blocked until a concrete surcharge-aware aggregate preflight,
+wallet approval and durable unknown-send journal are ready. No signing UI is active.
+
+[Local acceptance and open gates](evidence/reactive_operating_checkpoint_2026-11-30.json) ·
+[Canonical dependencies](evidence/canonical_dependencies_2026-11-30.json).
+
+The sections below describe the original explicit operator CLI. The recommended
+new foreground workflow remains unfinished; do not treat the legacy CLI as a
+replacement for its durable authority, setup or deployment gates.
+
 This optional operator workflow connects three checked PriceGuard receipts to
 the existing catalog-grounded AI service. It is implemented locally; no contract,
 worker, schema or new route has been activated at `ifdeal.tech` by this checkpoint.
@@ -20,7 +82,7 @@ All three canonical blocks are reread after the other legs have been inspected.
 Pins authenticate equality with operator-reviewed immutable deployments; they
 do not audit arbitrary bytecode, proxies or an RPC operator. Two RPC endpoints
 are not automatically independent consensus evidence. Twelve L2 confirmations
-do not establish L1 finality. The origin's public `trip` method produces an
+do not establish L1 finality. The origin's publisher-only `trip` method produces an
 unverified signal, not an authoritative merchant price or market-data attestation.
 
 `commerce/reactive_advice.py` uses the canonical approved merchant catalog.

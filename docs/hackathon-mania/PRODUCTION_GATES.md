@@ -1,5 +1,16 @@
 # Production and submission gates
 
+## Local Reactive extension — 30 November 2026
+
+Source `36fdfe6` does not advance hosted, merchant-pilot, live-money or sponsor
+submission acceptance. Local PG role checks, immutable grant/cursor/claim storage,
+restore tests, bounded discovery and publication-race regressions pass within
+their recorded scopes. [Evidence](evidence/reactive_operating_checkpoint_2026-11-30.json).
+Full candidate checks and new independent review remain separate gates. Private
+foreground/setup/results implementation, concrete surcharge-aware spend limits,
+genuine deployment/AI evidence, hosted migration/restore/monitoring and approved
+rollout remain required. Public payments and hosted runtime stay unchanged.
+
 ## Current verified release — 30 November 2026
 
 Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
