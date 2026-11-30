@@ -94,7 +94,7 @@ PayPal checkout is not called.
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q
 ```
 

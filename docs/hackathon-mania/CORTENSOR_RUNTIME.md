@@ -48,7 +48,7 @@ Next: sanitized shape diagnostics or a documented structured-output path, with
 local negative tests before another authorized provider attempt.
 
 2026-11-27. Source `849b1aa`, OpenMinion 0.1.22, optional dependencies pinned in
-`requirements-cortensor.txt`. SDK and official requirements references:
+`requirements.txt` (canonical `cortensor` profile). SDK and official requirements references:
 
 - https://docs-v2.cortensor.network/ecosystem/hackathon-5/
 - https://www.openminion.com/docs/getting-started/quickstart-programmatic/
@@ -95,10 +95,10 @@ provider fixture; preserve the strict merchant catalog boundary.
 
 ## Reproduction
 
-Install core pinned dependencies in an isolated Python environment first, then:
+Install all pinned profiles in an isolated Python 3.13 or 3.14 environment:
 
 ```bash
-python -m pip install -r requirements-cortensor.txt
+python -m pip install -r requirements.txt
 python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/integration/test_cortensor_sdk_contract.py tests/security/test_cortensor_smoke_guard.py -q
 ```
 
@@ -126,8 +126,8 @@ remain required. No submission or social action was performed.
 
 ## Optional CI contract coverage
 
-A separate Python 3.13 CI job now installs core plus constrained optional SDK
-requirements and asserts OpenMinion 0.1.22 is installed before testing, preventing
+A separate Python 3.13 CI job installs canonical `requirements.txt` and asserts
+OpenMinion 0.1.22 is installed before testing, preventing
 a missing optional import from silently skipping this contract. The exact
 SDK/output/guard command passed 62 tests locally; core and optional audits report
 no known vulnerabilities. The job has no provider credentials and uses a local

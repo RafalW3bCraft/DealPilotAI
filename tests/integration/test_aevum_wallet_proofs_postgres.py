@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from sqlalchemy import text
 
-pytest.importorskip('eth_account', reason='Install requirements-qday.txt for wallet cryptography')
+pytest.importorskip('eth_account', reason='Install requirements.txt for wallet cryptography')
 from eth_account import Account
 from eth_account.messages import encode_defunct
 

@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import pytest
 
-pytest.importorskip('eth_account', reason='Install requirements-qday.txt for wallet cryptography')
+pytest.importorskip('eth_account', reason='Install requirements.txt for wallet cryptography')
 
 from commerce.quote_wallet_proofs import QuoteWalletProofs
 from commerce.tenant_orders import TenantOrders

@@ -40,12 +40,12 @@ settlement prices. No exchange rate is inferred here.
 
 ## Reproduce safely
 
-Install core pins first, then the isolated optional verifier pins:
+Install all reviewed Python profiles from the canonical manifest:
 
 ```bash
-python -m pip install -r requirements-dev.txt -r requirements-qday.txt
+python -m pip install -r requirements.txt
 python -m pip check
-python -m pip_audit -r requirements-qday.txt
+python -m pip_audit -r requirements.txt
 PYTHON_DOTENV_DISABLED=1 python -m pytest \
   tests/integration/test_aevum_wallet_proofs_postgres.py \
   tests/integration/test_quote_wallet_proofs_postgres.py -q

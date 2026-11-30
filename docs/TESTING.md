@@ -1,7 +1,8 @@
 # Tested commands and evidence scope
 
-Use the pinned development dependencies and supported Python environment from
-README. Current local/container verification used Python 3.13.5; CI tests 3.14.
+Use canonical `requirements.txt` and the supported Python environments from
+README. CI runs the complete dependency set on Python 3.13 and 3.14. Historical
+local/container verification below used Python 3.13.5.
 The project `.venv` previously contained OpenMinion 0.1.20 and is not evidence that
 the pinned 0.1.22 optional workflow works.
 
@@ -12,7 +13,7 @@ python -m ruff check .
 python -m pytest -q
 python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web \
   --cov=integrations --cov-report=term-missing
-python -m pip_audit -r requirements.lock
+python -m pip_audit -r requirements.txt
 ```
 
 Install Chromium with `python -m playwright install --with-deps chromium` before
@@ -31,11 +32,11 @@ passed on Python 3.14: 1,017 passed / 7 skipped, with 73 passing optional SDK ca
 in a separate Python 3.13 job. The extra two core skips are absent optional SDK
 tests executed by that separate job.
 
-For the optional actual OpenMinion SDK contract, install its constrained lock in
+For the actual OpenMinion SDK contract, install the canonical manifest in
 the selected isolated environment and verify the exact SDK version:
 
 ```bash
-python -m pip install -r requirements-cortensor.txt
+python -m pip install -r requirements.txt
 python -c 'import importlib.metadata as m; assert m.version("openminion") == "0.1.22"'
 python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py \
   tests/integration/test_cortensor_sdk_contract.py tests/security/test_cortensor_smoke_guard.py \

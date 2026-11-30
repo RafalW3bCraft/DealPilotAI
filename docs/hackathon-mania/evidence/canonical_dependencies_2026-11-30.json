@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-11-30T07:46:44.367582+00:00",
+  "branch": "hackathon-mania",
+  "source_parent": "f791c2e4b646e36b1942bad81215003358cf7e01",
+  "source_sha256": {
+    "requirements.txt": "007a1f2d7c839f0b04aea29e8d7f81e9e73694df9695c2c913f57264fd709216",
+    "scripts/project_requirements.py": "d76f7fe15a95f7dbe83c28b2ec4fcd747247bc131e1d660c2b9b05fe7c792520",
+    "deployment/Dockerfile": "064b8a0c99f48588f6f82eb67e3afd766d4e7d7bbed383fc355d0aed83cd4ea3",
+    ".github/workflows/ci.yml": "c44d72c942f4fe7dd8b082203f894c0bd4fa42b0c16ce91846536a923b854b04"
+  },
+  "scope": "Dependency consolidation; unchanged versions. No provider calls, deployment, Flagsmith experiment changes or live payment.",
+  "pins": 160,
+  "runtime_projection_pins": 114,
+  "runtime_qday_pins": 131,
+  "clean_environments": {
+    "3.13.5": {
+      "fresh_full_install": true,
+      "installed_distribution_count": 160,
+      "pip_check_exit": 0,
+      "focused_sdk_contracts": {
+        "passed": 224,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "3.14.9": {
+      "fresh_full_install": true,
+      "installed_distribution_count": 160,
+      "pip_check_exit": 0,
+      "focused_sdk_contracts": {
+        "passed": 224,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "projection_tests": {
+    "passed": 22,
+    "coverage_lines_and_branches_percent": 97.22
+  },
+  "audit": {
+    "command": "python -m pip_audit --disable-pip --no-deps -r requirements.txt",
+    "result": "No known vulnerabilities found",
+    "limitations": "Point-in-time known-vulnerability audit; complete hash locking not added."
+  },
+  "interruption": "First fresh 3.14 install was stopped under memory pressure; rebuilt successfully on disk with --no-compile. No existing environment replaced.",
+  "remaining": [
+    "Exact candidate CI not run/published",
+    "Full current-source browser/application regressions pending",
+    "Container build with projected runtime pending"
+  ],
+  "historical_manifests": "Superseded active manifests removed after clean installs and consumer migration. Historical/frozen artifacts retain original revision references."
+}

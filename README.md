@@ -72,17 +72,34 @@ commands and operational limits.
 session/quota cleanup, dry-run default, atomic audit and operational prerequisites.
 It is not scheduled or executed against hosted data by this checkpoint.
 
-CI targets Python 3.14. The deployed platform and a fresh container install were verified with Python 3.13.5; [deployed-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857), with a separate pinned SDK contract job. Newer source checks are recorded in the test evidence above. The repository license is [MIT](LICENSE).
+CI tests the complete canonical dependency set on Python 3.13 and 3.14. The deployed platform and a fresh container install were verified with Python 3.13.5; [deployed-source Python 3.14 CI passed](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46000463857), with a separate pinned SDK contract job. Newer source checks are recorded in the test evidence above. The repository license is [MIT](LICENSE).
 
 ```bash
 git clone https://github.com/RafalW3bCraft/DealPilotAI.git
 cd DealPilotAI
 python3.14 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 python -m playwright install --with-deps chromium
 python scripts/run_web.py --offline
 ```
+
+`requirements.txt` contains all 160 reviewed Python pins, including test tools,
+Reactive, QDay, Cortensor and Flagsmith. It is the single maintained dependency
+source. For a smaller installation, generate a temporary projection:
+
+```bash
+python scripts/project_requirements.py --profile runtime > /tmp/dealpilot-runtime.txt
+python -m pip install -r /tmp/dealpilot-runtime.txt -c requirements.txt
+```
+
+The runtime projection preserves the original 114 core pins. Add `--profile qday`
+to include the optional verifier's 17 additional pins. Docker retains the existing
+`INSTALL_QDAY_VERIFIER=true` switch and generates the same projection during its
+build. Other available profiles are `dev`, `reactive`, `cortensor`, `flagsmith`
+and `all`; every selected profile includes core. Profile membership and versions
+are defined together in the canonical file. Historical submission artifacts
+retain their original pinned-revision reproduction instructions.
 
 Open http://127.0.0.1:5000/shop. Offline mode ignores `.env`, disables external integrations, labels deterministic recommendations, and supports catalog selection, cart quotes, edits and expiration recovery. Payment is unavailable. No Telegram account, AI key, or PayPal account is needed for this profile.
 
@@ -124,7 +141,7 @@ python -m pip check
 python -m ruff check .
 python -m pytest -q
 python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov-report=term-missing
-python -m pip_audit -r requirements.lock
+python -m pip_audit -r requirements.txt
 ```
 
 For PostgreSQL concurrency tests, provide `TEST_POSTGRES_URL` pointing to an expendable database named **dealpilot_test**. These tests truncate that database. CI provisions PostgreSQL 17 automatically; local runs without the variable explicitly skip those cases. Browser tests use a fake payment boundary and are not real capture evidence. Exact results and limitations are in the [test report](docs/release/TEST_REPORT.md).

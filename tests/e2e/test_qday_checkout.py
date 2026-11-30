@@ -3,7 +3,7 @@ import threading
 
 import pytest
 
-pytest.importorskip('eth_account', reason='Install requirements-qday.txt for wallet cryptography')
+pytest.importorskip('eth_account', reason='Install requirements.txt for wallet cryptography')
 from playwright.sync_api import expect, sync_playwright
 from werkzeug.serving import make_server
 

@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[2]
 BASELINE = {
     ("runtime",): (114, "0a804acd243ddae25c2b658c07d5cc48ff8bf66563b08eee1d56cd2ab5251629"),
     ("runtime", "qday"): (131, "72de071c6828fb99c0da8e1bee58085f0cb238ce6c449ef439733458b47d3f4e"),
+    ("dev",): (118, "a0cc22921dd9aa2723dbc7e6463412a58c14bcd8ea64689a2c7f40232adc0fc4"),
+    ("reactive",): (116, "9df4a4ba302f1833b2c7f83525c1689bc00d4d9a67601c7043c4c4a449c35e1b"),
+    ("cortensor",): (132, "4765bf34aa393761032f04627a25f773c2c5c3fcf8fbaa8b49432755bc66d47c"),
+    ("flagsmith",): (121, "142ea18908a3d6ff561066d747a65df369b97af465f71de959d31f788c757fa4"),
     ("all",): (160, "837c2103bc497bcbbc777f27b8ec06b8f0586dba633f25c7cf04fed6274e7aa8"),
 }
 
@@ -44,6 +48,12 @@ def test_manifest_rejects_normalized_duplicates_even_if_versions_match():
         projector.parse_manifest("Pydantic_Core==2.46.5 # profiles: core\npydantic-core==2.46.5 # profiles: dev\n")
 
 
+def test_empty_manifest_cannot_generate_a_successful_empty_install():
+    projector = importlib.import_module("scripts.project_requirements")
+    with pytest.raises(ValueError, match="no pinned packages"):
+        projector.parse_manifest("# No dependency records\n\n")
+
+
 def test_projection_is_sorted_deterministic_and_always_contains_core():
     projector = importlib.import_module("scripts.project_requirements")
     manifest = projector.parse_manifest(
@@ -54,6 +64,8 @@ def test_projection_is_sorted_deterministic_and_always_contains_core():
     assert projector.project(manifest, ["dev", "dev", "runtime"]) == projector.project(manifest, ["dev"])
     with pytest.raises(ValueError):
         projector.project(manifest, ["arbitrary"])
+    with pytest.raises(ValueError):
+        projector.project(manifest, [])
 
 
 def test_projector_cli_runs_from_other_directory_and_emits_only_pins(tmp_path):
@@ -64,6 +76,29 @@ def test_projector_cli_runs_from_other_directory_and_emits_only_pins(tmp_path):
     assert result.returncode == 0, result.stderr
     assert result.stderr == ""
     assert hashlib.sha256(result.stdout.encode()).hexdigest() == BASELINE[("runtime", "qday")][1]
+
+
+def test_cli_defaults_to_the_existing_runtime_profile(capsys):
+    projector = importlib.import_module("scripts.project_requirements")
+    assert projector.main([]) == 0
+    output = capsys.readouterr()
+    assert output.err == ""
+    assert hashlib.sha256(output.out.encode()).hexdigest() == BASELINE[("runtime",)][1]
+
+
+def test_cli_manifest_failure_emits_no_partial_dependency_output(monkeypatch, capsys):
+    projector = importlib.import_module("scripts.project_requirements")
+
+    def invalid_manifest(text):
+        raise ValueError("Invalid canonical dependency record")
+
+    monkeypatch.setattr(projector, "parse_manifest", invalid_manifest)
+    with pytest.raises(SystemExit) as result:
+        projector.main(["--profile", "all"])
+    assert result.value.code == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "Invalid canonical dependency record" in output.err
 
 
 def test_active_install_consumers_use_canonical_manifest():

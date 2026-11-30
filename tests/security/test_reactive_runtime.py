@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-pytest.importorskip('eth_hash.auto', reason='Install requirements-reactive.txt')
+pytest.importorskip('eth_hash.auto', reason='Install requirements.txt')
 
 from integrations.reactive.runtime import PublicTestnetRPC, _NoRedirect, load_manifest
 from integrations.reactive.verified_loop import LoopUnverified

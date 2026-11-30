@@ -3,7 +3,7 @@ import hashlib
 
 import pytest
 
-pytest.importorskip('eth_account', reason='Install requirements-qday.txt for wallet cryptography')
+pytest.importorskip('eth_account', reason='Install requirements.txt for wallet cryptography')
 
 from web.qday_checkout import register_qday_checkout
 from tests.commerce.test_platform_routes import actor_client, platform, post  # noqa: F401

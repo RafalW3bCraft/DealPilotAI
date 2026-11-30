@@ -82,9 +82,9 @@ Use the pinned repository Python environment, with a disposable PostgreSQL datab
 named `dealpilot_test` only. Tests generate/drop their own private schemas.
 
 ```sh
-python -m pip install -r requirements-dev.txt -r requirements-reactive.txt
+python -m pip install -r requirements.txt
 python -m pip check
-python -m pip_audit -r requirements-reactive.txt
+python -m pip_audit -r requirements.txt
 PYTHON_DOTENV_DISABLED=1 python -m pytest \
   tests/commerce/test_reactive_verified_loop.py \
   tests/integration/test_reactive_advice_postgres.py \
