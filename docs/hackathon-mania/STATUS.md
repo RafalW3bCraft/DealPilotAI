@@ -1,5 +1,16 @@
 # Hackathon Mania status
 
+## Reactive-first execution — 30 November 2026
+
+Approved [execution plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) now takes priority.
+REDc9ed702 established missingpublisher/dependency/store behavior. Originpublisher
+and60-secondtimestampcooldown now pass localEVM and independent review; existing
+callbackauth/dedup preserved. Independent genuinecompiler tests6pass.
+[Exact source/results/limits](evidence/reactive_publisher_2026-11-30.json).
+This is local contract engineering, not deployment or sponsor evidence. Parallel
+work: canonicalrequirements and newoperatingstore. No inference/funding/signing,
+hostedmigration/deploy or submission occurred. Hosted4d943dc/00044 unchanged.
+
 ## Current verified release — 30 November 2026
 
 Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.

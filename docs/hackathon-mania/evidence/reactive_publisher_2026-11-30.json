@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-11-30T06:51:49.007673+00:00",
+  "branch": "hackathon-mania",
+  "red_commit": "c9ed702",
+  "source_sha256": "6c9febf76b13994b9ca0cee9ac978c3f5bb0accc19cb4d4a7b3965fe68c40603",
+  "change": "Immutable deployment-wallet publisher, nonzeroSKU,60-secondperSKUtimestampcooldown; event ABI unchanged",
+  "red": {
+    "command": "REACTIVE_LIB=<pinned checkout> npm test --prefix integrations/reactive",
+    "exit_code": 1,
+    "error": "Missing expected rejection for unauthorizedOrigin.trip"
+  },
+  "green": {
+    "same_command_exit_code": 0,
+    "tests": "Actual localEVM unauthorizedpublisher/zeroSKU/nonrising/sameSKU/independentSKU/59s/60s plus existingReactive+callbackauth/dedup"
+  },
+  "independent_review": {
+    "result": "No material finding",
+    "local_evm_exit": 0,
+    "offline_build_tests_passed": 6,
+    "caveat": "Verify publisher()==approved deployment wallet; no factory deployment"
+  },
+  "library_revision": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+  "compiler": "solc0.8.39",
+  "limitations": [
+    "Not deployed",
+    "No origin/Reactive/callback transaction",
+    "No real model execution",
+    "No payment or merchant inventory activation"
+  ]
+}
