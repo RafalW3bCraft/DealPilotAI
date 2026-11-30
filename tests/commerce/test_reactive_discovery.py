@@ -1,5 +1,4 @@
 """Synthetic discovery only: no network, wallet, inference or payment calls."""
-from copy import deepcopy
 from types import SimpleNamespace
 import json
 
@@ -135,3 +134,37 @@ def test_untrusted_discovery_cannot_substitute_correlation_candidates(change):
     if change == 'range': log['blockNumber'] = '0x64'
     with pytest.raises(LoopUnverified):
         correlate_candidate(policy, candidate(), readers, {'reactive': (0, 99), 'destination': (0, 99)})
+
+
+def test_origin_scan_advances_atomically_only_after_bounded_confirmed_logs():
+    from integrations.reactive.discovery import discover_origins
+    policy, readers, _ = discovery_readers()
+    reader = readers[0]
+    calls = []
+    operations = SimpleNamespace(cursor=lambda *_: None,
+        discover=lambda *args, **kwargs: calls.append((args, kwargs)) or ['queued'])
+    sku = reader.responses['eth_getLogs'][0]['topics'][1]
+    assert discover_origins(operations, 'a' * 32, policy, reader,
+                            start_block=0, sku_hashes={sku}) == ['queued']
+    params = calls[0][1]
+    assert params['expected_cursor'] == 0 and params['next_block'] == 22
+    assert params['events'][0]['tx_hash'] == ORIGIN_TX
+    assert params['events'][0]['block_number'] == 7
+
+
+def test_origin_scan_never_advances_cursor_after_failed_or_unconfirmed_rpc():
+    from integrations.reactive.discovery import discover_origins
+    policy, readers, _ = discovery_readers()
+    calls = []
+    operations = SimpleNamespace(cursor=lambda *_: 10,
+        discover=lambda *args, **kwargs: calls.append(True))
+    readers[0].responses['eth_blockNumber'] = '0x7'
+    assert discover_origins(operations, 'a' * 32, policy, readers[0],
+                            start_block=0, sku_hashes={'0x' + '55' * 32}) == []
+    assert calls == []
+    readers[0].responses['eth_blockNumber'] = '0x20'
+    readers[0].responses['eth_getLogs'][0]['removed'] = True
+    with pytest.raises(LoopUnverified):
+        discover_origins(operations, 'a' * 32, policy, readers[0],
+                         start_block=0, sku_hashes={'0x' + '55' * 32})
+    assert calls == []

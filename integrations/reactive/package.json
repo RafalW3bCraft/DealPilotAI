@@ -6,6 +6,7 @@
   "scripts": {
     "test": "cd ../.. && NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs",
     "test:build": "node --test ../../tests/commerce/reactive_build.cjs",
+    "test:deployment": "node --test ../../tests/commerce/reactive_deployment.cjs",
     "build": "node ../../scripts/build_reactive.cjs"
   },
   "devDependencies": {

@@ -221,8 +221,8 @@ def restricted_runtime(operations):
         'reactive_operating_cursors': 'next_block',
         'reactive_operating_queue': 'state,lease_token,lease_until,worker,advice_run_id',
         # PostgreSQL SELECT FOR UPDATE requires UPDATE on at least one column.
-        'merchant_storefronts': 'version', 'platform_memberships': 'role',
-        'tenant_products': 'version',
+        'merchant_storefronts': 'reactive_lock_marker', 'platform_memberships': 'reactive_lock_marker',
+        'tenant_products': 'reactive_lock_marker',
     }
     tables = ('reactive_advice_runs', 'reactive_advice_usage', 'reactive_operating_deployments',
         'reactive_operating_grants', 'reactive_operating_cursors', 'reactive_operating_queue',
@@ -263,6 +263,17 @@ def test_restricted_runtime_rejects_owner_and_accepts_minimal_login(operations, 
     runtime.revoke_grant('merchant', grant['id'])
     with pytest.raises(PermissionError):
         runtime.queue(grant['id'])
+
+
+@pytest.mark.parametrize('statement', [
+    "UPDATE platform_memberships SET role='owner'",
+    "UPDATE merchant_storefronts SET status='approved'",
+    "UPDATE tenant_products SET version=version+1",
+])
+def test_runtime_can_lock_but_cannot_change_commercial_authority(restricted_runtime, statement):
+    runtime, _, _ = restricted_runtime
+    with runtime.engine.begin() as conn, pytest.raises(DBAPIError):
+        conn.exec_driver_sql(statement)
 
 
 @pytest.mark.parametrize('mutation', [
@@ -325,13 +336,17 @@ def test_actual_schema_backup_restore_retains_epoch_and_lease(operations):
         schema = conn.execute(text('SELECT current_schema()')).scalar_one()
     assert re.fullmatch('holds_test_[a-f0-9]{32}', schema)
     env = dict(os.environ, PGPASSWORD=url.password or '')
-    args = ['-h', url.host, '-p', str(url.port or 5432), '-U', url.username, '-d', url.database]
-    dump = subprocess.run(['/usr/lib/postgresql/17/bin/pg_dump', *args, '--schema', schema,
+    container = os.environ.get('REACTIVE_TEST_PG_CONTAINER', '')
+    args = ['-h', '127.0.0.1' if container else url.host,
+            '-p', '5432' if container else str(url.port or 5432), '-U', url.username, '-d', url.database]
+    prefix = ['docker', 'exec', '--env', 'PGPASSWORD', container] if container else []
+    dump = subprocess.run([*prefix, 'pg_dump', *args, '--schema', schema,
         '--no-owner', '--no-privileges'], capture_output=True, env=env, timeout=30, check=True)
     assert dump.stdout and b'reactive_operating_grants' in dump.stdout
     with store.engine.begin() as conn:
         conn.exec_driver_sql(f'DROP SCHEMA {schema} CASCADE')
-    restored = subprocess.run(['/usr/lib/postgresql/17/bin/psql', *args, '-X', '-v', 'ON_ERROR_STOP=1'],
+    prefix = ['docker', 'exec', '--interactive', '--env', 'PGPASSWORD', container] if container else []
+    restored = subprocess.run([*prefix, 'psql', *args, '-X', '-v', 'ON_ERROR_STOP=1'],
         input=dump.stdout, capture_output=True, env=env, timeout=30)
     assert restored.returncode == 0, 'Disposable schema restore failed; inspect captured stderr privately'
     restarted = ReactiveOperations(store.directory, clock=store.clock, require_restricted_role=False)

@@ -20,10 +20,11 @@ from sqlalchemy.exc import IntegrityError
 
 from ai.agent import AIShoppingService
 from commerce.merchant_directory import _actor, platform_memberships, storefronts
+from commerce.merchant_catalog import MerchantCatalog, tenant_products
 from commerce.published_catalog import PublishedCatalog
 from integrations.reactive.advisor import advise_callback
 from integrations.reactive.callback_evidence import _hex
-from integrations.reactive.verified_loop import LoopPolicy, verify_loop
+from integrations.reactive.verified_loop import Deployment, LoopPolicy, verify_loop
 
 _MIGRATION = Path(__file__).resolve().parents[1] / 'migrations/014_reactive_advice.sql'
 metadata = MetaData()
@@ -193,7 +194,8 @@ class _InferenceConfig:
 
 
 class ReactiveAdvice:
-    def __init__(self, directory, policy, grant, *, config, provider=None, clock=time.time):
+    def __init__(self, directory, policy, grant, *, config, provider=None, clock=time.time,
+                 operations=None, operating_grant_id=None):
         if not isinstance(policy, LoopPolicy) or not isinstance(grant, AdviceGrant):
             raise ValueError('Reviewed loop policy and explicit inference grant required')
         if directory.engine.dialect.name != 'postgresql':
@@ -209,10 +211,69 @@ class ReactiveAdvice:
         frozen_config = _InferenceConfig(**{name: getattr(config, name, definition.default)
             for name, definition in _InferenceConfig.__dataclass_fields__.items()})
         self.policy, self.grant, self.config, self.provider, self.clock = policy, grant, frozen_config, provider, clock
+        if (operations is None) != (operating_grant_id is None):
+            raise ValueError('Paired operating store and retained grant required')
+        if operations is not None:
+            from commerce.reactive_operations import ReactiveOperations, _id
+            if not isinstance(operations, ReactiveOperations) or operations.engine is not self.engine:
+                raise ValueError('Operating store must share the advice transaction engine')
+            _id(operating_grant_id)
+        self.operations, self.operating_grant_id = operations, operating_grant_id
         with self.engine.connect() as conn:
             _verify_schema(conn)
 
-    def _authority(self, conn, *, fresh):
+    @classmethod
+    def from_operating_grant(cls, operations, identifier, *, actor, organization_id,
+                             config, provider=None, clock=time.time):
+        """Trusted authenticated history/worker factory using retained policy.
+
+        Matching email or a supplied actor string is not authentication. Callers
+        derive both identities from their existing verified session/operator.
+        Expired/revoked grants remain readable, but cannot authorize dispatch.
+        """
+        from commerce.reactive_operations import _id
+        with operations.engine.begin() as conn:
+            operations._member(conn, actor, organization_id)
+            row = conn.execute(text('SELECT * FROM reactive_operating_grants WHERE id=:id'),
+                               {'id': _id(identifier)}).mappings().first()
+            if (row is None or row['actor_id'] != actor or row['organization_id'] != organization_id
+                    or _digest(row['grant_json']) != row['grant_digest']):
+                raise PermissionError('Retained inference grant unavailable')
+            deployment = operations.get_deployment(row['deployment_id'], conn=conn)
+            if deployment['organization_id'] != organization_id:
+                raise PermissionError('Retained deployment unavailable')
+            policy = json.loads(deployment['policy_json'])
+            payload = json.loads(row['grant_json'])
+            loop = LoopPolicy(**{name: Deployment(**value) for name, value in policy['loop'].items()})
+            grant = AdviceGrant(actor, organization_id, policy['sku_bindings'],
+                                payload['expires_at'], payload['max_daily_calls'])
+        return cls(operations.directory, loop, grant, config=config, provider=provider, clock=clock,
+                   operations=operations, operating_grant_id=identifier)
+
+    def _operating_authority(self, conn, *, phase):
+        row, deployment, payload = self.operations.assert_authority(
+            conn, self.operating_grant_id, phase=phase)
+        expected_policy = {'loop': asdict(self.policy), 'sku_bindings': dict(self.grant.sku_bindings)}
+        if (row['actor_id'] != self.grant.actor or row['organization_id'] != self.grant.organization_id
+                or payload['expires_at'] != self.grant.expires_at
+                or payload['max_daily_calls'] != self.grant.max_daily_calls
+                or set(payload['sku_versions']) != set(self.grant.sku_bindings.values())
+                or json.loads(deployment['policy_json']) != expected_policy
+                or payload['provider'] != self.config.AI_PROVIDER
+                or payload['model'] != self.config.AI_MODEL):
+            raise PermissionError('Worker differs from retained inference scope')
+        # The version locks live in assert_authority. Availability can change
+        # without a content-version change (stock reservations), so check again
+        # under the same transaction immediately before claim/publication.
+        for sku in sorted(payload['sku_versions']):
+            product = conn.execute(select(tenant_products).where(
+                tenant_products.c.organization_id == self.grant.organization_id,
+                tenant_products.c.sku == sku).with_for_update()).mappings().one()
+            item = MerchantCatalog._product(product)
+            if not item.available or item.currency != 'USD' or item.stock <= 0:
+                raise PermissionError('Current available USD catalog scope required')
+
+    def _authority(self, conn, *, fresh, phase='claim'):
         # Locks last only for the claim or result commit, never during RPC/model I/O.
         store = conn.execute(select(storefronts).where(
             storefronts.c.organization_id == self.grant.organization_id).with_for_update()).mappings().first()
@@ -222,6 +283,16 @@ class ReactiveAdvice:
         if (store is None or store['status'] != 'approved' or member not in {'owner', 'operator'}
                 or (fresh and int(self.clock()) >= self.grant.expires_at)):
             raise PermissionError('Current approved merchant inference authority required')
+        if self.operations is not None and fresh:
+            self._operating_authority(conn, phase=phase)
+        elif fresh and inspect(conn).has_table('reactive_operating_grants'):
+            # Cutover also fences old processes holding an in-memory grant.
+            # The storefront lock serializes this check with grant issuance;
+            # expiration/revocation must never reactivate the legacy pathway.
+            if conn.execute(text('''SELECT 1 FROM reactive_operating_grants
+                    WHERE organization_id=:org LIMIT 1'''),
+                    {'org': self.grant.organization_id}).first() is not None:
+                raise PermissionError('A retained operating grant is required after cutover')
         return store['slug']
 
     def _verify(self, rpcs, refs):
@@ -237,7 +308,7 @@ class ReactiveAdvice:
             verified.origin.tx_hash, verified.origin.log_index]))
         return origin_key, binding, _json(asdict(verified))
 
-    def _claim(self, verified):
+    def _claim(self, verified, discovery_lease=None):
         key, binding, evidence = self._binding(verified)
         now = int(self.clock())
         try:
@@ -245,7 +316,9 @@ class ReactiveAdvice:
                 self._authority(conn, fresh=True)
                 old = conn.execute(select(runs).where(runs.c.origin_key == key)).mappings().first()
                 if old is not None:
-                    return self._existing(old, binding), False
+                    existing = self._existing(old, binding)
+                    self._bind_discovery(conn, discovery_lease, existing['id'])
+                    return existing, False
                 conn.execute(pg_insert(usage).values(organization_id=self.grant.organization_id,
                     utc_day=now // 86400, attempts=0).on_conflict_do_nothing())
                 count = conn.execute(update(usage).where(
@@ -264,6 +337,7 @@ class ReactiveAdvice:
                     state='CLAIMED', result_json=None, result_sha256=None,
                     created_at=now, updated_at=now)
                 conn.execute(runs.insert().values(**row))
+                self._bind_discovery(conn, discovery_lease, row['id'])
                 return row, True
         except IntegrityError:
             # The losing insert and quota update rolled back together.
@@ -272,7 +346,14 @@ class ReactiveAdvice:
                 old = conn.execute(select(runs).where(runs.c.origin_key == key)).mappings().first()
                 if old is None:
                     raise ValueError('Reactive claim could not be persisted') from None
-                return self._existing(old, binding), False
+                existing = self._existing(old, binding)
+                self._bind_discovery(conn, discovery_lease, existing['id'])
+                return existing, False
+
+    def _bind_discovery(self, conn, lease, identifier):
+        if self.operations is not None:
+            self.operations.bind_dispatch(conn, self.operating_grant_id,
+                lease['id'], lease['lease_token'], identifier)
 
     def _existing(self, row, binding):
         if (row['binding_sha256'] != binding or row['organization_id'] != self.grant.organization_id
@@ -288,6 +369,19 @@ class ReactiveAdvice:
         advice = advise_callback(verified.callback, sku_bindings=dict(self.grant.sku_bindings),
             catalog=catalog, shopping_service=service, actor_id=self.grant.actor)
         return replace(advice, model_observation=asdict(observations[-1]) if observations else None)
+
+    def _catalog_binding(self, conn, verified):
+        """Lock mapped catalog facts through the final publication transaction."""
+        sku = self.grant.sku_bindings.get(verified.callback.sku_hash)
+        row = conn.execute(select(tenant_products).where(
+            tenant_products.c.organization_id == self.grant.organization_id,
+            tenant_products.c.sku == sku).with_for_update()).mappings().first()
+        if row is None:
+            raise ValueError('Mapped catalog product unavailable')
+        item = MerchantCatalog._product(row)
+        if not item.available or item.stock <= 0 or item.currency != 'USD':
+            raise ValueError('Mapped catalog product unavailable')
+        return (item.sku, item.version, str(item.price), item.currency)
 
     def _view(self, row, *, replayed, fresh):
         if _digest(row['evidence_json']) != row['evidence_sha256']:
@@ -340,7 +434,7 @@ class ReactiveAdvice:
                 raise PermissionError('Advice unavailable')
             return self._view(row, replayed=True, fresh=False)
 
-    def run(self, rpcs, refs, *, inference_authorized=False):
+    def run(self, rpcs, refs, *, inference_authorized=False, discovery_lease=None):
         """One explicit bounded call. Pending/crashed/failed jobs are never retried.
 
         The grant and true flag must come from a trusted authenticated control
@@ -348,10 +442,19 @@ class ReactiveAdvice:
         """
         if inference_authorized is not True:
             raise PermissionError('Explicit inference authorization required')
+        if self.operations is not None:
+            from commerce.reactive_operations import _id
+            if not isinstance(discovery_lease, dict) or set(discovery_lease) != {'id', 'lease_token'}:
+                raise PermissionError('Current discovery lease required')
+            for value in discovery_lease.values():
+                _id(value)
+        elif discovery_lease is not None:
+            raise ValueError('A discovery lease requires the operating store')
         with self.engine.begin() as conn:
             slug = self._authority(conn, fresh=True)
         verified = self._verify(rpcs, refs)
-        row, created = self._claim(verified)
+        row, created = (self._claim(verified, discovery_lease) if self.operations is not None
+                        else self._claim(verified))
         if not created:
             return self._view(row, replayed=True, fresh=True)
         result_json = None
@@ -361,6 +464,7 @@ class ReactiveAdvice:
             # Recheck after the durable claim and immediately before model dispatch.
             with self.engine.begin() as conn:
                 slug = self._authority(conn, fresh=True)
+                catalog_binding = self._catalog_binding(conn, verified)
             advice = self._infer(verified, slug)
             if not advice.fallback:
                 try:
@@ -381,7 +485,16 @@ class ReactiveAdvice:
             state = 'UNAVAILABLE'
         try:
             with self.engine.begin() as conn:
-                self._authority(conn, fresh=True)
+                self._authority(conn, fresh=True, phase='publish')
+                if state == 'COMPLETED':
+                    try:
+                        current_catalog = self._catalog_binding(conn, verified)
+                    except ValueError:
+                        current_catalog = None
+                    if current_catalog != catalog_binding:
+                        # A change during post-model RPC checks must not publish
+                        # stale merchant facts. The already-debited claim is kept.
+                        state, result_json, post_verified = 'REVIEW', None, False
                 changed = conn.execute(update(runs).where(runs.c.id == row['id'], runs.c.state == 'CLAIMED')
                     .values(state=state, result_json=result_json,
                         result_sha256=_digest(result_json) if result_json is not None else None,
