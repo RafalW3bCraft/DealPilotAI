@@ -1,5 +1,25 @@
 # Verification scope
 
+## Current foreground/private candidate — cf21614
+
+Prepared Reactive CI command on actual Python 3.14.9: **474 passed in 228.33s**,
+**89.74% selected line/branch coverage**, before the final UI REVIEW correction.
+Final corrected workspace/browser scope: **25 passed in 39.33s**. Wallet scope:
+**83 passed in 33.27s**, **89.41% selected line/branch coverage**, including six
+injected-wallet browser cases. Independent final wallet/route/RPC review reran
+77 tests and the UI safety probe; no remaining material scoped finding.
+
+The new tests use actual disposable PostgreSQL and Chromium with synthetic
+chain/model/wallet inputs. Sample initialization and Firebase Admin owner lookup
+are real local/account checks, not sponsor execution or operator browser sign-in.
+Compilation, Ruff, dependency consistency, local contract/build/deployment tests,
+npm vulnerability audit and staged secret scan pass. Full parallel attempts were
+interrupted with browser timeouts under host memory pressure. The final serial
+actual Python 3.14.9 regression passes **2,397 tests /5 live opt-in skips /43
+warnings in 596.22s**, **89.08% overall lines**, including **94 browser cases**.
+Current full 3.13 acceptance is not claimed. [Exact results/limits](../../evidence/reactive_foreground_checkpoint_2026-11-30.json).
+Older counts below describe their own source, not this candidate.
+
 The 30 November local operating checkpoint is source `36fdfe6`. It retains
 actual disposable PostgreSQL role/concurrency/restore checks and synthetic chain
 and model inputs. The final affected integration scope passed 15 tests, discovery

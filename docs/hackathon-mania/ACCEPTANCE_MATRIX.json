@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T07:51:42.074552+00:00",
+  "updated_utc": "2026-11-30T12:43:25.479454+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -258,7 +258,20 @@
         "scripts/reactive_advice.py",
         "migrations/014_reactive_advice.sql",
         "requirements.txt",
-        "scripts/build_reactive.cjs"
+        "scripts/build_reactive.cjs",
+        "commerce/reactive_foreground.py",
+        "commerce/reactive_foreground_store.py",
+        "commerce/reactive_sample.py",
+        "integrations/reactive/wallet_journal.py",
+        "integrations/reactive/wallet_rpc.py",
+        "migrations/017_reactive_foreground.sql",
+        "scripts/reactive_foreground.py",
+        "scripts/run_reactive_profile.py",
+        "web/reactive_workspace.py",
+        "web/reactive_wallet.py",
+        "templates/reactive_workspace.html",
+        "templates/reactive_wallet.html",
+        "static/js/reactive_wallet.js"
       ],
       "test_files": [
         "tests/commerce/test_reactive.py",
@@ -269,10 +282,20 @@
         "tests/commerce/test_reactive_verified_loop.py",
         "tests/integration/test_reactive_advice_postgres.py",
         "tests/security/test_reactive_runtime.py",
-        "tests/commerce/reactive_build.cjs"
+        "tests/commerce/reactive_build.cjs",
+        "tests/integration/test_reactive_foreground.py",
+        "tests/integration/test_reactive_foreground_store.py",
+        "tests/integration/test_reactive_workspace.py",
+        "tests/security/test_reactive_foreground_cli.py",
+        "tests/security/test_reactive_sample_profile.py",
+        "tests/commerce/test_reactive_wallet.py",
+        "tests/commerce/test_reactive_wallet_routes.py",
+        "tests/security/test_reactive_wallet_rpc.py",
+        "tests/e2e/test_reactive_wallet_ui.py",
+        "tests/e2e/test_reactive_workspace_browser.py"
       ],
       "test_command": "",
-      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence.",
+      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence. Foreground scheduling, private sample/dashboard/wallet workflow and scoped independent review are now implemented locally at cf21614. Read-only checks confirm selected chains but the prior wallet has zero native gas on all three. No genuine loop evidence follows.",
       "evidence_paths": [
         "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
@@ -280,12 +303,14 @@
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
         "docs/hackathon-mania/evidence/reactive_local_build_2026-11-29.json",
         "docs/hackathon-mania/evidence/post_flagsmith_candidate_2026-11-29.json",
-        "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json"
+        "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json",
+        "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
+        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json"
       ],
       "verified_commit": "",
-      "blocker": "Genuine deployed loop/runtime pins, authentic merchant mapping, authorized inference, coordinated hosted DB/grants/restore/monitoring and event submission/recording remain.",
-      "next_action": "Prepare reviewed deployment/constructor/runtime manifests using compiled artifacts; obtain required Testnet deployment/inference approvals and authentic mapped catalog, then execute/verify a genuine correlated loop.",
-      "latest_local_guard_commit": "d43848e6d9ff846e7a63ddf7ad0946a43568b429"
+      "blocker": "Genuine deployments/receipts/model execution and trustworthy preflight/approval remain absent; local sample is not authentic commercial stock. Hosted restricted roles/persistence/restore/monitoring, fresh user sign-in and event artifact/submission acceptance remain.",
+      "next_action": "Confirm/fund public wallet, obtain authentic aggregate preflight and exact wallet/model approval, then genuine correlated transactions and useful model execution. Verify fresh user sign-in and final recording/CI/submission gates.",
+      "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
     },
     {
       "id": "ALGO-EVENT-001",
@@ -898,7 +923,20 @@
         "requirements.txt",
         "commerce/reactive_operations.py",
         "migrations/016_reactive_operations.sql",
-        "integrations/reactive/discovery.py"
+        "integrations/reactive/discovery.py",
+        "commerce/reactive_foreground.py",
+        "commerce/reactive_foreground_store.py",
+        "commerce/reactive_sample.py",
+        "integrations/reactive/wallet_journal.py",
+        "integrations/reactive/wallet_rpc.py",
+        "migrations/017_reactive_foreground.sql",
+        "scripts/reactive_foreground.py",
+        "scripts/run_reactive_profile.py",
+        "web/reactive_workspace.py",
+        "web/reactive_wallet.py",
+        "templates/reactive_workspace.html",
+        "templates/reactive_wallet.html",
+        "static/js/reactive_wallet.js"
       ],
       "test_files": [
         "tests/commerce/test_reactive_verified_loop.py",
@@ -907,19 +945,32 @@
         "tests/integration/test_reactive_operating_advice.py",
         "tests/integration/test_reactive_post_inference.py",
         "tests/integration/test_reactive_operations_postgres.py",
-        "tests/commerce/test_reactive_discovery.py"
+        "tests/commerce/test_reactive_discovery.py",
+        "tests/integration/test_reactive_foreground.py",
+        "tests/integration/test_reactive_foreground_store.py",
+        "tests/integration/test_reactive_workspace.py",
+        "tests/security/test_reactive_foreground_cli.py",
+        "tests/security/test_reactive_sample_profile.py",
+        "tests/commerce/test_reactive_wallet.py",
+        "tests/commerce/test_reactive_wallet_routes.py",
+        "tests/security/test_reactive_wallet_rpc.py",
+        "tests/e2e/test_reactive_wallet_ui.py",
+        "tests/e2e/test_reactive_workspace_browser.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "Local operating epochs, exact SKU/provider/model scope, atomic queue/claim/quota, restricted direct LOGIN roles and inert row-lock permissions are implemented. Mapped catalog is rechecked after post-model chain verification. Retained operating grants fence old in-memory workers. 104 focused PostgreSQL cases passed before final cutover addition; final affected integration scope15 passes. Discovery28 passes87.69% lines+branches; synthetic discovery-to-dispatch/restart retains one model attempt. No real chain/model calls in these checks. Final full actual3.13/3.14 suites:2,151 passed/8 skipped/44 warnings each,86 browser cases each; three additional isolated database checks pass per version. Five genuine-provider opt-ins remain unrun.",
+      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
         "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json",
-        "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json"
+        "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json",
+        "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
+        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json"
       ],
-      "verified_commit": "36fdfe6e576264e913e8e8bf459b125273d53185",
-      "blocker": "Mandatory genuine transactions/inference, foreground orchestration and private interface remain absent; no sponsor completion or hosted activation.",
-      "next_action": "Complete foreground scheduling/search progress, private setup/result views, isolated sample profile, new independent review, and concrete wallet/model preflight before requesting signed execution."
+      "verified_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625",
+      "blocker": "Genuine deployments/receipts/model execution and trustworthy preflight/approval remain absent; local sample is not authentic commercial stock. Hosted restricted roles/persistence/restore/monitoring, fresh user sign-in and event artifact/submission acceptance remain.",
+      "next_action": "Confirm/fund public wallet, obtain authentic aggregate preflight and exact wallet/model approval, then genuine correlated transactions and useful model execution. Verify fresh user sign-in and final recording/CI/submission gates.",
+      "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
     },
     {
       "id": "TERMINAL3-SDK-READ-001",

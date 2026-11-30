@@ -43,7 +43,9 @@ off; commercial inventory stays untouched. Operator-only test data is not mercha
 stock or adoption. Hosted Job/Scheduler,restrictedroles/restore/monitoring remain
 separateproductiongates. TelegraphDec1deadline is at risk underReactive-firstchoice.
 
-ECC2.2.3 nativeplugin/328cachedskills active; standalonecodexcommand unavailable.
+ECC 2.2.3 native plugin and cached skills are active. The bundled Codex executable
+was found outside PATH in the installed editor extension; its version is
+`codex-cli 0.171.0-alpha.13.2`. No duplicate installation or untrusted hook was added.
 ChromeMCP expects missingGoogleChrome; Chromiumexists and configurationrepair
 is scoped to reviewedexecutableoverride, no duplicateplugin/untrustedhookexecution.
 
@@ -51,3 +53,25 @@ Independent plan review identified publicOrigin.trip,process-localgrantauthority
 missingwatcher/queue/UI,postmodelcanonicality gap,historypolicyrotation andlostmodel
 metadata. These are acceptance targets, not completed fixes. Exact RED/GREEN and
 scoped review evidence will be appended after actual runs.
+
+## Local implementation checkpoint
+
+`cf21614` implements the bounded fenced foreground worker, durable append-only
+correlation progress, isolated sample profile, private verified-session dashboard,
+unsigned wallet journal, reviewed-step browser flow and strict read-only receipt
+verification. Additive migration 017 tightens grant revocation integrity and
+retains worker fencing epochs. Independent review reproduced and closed a
+pending-state safety-review masking defect. Wallet accounting retains actual
+prior costs, remaining execution maxima and future L2 surcharges.
+
+The prepared Reactive CI command passed locally on actual Python 3.14.9: 474
+tests, 89.74% selected line/branch coverage, before the final display correction.
+The corrected workspace/browser scope then passed 25 tests. Full candidate
+regressions are recorded separately. Real local PostgreSQL and Firebase Admin
+identity checks do not establish real wallet/model execution.
+
+[Operator instructions](REACTIVE_LOCAL_OPERATOR.md) describe the explicit local
+profile, grant, journal and recovery boundaries. The existing public wallet has
+zero native balance on the three selected networks. Fresh user sign-in, funded
+wallet confirmation, authentic aggregate preflight, concrete transaction/model
+approval, genuine loop evidence and final recording/submission remain open.

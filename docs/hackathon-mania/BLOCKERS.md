@@ -7,29 +7,38 @@ original results/media without restarting traffic. The latest operator request s
 staging deployment; it does not establish financial acceptance or authorize new
 competition submissions.
 
-## Next executable engineering
+## Current Reactive activation blockers
 
-The operator-approved [Reactive-first plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md)
-supersedes the older queue order below. Current local source `36fdfe6` completes
-the operating-store/dependency/discovery components, not the complete application:
+The approved [Reactive-first plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) now has
+its local foreground scheduler, append-only search progress, sample profile,
+private wallet journal/dashboard and scoped independent review implemented at
+`cf21614`. These are no longer missing component implementations. Prepared CI
+passed locally (474 tests, 89.74% selected line/branch coverage); corrected UI
+scope passed 25 tests. Final serial actual 3.14.9 verification passes 2,397 tests,
+5 live opt-in skips, 43 warnings and 89.08% overall lines (94 browser cases).
+Interrupted parallel runs are not accepted as passes; current full 3.13 acceptance
+is not claimed. [Exact evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
 
-1. Implement bounded foreground scheduling and durable cross-chain search progress.
-2. Complete isolated sample profile, private wallet-intent journal/setup and
-   authenticated result views; verify rejected/unknown wallet outcomes.
-3. Include L2 data surcharges in concrete aggregate spend preflight; independently
-   review the new authority/discovery code. Review agents currently return a
-   workspace credit error; no new independent acceptance is claimed.
-4. Obtain explicit concrete wallet/model approval, execute and independently
-   verify genuine deployed loops, then record the under-three-minute walkthrough.
-5. Confirm the portal cutoff, public artifacts and submission approval/receipt.
+1. Confirm/fund the selected public testnet wallet. The previously provided
+   address has zero native balance on Base Sepolia, Lasna and Unichain Sepolia.
+2. Obtain independently observed, fresh aggregate nonce/gas/balance/system/proxy
+   and L2 fee preflight. Internal report validation does not authenticate asserted
+   booleans. Review exact immutable manifest/costs and obtain transaction approval.
+3. Execute approved browser wallet steps; independently verify deployed code,
+   funding/debt and genuine origin→Reactive→callback transaction evidence.
+4. Approve exact provider/model scope, retain its expiring grant and run the real
+   foreground workflow. No model key or general instruction implies cost approval.
+5. Verify fresh operator sign-in to the local profile, record the real walkthrough,
+   review public candidate/video/CI and authorize the final competition form.
+6. Complete hosted restricted roles, restore/monitoring and rollback acceptance
+   before deploying this optional local administrative profile or scheduling it.
 
-Native ECC skills are usable. The standalone `codex` command is absent and Chrome
-MCP still expects missing `/opt/google/chrome/chrome`; installed Playwright Chromium
-is available for browser QA. No managed plugin cache or untrusted hook was changed.
-Telegraph's December 1 deadline remains at risk under the approved priority change.
-
-The operating extension has no hosted migration, source push, deployment or public
-payment activation. [Local commands and limits](evidence/reactive_operating_checkpoint_2026-11-30.json).
+ECC native skills work. The bundled Codex CLI was found outside PATH and reports
+`codex-cli 0.171.0-alpha.13.2`; Chrome MCP still expects missing Google Chrome.
+Playwright Chromium provides browser QA. No managed cache, untrusted hook, existing
+container or production process was changed. Telegraph's December 1 deadline is
+still at risk under the approved priority change. Public payments stay disabled;
+Flagsmith results and submitted artifacts remain frozen.
 
 ### Earlier per-integration prerequisites
 

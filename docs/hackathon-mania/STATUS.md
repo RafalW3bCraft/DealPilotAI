@@ -1,5 +1,36 @@
 # Hackathon Mania status
 
+## Reactive foreground and private workflow — 30 November 2026
+
+Runtime source `cf21614` is local on `hackathon-mania`. Implemented fenced
+foreground polling, durable restart/search progress, optional migration 017,
+isolated sample catalog, private authenticated dashboard and reviewed-step wallet
+journal/UI. Wallet receipts require canonical transaction/runtime checks and
+retain actual execution, L1 and operator fees; unknown sends never auto-retry.
+Independent scoped review accepted the worker, store and final wallet corrections;
+a reproduced dashboard REVIEW-masking defect is fixed. Prepared Reactive CI passed
+locally: **474 tests, 89.74% selected line/branch coverage**. The final corrected
+workspace/browser scope passed **25 tests**. These scopes overlap.
+
+The sample server is at `http://127.0.0.1:5061`; health/readiness return 200,
+three clearly disclosed sample items are visible, unsigned users cannot enter the
+workspace, and public AI calls remain disabled. Real Firebase Admin lookup and
+local PostgreSQL initialization passed; fresh user browser sign-in is still
+unverified. The prior wallet has **zero native gas on all three selected networks**.
+
+Two concurrent broad runs were interrupted after host memory pressure and browser
+timeouts; they are **not passing full regressions**. The final single-process
+actual Python 3.14.9 run passed **2,397 tests /5 live opt-in skips /43 warnings in
+596.22s, 89.08% overall lines**, including **94 browser cases**. The current broad
+3.13 run remains interrupted; its scoped checks are recorded separately. No funds, chain writes, model calls, publication, new hosted
+deployment or Flagsmith traffic occurred. Genuine preflight, concrete wallet/model
+approval, full chain/model evidence and operating acceptance remain. Hosted
+4d943dc/00044 and public payment flags are unchanged.
+
+[Exact evidence and failures](evidence/reactive_foreground_checkpoint_2026-11-30.json)
+· [Private operator guide](REACTIVE_LOCAL_OPERATOR.md).
+Earlier checkpoints below remain historical where they differ.
+
 ## Reactive operating checkpoint — 30 November 2026
 
 Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies

@@ -1,5 +1,21 @@
 # Production and submission gates
 
+## Reactive foreground candidate gates — 30 November 2026
+
+`cf21614`: local components and scoped independent review pass. The isolated
+profile has working health/readiness, three disclosed samples and private-session
+route protection. It is not a hosted restricted-role deployment. Final serial actual Python 3.14.9 regression passes
+2,397 tests /5 live opt-in skips /43 warnings, 89.08% overall lines and 94 browser
+cases. Interrupted parallel attempts remain failures/incomplete evidence, not
+passing runs; no current full 3.13 acceptance is claimed. [Exact evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+**Not accepted:** genuine chain/model execution, Reactive submission, hosted
+foreground scheduling, merchant pilot or live-money production. Remaining gates
+include actual funded-wallet/preflight/approval, deployed runtime/receipt proofs,
+real inference, fresh operator sign-in, hosted restricted roles and restore,
+monitoring/alerting, approved source/video publication and submission. Public
+payments remain disabled. Earlier historical local checks do not close these gates.
+
 ## Local Reactive extension — 30 November 2026
 
 Source `36fdfe6` does not advance hosted, merchant-pilot, live-money or sponsor

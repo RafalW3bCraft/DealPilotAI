@@ -1,5 +1,30 @@
 ## Reactive operating checkpoint — 30 November 2026
 
+## 30 November 2026 — fenced local Reactive workflow
+
+Branch `hackathon-mania`; runtime commit `cf216142c0c312a36ec5015c2ab0569eda24a625`.
+Completed foreground scheduling and immutable cross-chain progress, schema 017,
+private sample/profile/result routes, wallet journal/browser approval and receipt
+verification. RED tests caught lease renewal, configuration preflight, search
+term, wallet actual-cost accounting, YAML syntax and REVIEW display defects;
+corrections and scoped independent review are recorded in
+[evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+Prepared CI: 474 passes/89.74% selected line+branch coverage; final UI: 25 passes;
+wallet scope: 83 passes/89.41%. Counts overlap and do not establish genuine chain
+or inference execution. Full parallel regression attempts were interrupted under
+host memory pressure. The final single-process actual 3.14.9 run passes
+2,397 tests /5 live opt-in skips /43 warnings in 596.22s, 89.08% overall lines,
+including 94 browser cases. Current full 3.13 acceptance is not claimed. Actual local
+UTF-8 PostgreSQL profile has three labelled synthetic items; actual Firebase
+lookup verified the existing owner without creating a browser session.
+
+No hosted migration, financial activation, wallet transaction, model charge,
+remote publication, competition submission or Flagsmith mutation occurred.
+Next: obtain
+funded-wallet confirmation, authentic aggregate preflight, exact approvals and
+genuine correlated execution. [Reproduction/recovery](REACTIVE_LOCAL_OPERATOR.md).
+
 Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies
 now contain 160 unchanged pins. Fresh actual Python 3.13.5 and 3.14.9 installations
 pass dependency consistency and 224 SDK/projection contracts each. Runtime images

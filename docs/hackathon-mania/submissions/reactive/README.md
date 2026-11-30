@@ -6,7 +6,8 @@ recommendation. It has local PostgreSQL, synthetic-RPC/model and local-EVM
 verification. No real deployed event-to-callback loop or associated genuine AI
 run is recorded for this workflow.
 
-Start with [implementation and operator setup](../../REACTIVE_WORKFLOW.md),
+Start with [current private local setup](../../REACTIVE_LOCAL_OPERATOR.md),
+[worker architecture](../../REACTIVE_WORKFLOW.md),
 [required evidence](LIVE_EVIDENCE.md), [submission gates](SUBMISSION_CHECKLIST.md)
 and the [unexecuted recording plan](DEMO_SCRIPT.md).
 

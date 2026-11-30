@@ -1,5 +1,25 @@
 # Implemented scope
 
+## Foreground/private workflow candidate — cf21614
+
+Implemented bounded foreground scheduling, durable correlation progress and worker
+fencing (migration 017), separate labelled sample merchant/profile, private
+verified-session result views, private unsigned wallet journal and per-step wallet
+approval UI. Internal receipt verification checks exact canonical transactions,
+deployed runtimes and fees; actual spent amounts remain part of later caps.
+UNKNOWN sends stay held, and inference claims cannot be rebilled after restart.
+
+Scoped independent review accepted the corrected implementation. Local prepared CI
+passed 474 tests at 89.74% selected line/branch coverage; final corrected UI scope
+passed 25 tests. Final serial actual 3.14.9 regression passes 2,397 tests,
+5 live opt-in skips, 43 warnings and 89.08% overall lines (94 browser cases).
+Interrupted parallel attempts and unverified current full 3.13 acceptance remain
+explicitly recorded.
+No genuine deployment/transaction/inference or fresh operator sign-in is claimed.
+[Operator workflow](../../REACTIVE_LOCAL_OPERATOR.md) ·
+[Evidence/failures](../../evidence/reactive_foreground_checkpoint_2026-11-30.json).
+The older source descriptions below are historical.
+
 ## 30 November local candidate
 
 `36fdfe6` adds publisher authorization and timestamp cooldown, reproducible

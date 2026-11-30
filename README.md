@@ -45,8 +45,11 @@ evidence remain activation requirements.
 An optional [Reactive commerce advisor](docs/hackathon-mania/REACTIVE_WORKFLOW.md)
 correlates reviewed origin/Lasna/callback receipts before a scoped, durable AI
 job. Replay, quota, revocation, result integrity and database restore are tested
-locally. It is an explicit operator workflow, inactive hosted; real deployments,
-correlated transactions and associated genuine inference remain required.
+locally. The [private local operator profile](docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md)
+adds fenced foreground polling, durable correlation progress, a disclosed sample
+catalog, an authenticated dashboard and a reviewed-step unsigned wallet journal.
+It remains inactive hosted; real deployment/preflight, wallet approval, correlated
+transactions and associated genuine inference are required before submission.
 
 The optional [Terminal 3 SDK inspector](docs/hackathon-mania/TERMINAL3_SDK_READS.md)
 uses the official pinned stateless SDK for identity, descriptor and delegation

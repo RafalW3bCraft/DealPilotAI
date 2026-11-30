@@ -1,5 +1,16 @@
 # Reactive commerce advice worker
 
+## Foreground/private local workflow — current
+
+Runtime `cf21614` adds the bounded foreground scheduler, PostgreSQL worker fencing
+and append-only restart progress, isolated labelled sample profile, private
+verified-session workspace and reviewed-step wallet journal/browser UI. Follow
+[the current operator guide](REACTIVE_LOCAL_OPERATOR.md) for explicit setup,
+authority, receipt and recovery commands. [Checkpoint evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json)
+separates actual local infrastructure from synthetic chain/model tests and the
+remaining genuine-execution/hosted acceptance gates. The older component-only
+notes below describe earlier sources and are historical where they differ.
+
 ## Current local operating extension — 30 November 2026
 
 Source `36fdfe6` adds the optional `016_reactive_operations.sql` migration; apply

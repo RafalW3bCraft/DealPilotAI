@@ -1,4 +1,22 @@
-# Release candidates and deployed staging — 2026-11-29
+# Release candidates and deployed staging
+
+## Local Reactive foreground candidate — 30 November 2026
+
+`cf21614` contains the foreground worker, migration 017, private sample dashboard
+and wallet workflow. Scoped independent security/code review accepted the final
+corrections; local prepared CI passed 474 tests at 89.74% selected line/branch
+coverage, followed by 25 final UI passes. Full parallel runs were interrupted by
+resource pressure/browser timeouts. Final serial actual 3.14.9 passes
+2,397 tests /5 live opt-in skips /43 warnings, 89.08% overall lines, including
+94 browser cases. Current full 3.13 acceptance is not claimed.
+This is not exact-candidate remote CI, deployment, a genuine sponsor loop or
+production/submission acceptance. [Evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+The isolated server is loopback-only with disclosed sample data, verified-owner
+bootstrap and payments/public AI disabled. Fresh user sign-in, funded wallet,
+trusted aggregate preflight, concrete transaction/model approval, real receipts
+and useful model output remain required. Hosted staging stays 4d943dc/00044-ber.
+[Operator guide](REACTIVE_LOCAL_OPERATOR.md). Earlier candidates below are historical.
 
 ## Local Reactive engineering candidate — 30 November 2026
 

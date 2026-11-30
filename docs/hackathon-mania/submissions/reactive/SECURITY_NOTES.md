@@ -1,5 +1,14 @@
 # Security and operational limits
 
+The `cf21614` foreground/private extension has scoped independent acceptance after
+fixing actual-spend budget accounting and persistent REVIEW display precedence.
+It uses PostgreSQL worker fencing, immutable search history and a private local
+wallet journal. Browser hashes remain unverified until internal canonical receipt
+checks pass; unknown/rejected attempts lock rather than resend. Supplied preflight
+assertions do not authenticate chain state, and no HTTP approval endpoint exists.
+Genuine surcharge-aware preflight, funding, exact approvals and hosted operating
+acceptance remain open. [Review and failures](../../evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
 Three receipt legs and reviewed runtime hashes must agree before dispatch. An
 actor ID/manifest is internal configuration, not authentication. Approved current
 merchant owner/operator authority and an expiring bounded grant are checked before
@@ -17,7 +26,8 @@ Discovery is bounded and cannot replace the three-leg verifier. One shared
 500-read/900-second soft budget must wrap discovery and both verification passes.
 The offline deployment planner's maximum execution gas excludes L2 data surcharges;
 no signing should be enabled before surcharge-aware preflight, exact wallet
-approval and a durable unknown-send journal. New independent review remains open.
+approval and a durable unknown-send journal. The local journal is now implemented
+and reviewed; that review does not establish genuine preflight or deployed acceptance.
 
 The origin event remains an unverified signal. Model text is untrusted content
 and must be escaped when rendered. No automatic buying or catalog mutation exists.

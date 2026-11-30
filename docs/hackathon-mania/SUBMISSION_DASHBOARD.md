@@ -1,5 +1,25 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Reactive-first local workflow checkpoint — 30 November 2026
+
+Reactive Meets AI remains **BLOCKED for submission**. Runtime `cf21614` now has
+the foreground worker, durable correlation/fencing, isolated sample catalog,
+private dashboard, reviewed-step wallet journal and strict receipt checks.
+Prepared CI passed locally (474 tests, 89.74% selected line/branch coverage);
+final corrected UI scope passed 25 tests and scoped independent review accepted
+the corrections. Final serial actual 3.14.9 regression passes 2,397 tests with
+5 live opt-in skips, 43 warnings and 89.08% overall lines, including 94 browser
+cases. The interrupted parallel runs are retained; current full 3.13 acceptance
+is not claimed. [Evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+Remaining critical path: funded public wallet, authentic surcharge-aware preflight,
+exact wallet/model approvals, actual origin→Reactive→callback transactions and
+useful genuine model result, fresh sign-in, final under-three-minute recording,
+public candidate/CI, controlling portal cutoff and submission approval/receipt.
+The local sample items are explicitly not commercial inventory or adoption.
+Flagsmith remains frozen/submitted by operator confirmation. Other sponsor and
+production gates below remain open. [Operator guide](REACTIVE_LOCAL_OPERATOR.md).
+
 ## Active priority override: Reactive Meets AI
 
 The approved [Reactive-first plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) supersedes

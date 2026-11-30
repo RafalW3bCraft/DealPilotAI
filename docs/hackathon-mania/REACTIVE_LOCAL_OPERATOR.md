@@ -47,6 +47,19 @@ execution belongs to the separately authorized foreground worker below.
 
 ## Reviewed wallet intents
 
+The read-only check of the previously supplied wallet found no native gas on
+any selected network. Funding references checked on 30 November 2026:
+
+| Network | Native test gas | Official funding instructions |
+|---|---|---|
+| Base Sepolia, 84532 | Test ETH | [Base testnet faucets](https://docs.base.org/get-started/get-funds) |
+| Lasna, 5318007 | lREACT | [Reactive testnet faucet](https://dev.reactive.network/reactive-mainnet) |
+| Unichain Sepolia, 1301 | Test ETH | [Unichain faucets](https://developers.uniswap.org/docs/unichain/tools/faucets) |
+
+The Lasna faucet documented there uses a testnet transfer; review and approve
+that action in your own wallet. No faucet claim, transfer or wallet signature is
+performed by this setup. Token balances alone do not establish deployed execution.
+
 Reproduce compiler artifacts and the six-step unsigned plan using the pinned
 Omni checkout and `integrations/reactive/deployment.cjs`; see the
 [contract build instructions](../../integrations/reactive/README.md).

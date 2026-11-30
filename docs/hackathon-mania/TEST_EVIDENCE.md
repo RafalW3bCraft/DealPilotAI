@@ -1,5 +1,33 @@
 ## Reactive operating checkpoint — 30 November 2026
 
+## 30 November 2026 — Reactive foreground acceptance checkpoint
+
+Runtime `cf21614`. Prepared Reactive CI command under actual Python 3.14.9:
+**474 passed in 228.33s; 89.74% selected line/branch coverage**, before the final
+UI safety-precedence correction. Final workspace/PostgreSQL/Chromium scope:
+**25 passed in 39.33s**. Wallet/journal/routes/RPC/injected-browser scope:
+**83 passed in 33.27s; 89.41% selected line/branch coverage**. Independent worker
+scope: 30 passes plus four adversarial probes; store scope: 75 passes; independent
+final wallet scope: 77 passes plus the reproduced-and-fixed UI safety probe.
+These scopes overlap; do not add their counts.
+
+Compilation, Ruff, both pinned-environment dependency checks, staged Gitleaks and
+local contract/build/deployment tests pass; npm audit reports no vulnerabilities.
+The two broad parallel attempts were interrupted: Python 3.13 had 1,464 passes;
+Python 3.14 had 1,468 passes and four browser timeouts. Neither is a completed
+full regression. Severe memory pressure and tool-runtime replacement were
+observed; no tests were removed or timeouts increased. A single-process 3.14
+rerun passes **2,397 tests /5 live opt-in skips /43 warnings in 596.22s**,
+**89.08% overall line coverage**, including **94 Chromium cases**. This resolves
+the 3.14 browser failures without application/test changes or increased timeouts.
+Current full 3.13 acceptance is not claimed. Five provider opt-ins remain separate
+from local verification.
+
+Actual local HTTP health/readiness/catalog/login responses pass, including three
+sample disclosures and protected-page redirect. Actual Firebase identity lookup
+passes; no operator browser sign-in, wallet approval, funds or model execution is
+claimed. [Commands, diagnostics and limitations](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
 Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies
 now contain 160 unchanged pins. Fresh actual Python 3.13.5 and 3.14.9 installations
 pass dependency consistency and 224 SDK/projection contracts each. Runtime images
