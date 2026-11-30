@@ -74,7 +74,7 @@ financial schema/grant acceptance. [Release](HOSTED_RELEASE_2026-11-29.md) ·
 [Evidence](evidence/staging_release_2026-11-29.json).
 
 Open code/operating work: CMC live data is not yet passed into an AI workflow;
-normal CMC transport still needs a production response-size bound before activation;
+normal CMC response-size/numeric bounds are repaired locally on30Nov and await candidate release verification;
 legacy storefront enforced CSP migration remains. These are not represented as
 closed by successful staging or read-only provider checks. See the
 [remediation matrix](AUDIT_REMEDIATION_2026-11-29.md).

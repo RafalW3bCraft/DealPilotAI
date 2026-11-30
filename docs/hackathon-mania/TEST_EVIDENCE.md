@@ -1,3 +1,23 @@
+## 30 November 2026 — Public tools and CMC safety candidate
+
+Implemented `/tools` with three free original MIT ZIP resources, fixed download
+allowlist, digest/size verification, generic failure, attachment headers, strict
+CSP and responsive checksum details. Separate from merchant inventory/payments;
+operator-delegated store default is DealPilot Tools. Commercial drafts remain
+inactive; no fictitious stock, service payment or delivery SLA.
+
+CMC transport now bounds success/error reads at64KiB, closes responses, preserves
+429 under malformed/interrupted bodies, and contains decode failures. Shared exact
+price parsing bounds coefficient/scale/integral digits before formatting; bounded
+status conversion rejects fractional/tiny-underflow values. Independent review
+found and repaired numeric amplification and parser errors. **87 focused passes**,
+91.45% selected lines+branches;toolkits100%. Build/lint/pip/diff pass.
+[Candidate evidence](evidence/toolkits_cmc_hardening_2026-11-30.json).
+
+Full candidate/CI/hosted checks pending at this checkpoint. Previous hosted runtime
+remainsc9117cc/00040-geq. Public payments and CMC remain off. Genuine Telegraph
+receipts, chain evidence, paid offerings and operating acceptance remain open.
+
 # 2026-11-29 — Original offering artifact validation
 
 Base `19330ce`; native ECC product-capability guidance. Three inactive service

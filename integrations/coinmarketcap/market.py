@@ -4,7 +4,7 @@ import threading
 import time
 from concurrent.futures import Future
 from datetime import datetime
-from decimal import Decimal
+from .client import _exact_price
 
 from .errors import MissingApiKey, QuoteUnavailable, RateLimited
 
@@ -118,12 +118,7 @@ class MarketService:
                    if isinstance(item, dict) and item.get("symbol") == "USD"]
             if len(usd) != 1:
                 raise ValueError
-            raw_price = usd[0]["price"]
-            if isinstance(raw_price, (bool, float)):
-                raise ValueError
-            price = Decimal(str(raw_price))
-            if not price.is_finite() or price <= 0:
-                raise ValueError
+            price = _exact_price(usd[0]["price"])
             updated = usd[0]["last_updated"]
             if not isinstance(updated, str):
                 raise ValueError
@@ -137,7 +132,7 @@ class MarketService:
         except Exception:
             raise QuoteUnavailable("Invalid or expired reference quote") from None
         return {
-            "id": asset_id, "symbol": symbol, "price": format(price, "f"),
+            "id": asset_id, "symbol": symbol, "price": price,
             "last_updated": updated, "attribution": "CoinMarketCap",
             "reference_only": True,
         }, source_time

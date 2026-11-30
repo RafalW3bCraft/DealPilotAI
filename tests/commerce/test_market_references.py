@@ -179,6 +179,15 @@ def test_transport_error_redacts_secret():
     assert captured.value.__suppress_context__
 
 
+@pytest.mark.parametrize('price', ['1e100000', '1e-100000', '1' * 65, '0.' + '1' * 65])
+def test_rejects_unbounded_price_representation_before_caching(price):
+    _, transport, service = setup_service()
+    transport.body['data'][0]['quote'][0]['price'] = price
+    with pytest.raises(QuoteUnavailable):
+        service.latest_usd_quote('BTC')
+    assert service._cache == {}
+
+
 def test_concurrent_requests_share_one_request():
     clock = Clock()
     entered, release = Event(), Event()

@@ -199,6 +199,8 @@ def create_app(config: Config):
     register_identity(app,config)
     from web.market_references import register_market
     register_market(app,config)
+    from web.toolkits import register_toolkits
+    register_toolkits(app)
 
     if getattr(config, 'ENABLE_SHOPPER_ACCOUNTS', False):
         from commerce.firebase_shopper_bootstrap import FirebaseShopperRuntime

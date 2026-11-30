@@ -64,3 +64,18 @@ Artifacts are built and ready for review. Validate the draft CSV through
 commerce.published_catalog.parse_catalog_csv and the product schema before importing.
 Then follow [merchant onboarding](../ONBOARDING.md). Publishing requires merchant
 signoff; generated product ideas alone cannot certify rights, stock or settlement.
+
+## Operator-selected delivery defaults
+
+The operator delegated the remaining choices. The application now provides a
+**DealPilot Tools** library at `/tools` with free, immediate ZIP downloads and the
+MIT license. No account, checkout, paid entitlement or delivery-time promise is
+needed for this public-resource lane. Each response verifies the fixed reviewed
+archive hash and fails unavailable if the asset is missing or changed.
+
+The USD5/9/15 commercial manual-service drafts remain separate, inactive proposals.
+They do not grant exclusive access to these public materials or create physical
+stock. No merchant was automatically applied/approved or assigned another user's
+identity. Support feedback can use the existing community; no staffed response SLA
+is claimed. Hosted availability is recorded in the current release evidence, not
+inferred from the existence of these files.
