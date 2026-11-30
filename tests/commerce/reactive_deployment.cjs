@@ -126,3 +126,28 @@ test('runtime patcher rejects unknown immutables, overlap, nonword layout and ou
   assert.throws(()=>load().patchRuntime(good,{}));
   assert.throws(()=>load().patchRuntime(good,{...values,unknown:1n}));
 });
+
+test('all three patched runtimes match genuine local EVM creation, including inherited immutables', async () => {
+  // One isolated EVM with consecutive nonces suffices to check constructor and
+  // immutable bytes. This does not simulate cross-chain delivery or deployment.
+  const chain=await require('../support/local_evm.cjs')(tools,ethers,{chainId:84532n,accountCount:1});
+  try {
+    const provider=new ethers.BrowserProvider(chain.provider,undefined,{cacheTimeout:-1});
+    const signer=await provider.getSigner(0);
+    const input=options(); input.actor=await signer.getAddress();
+    input.nonces={'84532':'0','5318007':'1','1301':'2'};
+    // subscribe has no return value; STOP is an explicit local system double.
+    await provider.send('hardhat_setCode',['0x8888888888888888888888888888888888888888','0x00']);
+    const plan=load().buildPlan(input);
+    for(const [index,role] of ['origin','reactive','callback'].entries()) {
+      const intent=plan.intents[index];
+      const receipt=await (await signer.sendTransaction({data:intent.data,nonce:Number(intent.nonce),gasLimit:3000000n})).wait();
+      assert.equal(receipt.contractAddress,plan.addresses[role]);
+      const actual=await provider.getCode(receipt.contractAddress);
+      assert.equal(actual,plan.runtimes[role].bytecode);
+      assert.equal(ethers.keccak256(actual),plan.runtimes[role].runtime_hash);
+    }
+    const origin=new ethers.Contract(plan.addresses.origin,artifact().contracts.find(c=>c.name==='PriceGuardOrigin').abi,provider);
+    assert.equal(await origin.publisher(),input.actor);
+  } finally { await chain.close(); }
+});

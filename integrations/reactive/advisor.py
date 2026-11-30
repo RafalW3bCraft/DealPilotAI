@@ -27,6 +27,7 @@ class PriceGuardAdvice:
     recommendation: dict
     provider: str
     fallback: bool
+    model_observation: dict | None = None
 
 
 def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id):

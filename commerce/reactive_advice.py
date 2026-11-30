@@ -4,7 +4,7 @@ An actor identifier is NOT a credential. A trusted operator/session layer must
 authenticate the caller before constructing this worker. No public route or
 scheduler is registered. Never retry a CLAIMED job: a crash may follow billing.
 """
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from collections.abc import Mapping
 import hashlib
 import json
@@ -282,9 +282,12 @@ class ReactiveAdvice:
 
     def _infer(self, verified, slug):
         catalog = PublishedCatalog(self.directory, slug)
-        service = AIShoppingService(self.config, catalog, provider=self.provider)
-        return advise_callback(verified.callback, sku_bindings=dict(self.grant.sku_bindings),
+        observations = []
+        service = AIShoppingService(self.config, catalog, provider=self.provider,
+                                    completion_observer=observations.append)
+        advice = advise_callback(verified.callback, sku_bindings=dict(self.grant.sku_bindings),
             catalog=catalog, shopping_service=service, actor_id=self.grant.actor)
+        return replace(advice, model_observation=asdict(observations[-1]) if observations else None)
 
     def _view(self, row, *, replayed, fresh):
         if _digest(row['evidence_json']) != row['evidence_sha256']:
@@ -353,14 +356,24 @@ class ReactiveAdvice:
             return self._view(row, replayed=True, fresh=True)
         result_json = None
         state = 'UNAVAILABLE'
+        post_verified = False
         try:
             # Recheck after the durable claim and immediately before model dispatch.
             with self.engine.begin() as conn:
                 slug = self._authority(conn, fresh=True)
             advice = self._infer(verified, slug)
             if not advice.fallback:
-                result_json = _json(asdict(advice))
-                state = 'COMPLETED'
+                try:
+                    refreshed = self._verify(rpcs, refs)
+                    if self._binding(refreshed)[:2] != self._binding(verified)[:2]:
+                        raise ValueError('Chain evidence changed during inference')
+                except Exception:
+                    # The provider may already have billed. Preserve the claim
+                    # and quota; never publish or automatically run it again.
+                    state = 'REVIEW'
+                else:
+                    result_json = _json(asdict(advice))
+                    state, post_verified = 'COMPLETED', True
         except PermissionError:
             state = 'REVIEW'
         except Exception:
@@ -376,7 +389,7 @@ class ReactiveAdvice:
                 if changed.rowcount != 1:
                     raise RuntimeError('Advice claim changed; review required')
                 saved = conn.execute(select(runs).where(runs.c.id == row['id'])).mappings().one()
-                return self._view(saved, replayed=False, fresh=True)
+                return self._view(saved, replayed=False, fresh=post_verified)
         except PermissionError:
             with self.engine.begin() as conn:
                 conn.execute(update(runs).where(runs.c.id == row['id'], runs.c.state == 'CLAIMED')

@@ -83,8 +83,7 @@ function canonical(value) {
   return value;
 }
 
-function build({ library, output }) {
-  const target = outputPath(output);
+function compileArtifact({ library }) {
   const imports = new Map();
   const importer = createImporter(library, imports);
   const requireTools = createRequire(path.join(ROOT, 'integrations/reactive/package.json'));
@@ -99,11 +98,29 @@ function build({ library, output }) {
   const settings = {
     evmVersion: 'shanghai', optimizer: { enabled: false, runs: 200 },
     metadata: { bytecodeHash: 'ipfs', appendCBOR: true, useLiteralContent: false },
-    outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object', 'evm.bytecode.linkReferences',
+    outputSelection: { '*': { '': ['ast'], '*': ['abi', 'evm.bytecode.object', 'evm.bytecode.linkReferences',
       'evm.deployedBytecode.object', 'evm.deployedBytecode.immutableReferences', 'evm.deployedBytecode.linkReferences'] } },
   };
   const compiled = JSON.parse(solc.compile(JSON.stringify({ language: 'Solidity', sources, settings }), { import: importer }));
   if ((compiled.errors || []).some(error => error.severity === 'error')) throw Error('Solidity compilation failed');
+  const identifiers = new Map();
+  for (const [source, unit] of Object.entries(compiled.sources)) {
+    const visit = (node, contract) => {
+      if (!node || typeof node !== 'object') return;
+      if (node.nodeType === 'ContractDefinition') contract = node.name;
+      if (node.nodeType === 'VariableDeclaration' && node.mutability === 'immutable') {
+        if (!contract || !Number.isSafeInteger(node.id) || identifiers.has(String(node.id))) {
+          throw Error('Invalid immutable AST identity');
+        }
+        identifiers.set(String(node.id), {source, contract, name: node.name, type: node.typeDescriptions.typeString});
+      }
+      for (const value of Object.values(node)) {
+        if (Array.isArray(value)) value.forEach(child => visit(child, contract));
+        else if (value && typeof value === 'object') visit(value, contract);
+      }
+    };
+    visit(unit.ast, null);
+  }
   const contracts = FILES.map(file => {
     const name = path.basename(file, '.sol');
     const artifact = compiled.contracts[file][name];
@@ -114,6 +131,10 @@ function build({ library, output }) {
       runtime_template: {
         bytecode: '0x' + artifact.evm.deployedBytecode.object,
         immutable_references: artifact.evm.deployedBytecode.immutableReferences,
+        immutable_identifiers: Object.fromEntries(Object.keys(artifact.evm.deployedBytecode.immutableReferences).map(id => {
+          if (!identifiers.has(id)) throw Error('Unknown immutable AST reference');
+          return [id, identifiers.get(id)];
+        })),
         link_references: artifact.evm.deployedBytecode.linkReferences,
         deployed_runtime_pin: false,
       },
@@ -132,7 +153,13 @@ function build({ library, output }) {
       'No wallet, accounts, RPC, deployment, broadcast or inference is used.',
     ],
   };
-  const bytes = JSON.stringify(canonical(record), null, 2) + '\n';
+  return canonical(record);
+}
+
+function build({ library, output }) {
+  const target = outputPath(output);
+  const record = compileArtifact({library});
+  const bytes = JSON.stringify(record, null, 2) + '\n';
   // Use an operator-controlled local directory. Ancestor checks do not promise
   // isolation from another process concurrently replacing parent directories.
   noSymlinks(path.dirname(target));
@@ -141,7 +168,7 @@ function build({ library, output }) {
   return record;
 }
 
-module.exports = { build, createImporter };
+module.exports = { build, compileArtifact, createImporter };
 if (require.main === module) {
   try {
     const args = process.argv.slice(2);

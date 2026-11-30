@@ -95,7 +95,11 @@ class AIShoppingService:
         provider: Callable[[list[dict]], str] | None = None,
         rate_limit_calls: int = 10,
         rate_limit_window_s: float = 60.0,
+        completion_observer: Callable | None = None,
     ) -> None:
+        if completion_observer is not None and not callable(completion_observer):
+            raise ValueError('A callable completion observer is required')
+        self._completion_observer = completion_observer
         self.config = config
         self.catalog = catalog
         self.tools = CatalogTools(catalog)
@@ -230,7 +234,8 @@ class AIShoppingService:
         if self._provider_callable is not None:
             return self._provider_callable(messages)
         from ai.providers import complete
-        return complete(self._client, self.model, messages, self.response_format, provider=self.provider_name) or ''
+        options = {'observer': self._completion_observer} if self._completion_observer is not None else {}
+        return complete(self._client, self.model, messages, self.response_format, provider=self.provider_name, **options) or ''
 
     # -- grounding ---------------------------------------------------------
 
