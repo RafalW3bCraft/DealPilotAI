@@ -1,0 +1,19 @@
+[
+  {
+    "sku": "DP-WEB-SOURCE-001",
+    "title": "DRAFT \u00b7 Website & Web App Source Kit",
+    "description": "Original editable HTML, CSS and JavaScript: a responsive studio landing page and a local project-brief builder. Evaluation listing only; unpublished and not accepting orders. No hosting, payment integration or custom development is included.",
+    "price": "9.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Websites and web apps",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "Original source created in this repository at docs/pilot/offerings/kits/website-webapp-starter; project MIT notice retained. Proposed USD9 is an evaluation value, not an approved commercial offer.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One nonexclusive MIT-licensed ZIP with index.html, styles.css, app.js, README and license. Includes a responsive landing page and local brief builder; no backend, authentication, database, crypto/payment integration, hosting or managed support.",
+    "delivery_terms": "Unpublished evaluation draft. No orders or delivery promise. Any future manual delivery channel, turnaround, support and commercial price require merchant confirmation before publishing.",
+    "accepting_orders": false
+  }
+]

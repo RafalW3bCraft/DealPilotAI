@@ -1,5 +1,26 @@
 ## Reactive operating checkpoint — 30 November 2026
 
+## 2 December 2026 — interactive test preparation
+
+Starting HEAD/origin after fetch: `25055c0`; no runtime source change. Operator
+confirmed the existing public wallet and unpublished hosted draft workflow. Fresh
+fixed-RPC checks verify all three selected chains with0native/0pending nonce;
+HTTPS health/readiness200 and catalog0. Temporary local runtime files/server are
+unavailable; preserve existing configuration and any recoverable history.
+
+Built original website/web-app starter HTML/CSS/JS, deterministic MIT ZIP and
+inactive zero-stock service JSON/CSV. Catalog bounds and CSV roundtrip pass;
+ZIP integrity and two real Chromium viewport checks pass (brief generation,
+text-injection safety, copy/fallback, no overflow/errors/external requests).
+No hosted merchant/product creation, public source push, deployment, faucet,
+transaction, paid model call or submission. Historical2397-pass evidence is not
+claimed as a new full run. Plan records a newly found service-stock incompatibility
+and the exact remaining interaction/approval/evidence gates.
+
+[Runbook](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md) ·
+[Read-only observations](evidence/reactive_interactive_preflight_2026-12-02.json) ·
+[Product validation](../pilot/offerings/WEBSITE_WEBAPP_SOURCE_VALIDATION.json).
+
 ## 30 November 2026 — fenced local Reactive workflow
 
 Branch `hackathon-mania`; runtime commit `cf216142c0c312a36ec5015c2ab0569eda24a625`.

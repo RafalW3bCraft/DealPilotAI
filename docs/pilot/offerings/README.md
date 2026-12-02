@@ -83,3 +83,16 @@ inferred from the existence of these files.
 Live verified30 November: https://ifdeal.tech/tools, source4d943dc/revision00044-ber.
 [Release and exact limitations](../../hackathon-mania/HOSTED_RELEASE_2026-11-30.md).
 Commercial drafts remain inactive and separate from the free library.
+
+## Website and web-app source draft — 2 December 2026
+
+[Editable original source](kits/website-webapp-starter/README.md),
+[actual ZIP](bundles/dealpilot-website-webapp-source.zip),
+[private-workspace CSV import](website-webapp-draft.csv) and
+[validation/provenance](WEBSITE_WEBAPP_SOURCE_VALIDATION.json) are prepared.
+This is a real static landing page plus local brief builder, with the project MIT
+notice. The catalog entry is an unpublished, non-orderable zero-stock service;
+USD9 is only a proposed evaluation value. No hosting, custom development,
+exclusive rights, production certification or delivery/support promise is included.
+No hosted catalog/account write is claimed. Use the
+[interactive merchant and wallet runbook](../../hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md).

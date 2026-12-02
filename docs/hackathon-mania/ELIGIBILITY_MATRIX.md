@@ -1,5 +1,16 @@
 # Eligibility and official-source refresh — 29 November 2026 UTC
 
+## Update — 2 December 2026
+
+Current official Telegraph rules retain **1 December23:59UTC**, now expired;
+separate December challenges are expressly not an extension. Mark Season II
+CLOSED unless a genuine accepted prior submission or organizer exception is
+established. Reactive's announcement still confirms a5December end and accepts
+Lasna for Reactive Meets AI; actual callback transactions and runtime AI remain
+mandatory. Exact portal cutoff is still unverified. See
+[current runbook and source links](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md).
+Older table dates below remain historical where they differ.
+
 Only the nine DealPilotAI targets below are in scope. Registration reports do not
 prove eligibility, qualification or completed submission. [Historical snapshot](ELIGIBILITY_MATRIX_HISTORY_2026-11-29.md)
 preserves older research, including now-excluded unrelated programs.

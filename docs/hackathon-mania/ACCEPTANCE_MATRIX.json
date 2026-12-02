@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T12:43:25.479454+00:00",
+  "updated_utc": "2026-12-02T04:19:02.262516+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -68,8 +68,8 @@
         "docs/hackathon-mania/evidence/telegraph_postgres_2026-11-29.json"
       ],
       "verified_commit": "",
-      "blocker": "Useful supported shipping-output workflow, bounded actual transport/durable evidence recovery, account-to-ledger payer/network/token binding, authoritative independent receipt verification and concrete spending authorization remain. Restored balance is not consent or settlement.",
-      "next_action": "Complete supported result/accounting capture without paid-state claims; obtain current receipt/proof/ABI/payer verification material, then review one concrete capped request before requesting spending approval.",
+      "blocker": "SeasonII closed1December2026 at23:59UTC; separate December challenges do not extend it. Existing technical blockers: Useful supported shipping-output workflow, bounded actual transport/durable evidence recovery, account-to-ledger payer/network/token binding, authoritative independent receipt verification and concrete spending authorization remain. Restored balance is not consent or settlement.",
+      "next_action": "Keep SeasonII outside active new-submission readiness. Inspect specific December challenge rules/access, while continuing reusable result/accounting and independent receipt engineering without spending.",
       "latest_local_guard_commit": "54e06f8e39090751671f483108783cffdc35d4b8"
     },
     {
@@ -305,11 +305,13 @@
         "docs/hackathon-mania/evidence/post_flagsmith_candidate_2026-11-29.json",
         "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json",
         "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
-        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json"
+        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json",
+        "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
+        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json"
       ],
       "verified_commit": "",
-      "blocker": "Genuine deployments/receipts/model execution and trustworthy preflight/approval remain absent; local sample is not authentic commercial stock. Hosted restricted roles/persistence/restore/monitoring, fresh user sign-in and event artifact/submission acceptance remain.",
-      "next_action": "Confirm/fund public wallet, obtain authentic aggregate preflight and exact wallet/model approval, then genuine correlated transactions and useful model execution. Verify fresh user sign-in and final recording/CI/submission gates.",
+      "blocker": "Fresh2December reads: confirmed wallet has no native gas on all three selected networks. Positive physical-stock assumptions reject zero-stock services and need regression-backed correction before source-kit use. Local runtime recovery and genuine receipt/model/operational gates remain.",
+      "next_action": "Operator completes private merchant application/source-kit draft import and faucet prerequisites; repair service availability, recover isolated runtime preserving history, then review exact wallet/model scope before genuine execution.",
       "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
     },
     {
@@ -965,11 +967,13 @@
         "docs/hackathon-mania/evidence/reactive_operating_checkpoint_2026-11-30.json",
         "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json",
         "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
-        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json"
+        "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json",
+        "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
+        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json"
       ],
       "verified_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625",
-      "blocker": "Genuine deployments/receipts/model execution and trustworthy preflight/approval remain absent; local sample is not authentic commercial stock. Hosted restricted roles/persistence/restore/monitoring, fresh user sign-in and event artifact/submission acceptance remain.",
-      "next_action": "Confirm/fund public wallet, obtain authentic aggregate preflight and exact wallet/model approval, then genuine correlated transactions and useful model execution. Verify fresh user sign-in and final recording/CI/submission gates.",
+      "blocker": "Fresh2December reads: confirmed wallet has no native gas on all three selected networks. Positive physical-stock assumptions reject zero-stock services and need regression-backed correction before source-kit use. Local runtime recovery and genuine receipt/model/operational gates remain.",
+      "next_action": "Operator completes private merchant application/source-kit draft import and faucet prerequisites; repair service availability, recover isolated runtime preserving history, then review exact wallet/model scope before genuine execution.",
       "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
     },
     {

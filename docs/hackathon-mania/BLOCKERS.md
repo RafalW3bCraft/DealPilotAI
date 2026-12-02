@@ -1,5 +1,28 @@
 # Current blockers — 30 November 2026 UTC
 
+## Current interactive gates — 2 December 2026
+
+The operator confirmed the prior public wallet and selected an unpublished hosted
+source-kit merchant draft. Fresh chain reads show native gas0/nonce0 on Base
+Sepolia, Lasna and Unichain Sepolia. Hosted health/readiness pass; catalog0.
+No hosted account/product write, faucet request, signature or model call occurred.
+
+1. Operator signs in at `/workspace`, reuses/applies for the temporary store and
+   reports its state. Import the validated source-kit CSV privately, unpublished
+   and closed to orders; do not overwrite an existing SKU without review.
+2. Fix positive physical-stock assumptions in Reactive adapter and publication
+   checks before using legitimate zero-stock services. Keep goods stock protection,
+   active/accepting-orders checks and post-model/tenant/grant controls intact.
+3. Recover the stopped local runtime and inspect retained history; `/tmp` runtime
+   links/test metadata are absent. Do not reset old claims or uncertain sends.
+4. Obtain test gas, genuinely observed aggregate preflight and specific transaction
+   approvals; then actual deployments, full loop receipts and authorized real AI.
+5. Complete recording/public-candidate review and exact portal cutoff/submission.
+
+Telegraph Season II is CLOSED after1December23:59UTC. Any December challenge is a
+separate eligibility gate, not an extension. [Interactive plan and sources](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md).
+Older queue entries below describe their earlier checkpoints.
+
 [Historical snapshot](BLOCKERS_HISTORY_2026-11-29.md) preserves earlier failures.
 Flagsmith Track01 is **SUBMITTED by operator confirmation**, outside the active
 backlog. Receipt, submitted revision and video URL remain unverified; retain its

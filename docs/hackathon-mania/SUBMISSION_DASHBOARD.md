@@ -1,5 +1,18 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Priority update — 2 December 2026
+
+Reactive Meets AI first, through the
+[interactive runbook](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md). Wallet is
+confirmed but unfunded on its three networks; hosted source-kit offering is an
+unpublished draft preparation, not a completed merchant transaction. Service
+availability guards, local recovery, genuine preflight/approvals/receipts/model
+execution, video and final submission remain. No ready/submitted claim.
+
+Telegraph main Season II is CLOSED after1December23:59UTC. Inspect specific
+December challenge rules before attempting a new eligible entry; they do not
+extend Season II. Other events retain their own gates; Flagsmith remains frozen.
+
 ## Reactive-first local workflow checkpoint — 30 November 2026
 
 Reactive Meets AI remains **BLOCKED for submission**. Runtime `cf21614` now has

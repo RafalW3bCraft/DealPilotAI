@@ -1,5 +1,15 @@
 # Decisions
 
+## 2 December 2026 — interactive testing and source-code offering
+
+Operator confirmed public wallet0x8C885F09623149d94771F79a9bc3E316a8b5889C and
+selected an unpublished hosted merchant draft, rather than publishing sample
+inventory. Reuse the existing verified account; create no temporary password or
+email-based role link. Prepare the actual original source kit and inactive service
+CSV; the operator completes secure merchant UI steps. No commercial price/SLA,
+public publication, wallet spending or model charge is inferred. Reactive comes
+first; Telegraph Season II is closed and any December event needs separate rules.
+
 ## 2026-11-29 — Reuse escrow policy with explicit PostgreSQL ownership
 
 Reuse the existing bounded financial policy through a closed SQL adapter rather

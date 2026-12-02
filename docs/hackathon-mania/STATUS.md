@@ -1,5 +1,33 @@
 # Hackathon Mania status
 
+## Interactive Reactive completion — 2 December 2026
+
+Fresh fetch: HEAD and origin/hackathon-mania both `25055c0`; no source push in
+this session. Hosted HTTPS health/readiness return 200; public catalog is empty.
+Operator confirmed the existing public wallet and chose an **unpublished hosted
+merchant/product draft**, using the existing verified identity. Fresh read-only
+checks find zero native gas and nonce0 on Base Sepolia, Lasna and Unichain Sepolia.
+
+Prepared a real original website/web-app starter source ZIP and validated inactive
+zero-stock service JSON/CSV. Desktop/mobile Chromium brief generation, untrusted
+text, no-overflow and copy/fallback checks pass; no external requests. No hosted
+organization/product was created or published. The temporary local server is
+stopped and old temporary DB/runtime files are unavailable; private configuration
+and persistent Python3.14 remain. Recovery must preserve any retained history.
+
+Found a remaining code gap: Reactive's positive-stock checks reject zero-stock
+services. Plan availability/closed-service/post-model/authority regressions before
+using the source-kit service in the loop; do not invent physical stock. The new
+[interactive runbook](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md) defines merchant,
+funding, exact transaction approvals, real receipts/model evidence and submission.
+[Today's observations](evidence/reactive_interactive_preflight_2026-12-02.json).
+
+Telegraph Season II is **closed**: current rules retain1Dec23:59UTC and explicitly
+say December challenges do not extend it. Reactive remains the active first target
+with published5Dec end; exact portal cutoff still requires confirmation. No real
+transactions, model calls, new deployment, publication or submission occurred.
+Earlier checkpoints below describe their own dates and environments.
+
 ## Reactive foreground and private workflow — 30 November 2026
 
 Runtime source `cf21614` is local on `hackathon-mania`. Implemented fenced

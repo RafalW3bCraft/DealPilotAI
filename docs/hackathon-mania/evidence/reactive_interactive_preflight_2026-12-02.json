@@ -1,0 +1,97 @@
+{
+  "recorded_utc": "2026-12-02T04:18:13.695600+00:00",
+  "source_commit": "25055c0a7bd13b94639663bdc744d69cdabcf8d5",
+  "branch": "hackathon-mania",
+  "origin_tracking_sha_after_fetch": "25055c0a7bd13b94639663bdc744d69cdabcf8d5",
+  "operator_choices": {
+    "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "merchant": "Unpublished hosted draft using existing verified account"
+  },
+  "read_only_chain_checks": [
+    {
+      "chain_id": 84532,
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "chain_id": 5318007,
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "chain_id": 1301,
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "pending_nonce": "0"
+    }
+  ],
+  "hosted_http": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "status": 200,
+      "product_count": 0
+    },
+    {
+      "path": "/workspace",
+      "final_path": "/shopper/account",
+      "status": 200,
+      "authenticated": false
+    }
+  ],
+  "local_recovery": {
+    "port_5061_listening": false,
+    "temporary_canonical_python_link_present": false,
+    "temporary_test_database_metadata_present": false,
+    "private_profile_configuration_present": true,
+    "persistent_python314_environment": "available, Python3.14.9",
+    "database_history_recovery": "Not yet established; do not reset journal/history"
+  },
+  "official_rules": {
+    "reactive": {
+      "url": "https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/",
+      "published_end_date": "2026-12-05",
+      "exact_cutoff": "20:00UTC from prior supplied portal text; controlling portal check remains",
+      "requirements": [
+        "Actual reactive and callback transactions",
+        "Runtime AI",
+        "Public source",
+        "Deployed addresses and loop hashes",
+        "Video under3minutes"
+      ]
+    },
+    "telegraph": {
+      "url": "https://hackathon.telegraphprotocol.com/rules",
+      "main_deadline_utc": "2026-12-01T23:59:00Z",
+      "main_status": "CLOSED",
+      "december_challenges": "Separate rules; not an extension and not yet selected"
+    }
+  },
+  "new_artifact": "docs/pilot/offerings/WEBSITE_WEBAPP_SOURCE_VALIDATION.json",
+  "implementation_gap": {
+    "files": [
+      "integrations/reactive/advisor.py",
+      "commerce/reactive_advice.py"
+    ],
+    "issue": "Positive physical-stock guards reject zero-stock service offerings; must use authoritative offering availability and preserve service-close/post-model/permission checks before service-based demonstration",
+    "status": "PLANNED_NOT_IMPLEMENTED"
+  },
+  "not_performed": [
+    "Hosted merchant or product write",
+    "New account creation",
+    "Faucet request or transaction",
+    "Contract deployment",
+    "Provider/model call",
+    "Source push or hosted rollout",
+    "Actual competition submission"
+  ]
+}
