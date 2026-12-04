@@ -1,5 +1,11 @@
 # Prior work and new contribution
 
+The subsequent4December increment `9fcea60` integrates existing private history
+with the normal app factory through explicit activation, separate restricted
+DB namespace/role binding, verified schemas and truthful navigation. It adds
+24regressions and safely aliases one identical mapping helper. It starts no
+model/wallet workflow and does not establish actual sponsor execution.
+
 The 4 December increments at `4a5a6b4`, `97422f2`, `cd9d62d`, `164436a` and
 `01845af` correct zero-stock service availability, add explicit source-kit
 evaluation selection and offline plan reproduction, bounded public-chain plan

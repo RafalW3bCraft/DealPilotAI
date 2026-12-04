@@ -19,7 +19,7 @@ The current isolated source-kit profile uses **http://127.0.0.1:5080**. The prio
 5061 URL is browser-blocked. Setup preserves prior history, uses an existing
 verified Firebase account and has no public inference or checkout. The inspector
 observes real public-chain state but never approves or signs. Current source is
-local01845af; publication and genuine chain/model execution remain gates. See
+local9fcea60; publication and genuine chain/model execution remain gates. See
 [current status](../../STATUS.md) and [verification](TEST_REPORT.md).
 
 This package prepares review and reproduction; it is not registration, a posted

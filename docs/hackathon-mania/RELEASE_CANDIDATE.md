@@ -1,5 +1,23 @@
 # Release candidates and deployed staging
 
+## Current local integration candidate — 4 December 2026
+
+Source **9fcea60b2e20ed987d5904f311609b4e194b047d**, hackathon-mania. Main-app private
+history is implemented, explicitly off, with dedicated restricted connection and
+actual namespace/schema checks. Full2515pass/5live skips/89.57% lines; Reactive
+592pass/90.22% selected lines+branches. Scoped independent review accepted named
+changes. Current user narration edits remain uncommitted and untouched; no entire
+worktree-clean or live foreground activation claim is made.
+
+Read-only target query: dealpilotai-staging-00044-ber,100%traffic, image8bc7314b,
+matching historical build/source4d943dc; service app-git-sha labelc9117cc is stale.
+No new image, deployment, remote CI, migration, secret/role grant or promotion was
+performed. Target dependency/security rollout, restricted history activation and
+hosted operational acceptance remain required. This is a **blocked submission
+candidate**, not unrestricted production, because mandatory sponsor chain/model
+and approved public source/video evidence are still absent.
+[Exact candidate verification](evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current local Reactive candidate — 4 December 2026
 
 Runtime **01845af83fe5d7465b2bf3eb9d744e6e66eec928**, branch hackathon-mania.

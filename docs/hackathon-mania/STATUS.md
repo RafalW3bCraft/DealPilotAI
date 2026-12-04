@@ -1,5 +1,39 @@
 # Hackathon Mania status
 
+## Current main-app integration and code audit — 4 December 2026
+
+Runtime **9fcea60** integrates private PriceGuard history with the main Flask app
+behind default-off configuration. A separate restricted LOGIN must bind to the
+same actual platform database/schema/server; startup verifies014/016/017 without
+migrating, granting, starting inference or enabling a wallet. Session/tenant
+boundaries and truthful navigation remain enforced. One identical mapping helper
+is consolidated; separate financial/storage helpers and frozen evidence remain.
+
+Fresh canonical3.14.9 regression: **2,515passed /5live opt-in skips /41warnings
+in600.28s,89.57% overall lines**, including94 E2E cases. Prepared Reactive:
+**592passed in214.27s,90.22% selected lines+branches**. Independent scoped review:
+22overlapping passes, no material findings. Compilation377tracked Python files,
+Ruff, pipcheck and code secret scan pass. The initial full run failed from a test
+URL/username mutation, not application code; structured URL selection and focused
+recovery passed, and the task-local credential exposed in its trace was revoked.
+No hosted/operator credential was changed.
+
+The [inventory](evidence/project_code_inventory_2026-12-04.json) records175primary
+Python files,1353functions,261classes and122route candidates.276function source
+spans are outside configured coverage, not proven unused. This is not individual
+human review or live verification of every function. Current local mobile/desktop
+navigation passes. Existing user narration changes remain untouched/uncommitted.
+
+Fresh hosted health/readiness200, catalog0. Read-only Cloud Run observation confirms
+00044-ber and the immutable image previously mapped to4d943dc; its stale c9117cc
+label is not source attestation. New local integration/security changes are not
+hosted. Fresh12:17UTC reads still find native gas0 on all3Reactive chains. Actual
+chain/model execution, authentic commercial data, target operations and approved
+public submission assets remain gates. Public payments stay off; no push/deploy,
+model call, chain write or submitted Flagsmith traffic occurred.
+[Exact evidence and recovery](evidence/reactive_platform_integration_2026-12-04.json) ·
+[All nine targets](SUBMISSION_DASHBOARD.md) · [Audit findings](PRODUCTION_AUDIT.md).
+
 ## Submission handoff audit — 4 December 2026, 09:16 UTC
 
 Fresh bounded RPC checks still observe native gas0/pending nonce0 on Base Sepolia,

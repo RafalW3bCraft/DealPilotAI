@@ -1,5 +1,23 @@
 # Verification scope
 
+## Current runtime9fcea60 — 4 December 2026
+
+Fresh canonical Python3.14.9 full regression: **2515passed,5live opt-in skips,
+41warnings in600.28s;89.57% overall line coverage**, including94 E2E cases.
+Prepared Reactive: **592passed in214.27s;90.22% selected lines+branches**, threshold85.
+Root focus84passes includes actual PostgreSQL role/namespace and browser checks;
+independent22non-PG passes accept the scoped integration. Counts overlap.
+
+The initial full attempt failed because the test wrapper mutated a database
+username while choosing a separate Flagsmith test DB. Structured URL selection
+and2focused recovery cases precede the successful full rerun. Its exposed task-only
+credential was revoked and traces redacted; no hosted/operator credential changed.
+377tracked Python files compile; Ruff/pipcheck/code Gitleaks pass. Source inventory
+and coverage do not certify every function or any missing sponsor execution.
+Current local navigation at320/1280px has no overflow/page errors. Public hosting
+remains the older00044-ber image; no remote CI/deploy/provider transaction follows.
+[Commands, hashes and observations](../../evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current candidate01845af — 4 December 2026
 
 Fresh canonical Python3.14.9 full regression: **2,491passed /5live opt-in skips /

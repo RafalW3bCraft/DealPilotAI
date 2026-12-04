@@ -1,7 +1,7 @@
 # Reactive PriceGuard delivery and completion steps
 
 **Decision on 4 December 2026: NOT SUBMISSION READY.** Track: **Reactive Meets AI**.
-The verified local runtime is `01845af`; subsequent documentation checkpoints do
+The verified local runtime is `9fcea60`; subsequent documentation checkpoints do
 not change that code. The local handoff archive's manifest identifies its exact
 source commit and file hashes. It is a review package, not proof of execution or
 an uploaded entry.
@@ -18,7 +18,7 @@ before scoring. A local UI or passing tests cannot replace it.
 | Asset or gate | Current evidence | Decision |
 |---|---|---|
 | Flask code, private workspace, contracts and bounded worker | Local runtime, pinned compiler, PostgreSQL and browser tests | Locally implemented and tested |
-| Regression and security record | 2,491 passes / 5 live opt-in skips; Reactive 568 overlapping passes, 90.20% selected line/branch coverage; named independent reviews | Local checks pass |
+| Regression and security record | 2,515 passes / 5 live opt-in skips; Reactive 592 overlapping passes, 90.22% selected line/branch coverage; named independent reviews | Local checks pass |
 | Sign-in and service display | Operator reports authenticated workspace; disclosed source-kit evaluation catalog | Local manual check passes |
 | Correct-network gas | Fresh read-only check on 4 December still finds native balance 0 on all three chains | Blocked |
 | Deployed contracts and full transaction loop | No verified application deployment or origin/reactive/callback references | Missing |
@@ -29,6 +29,12 @@ before scoring. A local UI or passing tests cannot replace it.
 The five skipped provider tests are not live integration successes. Local and
 Reactive test counts overlap. Hosted staging and live-money production are
 separate readiness decisions; neither is accepted by this package.
+
+The earlier `reactive-20261204-3e020a4` review archive is immutable historical
+preparation and does not contain the later main-app integration. Use the current
+working branch/manifest for that code; do not mistake an earlier archive for a
+newly verified public submission candidate. Existing user narration edits were
+preserved, not silently included or committed by this integration.
 
 ## 1. Open the current local application
 

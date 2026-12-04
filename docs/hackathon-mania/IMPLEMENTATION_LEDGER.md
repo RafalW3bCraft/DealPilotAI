@@ -1,3 +1,30 @@
+## 4 December 2026 — main application wiring and repository surface audit
+
+Runtime9fcea60; branch hackathon-mania. Added explicit Config fields, main-factory
+registration before background start, a separate restricted PostgreSQL history
+connection with actual namespace/server binding, schema verification/cleanup and
+no implicit credential reuse. Reused existing authenticated history projections;
+main navigation and integrations page reflect installed routes. Sample launcher
+forces ambient main activation off. Consolidated the identical route/view getter
+through a compatibility alias; no financial/domain helper or historical artifact
+deleted. Added24regression cases and their prepared Reactive CI selectors.
+
+RED13fail/1.88s. Root actual PostgreSQL/browser scope84pass/41.06s, units54pass/5.29s;
+independent22pass/1.03s/no material findings. Final full2515pass/5live skips,
+89.57% lines; prepared Reactive592pass/90.22% selected lines+branches. Counts overlap.
+The first full run's test-URL replacement also changed a username; corrected with
+URL.set(database=...), verified2recovery cases and revoked its trace-exposed
+loopback task credential. Existing private session DB/secret and all user narration
+contents are retained. No production credentials changed.
+
+Generated a source/class/function/route/import/coverage inventory; observed hosted
+health/image/catalog and correct-network gas through read-only calls. Updated
+architecture, operator setup, current track queue and historical Cortensor setup
+limits. No real inference, chain write, push/deploy, public payment or Flagsmith
+experiment traffic. Next: correct-network funding and exact runtime approvals;
+other sponsor and target operations gates remain explicit.
+[Exact commands, observations and scope](evidence/reactive_platform_integration_2026-12-04.json).
+
 ## 4 December 2026 — submission handoff and fresh funding check
 
 Documentation-only increment after4e65290: completed delivery/index steps, corrected

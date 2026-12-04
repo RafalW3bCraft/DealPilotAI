@@ -1,5 +1,22 @@
 # Security and operational limits
 
+## Main-app registration boundary9fcea60
+
+Main-platform history uses an explicitly separate direct restricted LOGIN, with
+same explicit host and actual namespace/server binding. Startup verifies schemas,
+keeps the existing session/member authorization, closes failed connections and
+rejects duplicate registration before replacing state. No implicit broader-role
+fallback or sample-mode bypass exists. The loopback launcher retains its separate
+explicit isolated path and clears ambient main activation settings. Routes remain
+GET-only and private; the flag grants no wallet, inference or financial authority.
+
+Independent scoped review has no material finding. Actual PostgreSQL tests accept
+the restricted reader and reject the owner role; automated identities remain
+injected. Target credentials/grants, monitoring and approved hosted rollout are
+not established by these local checks. Hosted immutable image is still the older
+release, with a stale source label; target dependency/security acceptance remains
+open. [Evidence](../../evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current reviewed increment01845af — 4 December 2026
 
 The plan inspector recompiles pinned source, permits only exact fixed-endpoint

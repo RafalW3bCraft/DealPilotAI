@@ -1,5 +1,32 @@
 # Current blockers — 30 November 2026 UTC
 
+## Current code versus external gates — 4 December 2026
+
+The main-app history registration/role separation, availability/navigation and
+safe getter consolidation are implemented at9fcea60 and independently reviewed.
+Full2515pass/5live skips/89.57% lines; Reactive592pass/90.22% selected lines+branches.
+Structural inventory does not certify all1353functions or all external workflows.
+
+Reactive native gas remains0 on Base, Lasna and Unichain at12:17UTC. Fund first,
+rebuild the nonce-bound plan, review exact fees/service trust/wallet and model
+approval, then retain genuine loop/model/replay evidence. Main hosted history
+additionally needs explicit restricted credentials, schema and operational review;
+its flag is still off. The public image remains00044-ber/recorded4d943dc. Source
+labels are stale; target dependency/security rollout is not accepted by local tests.
+
+Other gates are concrete: CMC originality and meaningful data-to-model workflow;
+QDay actual merchant token terms/deployment/buyer-approved settlement; Cortensor
+controlling deadline/PR destination and approved source/video publication; T3
+accepted transport, protected execution/dispatcher and genuine adoption; Algo
+registered event/protocol evidence. Telegraph SeasonII and BCH are closed.
+[Current nine-target queue](SUBMISSION_DASHBOARD.md).
+
+User DEMO_SCRIPT.md and two untracked narration files were preserved. The live
+foreground CLI requires a clean entire checkout: review/checkpoint those files
+before an authorized run, or use an explicitly prepared clean release checkout.
+No history/journal reset, payment activation, push or deployment occurred.
+[Evidence](evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current Reactive gates — 4 December 2026
 
 Local profile provisioning, browser-compatible port5080, operator-confirmed fresh

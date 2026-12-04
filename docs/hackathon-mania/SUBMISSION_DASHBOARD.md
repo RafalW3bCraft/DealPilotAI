@@ -1,4 +1,33 @@
-# Submission dashboard — 30 November 2026 UTC
+# Submission dashboard
+
+## Current cross-project readiness audit — 4 December 2026
+
+The main-app PriceGuard history is now implemented locally behind default-off
+configuration and a separately scoped database connection. This changes code
+integration, not any sponsor's live-execution or submission status. No publication,
+deployment, social post, model request or chain transaction occurred in this audit.
+
+| Program | Current technical evidence | Submission gate / next action |
+|---|---|---|
+| Reactive Meets AI | Local contracts, worker, private workspace and new main-app registration; actual PostgreSQL/browser and scoped independent checks | **BLOCKED**,5Dec20:00UTC. Wallet remains native0 on all3selected chains at12:17UTC. Fund, regenerate/review exact fees/authority, execute real loop/model, verify recovery, then approve public candidate/CI/video/submission. |
+| CMC AI Agents and Automation | Historical authenticated API evidence and strict market-data client | **BLOCKED**,9Dec23:59UTC. Resolve pre-period integration originality; implement/verify meaningful live data-to-model task or select an honestly matching track; complete demo and approved linked social post. |
+| QDay Invoice Payments | Local wallet consent, quote/stock binding and protected settlement workflow | **BLOCKED**,11Dec08:00UTC. Authentic offering/recipient/token terms, reviewed contract deployment and genuine buyer-approved Aevum payment/settlement/restart proof; target operational acceptance remains. |
+| Cortensor #5 | Real model-backed OpenMinion workflow; private video still present with recorded checksum | **BLOCKED for submission**. Official docs still list deadline/PR repository TBD; supplied portal date needs confirmation. Review canonical current setup, exact candidate and approved video/source publication. |
+| Terminal3 | Genuine provisioning; local SDK/policy/WASI procurement work | **BLOCKED**. Resolve accepted confidential transport and exact protected ABI/ACLs, consent/delegation, bounded dispatcher/recovery and genuine use/adoption. Supplied24Dec15:59UTC cutoff is not independently refreshed. |
+| AlgoBharat | Event/protocol implementation acceptance remains unresolved | **HOLD**. Confirm registered participant event/access and deadline before an official Algorand x402 network workflow. Neither host sponsorship nor a generic listing proves eligibility. |
+| Telegraph SeasonII | Reusable local purchase/accounting controls; no qualifying verified purchase | **CLOSED**,1Dec23:59UTC. Separate December challenges do not extend the expired round; do not spend or prepare a late entry without actual eligibility. |
+| BCH BLAZE | Reusable chain-observer source | **CLOSED**,22Nov14:00UTC. Preserve source/evidence; no verified late-entry acceptance. |
+| Flagsmith Track01 | Operator-confirmed submitted; historical experiment/video preserved | **SUBMITTED by operator report**. Receipt/exact public artifacts remain unverified bookkeeping, not an active experiment task. No new traffic or result edits. |
+
+Official refresh: [Reactive final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/),
+[CMC campaign and originality rules](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/),
+[QDay challenge](https://qday.io/builder-challenge),
+[Cortensor technical rules](https://docs-v2.cortensor.network/ecosystem/hackathon-5/),
+[Telegraph rules](https://hackathon.telegraphprotocol.com/rules) and
+[BCH schedule](https://bchblaze.com/). DoraHacks T3/Algo pages remained inaccessible
+to independent research; no claim that their registration or deadline is verified.
+The sponsor acceptance matrix preserves genuine component evidence separately
+from whole-entry readiness. Historical sections below keep their original scope.
 
 ## Current Reactive Meets AI entry — 4 December 2026
 

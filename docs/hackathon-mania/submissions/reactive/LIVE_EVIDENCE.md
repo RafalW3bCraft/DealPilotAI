@@ -1,5 +1,19 @@
 # Genuine evidence — not yet available
 
+## Current component observations — 4 December 2026
+
+The main-app history code is integrated locally and passes actual PostgreSQL role
+and browser checks. Anonymous local UI at320/1280px renders its installed-history
+links; this is not a new private-session proof. The operator's earlier isolated
+sign-in confirmation remains its own manual evidence. Fresh12:17UTC public RPC
+reads still find native0/nonce0 on Base Sepolia, Lasna and Unichain Sepolia.
+
+Read-only Cloud Run query confirms00044-ber and the immutable image matched by the
+historical4d943dc verification record, while app-git-sha remains a stale c9117cc
+label. Public health/readiness200 and catalog0 do not prove new source activation.
+No actual PriceGuard deployment, event/callback, linked real model result, public
+video or submitted entry is added by this audit. [Exact scope](../../evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current component evidence — 4 December 2026
 
 The local source-kit generation at5080 passes health/readiness, actual isolated

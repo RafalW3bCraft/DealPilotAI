@@ -1,5 +1,22 @@
 # DealPilotAI OpenMinion catalog advisor
 
+## Current-code audit note — 4 December 2026
+
+The real-run evidence and pinned application revision below remain historical and
+unchanged. Later dependency consolidation replaced the optional requirement files
+in the current branch with canonical `requirements.txt`; the current canonical
+environment also includes the reviewed HTML-cleaner0.4.7 security patch. Do not
+treat an older recorded dependency set as the current recommended release.
+For current source, install canonical requirements and use the existing SDK tests;
+current local regression does not constitute another real inference run. The
+historical checkout commands below are only for reproducing that recorded source.
+
+Official technical documentation still lists the deadline and submission repository
+as TBD on4December. The operator-supplied DoraHacks cutoff needs controlling-page
+confirmation. Review/publish the actual local video and exact current candidate,
+confirm the PR destination and event access, and resolve the final reproduction
+gates before marking the entry ready. No video or PR was published by this audit.
+
 Status: **real sample workflow verified; submission preparation incomplete**.
 Application source: [`87dddde9f0818355182ecaa12f9cdcda48c42ebc`](https://github.com/RafalW3bCraft/DealPilotAI/tree/87dddde9f0818355182ecaa12f9cdcda48c42ebc),
 2026-11-27. The application, smoke script and optional dependency file are unchanged

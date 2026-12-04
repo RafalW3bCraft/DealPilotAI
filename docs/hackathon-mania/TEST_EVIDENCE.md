@@ -1,3 +1,38 @@
+## Main-platform increment9fcea60 — 4 December 2026
+
+Canonical Python3.14.9, actual expendable PostgreSQL17.12, pinned Node22/Omni and
+Chromium. Full **2515passed,5live opt-in skips,41warnings in600.28s;89.57% overall
+line coverage**, including94 E2E cases. Prepared Reactive **592passed in214.27s;
+90.22% selected lines+branches**, threshold85. Scopes overlap. Root focus84passes
+uses actual role/schema/browser infrastructure; independent22passes/no material
+findings cover activation/navigation without rerunning PostgreSQL. Compile377
+tracked Python files, configured Ruff, pipcheck, staged code Gitleaks and diffcheck
+pass. No project-wide type checker is configured.
+
+Native pinned Node22 checks also pass: Reactive local EVM authorization/callback
+checks,6compiler and16deployment tests; QDay local EVM ABI/receipt/replay atomicity;
+Terminal3 SDK/transport51tests at97.24% selected JS lines. Provider keys were
+stripped and no installation or external chain/provider operation occurred.
+
+Initial full run:1690pass/3skips/1setup error in297.83s. A test-wrapper URL string
+replacement mutated the test username. No application/test assertion was weakened.
+Structured database selection passed2focused cases, followed by the complete
+successful rerun. Trace-exposed task-only loopback credentials were revoked and
+private failure logs/XML redacted; no hosted/operator credential changed.
+
+The inventory covers175primary Python modules/1353functions/261classes/122route
+candidates.133modules have configured line-coverage data;276function spans fall
+outside it. These are measurement limits, not proof of unused code or exhaustive
+functional correctness. Duplicate candidates retain domain context; only one
+identical mapping getter was safely consolidated. Actual local navigation at320
+and1280px has no overflow/page errors. No private sign-in was attempted by root.
+
+Fresh read-only hosted health/readiness200,catalog0; Cloud Run00044-ber image matches
+the historical4d943dc artifact and has a stale source label. New code was not
+deployed. Native balances remain0 on all3Reactive chains; no real model call,
+transaction, public posting or Flagsmith experiment traffic. [Commands, hashes,
+recovery and proof boundaries](evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Final activation-preparation verification — 4 December 2026
 
 Runtime01845af; fresh canonical Python3.14.9, PostgreSQL17.12 on task-owned

@@ -57,6 +57,9 @@ PYTHON_DOTENV_DISABLED=1 python -m pytest \
   tests/integration/test_reactive_foreground.py \
   tests/integration/test_reactive_foreground_store.py \
   tests/integration/test_reactive_workspace.py \
+  tests/integration/test_reactive_main_registration.py \
+  tests/security/test_reactive_platform_activation.py \
+  tests/commerce/test_reactive_project_navigation.py \
   tests/commerce/test_reactive_wallet.py \
   tests/commerce/test_reactive_wallet_routes.py \
   tests/security/test_reactive_wallet_rpc.py \

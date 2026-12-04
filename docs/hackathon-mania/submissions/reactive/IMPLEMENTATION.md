@@ -1,5 +1,19 @@
 # Implemented scope
 
+## Main-app integration9fcea60 — 4 December 2026
+
+Existing PriceGuard history can now be registered by the normal Flask factory
+through explicit default-off configuration and a dedicated restricted PostgreSQL
+LOGIN. Actual host/database/schema/server binding, verified schema and cleanup
+precede routes; ordinary merchant permissions remain separate. No migrations,
+grants, inference, wallet or payments are enabled. The sample launcher disables
+ambient main activation. Integration page/menu availability follows installed
+routes, and the identical view/route mapping getter is consolidated safely.
+
+Actual PostgreSQL/browser and independent scoped review pass; full2515pass/5live
+skips/89.57% lines, Reactive592pass/90.22% selected lines+branches. Hosted activation
+and genuine sponsor execution remain unperformed. [Exact evidence](../../evidence/reactive_platform_integration_2026-12-04.json).
+
 ## Current local runtime01845af — 4 December 2026
 
 Adds bounded whole-plan recompilation and fixed-RPC inspection, exact official

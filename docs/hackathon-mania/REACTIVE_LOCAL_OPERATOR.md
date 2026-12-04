@@ -5,6 +5,37 @@ activate `ifdeal.tech`, enable payments, publish an entry or establish a genuine
 chain-to-model demonstration. The evaluation catalog is explicitly labelled and
 not for sale. Keep production commerce configuration out of this profile.
 
+## Main-platform integration, disabled by default
+
+The normal Flask `create_app` now supports the existing read-only workspace after
+the shared identity and merchant directory are initialized. This is separate from
+the evaluation launcher below. The code is local; no hosted flag or secret has
+been changed by implementing it.
+
+Before activation, explicitly migrate and review platform plus014/016/017 schemas,
+prepare a direct restricted LOGIN history role, and validate its permissions and
+recovery against the target database. Set `ENABLE_REACTIVE_WORKSPACE=true` and
+store `REACTIVE_HISTORY_DATABASE_URL` through the deployment's private secret
+configuration. It must target the same explicit single host and actual
+server/database/schema as `COMMERCE_DATABASE_URL`, but uses the separate role.
+There is no fallback to the broader merchant-web credentials. Existing restricted
+role checks apply; no superuser, owner-role membership, unsafe writes or SET ROLE
+substitution is accepted. The required history SELECT/row-lock permissions must
+be reviewed; startup does not grant them. Hosted rollout remains approval-gated.
+
+Successful registration exposes `/workspace/reactive` and the existing protected
+history API, plus links in the merchant menu and `/integrations`. Current verified
+sessions and approved organization authority still control access. Failures are
+closed before background startup; repeat registration cannot replace the retained
+history connection. An installed history page does not establish live contract,
+model or provider readiness. Core `/api/ready` is not a sponsor-loop attestation;
+component monitoring and actual execution remain operational acceptance gates.
+
+No inference worker, wallet journal, grants, payment controls, migrations or chain
+operations are enabled by this flag. The isolated sample launcher overrides both
+new environment settings so broader ambient credentials cannot leak into its
+explicit local setup.
+
 ## Local profile and private dashboard
 
 Install the canonical pinned `requirements.txt` in a separate Python environment.

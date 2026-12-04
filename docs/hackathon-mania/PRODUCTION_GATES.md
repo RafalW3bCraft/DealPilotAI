@@ -1,5 +1,26 @@
 # Production and submission gates
 
+## Main-app code acceptance versus target acceptance — 4 December 2026
+
+**Local integration checks PASS; target activation NOT PERFORMED; unrestricted
+production and affected sponsor submissions BLOCKED.** Source9fcea60 passes2515
+full tests/5live opt-in skips and592overlapping Reactive cases. Independent scoped
+review accepts config/factory, separate role/namespace binding, cleanup, session
+and tenant boundaries, navigation and the identical getter alias. No exhaustive
+function-by-function or whole-platform production certificate is claimed.
+
+The main-app history flag stays off. New restricted target credentials,014/016/017,
+recovery and component monitoring need reviewed activation. It starts no wallet
+or model worker. Existing hosted00044-ber/recorded4d943dc is not this candidate;
+target dependency verification/security rollout and accurate source labels remain.
+Catalog0 means authentic merchant data is still required for commercial AI use.
+Reactive gas0 and missing real loop/model evidence, plus other sponsor-specific
+gates, prevent submission readiness. Public payments stay disabled. Historical
+secret revocation and live-money operating authorization remain separate; rotating
+one task-local test credential does not close either.
+[Evidence](evidence/reactive_platform_integration_2026-12-04.json) ·
+[Remediation matrix](PRODUCTION_AUDIT.md) · [Track queue](SUBMISSION_DASHBOARD.md).
+
 ## Current scope decision — 4 December 2026
 
 **Local engineering PASS; Reactive submission BLOCKED; hosted/financial production

@@ -7,8 +7,8 @@ ordered completion steps. Completed local checks do not close execution gates.
 
 - [x] Official cutoff rechecked: 5 December 2026, 20:00 UTC; Lasna is allowed for
       Reactive Meets AI. [Rules](RULES.md).
-- [x] Current local runtime and verification recorded: 2,491 full passes /5 live
-      opt-in skips; 568 overlapping Reactive passes. [Test report](TEST_REPORT.md).
+- [x] Current local runtime and verification recorded: 2,515 full passes /5 live
+      opt-in skips; 592 overlapping Reactive passes. [Test report](TEST_REPORT.md).
 - [x] Named plan/UI, dependency and pricing changes have scoped independent review.
 - [x] Isolated source-kit profile, local restore and operator-reported authenticated
       workspace check recorded; no commercial or hosted acceptance implied.
