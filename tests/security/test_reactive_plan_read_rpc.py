@@ -54,6 +54,18 @@ def test_only_plan_bound_official_debt_query_can_extend_eth_call():
     assert len(calls) == 1
 
 
+@pytest.mark.parametrize('signature', ['_gasPriceCoeffPer1000()', '_extraGas()', '_maxChargeGas()', 'reserves(address)'])
+def test_fixed_service_pricing_and_reserves_getters_remain_read_only(signature):
+    p, rpc, calls = reader(5318007)
+    data = _keccak(signature.encode())[:10]
+    if signature == 'reserves(address)':data += _word(p['addresses']['reactive'])
+    query = {'to':SYSTEM, 'data':data}
+    assert rpc.call('eth_call', [query, '0x80']) == '0x7530'
+    for changed in [{**query, 'to':p['actor']}, {**query, 'data':data+'00'}, {**query, 'from':p['actor']}]:
+        with pytest.raises(LoopUnverified):rpc.call('eth_call', [changed, '0x80'])
+    assert len(calls) == 1
+
+
 @pytest.mark.parametrize('index', [True, -1, 7, '0'])
 def test_invalid_next_step_rejected(index):
     with pytest.raises(ValueError):PlanReadRPC(84532, plan(), index)

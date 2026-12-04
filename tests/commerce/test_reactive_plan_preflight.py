@@ -5,6 +5,7 @@ import pytest
 
 from integrations.reactive.plan_preflight import observe_plan
 from integrations.reactive.wallet_journal import CHAINS, STEPS, SYSTEM, PROXY, WalletJournal, canonical_digest
+from integrations.reactive.verified_loop import _keccak
 from tests.commerce.test_reactive_wallet import plan, receipt_rpc, HASH
 
 
@@ -40,7 +41,11 @@ class RPC:
         if method == 'eth_getCode':
             if params[0] == self.plan['actor']:return self.wallet_code
             return self.service_code
-        if method == 'eth_call':return '0x' + f'{self.debt:064x}'
+        if method == 'eth_call':
+            values = {'debt(address)':self.debt, 'reserves(address)':0,
+                '_gasPriceCoeffPer1000()':1000, '_extraGas()':100000, '_maxChargeGas()':50000}
+            return next('0x' + f'{value:064x}' for signature,value in values.items()
+                if params[0]['data'].startswith(_keccak(signature.encode())[:10]))
         if method == 'eth_estimateGas':return hex(self.gas)
         pytest.fail('Unexpected/write RPC method: ' + method)
 
@@ -141,4 +146,14 @@ def test_only_fixed_protocol_addresses_are_queried_for_debt():
     observe_plan(p, [], readers=readers)
     calls = [(reader.chain,params[0]['to']) for reader in readers.values()
         for method,params in reader.calls if method == 'eth_call']
-    assert calls == [('5318007',SYSTEM), ('1301',PROXY)]
+    assert set(calls) == {('5318007',SYSTEM), ('1301',PROXY)}
+
+
+def test_protocol_pricing_is_observed_without_inventing_defaults_or_approval():
+    p, readers = setup()
+    result = observe_plan(p, [], readers=readers)
+    for chain in ('5318007','1301'):
+        assert result['networks'][chain]['reserves_wei'] == '0'
+        assert result['networks'][chain]['pricing'] == {'gas_price_coefficient_per_1000':'1000',
+            'extra_gas':'100000', 'max_charge_gas':'50000'}
+    assert result['signing_enabled'] is False and result['manual_review_required']

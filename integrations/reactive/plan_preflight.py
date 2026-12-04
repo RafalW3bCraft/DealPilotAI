@@ -15,6 +15,11 @@ from .wallet_journal import (
 )
 from .wallet_rpc import WalletReadRPC
 
+_PRICING_GETTERS = {
+    '_gasPriceCoeffPer1000()':'gas_price_coefficient_per_1000',
+    '_extraGas()':'extra_gas', '_maxChargeGas()':'max_charge_gas',
+}
+
 
 def _quantity(value):
     if not isinstance(value, str) or len(value) > 66:
@@ -23,7 +28,7 @@ def _quantity(value):
 
 
 class PlanReadRPC(WalletReadRPC):
-    """Fixed-host extension permitting only exact plan estimates and debt reads."""
+    """Exact plan estimates and official fixed-service accounting/pricing views."""
     def __init__(self, chain_id, plan, next_step):
         super().__init__(chain_id)
         self.plan = validate_plan(plan, plan['plan_sha256'])
@@ -42,8 +47,10 @@ class PlanReadRPC(WalletReadRPC):
             target = {5318007: (SYSTEM, 'reactive'), 1301: (PROXY, 'callback')}.get(self.chain_id)
             if target:
                 address, role = target
-                expected = {'to':address, 'data':_keccak(b'debt(address)')[:10] + _word(self.plan['addresses'][role])}
-                if params[0] == expected:
+                allowed = {_keccak(signature.encode())[:10] for signature in _PRICING_GETTERS}
+                allowed.update(_keccak(signature.encode())[:10] + _word(self.plan['addresses'][role])
+                    for signature in ('debt(address)', 'reserves(address)'))
+                if isinstance(params[0], dict) and set(params[0]) == {'to','data'} and params[0]['to'] == address and params[0]['data'] in allowed:
                     self._height(params[1])
                     return
         super()._validate(method, params)
@@ -136,7 +143,13 @@ def observe_plan(plan, confirmed, *, readers=None, monotonic=time.monotonic, wal
             debt = int(_hex(read(chain, 'eth_call', [{'to':address,
                 'data':_keccak(b'debt(address)')[:10] + _word(plan['addresses'][role])}, hex(height)]), 32), 16)
             if debt:block(chain, 'outstanding-protocol-debt')
-            network.update(service_address=address, observed_service_runtime_hash=runtime_hash, debt_wei=str(debt))
+            reserves = int(_hex(read(chain, 'eth_call', [{'to':address,
+                'data':_keccak(b'reserves(address)')[:10] + _word(plan['addresses'][role])}, hex(height)]), 32), 16)
+            pricing = {name:str(int(_hex(read(chain, 'eth_call', [{'to':address,
+                'data':_keccak(signature.encode())[:10]}, hex(height)]), 32), 16))
+                for signature,name in _PRICING_GETTERS.items()}
+            network.update(service_address=address, observed_service_runtime_hash=runtime_hash,
+                debt_wei=str(debt), reserves_wei=str(reserves), pricing=pricing)
         networks[chain] = network
     estimate = {'performed':False, 'reason':'blocking-chain-observations' if blockers else 'all-steps-already-confirmed'}
     if not blockers and index < 6:
