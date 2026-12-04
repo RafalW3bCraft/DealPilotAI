@@ -22,6 +22,29 @@ establishes commercial inventory or an approved hosted listing. The model can
 provide advice based on verified event context and fixed catalog prices; the
 publisher's observed price is an unverified signal, not a verified market feed.
 
+## Read-only verification without private accounts
+
+Once genuine deployment/loop references are published, a judge can verify all
+three receipt legs without Firebase credentials, a wallet, a model key or a
+merchant session. Use a policy-only manifest containing `version:1` and the exact
+origin/reactive/destination chain, contract, reviewed runtime hash and confirmation
+fields. The final evidence pack must supply actual values; none exists yet.
+
+```sh
+python scripts/reactive_advice.py verify --manifest "$PUBLISHED_POLICY_JSON" \
+  --origin-tx "$ORIGIN_TX_HASH" --origin-log "$ORIGIN_LOG_INDEX" \
+  --reactive-tx "$REACTIVE_TX_HASH" --reactive-log "$REACTIVE_LOG_INDEX" \
+  --callback-tx "$CALLBACK_TX_HASH" --callback-log "$CALLBACK_LOG_INDEX" \
+  --output "$NEW_PRIVATE_VERIFICATION_JSON"
+```
+
+This contacts fixed public testnet RPCs and verifies canonical receipts, runtime
+pins and correlation. It does not pay for inference, sign, broadcast or access a
+merchant database. It verifies a time-bounded observation; later reorganizations
+remain possible. A successful receipt verification alone does not prove a model
+ran or that its recommendation was useful. Check the separately retained model
+result, source candidate and private demonstration as well.
+
 ## Reproduce local engineering checks
 
 Install the exact canonical `requirements.txt` in an isolated Python environment

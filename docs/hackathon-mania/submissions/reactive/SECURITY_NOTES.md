@@ -1,5 +1,23 @@
 # Security and operational limits
 
+## Current reviewed increment01845af — 4 December 2026
+
+The plan inspector recompiles pinned source, permits only exact fixed-endpoint
+reads and exact next-intent estimation, and verifies prior canonical receipts.
+It observes official debt/reserves/pricing without defaults or state overrides.
+Its output cannot approve the wallet journal. L2 full-fee allowances, trusted
+system/proxy implementation/configuration and exact spending authority still
+require review. All3networks remain unfunded; no estimation or signing occurred.
+
+Independent read-only review accepts named plan/UI, dependency and pricing changes.
+The0.4.7 HTML cleaner patch closes reproduced CVE-2026-141555; original profile
+pin goldens remain, with only that reviewed delta normalized. Application merchant
+text remains escaped. Fresh known-vulnerability and eight-commit secret scans pass;
+historical credential revocation remains a separate gate. Port5080 fixes Chromium's
+5061 restriction without unsafe browser flags. Actual local restore and the
+operator's sign-in confirmation do not certify hosted/financial operations.
+[Evidence](../../evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## Operator preparation97422f2
 
 The new CLI authenticates compiler artifacts by recompilation rather than trusting

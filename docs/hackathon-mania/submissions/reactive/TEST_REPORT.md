@@ -1,5 +1,23 @@
 # Verification scope
 
+## Current candidate01845af — 4 December 2026
+
+Fresh canonical Python3.14.9 full regression: **2,491passed /5live opt-in skips /
+44warnings in668.67s;89.54% overall lines**, including94 E2E cases. Prepared
+Reactive scope: **568passed in216.57s;90.20% selected lines+branches**, threshold85,
+including8 browser cases. Scopes overlap. Real PostgreSQL/compiler/browser
+infrastructure; chain/model/wallet inputs remain synthetic in these tests.
+Independent scoped reviews accept the plan/UI, dependency security fix and pricing
+extension with zero material findings. Fresh160-pin install, pipcheck, Ruff and
+known-vulnerability audit pass; eight local commits have no Gitleaks findings.
+
+Actual local profile/restore passes; operator confirms fresh dashboard/session.
+39read-only real RPC calls find gas0 on3chains and observe official pricing and
+reserve/debt views; this does not qualify as execution. No genuine transaction/model
+loop, hosted or remote-CI result follows. [Exact commands, failures, hashes and
+limits](../../evidence/reactive_activation_preparation_2026-12-04.json).
+Earlier reports below remain historical for their named source.
+
 ## Operator preparation97422f2 — 4 December 2026
 
 Prepared Reactive scope: **521 passed in206.10s,89.86% selected lines+branches**,

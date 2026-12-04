@@ -1,5 +1,21 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Current Reactive Meets AI entry — 4 December 2026
+
+**BLOCKED for submission**, deadline **5December2026,20:00UTC**. Local01845af:
+2,491tests/5live opt-in skips,89.54% lines; overlapping Reactive568tests/90.20%
+selected lines+branches. Local source-kit workspace and operator-reported
+sign-in work at5080; named increments have scoped independent acceptance.
+Native gas is still0 on Base Sepolia, Lasna and Unichain Sepolia. No genuine
+origin/reactive/callback transactions or associated model run exist for this entry.
+
+Next: fund all3 networks, regenerate and review exact plan/fees/authority, approve
+and execute the loop, retain genuine evidence, then approve public candidate/CI,
+recording under3minutes and submission. The current package is preparation only;
+source remains local. Flagsmith's submitted experiment/media/results are frozen.
+Other competitions retain their separate gates; this checkpoint changes none of
+their readiness statuses. [Evidence](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## Latest Reactive candidate — 4 December 2026
 
 **Reactive Meets AI: BLOCKED for submission.** Local97422f2 adds the explicit

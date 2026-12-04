@@ -1,6 +1,6 @@
 # Draft — not submitted
 
-**Title:** DealPilotAI Reactive Commerce Advisor
+**Title:** DealPilotAI Reactive PriceGuard
 
 **Track:** Reactive Meets AI
 
@@ -12,10 +12,20 @@ durable merchant-scoped AI worker with replay, quota and recovery safeguards.
 The model's result is grounded in published merchant catalog data. An event does
 not automatically buy anything.
 
+**Current code candidate:** `01845af`, local on `hackathon-mania`. Includes a
+reproduced unsigned-plan inspector, fixed-service debt/reserves/pricing views,
+private operator workspace, browser-compatible local setup and explicit zero-stock
+service presentation. Python dependencies include the reviewed0.4.7 HTML cleaner
+security patch. Independent scoped review accepts these increments; exact test
+results and remaining gates are in TEST_REPORT.md. This candidate is not yet
+published at the public branch URL below.
+
 **Current limitation:** Local contract/PostgreSQL/synthetic workflow verification
 exists. Genuine deployed correlated transactions, mapped authentic offerings,
-associated actual AI execution, public recording and hosted reproduction remain
-missing. Do not submit this draft as a completed runtime entry.
+associated actual AI execution, public recording and the matching public candidate
+remain missing. The initialized local source-kit catalog is explicitly an
+evaluation reference with ordering/payment disabled; commercial offerings need
+their own merchant commitments. Do not submit this draft as a completed runtime entry.
 
 Source: https://github.com/RafalW3bCraft/DealPilotAI/tree/hackathon-mania
 

@@ -31,7 +31,9 @@ independently verified enabled/email-verified; no account was created. The old
 files remain untouched. This generation has its own local database and cookie
 secret, and does not adopt old grants, receipts or uncertain outcomes. A private
 pg_dump/restore check verified its catalog and marker in a separate disposable
-database. Fresh browser sign-in remains a separate manual check.
+database. The operator subsequently confirmed that the dashboard loads and the
+session endpoint reports authenticated:true. This is a manual report; private
+cookies were not independently inspected.
 
 The default HTTP port is now **5080**. The old5061 instruction was unusable in
 Chromium (`net::ERR_UNSAFE_PORT`); browser-restricted ports are rejected. No unsafe
@@ -79,6 +81,15 @@ any selected network. Funding references checked on 30 November 2026:
 The Lasna faucet documented there uses a testnet transfer; review and approve
 that action in your own wallet. No faucet claim, transfer or wallet signature is
 performed by this setup. Token balances alone do not establish deployed execution.
+
+Finish funding before approving a final deployment plan. In particular, sending
+Base Sepolia test ETH to the official Lasna faucet consumes this deployer's Base
+nonce. Rebuild every predicted address and constructor binding from fresh nonces
+afterward. The private4December `unsigned-proposal/DRAFT_NOT_APPROVED-*` files are
+diagnostic proposals only; no wallet journal imports or spending approval occurred.
+Their legacy `approvedMaximumCostWei` field is a proposed ceiling, not permission.
+Never replace or reset an attempted journal to fit a new nonce: reconcile any
+retained unknown/submitted attempt first.
 
 Reproduce compiler artifacts and the six-step unsigned plan using the pinned
 Omni checkout and `integrations/reactive/deployment.cjs`; see the
@@ -166,6 +177,45 @@ fees before `confirm_receipt` can advance it. A fresh reviewed preflight is
 required after each confirmed step. Recovery accepts only a fresh verified
 receipt, retains the original attempt and requires another explicit approval;
 absence of a receipt never authorizes a resend.
+
+## One authorized origin signal
+
+Only after all deployment/funding receipts and current service balances are
+verified, the destination is configured and exact gas/authority is reviewed,
+publish one explicit signal from the approved publisher wallet. The private
+journal covers the six deployment/funding intents; the origin call is a separate
+manual wallet action requiring its own review and retained transaction hash.
+
+The existing `integrations/reactive/contracts/PriceGuardOrigin.sol` has no imports.
+Load that source in the official [Remix IDE](https://remix.ethereum.org), compile
+with the pinned0.8.39 compiler, and use the wallet environment on **Base Sepolia
+84532**. Attach to the already verified origin address using the deployed-contract
+loading control (documented as [Add Contract](https://remix-ide.readthedocs.io/en/latest/udapp.html)).
+Read `publisher()` and confirm it matches the approved public wallet before
+preparing `trip(bytes32,uint256,uint256)`.
+
+For the disclosed source-kit profile, derive the SKU identifier using the pinned
+ethers installation:
+
+```sh
+"$ABSOLUTE_NODE22_EXECUTABLE" --input-type=commonjs -e \
+  'const {id}=require("./integrations/reactive/node_modules/ethers");console.log(id("DP-WEB-SOURCE-001"));'
+```
+
+Use that identifier only if it matches the retained grant's exact SKU binding.
+For a reviewed evaluation at USD9, `referenceCents=900` and `observedCents=1200`
+demonstrate an operator-authored price discrepancy. These are test-signal inputs,
+not a measured external market quote; catalog price remains9USD. The call value
+is0ETH; gas still costs native test ETH. Review account, chain, recipient,
+function, parameters, nonce and wallet fees, then approve exactly once.
+
+Save the actual transaction hash and receipt log index from wallet/explorer
+history. An uncertain response requires reconciliation before another send.
+The per-SKU60-second timestamp cooldown is additional contract protection, not
+permission to retry. The funded protocol performs the Lasna request and Unichain
+callback; the separately approved foreground worker discovers/verifies them.
+No origin transaction, callback or successful inference is claimed by these setup
+instructions. Judge verification uses the actual final references and policy.
 
 ## Foreground inference
 

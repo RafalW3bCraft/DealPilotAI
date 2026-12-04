@@ -1,5 +1,22 @@
 # Release candidates and deployed staging
 
+## Current local Reactive candidate — 4 December 2026
+
+Runtime **01845af83fe5d7465b2bf3eb9d744e6e66eec928**, branch hackathon-mania.
+Fresh canonical Python3.14.9:2,491passed/5live opt-in skips/44warnings in668.67s,
+89.54% overall lines; prepared Reactive568passed in216.57s,90.20% selected
+lines+branches. Actual isolated PostgreSQL/browser tests and local restore pass.
+Scoped independent review accepts the plan/UI, dependency patch and pricing reads.
+No current full3.13/type-check result, remote CI or deployment is claimed.
+
+The active local profile uses5080 and the operator confirmed authenticated
+workspace access. It runs the patched0.4.7 cleaner; no old database history was
+silently replaced. This remains a **blocked submission candidate**: unfunded
+Reactive chains, full fee/trust review and exact approvals, real transaction/model
+loop and public source/video/submission are outstanding. Hosted source/image/schema
+and production operations were not accepted or changed. Public payments off.
+[Evidence](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## Local Reactive operator preparation — 4 December 2026
 
 Source **97422f2**, branch hackathon-mania, remains local. Explicit service

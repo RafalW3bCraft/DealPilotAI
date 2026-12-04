@@ -1,3 +1,28 @@
+## 4 December 2026 — browser recovery, bounded inspection and security patch
+
+Branch hackathon-mania; runtime01845af, following cd9d62d and164436a. Added
+`integrations/reactive/plan_preflight.py` and `scripts/inspect_reactive_plan.py`:
+pinned whole-plan recompilation, exact prior-receipt prefix, fixed RPCs, observed
+balances/nonces/EOA/service state and exact official debt/reserves/pricing. No
+state overrides/default pricing, arbitrary calls, signing or approval. Corrected
+browser-blocked5061 to5080 in sample configuration; storefront now represents
+zero-stock services and the isolated event-worker workflow honestly.
+
+Reproduced CVE-2026-141555 in actual offline Chromium, bumped only
+lxml-html-clean0.4.6→0.4.7, retained original dependency goldens with the reviewed
+single-line exception and built a fresh160-pin environment. Full2491pass/5live
+skips/89.54% lines, prepared Reactive568pass/90.20% selected lines+branches.
+Scoped independent reviews accept all three increments with zero material findings;
+counts overlap. Fresh requirements audit and eight-commit Gitleaks pass.
+
+New isolated profile retains old files/history, uses a real existing verified UID
+and own database/secret; manual operator confirms dashboard and authenticated
+session. Actual local pg_dump/restore matches. Latest39-read diagnostic still finds
+zero native gas on all3chains; it is explicitly unapproved and signing disabled.
+No chain/model execution, funds, hosted deployment, publication or Flagsmith traffic.
+Next executable dependency: obtain correct-network gas, then rebuild from fresh
+nonces and perform exact review/approvals. [Commands and hashes](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## 4 December 2026 — explicit service profile and unsigned-plan operator command
 
 Branch hackathon-mania; runtime checkpoint **97422f2**. Added explicit source-kit

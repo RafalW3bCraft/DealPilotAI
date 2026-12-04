@@ -1,5 +1,30 @@
 # Current blockers — 30 November 2026 UTC
 
+## Current Reactive gates — 4 December 2026
+
+Local profile provisioning, browser-compatible port5080, operator-confirmed fresh
+sign-in, service rendering, local restore, read-only plan inspection and scoped
+independent review are complete for runtime01845af. The older runtime/sign-in and
+agent-credit blockers below are historical. Final local regression:2,491pass/5live
+skips/89.54% lines; Reactive568pass/90.20% selected lines+branches.
+
+Remaining activation dependencies, in order:
+
+1. Fund the confirmed wallet on Base Sepolia, Lasna and Unichain Sepolia. The
+   latest actual inspection observes native0 on all3; Aevum funding is unrelated.
+2. Finish funding before regenerating predicted addresses/nonces. Review full L2
+   fees/aggregate caps, system/proxy trust and each exact wallet/model approval.
+   The new inspector never approves the journal or enables signing.
+3. Deploy, retain canonical receipts and verify the origin→reactive→callback loop;
+   obtain the linked useful nonfallback model result and restart/replay proof.
+4. Approve publication of the verified candidate, CI, actual under3minute recording
+   and the submission. The local-only publication choice remains in effect.
+
+Commercial catalog commitments, hosted recovery/restricted-role operations,
+historical credential revocation and financial acceptance remain separate product
+gates. Public payments remain off; no transaction, model call, push or deployment
+occurred at this checkpoint. [Evidence](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## Latest operator-code checkpoint — 4 December 2026
 
 97422f2 closes the explicit source-kit profile selection and standalone offline

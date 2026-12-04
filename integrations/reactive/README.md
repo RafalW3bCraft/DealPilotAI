@@ -109,3 +109,22 @@ authorization to spend the indicated maxima. L2 data/operator fees, current gas
 estimates, system/proxy configuration, prior receipts and explicit wallet
 approvals remain separate gates; see the
 [private operator guide](../../docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md).
+
+## Bounded read-only plan inspection
+
+`scripts/inspect_reactive_plan.py` first reproduces the entire plan through the
+pinned compiler, then uses fixed public testnet RPCs. It re-verifies an exact
+ordered prior-receipt prefix and observes wallet balances/nonces/EOA code,
+canonical headers, system/proxy code, plan-bound debt/reserves and the official
+pricing getters documented in [Reactive's economy guide](https://dev.reactive.network/economy).
+There are no pricing defaults. Only the next exact intent may use
+`eth_estimateGas`; the observer does not simulate future undeployed dependencies.
+All reads share a100-request/60-second budget with no automatic retries.
+
+Outputs are private **BLOCKED** or **REVIEW_REQUIRED** observations, never wallet
+approval or settlement evidence. They cannot enter the journal's approval API.
+Current L2 data/operator fees, trusted service configuration and explicit spending
+authorization remain review requirements. An observed runtime hash alone does
+not authenticate an upgradeable service implementation. The
+[operator guide](../../docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md) supplies the
+exact command, exit codes, funding/nonce sequencing and manual origin-event flow.

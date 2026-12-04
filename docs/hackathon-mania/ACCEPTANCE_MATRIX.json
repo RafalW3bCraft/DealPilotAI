@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04T06:47:23.549882+00:00",
+  "updated_utc": "2026-12-04T08:15:03.970208+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -272,7 +272,10 @@
         "web/reactive_wallet.py",
         "templates/reactive_workspace.html",
         "templates/reactive_wallet.html",
-        "static/js/reactive_wallet.js"
+        "static/js/reactive_wallet.js",
+        "integrations/reactive/plan_preflight.py",
+        "scripts/inspect_reactive_plan.py",
+        "scripts/plan_reactive.py"
       ],
       "test_files": [
         "tests/commerce/test_reactive.py",
@@ -294,10 +297,14 @@
         "tests/security/test_reactive_wallet_rpc.py",
         "tests/e2e/test_reactive_wallet_ui.py",
         "tests/e2e/test_reactive_workspace_browser.py",
-        "tests/integration/test_reactive_services.py"
+        "tests/integration/test_reactive_services.py",
+        "tests/commerce/test_reactive_plan_preflight.py",
+        "tests/commerce/test_reactive_sample_storefront.py",
+        "tests/security/test_reactive_inspect_cli.py",
+        "tests/security/test_reactive_plan_read_rpc.py"
       ],
       "test_command": "",
-      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence. Foreground scheduling, private sample/dashboard/wallet workflow and scoped independent review are now implemented locally at cf21614. Read-only checks confirm selected chains but the prior wallet has zero native gas on all three. No genuine loop evidence follows. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases.",
+      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence. Foreground scheduling, private sample/dashboard/wallet workflow and scoped independent review are now implemented locally at cf21614. Read-only checks confirm selected chains but the prior wallet has zero native gas on all three. No genuine loop evidence follows. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases. Current4December01845af: bounded recompiled plan inspector and exact official protocol pricing/reserves, browser-compatible5080 profile, operator-reported authenticated workspace, local restore and reviewed0.4.7 cleaner fix. Final canonical3.14.9 full2491pass/5live opt-in skips/44warnings/89.54% lines; overlapping Reactive568pass/90.20% selected lines+branches. Named increments have scoped independent acceptance. Actual39read RPC diagnostic remains unapproved/BLOCKED(native gas0 on3chains); no actual application transaction or linked model result.",
       "evidence_paths": [
         "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
@@ -311,12 +318,13 @@
         "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
         "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
         "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
-        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json"
       ],
       "verified_commit": "",
-      "blocker": "Confirmed wallet still native0/nonce0 on Base Sepolia, Lasna and Unichain Sepolia at 4Dec06:44UTC. Isolated profile recovery, trusted aggregate preflight, concrete wallet/model approvals and actual correlated chain/model execution remain. Offline planning and test passes are not deployment evidence.",
-      "next_action": "Obtain correct-network test gas, inspect retained local history and restore the reviewed isolated profile; approve exact fresh deployment/fee manifests before wallet execution.",
-      "latest_local_guard_commit": "4a5a6b4"
+      "blocker": "Selected-network native gas0 at latest actual read. Full fee/service trust review and exact wallet/model approvals, genuine correlated transaction/model execution, matching public candidate/CI and actual video/submission remain. Local profile/sign-in and named scoped reviews now pass; prior pending statements are historical.",
+      "next_action": "Fund Base Sepolia, Lasna and Unichain Sepolia, then regenerate final plan from fresh nonces; review exact fees/trust/authority and obtain approval before execution.",
+      "latest_local_guard_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928"
     },
     {
       "id": "ALGO-EVENT-001",
@@ -943,7 +951,9 @@
         "templates/reactive_workspace.html",
         "templates/reactive_wallet.html",
         "static/js/reactive_wallet.js",
-        "scripts/plan_reactive.py"
+        "scripts/plan_reactive.py",
+        "integrations/reactive/plan_preflight.py",
+        "scripts/inspect_reactive_plan.py"
       ],
       "test_files": [
         "tests/commerce/test_reactive_verified_loop.py",
@@ -965,10 +975,14 @@
         "tests/e2e/test_reactive_workspace_browser.py",
         "tests/integration/test_reactive_services.py",
         "tests/security/test_reactive_plan_cli.py",
-        "tests/integration/test_reactive_sample_catalog.py"
+        "tests/integration/test_reactive_sample_catalog.py",
+        "tests/commerce/test_reactive_plan_preflight.py",
+        "tests/commerce/test_reactive_sample_storefront.py",
+        "tests/security/test_reactive_inspect_cli.py",
+        "tests/security/test_reactive_plan_read_rpc.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases. 4Dec97422f2: explicit source-kit evaluation profile and offline recompiling plan CLI; prepared Reactive scope521pass at89.86% selected lines+branches; focused63pass at92.44%. Real PostgreSQL/browser/compiler/localEVM, synthetic chain/model/wallet identity only. New independent review pending.",
+      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases. 4Dec97422f2: explicit source-kit evaluation profile and offline recompiling plan CLI; prepared Reactive scope521pass at89.86% selected lines+branches; focused63pass at92.44%. Real PostgreSQL/browser/compiler/localEVM, synthetic chain/model/wallet identity only. New independent review pending. Current4December01845af: bounded recompiled plan inspector and exact official protocol pricing/reserves, browser-compatible5080 profile, operator-reported authenticated workspace, local restore and reviewed0.4.7 cleaner fix. Final canonical3.14.9 full2491pass/5live opt-in skips/44warnings/89.54% lines; overlapping Reactive568pass/90.20% selected lines+branches. Named increments have scoped independent acceptance. Actual39read RPC diagnostic remains unapproved/BLOCKED(native gas0 on3chains); no actual application transaction or linked model result.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
@@ -980,12 +994,13 @@
         "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
         "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
         "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
-        "docs/hackathon-mania/evidence/reactive_operator_preparation_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_operator_preparation_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json"
       ],
-      "verified_commit": "97422f218bac53efff1bc9c9873023a7d8707e7c",
-      "blocker": "Selected Reactive wallet native gas remains0 on all three networks. Service correction is locally implemented/reviewed; isolated runtime recovery, actual preflight and specific approvals, real contract/receipt/model evidence, video and submission acceptance remain. Official cutoff now verified5December20:00UTC.",
-      "next_action": "Resolve correct-network faucet funding, recover reviewed isolated runtime, prepare exact transaction/model approval scope, then genuine correlated execution and recording before the confirmed cutoff.",
-      "latest_local_guard_commit": "4a5a6b4"
+      "verified_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+      "blocker": "Selected-network native gas0 at latest actual read. Full fee/service trust review and exact wallet/model approvals, genuine correlated transaction/model execution, matching public candidate/CI and actual video/submission remain. Local profile/sign-in and named scoped reviews now pass; prior pending statements are historical.",
+      "next_action": "Fund Base Sepolia, Lasna and Unichain Sepolia, then regenerate final plan from fresh nonces; review exact fees/trust/authority and obtain approval before execution.",
+      "latest_local_guard_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928"
     },
     {
       "id": "TERMINAL3-SDK-READ-001",

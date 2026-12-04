@@ -1,3 +1,30 @@
+## Final activation-preparation verification — 4 December 2026
+
+Runtime01845af; fresh canonical Python3.14.9, PostgreSQL17.12 on task-owned
+loopback databases, pinned Node22/Omni, real Chromium:
+
+- Full: **2,491passed,5live opt-in skips,44warnings in668.67s;89.54% overall lines**,
+  including94 E2E cases. All3 explicit disposable database fixtures configured.
+- Prepared Reactive: **568passed in216.57s;90.20% selected lines+branches**, threshold85;
+  includes8 browser cases. Counts overlap the full suite; local prepared CI only.
+- Independent scoped reviews:40 plan/UI,24 security-patch and30 pricing cases,
+  with zero remaining material findings; counts overlap, no whole-platform certificate.
+- Dependency RED10fail/14pass includes a harmless real browser exploit control;
+  GREEN24pass. Fresh160 installed pins match exactly, pipcheck clean. Fresh
+  pip-audit reports0known vulnerabilities across159 audited dependencies.
+- Configured Ruff/changed-file compilation/diffcheck pass; Gitleaks8.30.1 scans
+  eight local commits/134110bytes,0leaks. No project-wide type check is configured.
+- Actual local profile health/readiness, mobile/desktop rendering, owner UID lookup
+  and separate backup/restore pass. Operator reports the dashboard loads and
+  authentication is true; no private cookie inspection is claimed.
+
+Tests use synthetic chain/model/wallet/identity data except explicitly identified
+local infrastructure, Firebase lookup and39 actual read-only public RPC observations.
+Five opt-ins remain unrun, not sponsor success. Live observation is BLOCKED by gas0
+on3chains. No real transaction/model execution, hosted acceptance, remote CI,
+push/deployment or submitted Flagsmith traffic. [Exact commands, hashes, RED/debug
+history and scope](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## 4 December 2026 — operator preparation97422f2
 
 Actual Python3.14.9, Node22.23.5, pinned Omni3ade0dcf, task-owned PostgreSQL17.12:

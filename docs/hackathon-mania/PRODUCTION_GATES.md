@@ -1,5 +1,23 @@
 # Production and submission gates
 
+## Current scope decision — 4 December 2026
+
+**Local engineering PASS; Reactive submission BLOCKED; hosted/financial production
+NOT ACCEPTED.** Runtime01845af passes2,491tests/5live opt-in skips and568 overlapping
+Reactive checks. The actual isolated profile, local restore and operator-reported
+fresh browser session pass. Scoped independent review is complete for named new
+increments, including the0.4.7 dependency security patch. This supersedes the
+older local sign-in/review blockers below.
+
+The read-only inspector observes official protocol pricing/debt/reserves and exact
+plan state but supplies no spending authority. All3 selected chains remain unfunded.
+Full fee/trust preflight, wallet/provider approval, genuine correlated chain/model
+execution, replay/restart demonstration and published candidate/recording remain.
+Authentic commercial offerings, hosted restricted permissions/restore, operational
+acceptance and historical secret rotation remain separate gates. No public payment,
+hosted deployment or provider execution was enabled.
+[Verification and limits](evidence/reactive_activation_preparation_2026-12-04.json).
+
 ## Operator preparation97422f2 — 4 December 2026
 
 Local source-kit profile and offline deployment-plan preparation pass their

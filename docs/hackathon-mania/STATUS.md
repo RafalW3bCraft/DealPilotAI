@@ -1,5 +1,32 @@
 # Hackathon Mania status
 
+## Current Reactive activation checkpoint — 4 December 2026
+
+Local runtime **01845af** on `hackathon-mania` passes **2,491 tests /5 live opt-in
+skips /44 warnings**, **89.54% overall line coverage**. Prepared Reactive scope:
+**568 passed,90.20% selected lines+branches**. Counts overlap. Fresh Python3.14.9
+installation matches all160 canonical pins; the HTML-cleaner vulnerability is
+patched to0.4.7. Scoped independent reviews accept the plan/UI and security/pricing
+increments. Eight local commits pass Gitleaks; no push or hosted deployment.
+
+The isolated source-kit profile now works at **http://127.0.0.1:5080**; the operator
+confirmed the dashboard loads and session is authenticated. This is a manual report,
+not access to the operator's private cookie. Actual local backup/restore matches.
+The old5061 browser-port failure is fixed; old profile/history remains preserved.
+The current catalog is an explicitly disclosed evaluation reference, not an active
+commercial listing. Orders, public inference and public payments remain disabled.
+
+**Still BLOCKED for Reactive submission:** live read-only inspection finds zero
+native gas on Base Sepolia84532, Lasna5318007 and Unichain Sepolia1301. Observed
+protocol debt/reserves/pricing are component evidence only. Finish funding, rebuild
+the plan from fresh nonces, review full fees/service trust and exact approvals,
+then execute and verify the actual origin→Reactive→callback→model workflow.
+Public candidate/CI, real recording under3minutes and submission remain gates.
+The confirmed deadline is **5December2026,20:00UTC**. Earlier statuses below are
+historical; this checkpoint supersedes their runtime/sign-in/review blockers.
+[Exact commands, hashes and scope](evidence/reactive_activation_preparation_2026-12-04.json) ·
+[Current operator steps](REACTIVE_LOCAL_OPERATOR.md).
+
 ## Operator preparation checkpoint — 4 December 2026, 06:44UTC funding check
 
 Local source **97422f2** adds an explicit isolated website source-kit service
