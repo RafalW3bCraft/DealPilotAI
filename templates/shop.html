@@ -5,11 +5,13 @@
 <main class="dp-page" id="main-content" lang="{{ lang }}">
   <section class="dp-hero" aria-labelledby="shop-title">
     <div class="dp-hero-copy">
-      <p class="dp-eyebrow">A MORE THOUGHTFUL WAY TO SHOP</p>
-      <h1 id="shop-title">Find your next favorite.<br><span>Skip the guesswork.</span></h1>
+      <p class="dp-eyebrow">{% if reactive_sample_profile %}REACTIVE PRICEGUARD{% else %}A MORE THOUGHTFUL WAY TO SHOP{% endif %}</p>
+      <h1 id="shop-title">{% if reactive_sample_profile %}A verified event.<br><span>A grounded response.</span>{% else %}Find your next favorite.<br><span>Skip the guesswork.</span>{% endif %}</h1>
       <p class="dp-hero-description">
-        Tell the shopping assistant what you need. Recommendations are grounded in the merchant catalog,
-        and you always review the real price before checkout.
+        {% if reactive_sample_profile %}Inspect the disclosed evaluation catalog, then open the private PriceGuard workspace.
+        A verified origin event, reactive execution and callback are required before separately approved AI advice.
+        {% else %}Tell the shopping assistant what you need. Recommendations are grounded in the merchant catalog,
+        and you always review the real price before checkout.{% endif %}
       </p>
       <a class="dp-btn dp-btn-primary" href="#assistant">Find something for me <span aria-hidden="true">↓</span></a>
     </div>
@@ -28,14 +30,14 @@
   <section class="dp-lanes" aria-label="Shopping options">
     <article class="dp-lane-card dp-lane-merchant">
       <span class="dp-lane-icon" aria-hidden="true">01</span>
-      <div><h2>Shop the merchant catalog</h2><p>{{ labels.lane1 }}</p></div>
+      <div><h2>{% if reactive_sample_profile %}Read-only evaluation catalog{% else %}Shop the merchant catalog{% endif %}</h2><p>{% if reactive_sample_profile %}Reference values are not commercial offers. No orders or payments.{% else %}{{ labels.lane1 }}{% endif %}</p></div>
       <span class="dp-lane-arrow" aria-hidden="true">↗</span>
     </article>
-    <article class="dp-lane-card dp-lane-affiliate">
+    {% if not reactive_sample_profile %}<article class="dp-lane-card dp-lane-affiliate">
       <span class="dp-lane-icon" aria-hidden="true">02</span>
       <div><h2>Amazon referrals</h2><p>Explore current listings when available. You buy from the original seller on Amazon.</p>{% if not affiliate_enabled %}<p>External affiliate checkout is off. No offers are fetched until the provider is configured.</p>{% endif %}</div>
       <a class="dp-lane-arrow" href="/offers" aria-label="Check Amazon referral offers">↗</a>
-    </article>
+    </article>{% endif %}
   </section>
 
   <section class="dp-assistant-section" id="assistant" aria-labelledby="assistant-title">
@@ -43,7 +45,11 @@
       <div><p class="dp-eyebrow">PERSONAL SHOPPING ASSISTANT</p><h2 id="assistant-title">{{ labels.ask_ai }}</h2></div>
       <span class="dp-assistant-tag"><span aria-hidden="true">✦</span> Catalog grounded</span>
     </div>
-    <form id="dp-ai-form" class="dp-assistant-form">
+    {% if reactive_sample_profile %}
+    <p class="dp-assistant-hint" role="status"><strong>Event-driven AI</strong> runs only through the separately authorized PriceGuard worker.
+      Public assistant requests are disabled in this isolated profile. Historical or simulated results are not proof of a live chain/model run.</p>
+    <a class="dp-btn dp-btn-primary" href="/workspace/reactive">Open PriceGuard workspace <span aria-hidden="true">→</span></a>
+    {% else %}<form id="dp-ai-form" class="dp-assistant-form">
       <label class="dp-visually-hidden" for="dp-ai-query">{{ labels.search }}</label>
       <input type="text" id="dp-ai-query" name="query" maxlength="500" required
              placeholder="Try “a compact desk lamp under $30”" autocomplete="off">
@@ -57,14 +63,16 @@
     <p class="dp-assistant-hint">Recommendations are suggestions, not a purchase. Prices and availability are confirmed by the merchant catalog.</p>
     {% if not ai_provider_configured %}<p class="dp-assistant-hint" role="status">AI is not configured yet. Catalog-only suggestions remain available.</p>{% endif %}
     <div id="dp-ai-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
+    {% endif %}
   </section>
 
   <section class="dp-catalog-section" aria-labelledby="catalog-title">
     <div class="dp-section-heading">
       <div><p class="dp-eyebrow">HANDPICKED FOR YOU</p><h2 id="catalog-title">Explore the catalog</h2></div>
-      <span class="dp-catalog-count">{{ products|length }} products</span>
+      <span class="dp-catalog-count">{{ products|length }} offering{% if products|length != 1 %}s{% endif %}</span>
     </div>
-    {% if not checkout_enabled|default(true) %}<p class="dp-alert dp-alert-info" role="status">Merchant checkout is currently unavailable. You can browse and prepare a cart; payment requires configured PayPal sandbox access.</p>{% endif %}
+    {% if reactive_sample_profile %}<p class="dp-alert dp-alert-info" role="status">Evaluation only. No orders or payments. The private event worker cannot change catalog prices or purchase anything.</p>
+    {% elif not checkout_enabled|default(true) %}<p class="dp-alert dp-alert-info" role="status">Merchant checkout is currently unavailable. You can browse and prepare a cart; payment requires configured PayPal sandbox access.</p>{% endif %}
     <form id="dp-quote-form" method="post" action="{{ url_for('commerce.cart_quote') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <div class="dp-grid" id="dp-grid">
@@ -88,12 +96,15 @@
           <p class="dp-card-desc">{{ p.description }}</p>
           <div class="dp-card-purchase">
             <p class="dp-card-price"><span class="dp-price-value">{{ p.price }}</span><span>{{ p.currency }}</span></p>
-            <p class="dp-card-stock {% if p.stock <= 0 %}dp-out-of-stock{% endif %}">
-              {% if p.stock > 0 %}<span class="dp-stock-dot" aria-hidden="true"></span>{{ labels.stock }}: {{ p.stock }}
+            <p class="dp-card-stock {% if not p.available %}dp-out-of-stock{% endif %}">
+              {% if p.offering_type == 'service' %}{% if reactive_sample_profile %}Evaluation service · Not for sale{% elif p.available %}Service · Accepting requests{% else %}Service · Not accepting requests{% endif %}
+              {% elif p.available %}<span class="dp-stock-dot" aria-hidden="true"></span>{{ labels.stock }}: {{ p.stock }}
               {% else %}Currently unavailable{% endif %}
             </p>
           </div>
-          <div class="dp-card-actions">
+          {% if p.offering_type == 'service' %}
+          <details><summary>Service scope and terms</summary><p>{{ p.service_scope }}</p><p>{{ p.delivery_terms }}</p></details>
+          {% elif not reactive_sample_profile %}<div class="dp-card-actions">
             <label class="dp-add-label">
               <input type="checkbox" name="sel" value="{{ p.sku }}" data-sku="{{ p.sku }}" {% if p.stock <= 0 or not cart_enabled|default(true) %}disabled{% endif %}>
               <span>{{ labels.add_to_cart }}</span>
@@ -102,7 +113,7 @@
               <input type="number" name="qty_{{ p.sku }}" min="1" max="{{ [10, p.stock]|min if p.stock > 0 else 1 }}" value="1"
                      aria-label="{{ labels.quantity }} {{ p.title }}" {% if p.stock <= 0 or not cart_enabled|default(true) %}disabled{% endif %}>
             </label>
-          </div>
+          </div>{% endif %}
         </article>
         {% else %}
         <div class="dp-empty-state dp-catalog-empty"><span class="dp-eyebrow">READY FOR REAL OFFERINGS</span><h3>The next good find starts with a merchant.</h3><p>No merchant products are published yet. Recommendations become available when an approved store publishes its catalog.</p>
@@ -110,15 +121,15 @@
         </div>
         {% endfor %}
       </div>
-      <div class="dp-catalog-actions">
+      {% if not reactive_sample_profile %}<div class="dp-catalog-actions">
         <p>Every cart total is calculated from current merchant prices.</p>
         <button type="submit" class="dp-btn dp-btn-primary" {% if not products or not cart_enabled|default(true) %}disabled{% endif %}>{{ labels.view_cart }} <span aria-hidden="true">→</span></button>
-      </div>
+      </div>{% endif %}
       <p id="dp-quote-msg" class="dp-form-message" role="status" aria-live="polite"></p>
     </form>
   </section>
 </main>
-<button type="button" class="dp-assistant-launch" id="dp-assistant-open" aria-haspopup="dialog" aria-controls="dp-assistant-dialog">✦ Shopping assistant</button>
+{% if not reactive_sample_profile %}<button type="button" class="dp-assistant-launch" id="dp-assistant-open" aria-haspopup="dialog" aria-controls="dp-assistant-dialog">✦ Shopping assistant</button>
 <dialog class="dp-assistant-dialog" id="dp-assistant-dialog" aria-labelledby="dp-popup-title" aria-describedby="dp-popup-description">
   <div class="dp-popup-heading">
     <div><p class="dp-eyebrow">SHOPPING ASSISTANT</p><h2 id="dp-popup-title">What are you looking for?</h2></div>
@@ -136,7 +147,7 @@
   </form>
   <p id="dp-popup-budget-hint" class="dp-assistant-hint">Optional budget uses the merchant catalog currency. No currency conversion is applied.</p>
   <div id="dp-popup-results" class="dp-ai-results" aria-live="polite" aria-atomic="true"></div>
-</dialog>
+</dialog>{% endif %}
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='checkout/checkout.js') }}" defer></script>

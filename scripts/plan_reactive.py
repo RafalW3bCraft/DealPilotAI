@@ -71,14 +71,29 @@ def _input(value):
 
 def generate(*, library, node, input_path, output):
     data = _input(input_path)
-    library, node, target = _absolute(library), _absolute(node), _absolute(output)
-    if not library.is_dir() or not node.is_file():
-        raise ValueError('Existing pinned library and explicit Node executable required')
+    target = _absolute(output)
     parent = target.parent.stat()
     if not stat.S_ISDIR(parent.st_mode) or parent.st_uid != os.getuid() or parent.st_mode & 0o077:
         raise ValueError('Output directory must be owned by this user with mode 700')
     if target.exists():
         raise ValueError('New output file required; existing evidence is preserved')
+    plan = compile_plan(library=library, node=node, data=data)
+    # Recheck paths, then atomically refuse an output created during compilation.
+    _absolute(output)
+    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, 'w') as destination:
+        json.dump(plan, destination, indent=2, sort_keys=True, allow_nan=False)
+        destination.write('\n')
+        destination.flush()
+        os.fsync(destination.fileno())
+    return plan
+
+
+def compile_plan(*, library, node, data):
+    """Reproduce an offline plan without writing files or opening an RPC."""
+    library, node = _absolute(library), _absolute(node)
+    if not library.is_dir() or not node.is_file():
+        raise ValueError('Existing pinned library and explicit Node executable required')
     # No inherited NODE_OPTIONS/preloads, provider credentials or dotenv values.
     env = {'PATH': os.defpath, 'LANG': 'C.UTF-8'}
     version = subprocess.run([str(node), '--version'], env=env, capture_output=True, timeout=5, check=True)
@@ -92,14 +107,6 @@ def generate(*, library, node, input_path, output):
     from integrations.reactive.wallet_journal import validate_plan
     plan = json.loads(result.stdout, object_pairs_hook=_object, parse_constant=_nonfinite)
     validate_plan(plan, plan.get('plan_sha256'))
-    # Recheck paths, then atomically refuse an output created during compilation.
-    _absolute(output)
-    fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    with os.fdopen(fd, 'w') as destination:
-        json.dump(plan, destination, indent=2, sort_keys=True, allow_nan=False)
-        destination.write('\n')
-        destination.flush()
-        os.fsync(destination.fileno())
     return plan
 
 

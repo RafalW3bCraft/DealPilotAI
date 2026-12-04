@@ -612,6 +612,7 @@ def create_commerce_blueprint(config):
         return {
             'csrf_token': csrf_token(),
             'demo_mode': bool(getattr(config, 'DEMO_MODE', False)),
+            'reactive_sample_profile': bool(getattr(config, 'REACTIVE_SAMPLE_PROFILE', False)),
             'merchant_name': MERCHANT_NAME,
             'merchant_demo_open': bool(getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')),
             'merchant_accounts_enabled': bool(getattr(config, 'ENABLE_MERCHANT_ACCOUNTS', False)),

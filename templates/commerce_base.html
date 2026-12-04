@@ -35,6 +35,8 @@
         <a href="/offers">Amazon offers</a>
         {% if merchant_accounts_enabled %}
         <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>
+        {% elif reactive_sample_profile %}
+        <a class="dp-nav-merchant" href="/workspace/reactive">PriceGuard workspace</a>
         {% elif demo_mode %}
         <a class="dp-nav-merchant" href="{{ url_for('commerce.merchant') }}">Merchant</a>
         {% endif %}
@@ -42,7 +44,9 @@
       <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>Buyer approval first</span>
     </div>
   </header>
-  {% if demo_mode %}
+  {% if reactive_sample_profile %}
+  <div class="dp-global-demo" role="note">Isolated Reactive evaluation · No orders or payments · Public inference disabled</div>
+  {% elif demo_mode %}
   <div class="dp-global-demo" role="note">Demo mode · PayPal sandbox only · No real charges</div>
   {% endif %}
   <div class="dp-site-content">
@@ -51,7 +55,7 @@
   <footer class="dp-footer">
     <div class="dp-footer-inner">
       <span>DealPilot · Conversational shopping, with you in control.</span>
-      <span>Merchant checkout is sandbox-only. Amazon referrals are separate.</span>
+      <span>{% if reactive_sample_profile %}Verified events, bounded AI advice, merchant-owned prices.{% else %}Merchant checkout is sandbox-only. Amazon referrals are separate.{% endif %}</span>
       <a href="/privacy">Privacy & account data</a>
       <a href="/tools">Free buyer & merchant tools</a>
     </div>

@@ -18,6 +18,10 @@ _CATALOGS = {
     'cables': (_MARKER, SAMPLE_SLUG, 'SAMPLE · Reactive cable evaluation'),
     'source-kit': (_SOURCE_MARKER, 'reactive-sample-source-kit', 'SAMPLE · Website source evaluation'),
 }
+# Chromium/Fetch restricted ports above our existing unprivileged-port floor.
+# https://chromium.googlesource.com/chromium/src/+/main/net/base/port_util.cc
+_BROWSER_RESTRICTED_PORTS = frozenset({1719,1720,1723,2049,3659,4045,5060,5061,
+    6000,6566,6665,6666,6667,6668,6669,6697,10080})
 
 
 def _catalog(kind):
@@ -69,6 +73,8 @@ def profile_environment(environ, *, port, catalog_kind='cables'):
     _, slug, _ = _catalog(catalog_kind)
     if not isinstance(environ, Mapping) or type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError('Explicit profile configuration and loopback port required')
+    if port in _BROWSER_RESTRICTED_PORTS:
+        raise ValueError('Choose a browser-compatible loopback HTTP port, for example 5080')
     validate_sample_url(environ.get('COMMERCE_DATABASE_URL'))
     required = ('FLASK_SECRET_KEY','FIREBASE_PROJECT_ID','FIREBASE_API_KEY','FIREBASE_AUTH_DOMAIN','FIREBASE_APP_ID')
     if any(not isinstance(environ.get(key), str) or not environ[key].strip() for key in required):

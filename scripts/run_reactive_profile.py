@@ -19,7 +19,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('initialize','serve'))
     parser.add_argument('--owner-uid', help='Public verified Firebase UID, not an email address')
-    parser.add_argument('--port', type=int, default=5061)
+    parser.add_argument('--port', type=int, default=5080)
     parser.add_argument('--catalog', choices=('cables', 'source-kit'),
         help='Initialize only: select the isolated evaluation catalog; existing profiles cannot be switched')
     parser.add_argument('--wallet-journal', help='Optional explicit private local journal path; never a key')

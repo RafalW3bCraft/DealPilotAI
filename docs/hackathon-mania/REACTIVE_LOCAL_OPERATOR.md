@@ -20,16 +20,27 @@ with directory mode `700` and file mode `600`. Explicitly configure
 `commerce/reactive_sample.py`. Never copy provider keys, wallet secrets or the
 commerce `.env` into this file. The scripts do not discover or load `.env`.
 
-The current task-owned profile is saved at
-`~/.local/state/dealpilot-reactive/profile.env`. Its initialized organization ID
-is `33a9c13d-104d-41c1-8950-3284b21ae667`. Do not recreate the profile or reset its
-stock at startup. Initialization is an explicit, one-time operation on a fresh
-database and verifies the existing owner's enabled, email-verified Firebase UID:
+The prior `~/.local/state/dealpilot-reactive/profile.env` and its historical
+organization33a9c13d-104d-41c1-8950-3284b21ae667 are retained. Its old temporary
+database/runtime is not available; do not treat a new profile as recovered history.
+
+A new isolated source-kit generation was explicitly initialized on4December at
+`~/.local/state/dealpilot-reactive/source-kit-20261204/profile.env`, organization
+`2dc802e7-758c-4d07-ba32-f958521f0ba7`. The existing public Firebase UID was
+independently verified enabled/email-verified; no account was created. The old
+files remain untouched. This generation has its own local database and cookie
+secret, and does not adopt old grants, receipts or uncertain outcomes. A private
+pg_dump/restore check verified its catalog and marker in a separate disposable
+database. Fresh browser sign-in remains a separate manual check.
+
+The default HTTP port is now **5080**. The old5061 instruction was unusable in
+Chromium (`net::ERR_UNSAFE_PORT`); browser-restricted ports are rejected. No unsafe
+browser flags are required. To restart this initialized profile after stopping
+only its own foreground server, use:
 
 ```sh
-source ~/.local/state/dealpilot-reactive/profile.env
-python scripts/run_reactive_profile.py initialize --owner-uid "$OWNER_UID"
-python scripts/run_reactive_profile.py serve --port 5061
+source ~/.local/state/dealpilot-reactive/source-kit-20261204/profile.env
+python scripts/run_reactive_profile.py serve --port 5080
 ```
 
 For the already initialized task profile, run **only** the `serve` command.
@@ -42,8 +53,8 @@ payments and delivery remain disabled. This does not publish the hosted draft or
 approve a commercial price. Existing cable profiles preserve their original
 manifest; initialization refuses another catalog or owner, and `serve` derives
 the store from the retained marker. Never clear an existing database to switch.
-Visit `http://127.0.0.1:5061/shopper/account`, sign in yourself, then open
-`http://127.0.0.1:5061/workspace/reactive`. Use the same hostname throughout.
+Visit `http://127.0.0.1:5080/shopper/account`, sign in yourself, then open
+`http://127.0.0.1:5080/workspace/reactive`. Use the same hostname throughout.
 Check `/api/shopper/session` for the resulting authenticated state; a successful
 Firebase Admin identity lookup is not proof of this browser sign-in.
 
@@ -108,10 +119,41 @@ The automated trusted aggregate preflight and its concrete operator approval
 remain activation gates. Nonzero unsupported OP operator-fee configurations fail
 closed. L2 fee estimates are not network-enforced maximum fees.
 
+### Reproduced plan and public-chain observations
+
+The new read-only inspector re-creates the retained plan using the pinned compiler
+before contacting any public endpoint. It verifies an exact ordered prefix of
+prior receipts through the existing canonical transaction/runtime/fee verifier,
+then checks chain IDs, native balances, empty-code EOA status, latest/pending
+nonces, observed service code and exact official `debt(address)` calls. It
+rechecks block hashes/nonces and has a shared100-read/60-second bound, without
+redirects or retries. Only the exact next transaction can use `eth_estimateGas`;
+future calls are not simulated as if their contracts already existed.
+
+```sh
+python scripts/inspect_reactive_plan.py --plan "$RETAINED_UNSIGNED_PLAN_JSON" \
+  --plan-sha256 "$REVIEWED_PLAN_SHA256" --library "$PINNED_OMNI_CHECKOUT" \
+  --node "$ABSOLUTE_NODE22_EXECUTABLE" --output "$NEW_PRIVATE_OBSERVATIONS_JSON"
+```
+
+After confirmed steps exist, add `--prior-steps "$PRIVATE_PREFIX_JSON"`, an array
+of exact `{"step":"deploy-origin","tx_hash":"0x…"}` references in plan order.
+Hashes alone cannot assert success. Inputs/outputs follow the same private/new
+file rules as planning. Exit0 means **REVIEW_REQUIRED**, exit2 means **BLOCKED
+observations were saved**, and exit1 means inspection failed without a valid new
+report. None authorizes signing or marks a payment settled. The report is
+deliberately incompatible with `approve_preflight`.
+
+Execution-budget checks exclude unobserved future L2 surcharges. Observed
+system/proxy hashes do not authenticate implementations or configuration. Exact
+live fees/allowances, trusted service configuration, explicit identity/authority
+and wallet approval still require review; this inspector does not replace those
+gates or pretend an L1 fee estimate is an enforceable transaction maximum.
+
 After those gates pass, start the same profile with its explicit reviewed journal:
 
 ```sh
-python scripts/run_reactive_profile.py serve --port 5061 \
+python scripts/run_reactive_profile.py serve --port 5080 \
   --wallet-journal "$PRIVATE_JOURNAL" --wallet-id "$REVIEWED_PLAN_ID"
 ```
 

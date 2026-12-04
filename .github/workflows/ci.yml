@@ -83,6 +83,10 @@ jobs:
           tests/security/test_reactive_foreground_cli.py
           tests/security/test_reactive_sample_profile.py
           tests/security/test_reactive_plan_cli.py
+          tests/security/test_reactive_plan_read_rpc.py
+          tests/security/test_reactive_inspect_cli.py
+          tests/commerce/test_reactive_plan_preflight.py
+          tests/commerce/test_reactive_sample_storefront.py
           tests/integration/test_reactive_sample_catalog.py
           tests/security/test_reactive_wallet_rpc.py
           tests/commerce/test_reactive_wallet.py
@@ -96,6 +100,8 @@ jobs:
           --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc
           --cov=web.reactive_workspace --cov=web.reactive_wallet
           --cov=scripts.reactive_advice --cov=scripts.reactive_foreground
+          --cov=integrations.reactive.plan_preflight --cov=scripts.inspect_reactive_plan
+          --cov=scripts.plan_reactive
           --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:reactive-workflow-coverage.xml
           --junitxml=reactive-workflow-junit.xml -q
