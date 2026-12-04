@@ -7,7 +7,6 @@ inside the service factory with per-module try/except so this blueprint
 imports cleanly while sibling packages are still being built; a missing lane
 returns 503 on its endpoints, never a fake success.
 """
-import collections.abc as _abc
 import hashlib
 import hmac
 import json
@@ -99,11 +98,9 @@ def _cart_errors():
         return (ValueError,)
 
 
-def _get(obj, name, default=None):
-    """Attribute/key access that never resolves dict methods (e.g. 'items')."""
-    if isinstance(obj, _abc.Mapping):
-        return obj[name] if name in obj else default
-    return getattr(obj, name, default)
+# Preserve this module's private compatibility name while using the same safe
+# mapping/attribute lookup as the template projections.
+_get = vm._get
 
 
 def _storage_supports(storage, style):

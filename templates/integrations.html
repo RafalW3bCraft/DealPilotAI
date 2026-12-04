@@ -24,6 +24,14 @@
       <a class="dp-text-link" href="/shop#assistant">Ask the shopping assistant →</a>
     </article>
   </section>
+  <section class="dp-panel" aria-labelledby="reactive-heading">
+    <span class="dp-status-label">{% if reactive_workspace_available %}Read-only history available{% else %}Event workflow not activated{% endif %}</span>
+    <h2 id="reactive-heading">Reactive PriceGuard</h2>
+    <p>A verified cross-chain price signal can trigger bounded advice grounded in your merchant catalog. The catalog remains authoritative for prices and availability.</p>
+    <p>The private history shows retained events and recommendations. A separately authorized worker verifies transactions and runs the model; opening a page does not approve inference or a wallet transaction.</p>
+    {% if reactive_workspace_available %}<a class="dp-btn dp-btn-secondary" href="{{ url_for('reactive_workspace.index') }}">Open PriceGuard history</a>
+    {% else %}<p class="dp-muted">PriceGuard history is not activated on this site. Its contract execution and model results require separate verification before they can be presented as a working workflow.</p>{% endif %}
+  </section>
   <section class="dp-panel dp-payment-notice" aria-labelledby="crypto-heading">
     <p class="dp-eyebrow">CRYPTO & CHECKOUT</p><h2 id="crypto-heading">{% if qday_checkout_enabled %}QDay Testnet invoice checkout{% else %}No crypto transfers are enabled{% endif %}</h2>
     {% if qday_checkout_enabled %}<p>Verified shoppers can connect a wallet to a held merchant quote and review its separately approved tUSD8 terms. Each transaction needs your wallet approval. Test tokens only; no automatic purchase or private-key collection.</p>

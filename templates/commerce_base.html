@@ -27,6 +27,7 @@
         <details class="dp-nav-more"><summary>Your workspace</summary><div class="dp-nav-menu">
           <a href="/shopper/account">Account & sign in</a>
           <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
+          {% if reactive_workspace_available %}<a href="{{ url_for('reactive_workspace.index') }}">PriceGuard history</a>{% endif %}
           <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
           <a href="{{ url_for('platform.reservations_page') }}">Stock holds</a>
           <a href="{{ url_for('platform.goods_orders_page') }}">Goods orders</a>
