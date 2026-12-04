@@ -66,6 +66,7 @@ jobs:
       - name: Verify correlation, governed inference, restart and authorization
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
+          REACTIVE_LIB: ${{ github.workspace }}/.vendor/reactive-lib-omni
         run: >-
           python -m pytest tests/commerce/test_reactive_verified_loop.py
           tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py
@@ -81,6 +82,8 @@ jobs:
           tests/integration/test_reactive_workspace.py
           tests/security/test_reactive_foreground_cli.py
           tests/security/test_reactive_sample_profile.py
+          tests/security/test_reactive_plan_cli.py
+          tests/integration/test_reactive_sample_catalog.py
           tests/security/test_reactive_wallet_rpc.py
           tests/commerce/test_reactive_wallet.py
           tests/commerce/test_reactive_wallet_routes.py

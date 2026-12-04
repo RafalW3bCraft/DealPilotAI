@@ -13,6 +13,17 @@ from commerce.schemas import CatalogProduct
 SAMPLE_DATABASE = 'dealpilot_reactive_sample'
 SAMPLE_SLUG = 'reactive-sample-cables'
 _MARKER = 'DealPilotAI Reactive PriceGuard isolated sample v1'
+_SOURCE_MARKER = 'DealPilotAI Reactive PriceGuard source kit evaluation v1'
+_CATALOGS = {
+    'cables': (_MARKER, SAMPLE_SLUG, 'SAMPLE · Reactive cable evaluation'),
+    'source-kit': (_SOURCE_MARKER, 'reactive-sample-source-kit', 'SAMPLE · Website source evaluation'),
+}
+
+
+def _catalog(kind):
+    if not isinstance(kind, str) or kind not in _CATALOGS:
+        raise ValueError('Explicit cables or source-kit evaluation catalog required')
+    return _CATALOGS[kind]
 
 
 def validate_sample_url(value):
@@ -29,8 +40,19 @@ def validate_sample_url(value):
         raise ValueError('Explicit loopback PostgreSQL database dealpilot_reactive_sample required') from None
 
 
-def sample_products():
+def sample_products(catalog_kind='cables'):
     """Original synthetic descriptions; the stock numbers have no commercial meaning."""
+    _catalog(catalog_kind)
+    if catalog_kind == 'source-kit':
+        return [CatalogProduct(sku='DP-WEB-SOURCE-001', title='SAMPLE · Website & Web App Source Kit',
+            description='Original editable HTML, CSS and JavaScript: a studio landing page and local project-brief builder. '
+                'Isolated evaluation only; not for sale. No hosting, managed support or delivery promise.',
+            price='9.00', currency='USD', stock=0, category='Websites and web apps', version=1,
+            rights_evidence='Original MIT-licensed source in docs/pilot/offerings/kits/website-webapp-starter. '
+                'USD9 is an evaluation reference, not an approved commercial price.',
+            active=True, offering_type='service', accepting_orders=True,
+            service_scope='One nonexclusive MIT-licensed source bundle; no backend, authentication, database or payments.',
+            delivery_terms='Read-only evaluation. Ordering and payments are disabled; no delivery commitment.')]
     values = [
         ('SAMPLE-CABLE-1', 'USB-C everyday cable', '9.00', 'One-metre sample USB-C cable option.'),
         ('SAMPLE-CABLE-2', 'USB-C braided cable', '12.00', 'Two-metre sample braided USB-C cable option.'),
@@ -43,7 +65,8 @@ def sample_products():
         for sku, title, price, description in values]
 
 
-def profile_environment(environ, *, port):
+def profile_environment(environ, *, port, catalog_kind='cables'):
+    _, slug, _ = _catalog(catalog_kind)
     if not isinstance(environ, Mapping) or type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError('Explicit profile configuration and loopback port required')
     validate_sample_url(environ.get('COMMERCE_DATABASE_URL'))
@@ -57,7 +80,7 @@ def profile_environment(environ, *, port):
         PYTHON_DOTENV_DISABLED='1', DEMO_MODE='true', PLATFORM_SCHEMA_MANAGED='true',
         ENABLE_PLATFORM='true', ENABLE_SHOPPER_ACCOUNTS='true', ENABLE_PUBLIC_ACCOUNTS='false',
         ENABLE_MERCHANT_ACCOUNTS='false', ENABLE_MERCHANT_CHECKOUT='false',
-        PRIMARY_STORE_SLUG=SAMPLE_SLUG, APP_BASE_URL=f'http://127.0.0.1:{port}', PREFERRED_URL_SCHEME='http',
+        PRIMARY_STORE_SLUG=slug, APP_BASE_URL=f'http://127.0.0.1:{port}', PREFERRED_URL_SCHEME='http',
         FLASK_HOST='127.0.0.1', FLASK_PORT=str(port),
         ENABLE_TENANT_PAYPAL_SANDBOX='false', ENABLE_QDAY_TESTNET_CHECKOUT='false',
         ENABLE_EXTERNAL_AFFILIATE='false', ENABLE_AMAZON_CREATORS='false', ENABLE_CMC='false',
@@ -84,8 +107,8 @@ def sample_request_policy(method, path, *, wallet_registered=False):
     return None
 
 
-def _manifest_digest():
-    data = [item.model_dump(mode='json') for item in sample_products()]
+def _manifest_digest(catalog_kind='cables'):
+    data = [item.model_dump(mode='json') for item in sample_products(catalog_kind)]
     return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
@@ -96,17 +119,21 @@ def verify_sample_directory(directory):
         if not inspect(conn).has_table('reactive_sample_profile'):
             raise RuntimeError('Initialize the isolated sample profile explicitly before serving')
         rows = conn.execute(text('SELECT marker,manifest_sha256,owner_uid,organization_id FROM reactive_sample_profile')).mappings().all()
-        if len(rows) != 1 or rows[0]['marker'] != _MARKER or rows[0]['manifest_sha256'] != _manifest_digest():
+        if len(rows) != 1:
             raise RuntimeError('Isolated sample profile identity mismatch')
-        return dict(rows[0])
+        kind = next((kind for kind, details in _CATALOGS.items() if details[0] == rows[0]['marker']), None)
+        if kind is None or rows[0]['manifest_sha256'] != _manifest_digest(kind):
+            raise RuntimeError('Isolated sample profile identity mismatch')
+        return dict(rows[0], catalog_kind=kind, store_slug=_catalog(kind)[1])
 
 
-def initialize_sample(db_url, owner_uid, *, verify_identity):
+def initialize_sample(db_url, owner_uid, *, verify_identity, catalog_kind='cables'):
     """Explicit operator bootstrap, only after real verified Firebase UID lookup.
 
     The supplied callable is Firebase Admin's get_user in the operator CLI. Tests
     may inject an identity double; no fake identity path is exposed to the app.
     """
+    _catalog(catalog_kind)
     validate_sample_url(db_url)
     from commerce.merchant_directory import _actor
     _actor(owner_uid)
@@ -119,10 +146,11 @@ def initialize_sample(db_url, owner_uid, *, verify_identity):
     if (getattr(identity, 'uid', None) != owner_uid or getattr(identity, 'email_verified', None) is not True
             or getattr(identity, 'disabled', None) is not False):
         raise PermissionError('Enabled verified Firebase UID required')
-    return _initialize_verified_sample(db_url, owner_uid)
+    return _initialize_verified_sample(db_url, owner_uid, catalog_kind)
 
 
-def _initialize_verified_sample(db_url, owner_uid):
+def _initialize_verified_sample(db_url, owner_uid, catalog_kind='cables'):
+    marker, slug, name = _catalog(catalog_kind)
     from sqlalchemy import create_engine
     from commerce.storage import CommerceStorage
     from commerce.platform_migrations import migrate_platform
@@ -142,6 +170,8 @@ def _initialize_verified_sample(db_url, owner_uid):
             record = verify_sample_directory(existing)
             if record['owner_uid'] != owner_uid:
                 raise PermissionError('Sample profile belongs to another verified UID')
+            if record['catalog_kind'] != catalog_kind:
+                raise PermissionError('Retained sample catalog cannot be switched or overwritten')
             return record
     finally:
         probe.dispose()
@@ -151,10 +181,10 @@ def _initialize_verified_sample(db_url, owner_uid):
     directory = MerchantDirectory(db_url, create_schema=False)
     try:
         directory.bootstrap_platform_owner(owner_uid)
-        organization = directory.apply(owner_uid, 'SAMPLE · Reactive cable evaluation', SAMPLE_SLUG)
+        organization = directory.apply(owner_uid, name, slug)
         directory.decide(owner_uid, organization, 'approved', 'Isolated synthetic evaluation profile, not commerce')
         catalog = MerchantCatalog(directory.catalog_accounts(owner_uid, organization))
-        for product in sample_products():
+        for product in sample_products(catalog_kind):
             catalog.create(owner_uid, product)
         migrate_advice(directory.engine)
         migrate_operations(directory.engine)
@@ -165,7 +195,7 @@ def _initialize_verified_sample(db_url, owner_uid):
                 owner_uid VARCHAR(64) NOT NULL,organization_id VARCHAR(64) NOT NULL)''')
             conn.execute(text('''INSERT INTO reactive_sample_profile(marker,manifest_sha256,owner_uid,organization_id)
                 VALUES(:marker,:manifest,:owner,:organization)'''),
-                {'marker': _MARKER,'manifest':_manifest_digest(),'owner':owner_uid,'organization':organization})
+                {'marker': marker,'manifest':_manifest_digest(catalog_kind),'owner':owner_uid,'organization':organization})
         return verify_sample_directory(directory)
     finally:
         directory.close()

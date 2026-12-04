@@ -1,7 +1,8 @@
 # Reactive PriceGuard judge reproduction
 
 Track: **Reactive Meets AI**. This package is under preparation, not yet ready
-for submission. Current local runtime source is `cf21614`; the public/deployed
+for submission. The exact current local runtime source and checks are recorded
+in the [status ledger](../../STATUS.md); the public/deployed
 baseline does not include this entire candidate. No deployed addresses or genuine
 transaction/model results are supplied until they exist and are verified.
 
@@ -13,10 +14,13 @@ checks all three canonical receipts and reviewed runtime pins before one bounded
 catalog-grounded model call. The merchant catalog owns price, stock and SKU
 authority. The recommendation cannot make purchases or change inventory.
 
-The local demonstration profile contains three clearly labelled synthetic cable
-options, not commercial inventory. Real merchants and commercial claims remain
-separate. The model can suggest an alternative based on verified event context;
-the event's price itself is only an unverified signal.
+The isolated profile supports either three labelled synthetic cable options or an
+explicitly selected original MIT-licensed website source-kit evaluation service.
+Services use their accepting-orders state rather than fictitious physical stock;
+all checkout and payment paths remain disabled in this profile. Neither choice
+establishes commercial inventory or an approved hosted listing. The model can
+provide advice based on verified event context and fixed catalog prices; the
+publisher's observed price is an unverified signal, not a verified market feed.
 
 ## Reproduce local engineering checks
 
@@ -35,6 +39,8 @@ PYTHON_DOTENV_DISABLED=1 python -m pytest \
   tests/security/test_reactive_wallet_rpc.py \
   tests/security/test_reactive_foreground_cli.py \
   tests/security/test_reactive_sample_profile.py \
+  tests/security/test_reactive_plan_cli.py \
+  tests/integration/test_reactive_sample_catalog.py \
   tests/e2e/test_reactive_wallet_ui.py \
   tests/e2e/test_reactive_workspace_browser.py -q
 ```
@@ -43,6 +49,11 @@ These are real database/browser tests with synthetic chain/model/wallet inputs.
 They do not contact a wallet, pay for inference or generate sponsor transactions.
 The [pinned local EVM/build instructions](../../../../integrations/reactive/README.md)
 separately reproduce contract compilation and authorization/callback tests.
+Export the pinned `REACTIVE_LIB` path and put Node22 on PATH (or export its
+absolute executable as `REACTIVE_NODE`) to include the genuine offline planning
+CLI regression. This regression uses a synthetic deployer and never sends a
+network transaction. Missing compiler prerequisites are an explicit test skip,
+not evidence that deployment planning passed.
 
 ## Private demonstration and actual evidence gates
 

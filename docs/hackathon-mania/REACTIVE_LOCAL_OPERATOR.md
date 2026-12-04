@@ -2,7 +2,7 @@
 
 This is the isolated **Reactive Meets AI** preparation workflow. It does not
 activate `ifdeal.tech`, enable payments, publish an entry or establish a genuine
-chain-to-model demonstration. The sample catalog is labelled synthetic and is
+chain-to-model demonstration. The evaluation catalog is explicitly labelled and
 not for sale. Keep production commerce configuration out of this profile.
 
 ## Local profile and private dashboard
@@ -33,6 +33,15 @@ python scripts/run_reactive_profile.py serve --port 5061
 ```
 
 For the already initialized task profile, run **only** the `serve` command.
+
+For a **fresh, separately prepared** isolated database, the explicit alternative
+catalog is available with `initialize --owner-uid "$OWNER_UID" --catalog source-kit`.
+It exposes the original MIT-licensed website/brief-builder bundle as a disclosed
+USD9 evaluation service (`DP-WEB-SOURCE-001`), with zero physical stock. Ordering,
+payments and delivery remain disabled. This does not publish the hosted draft or
+approve a commercial price. Existing cable profiles preserve their original
+manifest; initialization refuses another catalog or owner, and `serve` derives
+the store from the retained marker. Never clear an existing database to switch.
 Visit `http://127.0.0.1:5061/shopper/account`, sign in yourself, then open
 `http://127.0.0.1:5061/workspace/reactive`. Use the same hostname throughout.
 Check `/api/shopper/session` for the resulting authenticated state; a successful
@@ -63,6 +72,22 @@ performed by this setup. Token balances alone do not establish deployed executio
 Reproduce compiler artifacts and the six-step unsigned plan using the pinned
 Omni checkout and `integrations/reactive/deployment.cjs`; see the
 [contract build instructions](../../integrations/reactive/README.md).
+The explicit offline operator command is now:
+
+```sh
+python scripts/plan_reactive.py --library "$PINNED_OMNI_CHECKOUT" \
+  --node "$ABSOLUTE_NODE22_EXECUTABLE" --input "$REVIEWED_PLAN_INPUT_JSON" \
+  --output "$NEW_PRIVATE_UNSIGNED_PLAN_JSON"
+```
+
+All paths must be absolute without symlinks. The output directory must belong to
+the operator with mode700; files are created mode600 and never overwritten. The
+input has exactly `actor`, `nonces`, `gas` and `funding`; the exact schema and
+remaining approval boundaries are described in the integration README. This
+command recompiles/authenticates the pinned compiler artifact and checks the
+result against the wallet journal schema. It reads no dotenv, wallet, account,
+RPC or model. A successful plan is **not** a preflight, spending approval, journal
+activation or deployment; it can be retained while signing stays disabled.
 Review the actual wallet, nonces, constructors, source/artifact digest, predicted
 addresses, execution gas, reserve deposits and each chain's aggregate allowance.
 Predicted runtime hashes are not verified deployments.

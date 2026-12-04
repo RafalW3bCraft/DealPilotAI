@@ -3,7 +3,7 @@
 Record under three minutes only after the genuine evidence gates pass.
 
 1. **0:00–0:25** — Explain the merchant buying problem and clearly label the
-   isolated sample cable catalog. Distinguish it from commercial inventory and
+   selected isolated cable or source-kit evaluation catalog. Distinguish it from commercial inventory and
    separate the unverified price signal from server-owned catalog prices.
 2. **0:25–1:05** — Show the actual origin event, Lasna reactive request and
    destination callback with chain IDs/addresses and correlated explorer hashes.
