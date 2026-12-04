@@ -74,6 +74,7 @@ jobs:
           tests/commerce/test_ai_completion_observation.py
           tests/integration/test_reactive_operations_postgres.py
           tests/integration/test_reactive_operating_advice.py
+          tests/integration/test_reactive_services.py
           tests/integration/test_reactive_post_inference.py
           tests/integration/test_reactive_foreground.py
           tests/integration/test_reactive_foreground_store.py

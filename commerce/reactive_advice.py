@@ -273,7 +273,7 @@ class ReactiveAdvice:
                 tenant_products.c.organization_id == self.grant.organization_id,
                 tenant_products.c.sku == sku).with_for_update()).mappings().one()
             item = MerchantCatalog._product(product)
-            if not item.available or item.currency != 'USD' or item.stock <= 0:
+            if not item.available or item.currency != 'USD':
                 raise PermissionError('Current available USD catalog scope required')
 
     def _authority(self, conn, *, fresh, phase='claim'):
@@ -384,7 +384,7 @@ class ReactiveAdvice:
         if row is None:
             raise ValueError('Mapped catalog product unavailable')
         item = MerchantCatalog._product(row)
-        if not item.available or item.stock <= 0 or item.currency != 'USD':
+        if not item.available or item.currency != 'USD':
             raise ValueError('Mapped catalog product unavailable')
         return (item.sku, item.version, str(item.price), item.currency)
 
