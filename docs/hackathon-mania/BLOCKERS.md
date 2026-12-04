@@ -1,5 +1,22 @@
 # Current blockers — 30 November 2026 UTC
 
+## 4 December 2026 — current gates and service correction
+
+The confirmed wallet has **1tQDAY and5tUSD8 on Aevum44005**, matching the earlier
+QDay faucet report. Independent bounded RPC reads verify that chain, current token
+contract code and6decimals. These are balances, not payment or settlement evidence.
+Base Sepolia, Unichain Sepolia and Lasna native balances remain0.
+[Fresh diagnostic](evidence/reactive_recheck_2026-12-04.json).
+
+Service availability is now fixed locally at `4a5a6b4`:79 focused passes,
+85.98% selected lines+branches; independent64 overlapping passes and scoped
+acceptance. Final actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases. No hosted rollout. Next gates are
+correct-network gas, isolated runtime recovery, authentic preflight and exact
+wallet/model scope approvals, genuine chain→model execution, video and submission.
+The organizer now confirms **5December2026 at20:00UTC**. Gas alone cannot close
+the remaining engineering and evidence gates. Public payments remain disabled.
+
 ## Current interactive gates — 2 December 2026
 
 The operator confirmed the prior public wallet and selected an unpublished hosted

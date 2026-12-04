@@ -1,5 +1,16 @@
 # Verification scope
 
+## Service correction — 4 December 2026
+
+Runtime `4a5a6b4` fixes zero-stock service availability without relaxing goods
+stock, closed-service, tenant/grant/provider, pricing, replay or quota controls.
+79 focused cases pass at85.98% selected lines+branches; independent64 overlapping
+cases pass with scoped acceptance. Full actual Python3.14.9 regression:
+**2,411 passed /5 live opt-in skips /43 warnings in1,059.29s**, **89.05% overall
+line coverage**, including **94 browser cases**. PostgreSQL is task-owned and
+isolated; chain/model responses are synthetic. No sponsor execution follows.
+[Exact commands and limits](../../evidence/reactive_services_2026-12-04.json).
+
 ## Current foreground/private candidate — cf21614
 
 Prepared Reactive CI command on actual Python 3.14.9: **474 passed in 228.33s**,

@@ -1,5 +1,17 @@
 # Scoped production audit
 
+## RX-SERVICE-001 — 4 December 2026
+
+Medium correctness finding: `advise_callback`, `_operating_authority` and
+`_catalog_binding` required physical stock for every offering, excluding available
+zero-stock services. RED6fail16pass; GREEN `4a5a6b4` adopts `CatalogProduct.available`
+with legacy fixture fallback.79 focused passes at85.98% selected lines+branches;
+independent64 cases/scoped acceptance. Closed/inactive services, exhausted goods,
+post-model closure, tenant/grant/provider/version, pricing and replay/quota tests
+remain enforced. Full actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases; target activation is not accepted.
+[Exact commands and limits](evidence/reactive_services_2026-12-04.json).
+
 ## Reactive foreground scope — 30 November 2026
 
 Runtime `cf21614` received ECC security/verification guidance and independent

@@ -1,5 +1,14 @@
 # Implemented scope
 
+## Latest local correction — 4 December 2026
+
+`4a5a6b4` uses authoritative catalog availability for zero-stock services at the
+adapter, operating authority and publication recheck. Closed/draft services and
+out-of-stock goods remain unavailable. Independent review and full actual3.14.9
+regression pass (2,411 tests, five live opt-in skips). No hosted rollout, genuine
+chain/model loop or completed submission is claimed.
+[Evidence](../../evidence/reactive_services_2026-12-04.json).
+
 ## Foreground/private workflow candidate — cf21614
 
 Implemented bounded foreground scheduling, durable correlation progress and worker

@@ -1,5 +1,13 @@
 # Eligibility and official-source refresh — 29 November 2026 UTC
 
+## Reactive cutoff independently confirmed — 4 December 2026
+
+[The organizer's2December final-checklist announcement](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/)
+explicitly gives **5December2026 at20:00UTC**. The earlier exact-cutoff uncertainty
+is resolved. Mandatory deployed contract/transaction evidence, public source,
+video and runtime AI qualification remain unmet. No other event's deadline or
+eligibility is changed by this check.
+
 ## Update — 2 December 2026
 
 Current official Telegraph rules retain **1 December23:59UTC**, now expired;

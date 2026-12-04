@@ -1,5 +1,18 @@
 ## Reactive operating checkpoint — 30 November 2026
 
+## 4 December 2026 — service availability regression
+
+RED `93fd62e`:6failed16passed in10.03s. GREEN `4a5a6b4`:79passed in71.65s,
+85.98% selected line/branch coverage. Independent advisor/service/existing PG suite:
+64passed in38.30s; scopes overlap and must not be added. Actual PostgreSQL17.12
+uses only fresh task-owned loopback test schemas; all chain/model data are synthetic.
+CI YAML regression1pass, changed-module compilation/Ruff/pipcheck pass. Dedicated
+Gitleaks is unavailable, not claimed. Final full actual3.14.9 regression passes
+**2,411 tests /5 live opt-in skips /43 warnings in1,059.29s**,
+**89.05% overall lines**, including **94 browser cases**.
+No hosted change, provider call, funds/signature, deployment or submission occurred.
+[Exact evidence](evidence/reactive_services_2026-12-04.json).
+
 ## 30 November 2026 — Reactive foreground acceptance checkpoint
 
 Runtime `cf21614`. Prepared Reactive CI command under actual Python 3.14.9:

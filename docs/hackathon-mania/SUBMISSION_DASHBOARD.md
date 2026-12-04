@@ -1,5 +1,33 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Current recheck — 4 December 2026
+
+Read-only checks at05:53UTC: Base Sepolia, Unichain Sepolia and Lasna each show
+native gas0 and pending nonce0 for the confirmed wallet. Hosted health/readiness
+return200; catalog0; approved `art-hq` storefront200 with no visible source-kit
+listing. Private draft state is not independently inspected. No new runtime tests,
+wallet action, model call or deployment occurred.
+
+The organizer's2December announcement now explicitly confirms **5December2026,
+20:00UTC** as the submission cutoff. This replaces the earlier portal-only timing
+uncertainty. Public source, actual deployed addresses/full-loop hashes and a
+video under3minutes remain required. Primary source:
+[organizer final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/).
+
+Reactive is still not submission-ready: gas/faucet proof, isolated runtime
+recovery, authentic preflight/approvals, genuine chain/model execution and final
+recording/submission remain. The zero-stock-service correction is now implemented
+locally at `4a5a6b4`: 79 focused passes, 85.98% selected line/branch coverage;
+independent 64 overlapping passes and scoped acceptance. Final actual3.14.9
+regression passes **2,411 tests /5 live opt-in skips /43 warnings in1,059.29s**,
+**89.05% overall lines**, including **94 browser cases**.
+[Service correction evidence](evidence/reactive_services_2026-12-04.json). Funding is one
+gate, not the entire remaining implementation. [Fresh observations](evidence/reactive_recheck_2026-12-04.json).
+Fresh Aevum diagnostic finds **1tQDAY and5tUSD8** in the same wallet, matching
+the earlier QDay faucet report. That funding does not supply gas on the selected
+Reactive chains. No invoice payment/settlement is implied.
+Earlier source/status entries below remain historical where they differ.
+
 ## Priority update — 2 December 2026
 
 Reactive Meets AI first, through the

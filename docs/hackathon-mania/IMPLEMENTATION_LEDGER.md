@@ -1,5 +1,21 @@
 ## Reactive operating checkpoint — 30 November 2026
 
+## 4 December 2026 — service availability correction
+
+RED `93fd62e`:6failed16passed confirms zero-stock service exclusion. GREEN
+`4a5a6b4` uses authoritative catalog availability at adapter, operating and final
+publication boundaries. Goods stock, closed-service, tenant/grant/provider/version,
+fixed pricing, quota/replay and post-model safety remain enforced. Reactive CI now
+includes the new service PostgreSQL tests.79 focused passes at85.98% selected
+line/branch coverage; independent64 passes and scoped acceptance. Final full actual3.14.9 regression
+passes2,411 tests/5 live opt-in skips/43 warnings in1,059.29s;89.05% overall lines
+and94 browser cases. Actual PostgreSQL17.12 uses only a new disposable
+loopback cluster; existing sample/hosted data and history remain untouched.
+
+[Exact commands, test-design correction and limitations](evidence/reactive_services_2026-12-04.json).
+Wallet gas remains0 on all three chains. Organizer now confirms5December20:00UTC.
+No funding, signature, provider charge, public rollout or submission occurred.
+
 ## 2 December 2026 — interactive test preparation
 
 Starting HEAD/origin after fetch: `25055c0`; no runtime source change. Operator

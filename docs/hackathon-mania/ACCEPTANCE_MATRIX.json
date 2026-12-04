@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-02T04:19:02.262516+00:00",
+  "updated_utc": "2026-12-04T06:18:15.729559+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -108,7 +108,7 @@
         "tests/integration/test_qday_goods_orders_postgres.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain. Fresh4December read-only diagnostic confirms1tQDAY and5tUSD8 at the official6-decimal token contract on Aevum44005 for the confirmed buyer wallet. Balance is funding evidence only, not an invoice transfer/settlement.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
@@ -120,7 +120,8 @@
         "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json",
         "docs/hackathon-mania/QDAY_GOODS_ORDERS.md",
         "docs/hackathon-mania/evidence/qday_goods_orders_2026-11-28.json",
-        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json"
+        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json",
+        "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json"
       ],
       "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
       "blocker": "Optional atomic goods/stock/consent/settlement and protected wallet UI are implemented locally; authentic approved merchant terms, reviewed asset/router deployment, hosted migration/grants/legacy cutover/operations and genuine buyer-approved settlement remain.",
@@ -292,10 +293,11 @@
         "tests/commerce/test_reactive_wallet_routes.py",
         "tests/security/test_reactive_wallet_rpc.py",
         "tests/e2e/test_reactive_wallet_ui.py",
-        "tests/e2e/test_reactive_workspace_browser.py"
+        "tests/e2e/test_reactive_workspace_browser.py",
+        "tests/integration/test_reactive_services.py"
       ],
       "test_command": "",
-      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence. Foreground scheduling, private sample/dashboard/wallet workflow and scoped independent review are now implemented locally at cf21614. Read-only checks confirm selected chains but the prior wallet has zero native gas on all three. No genuine loop evidence follows.",
+      "observed_result": "Existing pinned Omni contracts and governed three-leg AI worker remain locally implemented. New strict duplicate/nonfinite/overflow RPC evidence guards pass112 focused tests91.65% scope coverage; independent runtime35 pass. Reproducible pinned compiler artifact CLI passes6 tests and independent6; existing local EVM suite passes. Artifacts are templates, not deployed pins. No actual origin/Reactive/callback transactions or runtime model inference; still not a completed qualifying loop. New local publisher/cooldown, unsigned deployment planner and operating-store checks are recorded separately; none is genuine deployed transaction evidence. Foreground scheduling, private sample/dashboard/wallet workflow and scoped independent review are now implemented locally at cf21614. Read-only checks confirm selected chains but the prior wallet has zero native gas on all three. No genuine loop evidence follows. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases.",
       "evidence_paths": [
         "docs/hackathon-mania/VERIFICATION_2026-11-20.md",
         "docs/hackathon-mania/evidence/qday_protocol_2026-11-27.json",
@@ -307,12 +309,14 @@
         "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
         "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json",
         "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
-        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json"
+        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
+        "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json"
       ],
       "verified_commit": "",
-      "blocker": "Fresh2December reads: confirmed wallet has no native gas on all three selected networks. Positive physical-stock assumptions reject zero-stock services and need regression-backed correction before source-kit use. Local runtime recovery and genuine receipt/model/operational gates remain.",
-      "next_action": "Operator completes private merchant application/source-kit draft import and faucet prerequisites; repair service availability, recover isolated runtime preserving history, then review exact wallet/model scope before genuine execution.",
-      "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
+      "blocker": "Selected Reactive wallet native gas remains0 on all three networks. Service correction is locally implemented/reviewed; isolated runtime recovery, actual preflight and specific approvals, real contract/receipt/model evidence, video and submission acceptance remain. Official cutoff now verified5December20:00UTC.",
+      "next_action": "Resolve correct-network faucet funding, recover reviewed isolated runtime, prepare exact transaction/model approval scope, then genuine correlated execution and recording before the confirmed cutoff.",
+      "latest_local_guard_commit": "4a5a6b4"
     },
     {
       "id": "ALGO-EVENT-001",
@@ -957,10 +961,11 @@
         "tests/commerce/test_reactive_wallet_routes.py",
         "tests/security/test_reactive_wallet_rpc.py",
         "tests/e2e/test_reactive_wallet_ui.py",
-        "tests/e2e/test_reactive_workspace_browser.py"
+        "tests/e2e/test_reactive_workspace_browser.py",
+        "tests/integration/test_reactive_services.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed.",
+      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
@@ -969,12 +974,14 @@
         "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md",
         "docs/hackathon-mania/evidence/reactive_foreground_checkpoint_2026-11-30.json",
         "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
-        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json"
+        "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
+        "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json"
       ],
-      "verified_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625",
-      "blocker": "Fresh2December reads: confirmed wallet has no native gas on all three selected networks. Positive physical-stock assumptions reject zero-stock services and need regression-backed correction before source-kit use. Local runtime recovery and genuine receipt/model/operational gates remain.",
-      "next_action": "Operator completes private merchant application/source-kit draft import and faucet prerequisites; repair service availability, recover isolated runtime preserving history, then review exact wallet/model scope before genuine execution.",
-      "latest_local_guard_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625"
+      "verified_commit": "4a5a6b4",
+      "blocker": "Selected Reactive wallet native gas remains0 on all three networks. Service correction is locally implemented/reviewed; isolated runtime recovery, actual preflight and specific approvals, real contract/receipt/model evidence, video and submission acceptance remain. Official cutoff now verified5December20:00UTC.",
+      "next_action": "Resolve correct-network faucet funding, recover reviewed isolated runtime, prepare exact transaction/model approval scope, then genuine correlated execution and recording before the confirmed cutoff.",
+      "latest_local_guard_commit": "4a5a6b4"
     },
     {
       "id": "TERMINAL3-SDK-READ-001",
