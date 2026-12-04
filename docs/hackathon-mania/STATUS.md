@@ -1,5 +1,17 @@
 # Hackathon Mania status
 
+## Submission handoff audit — 4 December 2026, 09:16 UTC
+
+Fresh bounded RPC checks still observe native gas0/pending nonce0 on Base Sepolia,
+Lasna and Unichain Sepolia. No transaction/model call or public change occurred.
+Prepared an ordered [delivery guide](submissions/reactive/DELIVERY.md), updated
+eligibility/checklist and conditional narration script, and a local source/Git-bundle
+handoff. It is **not submission-ready**: genuine loop/model evidence, exact review
+and approvals, approved public candidate/CI/video and submission remain missing.
+Prior local runtime tests remain valid because this increment changes documents
+only; no unnecessary full rerun or new production acceptance is claimed.
+[Read-only audit and scope](evidence/reactive_submission_audit_2026-12-04.json).
+
 ## Current Reactive activation checkpoint — 4 December 2026
 
 Local runtime **01845af** on `hackathon-mania` passes **2,491 tests /5 live opt-in

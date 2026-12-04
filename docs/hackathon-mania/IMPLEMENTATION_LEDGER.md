@@ -1,3 +1,16 @@
+## 4 December 2026 — submission handoff and fresh funding check
+
+Documentation-only increment after4e65290: completed delivery/index steps, corrected
+eligibility cutoff, separated official submission gates from hosted production
+acceptance, and added conditional narration. Fresh9 fixed-RPC reads confirm gas0
+and pending nonce0 on all3selected chains. Preparing exact tracked-source ZIP and
+local Git bundle/manifest, excluding ignored private state. No inference, signing,
+chain write, push, deployment or submission. Local2,491/568 overlapping checks
+remain runtime01845af evidence. Next: funding, authentic preflight/exact approvals
+and the genuine loop, followed by reviewed public source/video and submission.
+[Audit](evidence/reactive_submission_audit_2026-12-04.json) ·
+[Delivery](submissions/reactive/DELIVERY.md).
+
 ## 4 December 2026 — browser recovery, bounded inspection and security patch
 
 Branch hackathon-mania; runtime01845af, following cd9d62d and164436a. Added

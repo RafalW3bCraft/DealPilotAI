@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04T08:15:03.970208+00:00",
+  "updated_utc": "2026-12-04T09:18:52.680330+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -319,7 +319,8 @@
         "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
         "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
         "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
-        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_submission_audit_2026-12-04.json"
       ],
       "verified_commit": "",
       "blocker": "Selected-network native gas0 at latest actual read. Full fee/service trust review and exact wallet/model approvals, genuine correlated transaction/model execution, matching public candidate/CI and actual video/submission remain. Local profile/sign-in and named scoped reviews now pass; prior pending statements are historical.",
@@ -995,7 +996,8 @@
         "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
         "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
         "docs/hackathon-mania/evidence/reactive_operator_preparation_2026-12-04.json",
-        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_submission_audit_2026-12-04.json"
       ],
       "verified_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
       "blocker": "Selected-network native gas0 at latest actual read. Full fee/service trust review and exact wallet/model approvals, genuine correlated transaction/model execution, matching public candidate/CI and actual video/submission remain. Local profile/sign-in and named scoped reviews now pass; prior pending statements are historical.",

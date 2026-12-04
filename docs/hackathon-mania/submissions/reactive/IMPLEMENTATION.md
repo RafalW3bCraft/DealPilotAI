@@ -1,5 +1,17 @@
 # Implemented scope
 
+## Current local runtime01845af — 4 December 2026
+
+Adds bounded whole-plan recompilation and fixed-RPC inspection, exact official
+debt/reserves/pricing views, browser-compatible5080 configuration and correct
+zero-stock service presentation. The independently reviewed0.4.7 HTML-cleaner
+patch is included. Fresh canonical regression:2,491pass/5live opt-in skips;
+Reactive568overlapping passes,90.20% selected lines+branches. Actual local restore
+and operator-reported sign-in pass. No actual contract loop or linked model run
+follows. [Evidence](../../evidence/reactive_activation_preparation_2026-12-04.json)
+and [ordered delivery steps](DELIVERY.md) supersede older pending local-review and
+sign-in statements below; those descriptions remain historical.
+
 ## Operator preparation — 4 December 2026
 
 97422f2 adds the explicit original source-kit evaluation service and CLI for
