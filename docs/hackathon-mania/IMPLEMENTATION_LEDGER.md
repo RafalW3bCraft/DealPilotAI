@@ -1,3 +1,23 @@
+## 4 December 2026 — explicit service profile and unsigned-plan operator command
+
+Branch hackathon-mania; runtime checkpoint **97422f2**. Added explicit source-kit
+evaluation selection, retained owner/catalog verification and startup-derived store
+slug in commerce/reactive_sample.py and scripts/run_reactive_profile.py. Added
+scripts/plan_reactive.py: strict bounded input, pinned compiler verification, exact
+six intents, Python journal validation, stripped child environment, private/new
+output only; signing stays disabled. Extended PostgreSQL/security/CI tests and
+operator/judge instructions. Cable manifest pinned against actual efa1f6e.
+
+Tests:63 focused/92.44% selected lines+branches;521 prepared Reactive/89.86%, eight
+browser cases;22 Node build/deployment and local contract checks. An initial direct
+contract command omitted NODE_PATH and failed with Cannot find module solc; the
+documented package configuration resolves it, with no dependency/source change.
+Root review completed; independent review blocked by agent workspace credits.
+No chain transaction/model call, real profile provisioning, push or deployment.
+Next: correct-network gas, recover private runtime/history and sign-in, perform
+trusted live preflight and exact approvals, then genuine loop/model verification.
+[Evidence](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Reactive operating checkpoint — 30 November 2026
 
 ## 4 December 2026 — service availability correction

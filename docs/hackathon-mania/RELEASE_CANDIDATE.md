@@ -1,5 +1,21 @@
 # Release candidates and deployed staging
 
+## Local Reactive operator preparation — 4 December 2026
+
+Source **97422f2**, branch hackathon-mania, remains local. Explicit service
+evaluation profile, retained-catalog isolation and recompiling unsigned-plan CLI
+pass63 focused cases at92.44% selected lines+branches. Prepared Reactive scope
+passes521 cases at89.86%, including eight browser cases; Node build/deployment22
+and contract local-EVM checks pass. No new full-codebase run or remote CI claimed.
+Root diff/security review completed; new independent review remains pending.
+
+This is a **blocked submission candidate**, not production acceptance. Correct
+testnet funding, recovered isolated runtime/sign-in, trusted live preflight,
+explicit wallet/model approvals, actual correlated chain/model evidence,
+independent review and final public source/video/submission remain. No image,
+deployment, traffic promotion, public payment activation or Flagsmith change.
+[Exact evidence](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Local Reactive foreground candidate — 30 November 2026
 
 `cf21614` contains the foreground worker, migration 017, private sample dashboard

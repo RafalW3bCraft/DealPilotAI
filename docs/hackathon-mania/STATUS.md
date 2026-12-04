@@ -1,5 +1,28 @@
 # Hackathon Mania status
 
+## Operator preparation checkpoint — 4 December 2026, 06:44UTC funding check
+
+Local source **97422f2** adds an explicit isolated website source-kit service
+catalog and a safe offline deployment-plan command. Existing cable profiles retain
+their original manifest; another catalog/owner cannot overwrite them. Serving
+derives the store from retained identity. Plans recompile the pinned Omni source,
+validate all six intents and remain unsigned/inactive.
+
+Prepared Reactive regression: **521 passed, 89.86% selected lines+branches**,
+including eight browser cases. Focused profile/planner: **63 passed, 92.44%**;
+22 Node build/deployment cases and contract authorization/deduplication pass on
+the local EVM. Counts overlap; the prior2,411-pass full regression belongs to
+4a5a6b4. New independent review remains unperformed after agent-credit failure.
+[Exact commands, initial invocation error and limits](evidence/reactive_operator_preparation_2026-12-04.json).
+
+Fresh reads still find native gas0/pending nonce0 on Base Sepolia, Lasna and
+Unichain Sepolia. **Not submission-ready:** recovered isolated runtime/sign-in,
+trusted live preflight and concrete approvals, genuine chain/model loop,
+independent review, public candidate/CI and under-three-minute video remain.
+No historical data/profile was reset; no live model/chain write, push, deployment,
+payment activation, submission or Flagsmith traffic occurred. Deadline is
+**5 December2026,20:00UTC**. [Operator instructions](REACTIVE_LOCAL_OPERATOR.md).
+
 ## Current recheck — 4 December 2026
 
 Read-only checks at05:53UTC: Base Sepolia, Unichain Sepolia and Lasna each show

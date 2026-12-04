@@ -1,5 +1,19 @@
 # Security and operational limits
 
+## Operator preparation97422f2
+
+The new CLI authenticates compiler artifacts by recompilation rather than trusting
+caller-supplied hashes. It validates the complete unsigned plan using the wallet
+journal schema, creates a new mode600 file in an operator-owned mode700 directory
+and rejects symlinks, hardlinked input, duplicate fields and inherited Node
+preloads. No RPC/signing/preflight approval is performed. Filesystem checks assume
+an operator-controlled directory; they do not isolate a concurrently malicious
+same-user process. Source-kit profile selection is explicit on initialization;
+serving derives retained scope and cannot change ownership/catalog. All payments
+stay off. New root security/diff review is complete; independent review is pending
+after agent workspace credit failure. Prior independent acceptance below applies
+to its named historical source, not this increment.
+
 The `cf21614` foreground/private extension has scoped independent acceptance after
 fixing actual-spend budget accounting and persistent REVIEW display precedence.
 It uses PostgreSQL worker fencing, immutable search history and a private local

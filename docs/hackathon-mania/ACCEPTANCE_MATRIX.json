@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04T06:18:15.729559+00:00",
+  "updated_utc": "2026-12-04T06:47:23.549882+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -314,8 +314,8 @@
         "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json"
       ],
       "verified_commit": "",
-      "blocker": "Selected Reactive wallet native gas remains0 on all three networks. Service correction is locally implemented/reviewed; isolated runtime recovery, actual preflight and specific approvals, real contract/receipt/model evidence, video and submission acceptance remain. Official cutoff now verified5December20:00UTC.",
-      "next_action": "Resolve correct-network faucet funding, recover reviewed isolated runtime, prepare exact transaction/model approval scope, then genuine correlated execution and recording before the confirmed cutoff.",
+      "blocker": "Confirmed wallet still native0/nonce0 on Base Sepolia, Lasna and Unichain Sepolia at 4Dec06:44UTC. Isolated profile recovery, trusted aggregate preflight, concrete wallet/model approvals and actual correlated chain/model execution remain. Offline planning and test passes are not deployment evidence.",
+      "next_action": "Obtain correct-network test gas, inspect retained local history and restore the reviewed isolated profile; approve exact fresh deployment/fee manifests before wallet execution.",
       "latest_local_guard_commit": "4a5a6b4"
     },
     {
@@ -942,7 +942,8 @@
         "web/reactive_wallet.py",
         "templates/reactive_workspace.html",
         "templates/reactive_wallet.html",
-        "static/js/reactive_wallet.js"
+        "static/js/reactive_wallet.js",
+        "scripts/plan_reactive.py"
       ],
       "test_files": [
         "tests/commerce/test_reactive_verified_loop.py",
@@ -962,10 +963,12 @@
         "tests/security/test_reactive_wallet_rpc.py",
         "tests/e2e/test_reactive_wallet_ui.py",
         "tests/e2e/test_reactive_workspace_browser.py",
-        "tests/integration/test_reactive_services.py"
+        "tests/integration/test_reactive_services.py",
+        "tests/security/test_reactive_plan_cli.py",
+        "tests/integration/test_reactive_sample_catalog.py"
       ],
       "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py -q",
-      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases.",
+      "observed_result": "Runtime cf21614 implements fenced foreground polling, durable correlation/restart progress, schema017, isolated labelled sample profile, private verified-session dashboard and reviewed-step wallet journal/UI. Prepared CI passed locally474 tests at89.74% selected lines+branches before final UI fix; corrected final workspace/browser scope25 passes. Scoped independent worker/store/wallet review accepted final corrections. Actual local PG and Firebase Admin owner lookup pass; three disclosed synthetic products visible, no operator browser session or chain/model execution claimed. Parallel regressions were interrupted under severe host memory pressure/browser timeouts. Final serial actual3.14.9 passes2397 tests/5 live opt-in skips/43 warnings in596.22s,89.08% overall lines,94 browser cases. Current full3.13 acceptance not claimed. 4December: positive-stock service defect fixed locally at4a5a6b4 using authoritative availability;79 focused tests at85.98% selected lines+branches and independent64 overlapping passes/scoped acceptance. Actual selected-network native balances remain0. No genuine chain/model loop or hosted activation; final full actual3.14.9 passes2411 tests/5 live opt-in skips/43 warnings,89.05% overall lines and94 browser cases. 4Dec97422f2: explicit source-kit evaluation profile and offline recompiling plan CLI; prepared Reactive scope521pass at89.86% selected lines+branches; focused63pass at92.44%. Real PostgreSQL/browser/compiler/localEVM, synthetic chain/model/wallet identity only. New independent review pending.",
       "evidence_paths": [
         "docs/hackathon-mania/REACTIVE_WORKFLOW.md",
         "docs/hackathon-mania/evidence/reactive_advice_2026-11-28.json",
@@ -976,9 +979,10 @@
         "docs/hackathon-mania/REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md",
         "docs/hackathon-mania/evidence/reactive_interactive_preflight_2026-12-02.json",
         "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
-        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
+        "docs/hackathon-mania/evidence/reactive_operator_preparation_2026-12-04.json"
       ],
-      "verified_commit": "4a5a6b4",
+      "verified_commit": "97422f218bac53efff1bc9c9873023a7d8707e7c",
       "blocker": "Selected Reactive wallet native gas remains0 on all three networks. Service correction is locally implemented/reviewed; isolated runtime recovery, actual preflight and specific approvals, real contract/receipt/model evidence, video and submission acceptance remain. Official cutoff now verified5December20:00UTC.",
       "next_action": "Resolve correct-network faucet funding, recover reviewed isolated runtime, prepare exact transaction/model approval scope, then genuine correlated execution and recording before the confirmed cutoff.",
       "latest_local_guard_commit": "4a5a6b4"

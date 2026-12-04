@@ -1,5 +1,18 @@
 # Submission dashboard — 30 November 2026 UTC
 
+## Latest Reactive candidate — 4 December 2026
+
+**Reactive Meets AI: BLOCKED for submission.** Local97422f2 adds the explicit
+source-kit evaluation catalog and safe unsigned-plan CLI. Prepared Reactive
+521pass/89.86% selected lines+branches; focused63pass/92.44%; Node22 build/deployment
+checks pass. No genuine execution or new independent release acceptance follows.
+At06:44UTC wallet native balances remain0 on Base Sepolia, Lasna and Unichain.
+Runtime recovery/sign-in, trusted live preflight, concrete wallet/model approvals,
+full on-chain loop and real AI result, independent review, public candidate/CI,
+video and actual form submission remain. **Deadline5Dec20:00UTC** is organizer
+confirmed. No push/deployment; Flagsmith remains frozen.
+[Evidence](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Current recheck — 4 December 2026
 
 Read-only checks at05:53UTC: Base Sepolia, Unichain Sepolia and Lasna each show

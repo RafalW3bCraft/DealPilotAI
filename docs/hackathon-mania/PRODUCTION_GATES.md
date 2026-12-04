@@ -1,5 +1,16 @@
 # Production and submission gates
 
+## Operator preparation97422f2 — 4 December 2026
+
+Local source-kit profile and offline deployment-plan preparation pass their
+focused and521-case Reactive checks. They grant no hosted, financial or sponsor
+execution acceptance. Current selected-network gas is0; private runtime recovery,
+fresh sign-in, trusted live preflight, exact wallet/model approvals, genuine
+chain/model evidence, independent review and operational acceptance remain.
+No new image/deployment or public-payment activation. The prior service-only
+independent review does not accept this new operator increment.
+[Exact scope](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## 4 December 2026 — current gates and service correction
 
 The confirmed wallet has **1tQDAY and5tUSD8 on Aevum44005**, matching the earlier

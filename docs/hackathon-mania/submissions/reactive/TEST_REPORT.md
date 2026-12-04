@@ -1,5 +1,17 @@
 # Verification scope
 
+## Operator preparation97422f2 — 4 December 2026
+
+Prepared Reactive scope: **521 passed in206.10s,89.86% selected lines+branches**,
+including eight Chromium cases. Profile/planner focus: **63 passed in8.53s,92.44%**.
+Both scopes exceed their85% gate; counts overlap. Node build/deployment22 cases
+pass, and contract authorization/deduplication passes on the isolated local EVM.
+These use real PostgreSQL/compiler/browser infrastructure and synthetic
+identity/chain/model/wallet data. No new full-codebase, hosted or remote-CI result,
+real model call, genuine chain loop or independent review is claimed. The initial
+direct contract-test command's missing module path and its corrected rerun are
+recorded with all exact commands in the [evidence](../../evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Service correction — 4 December 2026
 
 Runtime `4a5a6b4` fixes zero-stock service availability without relaxing goods

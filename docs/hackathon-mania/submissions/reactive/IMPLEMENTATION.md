@@ -1,5 +1,16 @@
 # Implemented scope
 
+## Operator preparation — 4 December 2026
+
+97422f2 adds the explicit original source-kit evaluation service and CLI for
+recompiling/validating unsigned deployment plans. Retained profile identity fixes
+the selected store; existing cable profiles cannot be overwritten. The service
+uses zero physical stock and no commercial delivery promise. Planner inputs,
+paths, bytecode provenance, caps and private outputs are checked; signing remains
+disabled. Prepared Reactive521pass; focused63pass; no actual execution or new
+independent release acceptance. See [operator guide](../../REACTIVE_LOCAL_OPERATOR.md)
+and [evidence](../../evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Latest local correction — 4 December 2026
 
 `4a5a6b4` uses authoritative catalog availability for zero-stock services at the

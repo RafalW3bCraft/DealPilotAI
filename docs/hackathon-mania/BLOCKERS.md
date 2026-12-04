@@ -1,5 +1,19 @@
 # Current blockers — 30 November 2026 UTC
 
+## Latest operator-code checkpoint — 4 December 2026
+
+97422f2 closes the explicit source-kit profile selection and standalone offline
+planning gaps:63 focused passes/92.44% selected combined coverage,521 prepared
+Reactive passes/89.86%,22 Node build/deployment passes and local contract checks.
+It does **not** close trusted live aggregate preflight, recovered private runtime
+and fresh sign-in, correct-network gas, specific wallet/model approvals, actual
+origin→Lasna→callback→model proof or publication/video/submission. At06:44UTC the
+confirmed wallet still has zero native gas on all three selected networks.
+New independent review is pending because the agent workspace ran out of credits;
+the earlier service-fix review does not transfer to this increment. No funds,
+provider call, hosted migration, push or deployment occurred. Public payments off.
+[Verified scope and next gates](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## 4 December 2026 — current gates and service correction
 
 The confirmed wallet has **1tQDAY and5tUSD8 on Aevum44005**, matching the earlier

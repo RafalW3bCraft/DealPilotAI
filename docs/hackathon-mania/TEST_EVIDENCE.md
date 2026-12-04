@@ -1,3 +1,23 @@
+## 4 December 2026 — operator preparation97422f2
+
+Actual Python3.14.9, Node22.23.5, pinned Omni3ade0dcf, task-owned PostgreSQL17.12:
+
+- Focused profiles/offline planner: **63 passed in8.53s,92.44% selected line+branch
+  coverage**, threshold85. Real disposable schemas; injected Firebase identity.
+- Prepared Reactive CI command: **521 passed in206.10s,89.86% selected line+branch
+  coverage**, threshold85; eight browser cases. This is local, not remote CI.
+- Final historical-manifest pin/CI YAML follow-up:41passed in1.14s (overlapping).
+- Node build/deployment:22passed in5.209s; compiler and isolated local EVM only.
+- Contract authorization/deduplication:pass with documented NODE_PATH. Initial
+  direct invocation failed MODULE_NOT_FOUND solc because that path was omitted.
+- Configured repository Ruff, changed-file compilation, pipcheck and diffcheck pass.
+
+No full-codebase rerun on this source; prior2,411-pass report remains specific to
+4a5a6b4. No live model/transaction evidence or new independent review follows from
+these checks. Root diff/security review completed; independent agent credit failure
+is retained as a review gate. No full new Gitleaks/type-check claim.
+[Commands, hashes, scope and failures](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Reactive operating checkpoint — 30 November 2026
 
 ## 4 December 2026 — service availability regression
