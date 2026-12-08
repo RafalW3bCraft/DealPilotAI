@@ -1,12 +1,8 @@
-# CoinMarketCap post draft — do not publish yet
+# CoinMarketCap Round 2 post draft
 
-Eligibility remains unconfirmed: the original CMC integration predates the
-round. The post must link the actual DoraHacks submission and demo and contain
-`#BuildwithCMC`; verify the final content against the running demo.
+Publish after reviewing the genuine demo and replacing both placeholders.
 
-> Building DealPilotAI for the #BuildwithCMC AI Agents track: a commerce advisor
-> that uses CoinMarketCap market data to help buyers understand asset-denominated
-> budgets while keeping merchant prices authoritative.
+> How much of the crypto market is Bitcoin today? DealPilotAI gives merchants a timestamped view of Bitcoin’s share of the market alongside USD asset quotes from CoinMarketCap. #BuildwithCMC
 >
-> Demo: [demo link]
-> Submission: [DoraHacks link]
+> Demo: [video URL]
+> Entry: [DoraHacks URL]
