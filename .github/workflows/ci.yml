@@ -50,15 +50,19 @@ jobs:
       - name: Exercise contract authorization and callback deduplication
         env:
           REACTIVE_LIB: ${{ github.workspace }}/.vendor/reactive-lib-omni
-        run: npm --prefix integrations/reactive test
+        run: |
+          npm --prefix integrations/reactive test
+          npm --prefix integrations/reactive run test:deployment
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
       - name: Install and audit pinned read-only verifier
         run: |
-          python -m pip install -r requirements-dev.txt -r requirements-reactive.txt
+          python -m pip install --only-binary=:all: -r requirements.txt
           python -m pip check
-          python -m pip_audit -r requirements-reactive.txt
+          python -m pip_audit -r requirements.txt
+      - name: Install Chromium for private operator journeys
+        run: python -m playwright install --with-deps chromium
       - name: Verify correlation, governed inference, restart and authorization
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
@@ -66,9 +70,29 @@ jobs:
           python -m pytest tests/commerce/test_reactive_verified_loop.py
           tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py
           tests/commerce/test_reactive_advisor.py
+          tests/commerce/test_reactive_discovery.py
+          tests/commerce/test_ai_completion_observation.py
+          tests/integration/test_reactive_operations_postgres.py
+          tests/integration/test_reactive_operating_advice.py
+          tests/integration/test_reactive_post_inference.py
+          tests/integration/test_reactive_foreground.py
+          tests/integration/test_reactive_foreground_store.py
+          tests/integration/test_reactive_workspace.py
+          tests/security/test_reactive_foreground_cli.py
+          tests/security/test_reactive_sample_profile.py
+          tests/security/test_reactive_wallet_rpc.py
+          tests/commerce/test_reactive_wallet.py
+          tests/commerce/test_reactive_wallet_routes.py
+          tests/e2e/test_reactive_wallet_ui.py
+          tests/e2e/test_reactive_workspace_browser.py
           --cov=integrations.reactive.verified_loop --cov=integrations.reactive.runtime
           --cov=integrations.reactive.advisor --cov=commerce.reactive_advice
-          --cov=scripts.reactive_advice --cov-fail-under=85
+          --cov=integrations.reactive.discovery --cov=commerce.reactive_operations
+          --cov=commerce.reactive_foreground --cov=commerce.reactive_foreground_store
+          --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc
+          --cov=web.reactive_workspace --cov=web.reactive_wallet
+          --cov=scripts.reactive_advice --cov=scripts.reactive_foreground
+          --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:reactive-workflow-coverage.xml
           --junitxml=reactive-workflow-junit.xml -q
       - uses: actions/upload-artifact@v4
@@ -134,11 +158,12 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install core pins and optional verifier
-        run: python -m pip install -r requirements-dev.txt -r requirements-qday.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
       - name: Check optional dependency consistency and vulnerabilities
         run: |
           python -m pip check
-          python -m pip_audit -r requirements-qday.txt
+          python -m pip_audit -r requirements.txt
       - name: Install Chromium for the optional wallet journeys
         run: python -m playwright install --with-deps chromium
       - name: Exercise real local signatures and database replay boundaries
@@ -166,8 +191,12 @@ jobs:
           retention-days: 14
 
   test:
-    name: Python 3.14 checks
+    name: Python ${{ matrix.python-version }} checks
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
     services:
       postgres:
         image: postgres:17
@@ -197,15 +226,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: |
-            requirements-dev.txt
-            requirements.lock
-            requirements-reactive.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install pinned dependencies and test tools
-        run: python -m pip install -r requirements-dev.txt -r requirements-reactive.txt
+        run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
 
       - name: Compile
         run: python -m compileall -q .
@@ -222,6 +249,7 @@ jobs:
       - name: Tests and coverage
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
+          TELEGRAPH_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
         run: >-
           python -m pytest --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations
           --cov-fail-under=80
@@ -239,7 +267,7 @@ jobs:
           --junitxml=access-retention-junit.xml
 
       - name: Dependency vulnerability audit
-        run: python -m pip_audit -r requirements.lock
+        run: python -m pip_audit -r requirements.txt
 
       - name: Private procurement quote ownership and preparation (no T3 requests)
         env:
@@ -257,7 +285,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: python-test-evidence
+          name: python-test-evidence-${{ matrix.python-version }}
           path: |
             junit.xml
             coverage.xml
@@ -343,14 +371,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: |
-            requirements.lock
-            requirements-dev.txt
-            requirements-cortensor.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install constrained SDK and test dependencies
         run: |
-          python -m pip install -r requirements-dev.txt -r requirements-cortensor.txt
+          python -m pip install --only-binary=:all: -r requirements.txt
           python -m pip check
           python -c "from importlib.metadata import version; assert version('openminion') == '0.1.22'"
 
@@ -363,7 +388,7 @@ jobs:
           --junitxml=cortensor-contracts.xml
 
       - name: Audit optional runtime
-        run: python -m pip_audit -r requirements-cortensor.txt
+        run: python -m pip_audit -r requirements.txt
 
       - name: Upload SDK contract evidence
         if: always()
@@ -400,9 +425,9 @@ jobs:
           python-version: '3.14'
       - name: Install and check pinned optional SDK
         run: |
-          python -m pip install -r requirements-dev.txt -r requirements-flagsmith.txt
+          python -m pip install --only-binary=:all: -r requirements.txt
           python -m pip check
-          python -m pip_audit -r requirements-flagsmith.txt
+          python -m pip_audit -r requirements.txt
           python -m playwright install --with-deps chromium
       - name: Test event isolation, failure recovery, PostgreSQL and rendered presentation
         run: >-

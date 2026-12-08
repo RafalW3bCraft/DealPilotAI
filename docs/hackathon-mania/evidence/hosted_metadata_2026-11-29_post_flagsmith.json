@@ -1,0 +1,57 @@
+{
+  "checked_at_utc": "2026-11-29T13:10:49.538400+00:00",
+  "read_only": true,
+  "operation": "Cloud Run service revision/image/traffic metadata only",
+  "exit_code": 1,
+  "project": "dealpilotai-hackathon-261126",
+  "service": "dealpilotai-staging",
+  "result": "Metadata could not be inspected with available CLI authentication/access.",
+  "owner_account_follow_up": {
+    "checked_at_utc": "2026-11-29T13:14:58.830495+00:00",
+    "scope": "Same read-only metadata with previously authorized project owner explicitly selected; no account/default configuration change",
+    "exit_code": 0,
+    "observation": {
+      "status": {
+        "latestReadyRevisionName": "dealpilotai-staging-00038-kow",
+        "traffic": [
+          {
+            "percent": 100,
+            "revisionName": "dealpilotai-staging-00038-kow"
+          }
+        ]
+      }
+    }
+  },
+  "revision_follow_up": {
+    "checked_at_utc": "2026-11-29T13:15:42.828778+00:00",
+    "read_only": true,
+    "exit_code": 0,
+    "observation": {
+      "metadata": {
+        "labels": {
+          "app-git-sha": "45d30c7",
+          "cloud.googleapis.com/location": "us-central1",
+          "run.googleapis.com/startupProbeType": "Default",
+          "serving.knative.dev/configuration": "dealpilotai-staging",
+          "serving.knative.dev/configurationGeneration": "19",
+          "serving.knative.dev/route": "dealpilotai-staging",
+          "serving.knative.dev/service": "dealpilotai-staging",
+          "serving.knative.dev/serviceUid": "a949a967-edf8-4ae9-9275-dcc3b61859c7"
+        },
+        "name": "dealpilotai-staging-00038-kow"
+      },
+      "status": {
+        "imageDigest": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:65d3e8c150563ec1c279177bd1cf457ffb20f8c5dfe18ad77ebaf2b702cc4351"
+      }
+    }
+  },
+  "provenance_note": {
+    "current_revision": "dealpilotai-staging-00038-kow",
+    "traffic_percent": 100,
+    "image_matches_saved_release_evidence": "docs/hackathon-mania/evidence/qday_wallet_proofs_2026-11-28.json",
+    "recorded_image_source_commit": "7878875e7a637c67e13b27716c36a40128bbfd29",
+    "inherited_app_git_sha_label": "45d30c7",
+    "label_is_not_current_image_provenance": true,
+    "limitation": "Current digest matches saved release evidence; no fresh bitwise image rebuild or runtime session/payment verification. Source label should be corrected at the next approved deployment."
+  }
+}

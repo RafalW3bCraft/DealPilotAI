@@ -40,3 +40,33 @@ fixed genesis clock; it reads no operator wallet or RPC configuration. Verify th
 checked-out SDK revision when using an existing clone, and run
 `npm audit --prefix integrations/reactive --audit-level=low`. Neither the package
 nor the test contacts a chain or deploys outside the local in-memory EVM.
+
+The separate offline build command emits compiler artifacts without creating an
+EVM, accounts or transactions. With the pinned checkout and installed packages
+above, choose a new absolute output path in a trusted local directory:
+
+```sh
+npm run build --prefix integrations/reactive -- \
+  --library /tmp/dealpilot-reactive-lib-omni \
+  --output /tmp/dealpilot-reactive-artifacts.json
+REACTIVE_LIB=/tmp/dealpilot-reactive-lib-omni npm run test:build --prefix integrations/reactive
+```
+
+The JSON contains the three contract ABIs, creation bytecode, runtime **templates**,
+immutable and link references, exact compiler version, compiler `soljson.js`
+SHA-256, explicit compiler settings and their SHA-256, contract source hashes,
+import hashes, and the pinned Omni revision. The settings hash covers recursively
+key-sorted compact JSON. Identical inputs produce identical bytes; timestamps and
+machine-specific paths are excluded. This is reviewable compiler output, not an
+audit or deployed evidence. Constructor immutables must be patched during actual
+deployment; a template hash cannot supply the worker's deployed runtime pin.
+The eventual deployed code and constructor configuration require separate review.
+
+The build requires a clean pinned library `src`, including no ignored or untracked
+files, and checks every import's contents against its pinned Git blob. Imports
+cannot traverse paths or follow symlinks. The output must be a new file: existing
+files, symlinks and symlink parents are rejected. Use an operator-controlled local
+directory; these path checks do not isolate it from concurrent replacement by
+another local process. The build never loads `.env`, wallets, RPC configuration,
+deployment tools or inference providers. Package script additions do not change
+the dependency graph or require lockfile changes.

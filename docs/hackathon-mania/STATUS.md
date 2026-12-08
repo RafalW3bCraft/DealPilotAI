@@ -1,5 +1,375 @@
 # Hackathon Mania status
 
+## Interactive Reactive completion — 2 December 2026
+
+Fresh fetch: HEAD and origin/hackathon-mania both `25055c0`; no source push in
+this session. Hosted HTTPS health/readiness return 200; public catalog is empty.
+Operator confirmed the existing public wallet and chose an **unpublished hosted
+merchant/product draft**, using the existing verified identity. Fresh read-only
+checks find zero native gas and nonce0 on Base Sepolia, Lasna and Unichain Sepolia.
+
+Prepared a real original website/web-app starter source ZIP and validated inactive
+zero-stock service JSON/CSV. Desktop/mobile Chromium brief generation, untrusted
+text, no-overflow and copy/fallback checks pass; no external requests. No hosted
+organization/product was created or published. The temporary local server is
+stopped and old temporary DB/runtime files are unavailable; private configuration
+and persistent Python3.14 remain. Recovery must preserve any retained history.
+
+Found a remaining code gap: Reactive's positive-stock checks reject zero-stock
+services. Plan availability/closed-service/post-model/authority regressions before
+using the source-kit service in the loop; do not invent physical stock. The new
+[interactive runbook](REACTIVE_INTERACTIVE_RUNBOOK_2026-12-02.md) defines merchant,
+funding, exact transaction approvals, real receipts/model evidence and submission.
+[Today's observations](evidence/reactive_interactive_preflight_2026-12-02.json).
+
+Telegraph Season II is **closed**: current rules retain1Dec23:59UTC and explicitly
+say December challenges do not extend it. Reactive remains the active first target
+with published5Dec end; exact portal cutoff still requires confirmation. No real
+transactions, model calls, new deployment, publication or submission occurred.
+Earlier checkpoints below describe their own dates and environments.
+
+## Reactive foreground and private workflow — 30 November 2026
+
+Runtime source `cf21614` is local on `hackathon-mania`. Implemented fenced
+foreground polling, durable restart/search progress, optional migration 017,
+isolated sample catalog, private authenticated dashboard and reviewed-step wallet
+journal/UI. Wallet receipts require canonical transaction/runtime checks and
+retain actual execution, L1 and operator fees; unknown sends never auto-retry.
+Independent scoped review accepted the worker, store and final wallet corrections;
+a reproduced dashboard REVIEW-masking defect is fixed. Prepared Reactive CI passed
+locally: **474 tests, 89.74% selected line/branch coverage**. The final corrected
+workspace/browser scope passed **25 tests**. These scopes overlap.
+
+The sample server is at `http://127.0.0.1:5061`; health/readiness return 200,
+three clearly disclosed sample items are visible, unsigned users cannot enter the
+workspace, and public AI calls remain disabled. Real Firebase Admin lookup and
+local PostgreSQL initialization passed; fresh user browser sign-in is still
+unverified. The prior wallet has **zero native gas on all three selected networks**.
+
+Two concurrent broad runs were interrupted after host memory pressure and browser
+timeouts; they are **not passing full regressions**. The final single-process
+actual Python 3.14.9 run passed **2,397 tests /5 live opt-in skips /43 warnings in
+596.22s, 89.08% overall lines**, including **94 browser cases**. The current broad
+3.13 run remains interrupted; its scoped checks are recorded separately. No funds, chain writes, model calls, publication, new hosted
+deployment or Flagsmith traffic occurred. Genuine preflight, concrete wallet/model
+approval, full chain/model evidence and operating acceptance remain. Hosted
+4d943dc/00044 and public payment flags are unchanged.
+
+[Exact evidence and failures](evidence/reactive_foreground_checkpoint_2026-11-30.json)
+· [Private operator guide](REACTIVE_LOCAL_OPERATOR.md).
+Earlier checkpoints below remain historical where they differ.
+
+## Reactive operating checkpoint — 30 November 2026
+
+Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies
+now contain 160 unchanged pins. Fresh actual Python 3.13.5 and 3.14.9 installations
+pass dependency consistency and 224 SDK/projection contracts each. Runtime images
+still project the original 114 core pins (131 with QDay). Projection contracts 22
+pass at 97.22% selected line/branch coverage; known-vulnerability audit is clear.
+
+Implemented immutable operating deployments, expiring/revocable grant epochs,
+atomic discovery cursors and leases, append-only observations/reconciliation, and
+claim/queue/quota binding. Fixed runtime role/catalog write privileges, stale
+catalog publication after post-model checks, and legacy-worker cutover bypass.
+The operating schema is additive 016; 014 is unchanged. Actual disposable PG 17
+backup/restore and direct restricted LOGIN tests pass. Final affected integration
+scope: 15 passes; discovery: 28 passes at 87.69% selected line/branch coverage.
+[Commands, earlier failures, hashes and limits](evidence/reactive_operating_checkpoint_2026-11-30.json).
+
+Discovery uses bounded fixed endpoint/contract/topic filters and a shared 500-read,
+15-minute soft budget. These are components, not a completed foreground watcher.
+Scheduling/search progress, private wallet setup and result UI, isolated sample
+profile, L2 surcharge preflight and genuine authorized execution remain engineering
+and external gates. New independent review is pending: delegated reviewers returned
+a workspace credit error. Native ECC skills work; standalone Codex CLI and the
+Chrome MCP executable remain unavailable. Playwright is the installed browser QA path.
+
+Final full local regressions pass on both actual Python versions: 2,151 passed,
+8 skipped and 44 warnings each; line coverage 89.07% (3.13) / 88.99% (3.14).
+Each includes 86 browser cases. Three skipped database cases subsequently pass
+separately on both interpreters; five live opt-in checks remain unrun.
+[Final verification](evidence/reactive_candidate_verification_2026-11-30.json).
+An earlier superseded full run was interrupted and is not counted as passed. No new source push, deployment, funding, wallet signature,
+external model call, sponsor transaction or Flagsmith experiment traffic occurred.
+Hosted 4d943dc/00044 remains unchanged; public payments remain disabled.
+
+## Reactive-first execution — 30 November 2026
+
+Approved [execution plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) now takes priority.
+REDc9ed702 established missingpublisher/dependency/store behavior. Originpublisher
+and60-secondtimestampcooldown now pass localEVM and independent review; existing
+callbackauth/dedup preserved. Independent genuinecompiler tests6pass.
+[Exact source/results/limits](evidence/reactive_publisher_2026-11-30.json).
+This is local contract engineering, not deployment or sponsor evidence. Parallel
+work: canonicalrequirements and newoperatingstore. No inference/funding/signing,
+hostedmigration/deploy or submission occurred. Hosted4d943dc/00044 unchanged.
+
+## Current verified release — 30 November 2026
+
+Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
+Free original toolkit downloads and bounded CMC parsing are released. Full local
+**1983 passed /5 explicit live skips /44 warnings,88.87% lines**; all7 exact-source
+CI jobs pass. Actual domain downloads, responsive browser states and old-to-new
+guest session/CSRF continuity pass. Independent scoped release review is clear.
+[Current release and remaining engineering](HOSTED_RELEASE_2026-11-30.md) ·
+[Exact evidence](evidence/staging_release_2026-11-30.json).
+Payments/hosted CMC remain off; catalog0. No remaining sponsor submission or
+whole-platform production readiness is claimed. Earlier dated entries below are
+historical where they differ. Runtime remains pinned even after docs-only commits.
+
+## 30 November — explicit cross-version CMC depth bound
+
+Exact-source CI46354067749 caught a Python3.14 mismatch:30k nesting parsed
+successfully although3.13 rejected it. Added iterative container-depth limit32
+and explicit32/33/429boundary regressions.90 scoped tests pass,91.72% combined
+coverage;6 standalone real Python3.14.9 parser probes pass. Old full run was
+interrupted at1509passes because its runtime was superseded, not marked complete.
+Old candidate00043-wif stays zero-traffic;00040-geq remains live pending corrected
+CI/full acceptance. No financial/provider/hosted flag is enabled.
+
+## 30 November 2026 — Public tools and CMC safety candidate
+
+Implemented `/tools` with three free original MIT ZIP resources, fixed download
+allowlist, digest/size verification, generic failure, attachment headers, strict
+CSP and responsive checksum details. Separate from merchant inventory/payments;
+operator-delegated store default is DealPilot Tools. Commercial drafts remain
+inactive; no fictitious stock, service payment or delivery SLA.
+
+CMC transport now bounds success/error reads at64KiB, closes responses, preserves
+429 under malformed/interrupted bodies, and contains decode failures. Shared exact
+price parsing bounds coefficient/scale/integral digits before formatting; bounded
+status conversion rejects fractional/tiny-underflow values. Independent review
+found and repaired numeric amplification and parser errors. **87 focused passes**,
+91.45% selected lines+branches;toolkits100%. Build/lint/pip/diff pass.
+[Candidate evidence](evidence/toolkits_cmc_hardening_2026-11-30.json).
+
+Full candidate/CI/hosted checks pending at this checkpoint. Previous hosted runtime
+remainsc9117cc/00040-geq. Public payments and CMC remain off. Genuine Telegraph
+receipts, chain evidence, paid offerings and operating acceptance remain open.
+
+## New product artifacts — 29 November 2026
+
+Built three actual editable digital kits at [offering drafts](../pilot/offerings/README.md)
+from original Markdown/CSV materials, with ZIPs, MIT notices, per-file/archive
+hashes and matching catalog CSV/JSON. Proposed USD prices are 5/9/15; no market
+validation or merchant approval is implied. Existing validators accept all three;
+20 focused catalog/service regressions pass. [Evidence](../pilot/offerings/VALIDATION.json).
+
+All listings are inactive manual services, closed to requests, with zero physical
+stock. No merchant organization, database record, hosted catalog or payment flag
+was changed. Merchant identity, approved terms/capacity/channel and prices remain
+open. Current QDay physical-goods checkout rejects services; these artifacts do
+not satisfy its authentic goods, recipient, token terms or settlement gates.
+Next: review the concrete kits and agree merchant delivery terms; keep services
+out of QDay until a separately reviewed applicable payment workflow exists.
+The deployed runtime and acceptance below are unchanged by these artifact files.
+
+## Latest verified hosted checkpoint — 29 November 2026
+
+Source **`c9117cc`** is pushed and deployed to **https://ifdeal.tech**, revision
+**`dealpilotai-staging-00040-geq`**, 100% traffic; Firebase Hosting deployment succeeds.
+Readiness now checks enabled account storage and each configured payment rail.
+49 affected tests pass; selected readiness coverage 100% lines/branches;
+independent review has no blocking finding for the limited staging profile.
+Full local **1,939 passed / 5 live opt-in skips / 45 warnings; 88.68% lines**.
+[Exact-source CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46289712719)
+passes all 7 jobs. Actual domain guest-session/CSRF continuity and desktop/mobile
+checks pass. Backups verified; existing SQL deletion protection enabled.
+
+[Current release, nine-target table and next tasks](HOSTED_RELEASE_2026-11-29.md) ·
+[Exact commands/provenance/results](evidence/staging_release_2026-11-29.json).
+Native ECC guidance and two independent scoped reviews were applied. Chrome
+connector unavailable; actual Playwright Chromium checks passed.
+
+Fresh bounded CMC HTTP 200 and cache reuse are recorded separately; current CMC
+feature is a reference panel, not yet a live-data-to-model agent workflow.
+Public payments remain **disabled** because authentic offerings/token terms,
+reviewed hosted financial cutover, independent receipts/actual chain settlement
+and operating acceptance are missing. No remaining sponsor entry or whole
+platform production readiness is claimed. Frozen Flagsmith results/media and the
+user task note are preserved. No new submission or financial transaction occurred.
+
+The dated entries below are historical where they differ, including earlier
+local-only, no-CI/no-deployment and 00038 observations. The runtime source above
+remains exact even when a later documentation-only commit is published.
+
+## Latest checkpoint — shared PostgreSQL escrow persistence
+
+Updated 2026-11-29T16:13:22.006526+00:00; source `54e06f8e39090751671f483108783cffdc35d4b8`,
+branch `hackathon-mania`; RED `dbc6759`. Native ECC TDD, security, verification and
+migration guidance applied with independent financial review.
+
+Implemented the [PostgreSQL escrow backend](TELEGRAPH_POSTGRES_STORE.md): existing
+policy reused behind closed SQL mapping, fixed write lock/READ COMMITTED, immutable
+history, exact payload/idempotency, schema drift and restricted-login acceptance.
+No runtime migration, implicit retry, SQLite fallback, public route or paid state.
+Actual isolated PostgreSQL tests: **58 passed**,96.70% selected lines+branches;
+independent17 adapter checks and10 actual DB checks pass. Counts overlap.
+Review corrected unlocked read-context writes and privileged session/membership
+escalation. Dump/restore preserves unresolved jobs/holds without authorizing replay.
+
+Full exact-runtime regression: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**.
+Actual isolated PostgreSQL17.12/UTF8 and Chromium; synthetic provider/identity/
+merchant/chain/model boundaries. Runtime source hashes unchanged during the run.
+[Exact commands and limitations](evidence/telegraph_postgres_2026-11-29.json).
+The older1,855-pass result below is historical. Compile/Ruff/pipcheck/locked audit and
+local-commit secret scan pass. Local Python3.13 differs from CI3.14; no new CI,
+push, deployment, real provider charge, wallet action or public activation.
+
+Cortensor:19 existing artifact hashes/sizes and six source pins rechecked; offline
+PR draft and manifest prepared without model calls or changing original evidence/
+video. Controlling deadline/PR destination, participation steps and publication
+remain open. Flagsmith artifacts/results remain frozen and operator-confirmed
+submitted. The user task note, private configuration and main are preserved.
+
+Public payments remain disabled. Hosted source remains separately recorded00038;
+new persistence is not hosted. Required next work: reviewed canonical-store/legacy
+hold cutover and restricted hosted role/restore acceptance; bounded actual result/
+accounting capture; official receipt/payer binding; authentic merchant offerings;
+then one concrete specifically authorized capped request. No remaining sponsor
+submission or whole-platform production-readiness claim is made.
+
+## Latest checkpoint — restored Telegraph access and scoped shipping controls
+
+Updated 2026-11-29T15:23:00.264506+00:00; branch `hackathon-mania`, source `690d814`.
+Native ECC2.2.3 **fresh-session skills are active**:328 installed skills, selected
+payment/TDD/security/verification/production guidance applied, CLI enabled status
+verified. Browser tools are registered, not runtime-tested; hooks remain untrusted
+and unexecuted. [Activation evidence](evidence/ecc_native_activation_2026-11-29.json).
+
+The newly replaced Telegraph key now returns balance/methods200: **1 USDC available
+and escrow,0 debt**, default escrow for an email account. No charge was attempted.
+Official docs identify default escrow as Sepolia; runtime replies still do not
+establish the token contract or account-to-ledger payer mapping. Historical401
+observations below are superseded for access only, not erased.
+[Read-only account evidence](evidence/telegraph_account_restored_2026-11-29.json).
+
+Implemented fixed-message shipping requests, explicit intent-scoped grants,
+canonical durable request binding and a shared injected dispatch boundary.
+Old price grants cannot authorize shipping; legacy payload/digest compatibility,
+shared0.05-USDC holds, cancellation, expiry, revocation and unknown-outcome guards
+remain. Independent review found and closed place-label URL/separator validation.
+**317 focused passes;92.65% scoped lines+branches; independent161 passes.**
+[Implementation and review](submissions/telegraph/IMPLEMENTATION.md).
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Public payment controls remain disabled. No paid intelligence, independently
+verified receipt, genuine chain transfer, authentic inventory, production operating
+acceptance or remaining hackathon submission is claimed. Current work is local;
+Flagsmith results/media/package remain frozen and operator-confirmed submitted.
+The hosted image remains the separately recorded00038-kow; no rollout occurred.
+
+Next engineering: supported result/accounting capture and meaningful advisory
+output, reviewed bounded HTTP and durable shared-store integration. Obtain the
+[official proof/binding material](evidence/telegraph_receipt_trust_2026-11-29.json)
+before independently verified paid transitions. Then present a concrete capped
+request for specific spending approval. Authentic hosted sales still need merchant
+items/terms. See [precise release gate](submissions/telegraph/FINAL_RELEASE_GATE.md).
+
+The earlier checkpoints below are historical; the restored key and verified native
+skill activation above supersede their401/activation-pending statements.
+
+## Previous checkpoint — Reactive build and full PostgreSQL regression
+
+Updated 2026-11-29T13:20:23.280536+00:00; branch `hackathon-mania`, source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`.
+Local checkpoints: Telegraph guards `41b40c9`/`face066`, Reactive RPC `4fa3f11`,
+reviewed offline compiler `d43848e`. No push or deployment; user note preserved.
+
+Final full Python: **1,794 passed /5 opt-in live skips /38 warnings in537.58s;
+88.59% overall lines**, actual disposable PostgreSQL17.12/UTF8 and Chromium.
+Focused Telegraph189/90.30% selected lines+branches; Reactive112/91.65%; genuine
+pinned compiler6 tests plus independent6 and existing local EVM checks pass.
+[Exact candidate evidence](evidence/post_flagsmith_candidate_2026-11-29.json).
+Python source was unchanged while the separately tested offline CJS build landed;
+no exact-candidate CI or real x402 signing compatibility is claimed.
+
+Reactive RPC now rejects ambiguous duplicate/nonfinite/overflow values. Offline
+build exports deterministic ABI/creation bytecode/runtime templates, immutables
+and compiler/library/source hashes, with guarded imports/new-only output.
+[Build evidence](evidence/reactive_local_build_2026-11-29.json). Templates are not
+deployed runtime pins. No actual origin→Reactive→callback or runtime AI evidence.
+Independent [merchant-scope review](evidence/merchant_scoped_review_2026-11-29.json)
+passed38 existing tests after resolving the stale review interpreter; no material
+bypass found in that subset. This is not a repository-wide production certificate.
+
+Fresh owner-scoped read confirms **00038-kow,100% traffic**, image digest matching
+the recorded7878875 release. The inherited app-git-sha label45d30c7 is stale;
+[metadata evidence](evidence/hosted_metadata_2026-11-29_post_flagsmith.json). First
+CLI metadata attempt failed; explicit previously authorized owner lookup succeeded without changing the default account or hosted configuration. Public
+HTTPS health/readiness/catalog200, catalog0. None of this local code is deployed.
+
+Flagsmith remains **SUBMITTED, operator-confirmed**, with exact receipt/submitted
+SHA/video pending and all package/media/results frozen. Native ECC installed and
+cache verified; new-session activation unverified. Telegraph still has account401,
+no useful paid selected-intent runtime or independent receipt. The fictional cable
+is isolated evaluation input; authentic merchant offerings remain unavailable.
+Three Creators API settings remain absent; affiliate offers cannot become stock.
+A truthful [discovery tutorial draft](submissions/telegraph/DEVELOPER_TUTORIAL.md)
+is prepared without claims of inference/payment or public posting.
+
+Next executable queue: [blockers](BLOCKERS.md), [Telegraph plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md),
+[all nine targets](SUBMISSION_DASHBOARD.md). Useful paid adapters, sponsor runtime/
+settlement, reviewed deployments and operations still require work and external
+inputs. Telegraph’s **1 December,23:59 UTC** cutoff is at risk while account access and
+qualifying paid execution remain unresolved. **Do not call the remaining
+submissions or platform production-ready.**
+
+## Earlier same-day checkpoint — Telegraph hardening
+
+Updated 2026-11-29T13:04:13.306525+00:00. Branch `hackathon-mania`, runtime source
+`face066b4557eae68ace39b614810e882501f90b`. No push or deployment; user task note preserved.
+
+Flagsmith Track01 is **SUBMITTED by operator confirmation**. Receipt, submitted
+revision and video URL remain unverified. The original package/media/results are
+unchanged; no traffic was generated. Historical pre-submission statements below
+are snapshots superseded by [this confirmation](evidence/flagsmith_operator_submission_2026-11-29.json).
+
+Implemented two reviewed financial-safety increments: actual-key-bound escrow
+hold/dispatch with a global0.05-USDC ceiling inside one ledger and atomic additive
+migrations; strict bounded HTTP/JSON plus active canonical intent/schema preflight.
+RED commits `cbd9a9f` / `78f1147`, GREEN `41b40c9` / `face066`.
+[File-specific plan and review matrix](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
+
+Verification: **189 focused passes,90.30% selected lines/branches**; **1,542 full
+passes /246 skips /38 warnings,80.43% overall lines**; **232 actual disposable
+PostgreSQL passes**. Counts overlap. Compilation/Ruff/pipcheck/locked dependency
+audit/new-commit secret scan/diff checks pass. Existing warnings retained.
+Initial SQL_ASCII and dedicated-DB fixture failures were diagnosed and corrected;
+[exact evidence](evidence/telegraph_hardening_2026-11-29.json). Independent reviewers
+found no material issue in the scoped final changes. No real x402 SDK compatibility,
+paid transaction, all-language final verification or new candidate CI is claimed.
+
+Native official ECC2.2.3 installed/enabled via Codex0.164.0,328 skills and cache
+references verified. Five bundled runtime dependencies load; existing settings
+preserved. New-session activation remains to be checked; no hooks trusted/run.
+Current-session work used installed security/verification/production guidance and
+independent reviewers, not imaginary native commands. [Installation evidence](evidence/ecc_native_2026-11-29.json).
+
+Fresh public GET preflight: product-authenticity and shipping schemas active/served.
+URL scan timed out initially; a later schema-only read succeeded. No intelligence
+was bought. Replacement account key still fails payment-method read401; balance
+unavailable. Network/token/account binding is not proven by a displayed balance.
+
+Hosted HTTPS health/readiness/catalog all200, **catalog0**. Fictional operator-
+requested [evaluation cable](submissions/telegraph/EVALUATION_INPUT.json) is kept
+outside the runtime catalog, with no stock/sale/payment claim. Real merchant data
+must come through approved publishing. Accounts were already operator-verified
+hosted; no new login or role is fabricated.
+
+Next: resolve Telegraph account access and authoritative evidence format, then
+implement the useful selected-intent adapter/recovery before presenting a concrete
+bounded paid-run approval. Continue existing Reactive deployment preparation and
+other [ranked tasks](SUBMISSION_DASHBOARD.md) while external gates remain.
+**Platform, merchant pilot, live-money release and remaining submissions are incomplete.**
+
+## Historical checkpoints below — superseded where current status differs
+
 ## Current checkpoint — Toggle Wars Track 01
 
 Operator publication decision (2026-11-29T10:58:30.937369+00:00): **keep everything local**.
@@ -8,7 +378,17 @@ deploy, change production flags or submit forms without a later explicit
 instruction. The reviewed package at `d8d272c` stays local; published-candidate
 CI and public submission gates remain unmet. No publication action was taken.
 
-Updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
+Narrated presentation checkpoint, 2026-11-29: the preferred local video is now
+[DEMO_NARRATED.mp4](submissions/flagsmith/DEMO_NARRATED.mp4), 132.68 seconds at
+1080p, with one ElevenLabs English voiceover and 39 visible caption blocks.
+Twelve presentation chapters use actual app/provider captures and explanatory
+graphics. Full video/audio decode, Chromium playback/five seeks, exact 330-word
+transcription and loudness checks pass. The earlier silent edit is unchanged.
+[Local player](submissions/flagsmith/WATCH.html) ·
+[media provenance](submissions/flagsmith/evidence/narrated-video-provenance.json).
+No runtime code, experiment events, financial controls or publication changed.
+
+Runtime verification updated 2026-11-29T09:15:58.468361+00:00, branch `hackathon-mania`.
 Runtime implementation: `72884d2`; operator helpers and tests: `68027e6`.
 The approved local Development experiment is running through the official Python
 SDK 6.3.0 and a connected PostgreSQL warehouse. Flagsmith and the durable ledger
@@ -19,7 +399,8 @@ The synthetic run does not establish a winner or human conversion improvement.
 
 [Package](submissions/flagsmith/README.md) · [actual results](submissions/flagsmith/evidence/flagsmith-results.json) ·
 [reconciliation](submissions/flagsmith/evidence/reconciliation.json) ·
-[126.96-second video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
+[Narrated video](submissions/flagsmith/DEMO_NARRATED.mp4) ·
+[original silent video](submissions/flagsmith/DEMO.mp4) · [tests](submissions/flagsmith/TEST_REPORT.md).
 
 Verification: 99 focused tests pass with 94.12% scoped line-and-branch coverage
 in a fresh environment. Broad regression at `376ba87`: 1,439 passed, 246 skipped,

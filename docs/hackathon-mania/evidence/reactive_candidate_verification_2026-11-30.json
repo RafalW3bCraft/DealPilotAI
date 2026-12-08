@@ -1,0 +1,138 @@
+{
+  "recorded_utc": "2026-11-30T08:04:16.689149+00:00",
+  "branch": "hackathon-mania",
+  "verified_source_commit": "e5bdd9c572449b101f00ea03c304af46df1f5728",
+  "runtime_commit": "36fdfe6",
+  "runtime_changes_since_runtime_commit": [],
+  "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-fail-under=80 --cov-report=term-missing --junitxml=<private output>",
+  "configuration": {
+    "TEST_POSTGRES_URL": "Task-owned loopback PostgreSQL17.12 database dealpilot_test; URL/credentials excluded",
+    "PYTHON_DOTENV_DISABLED": "1",
+    "COVERAGE_FILE": "Separate private output per interpreter"
+  },
+  "results": {
+    "3.13.5": {
+      "exit_code": 0,
+      "passed": 2151,
+      "skipped": 8,
+      "warnings": 44,
+      "elapsed_seconds": 681.82,
+      "line_coverage_percent": 89.07,
+      "browser_cases_passed": 86,
+      "skip_details": [
+        {
+          "test": "tests.commerce.test_evidence_ledger.test_postgres_roundtrip_in_isolated_schema",
+          "reason": "Dedicated PostgreSQL test URL not configured"
+        },
+        {
+          "test": "tests.integration.test_aevum_live.test_aevum_chain_id_is_44005",
+          "reason": "set AEVUM_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_bch_live.test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+          "reason": "set BCH_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_cortensor_live.test_openminion_echo_turn_stays_catalog_priced",
+          "reason": "set CORTENSOR_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_flagsmith_postgres.test_migration_and_restart_preserve_real_postgres_claim",
+          "reason": "Explicit disposable Flagsmith PostgreSQL URL required"
+        },
+        {
+          "test": "tests.integration.test_flagsmith_postgres.test_concurrent_real_postgres_exposures_and_conversions_once",
+          "reason": "Explicit disposable Flagsmith PostgreSQL URL required"
+        },
+        {
+          "test": "tests.integration.test_reactive_live.test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+          "reason": "set REACTIVE_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_telegraph_live.test_live_discovery_and_unpaid_ask_returns_402",
+          "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+        }
+      ],
+      "junit_sha256": "1569147b7c7f447738292cf4f9a188a92dbb5c4d8084aa286b30aa421e45661f",
+      "supplemental_database_tests": {
+        "passed": 3,
+        "elapsed_seconds": 1.6,
+        "scope": "Evidence-ledger and Flagsmith mock-SDK actual PostgreSQL cases, in generated schemas on a separate task-owned loopback cluster; no original Flagsmith experiment traffic."
+      }
+    },
+    "3.14.9": {
+      "exit_code": 0,
+      "passed": 2151,
+      "skipped": 8,
+      "warnings": 44,
+      "elapsed_seconds": 599.33,
+      "line_coverage_percent": 88.99,
+      "browser_cases_passed": 86,
+      "skip_details": [
+        {
+          "test": "tests.commerce.test_evidence_ledger.test_postgres_roundtrip_in_isolated_schema",
+          "reason": "Dedicated PostgreSQL test URL not configured"
+        },
+        {
+          "test": "tests.integration.test_aevum_live.test_aevum_chain_id_is_44005",
+          "reason": "set AEVUM_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_bch_live.test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+          "reason": "set BCH_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_cortensor_live.test_openminion_echo_turn_stays_catalog_priced",
+          "reason": "set CORTENSOR_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_flagsmith_postgres.test_migration_and_restart_preserve_real_postgres_claim",
+          "reason": "Explicit disposable Flagsmith PostgreSQL URL required"
+        },
+        {
+          "test": "tests.integration.test_flagsmith_postgres.test_concurrent_real_postgres_exposures_and_conversions_once",
+          "reason": "Explicit disposable Flagsmith PostgreSQL URL required"
+        },
+        {
+          "test": "tests.integration.test_reactive_live.test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+          "reason": "set REACTIVE_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_telegraph_live.test_live_discovery_and_unpaid_ask_returns_402",
+          "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+        }
+      ],
+      "junit_sha256": "73f83214f7e15f186d343882060fe44d53327539446dba01ef7dae4a3bd1151a",
+      "supplemental_database_tests": {
+        "passed": 3,
+        "elapsed_seconds": 1.72,
+        "scope": "Evidence-ledger and Flagsmith mock-SDK actual PostgreSQL cases, in generated schemas on a separate task-owned loopback cluster; no original Flagsmith experiment traffic."
+      }
+    }
+  },
+  "static": {
+    "compilation": "Actual Python3.14.9 compileall of application/scripts/integrations/tests: exit0",
+    "ruff": "Actual3.13 and3.14: exit0",
+    "pip_check": "Both clean environments: exit0",
+    "canonical_pin_audit": "No known vulnerabilities found",
+    "reactive_npm_audit": "found 0 vulnerabilities",
+    "secret_scan": "Gitleaks --redact, local commit range: no leaks found",
+    "diff_check": "exit0",
+    "type_checks": "No project-wide checker configured; not claimed as passed"
+  },
+  "remaining_live_opt_in_checks": 5,
+  "local_only": true,
+  "remaining": [
+    "Complete foreground scheduling/search progress and isolated profile",
+    "Private wallet setup/journal, L2-surcharge-aware preflight, authenticated result views",
+    "New independent operating/discovery review; reviewer agents unavailable due workspace credits",
+    "Explicit concrete wallet/model approvals and genuine correlated execution",
+    "Exact-candidate remote CI, publication and submission gates"
+  ],
+  "not_claimed": [
+    "Deployed code or schema",
+    "Actual sponsor chain/model loop",
+    "Production/payment acceptance",
+    "Reactive submission readiness"
+  ]
+}

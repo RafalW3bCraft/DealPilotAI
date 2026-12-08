@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-11-29T15:16:07.928113+00:00",
+  "review_type": "Independent read-only official-source research",
+  "status": "BLOCKED_INDEPENDENT_VERIFICATION",
+  "findings": [
+    "Account API docs state default escrow network Sepolia, but do not supply key/account-to-ledger-payer derivation.",
+    "/agent/chat supports intent/params/maxSpendUsd; jobs/spend corroborate provider accounting only.",
+    "Escrow uses epoch receipts, not per-request transaction hashes; multi-miner fulfillment.payments includes all billed rows.",
+    "No complete current delivery leaf encoding/hash/order, epoch-root composition, accepted-root contract ABI and test vectors found in inspected public official sources.",
+    "Independent reviewer reports both documented sample block/proof GETs returned403 in this environment; no proof vector recovered."
+  ],
+  "sources": [
+    "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/using/api-keys.md",
+    "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/using/escrow-inference.md",
+    "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/protocol/how-it-works.md",
+    "https://github.com/telegraphprotocol/telegraph-api-docs/blob/main/docs/on-chain/ws-payments-contracts.md",
+    "https://github.com/telegraphprotocol/telegraph-mcp/blob/02dd95247463001678a84ca315b6b64c7d153035/skills/anjoman/scripts/anjoman.mjs"
+  ],
+  "minimal_provider_requirements": [
+    "Current delivery/block/proof fixture with expected hashes.",
+    "Exact leaf encoding, domain separation and sibling ordering.",
+    "Delivery-root to accepted epoch-root composition.",
+    "Current deployed contract read ABI and finality/acceptance rules.",
+    "Account/job/source receipt to ledger payer binding."
+  ],
+  "limits": "Research findings are not executed proof verification or a claim that no implementation exists anywhere.",
+  "paid_calls": 0,
+  "source_edits": false,
+  "private_credential_reads_by_reviewer": false
+}

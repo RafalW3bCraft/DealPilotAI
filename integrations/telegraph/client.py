@@ -7,16 +7,54 @@ HTTP 402 on the public dev node. This client never invents a paid result.
 from __future__ import annotations
 
 import json
+import re
+import time
 from dataclasses import dataclass
+from decimal import Decimal, DecimalException
 from typing import Protocol
 from urllib.parse import urlsplit
 
 import requests
 
-from .errors import InvalidResponse, ProviderTimeout, TelegraphError
+from .errors import InvalidResponse, ProviderTimeout, TelegraphError, UnsupportedIntent
 from .schemas import Offering, PaymentOption
 
 ALLOWED_HOSTS = {"devnode.telegraphprotocol.com"}
+MAX_RESPONSE_BYTES = 1048576
+MAX_JSON_DEPTH = 64
+
+
+def _unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON field')
+        result[key] = value
+    return result
+
+
+def _nonfinite(_):
+    raise ValueError('Non-finite JSON number')
+
+
+def decode_provider_json(body):
+    """One bounded, exact decoder for bodies and payment challenge headers."""
+    if not isinstance(body, bytes) or len(body) > MAX_RESPONSE_BYTES:
+        raise InvalidResponse('provider response exceeds the JSON limit')
+    try:
+        result = json.loads(body.decode('utf-8'), parse_float=Decimal,
+                            parse_constant=_nonfinite, object_pairs_hook=_unique_fields)
+        pending = [(result, 0)]
+        while pending:
+            value, depth = pending.pop()
+            if isinstance(value, (dict, list)):
+                if depth >= MAX_JSON_DEPTH:
+                    raise ValueError('JSON nesting limit exceeded')
+                children = value.values() if isinstance(value, dict) else value
+                pending.extend((child, depth + 1) for child in children)
+        return result
+    except (ValueError, UnicodeError, RecursionError, DecimalException):
+        raise InvalidResponse('provider response is not unambiguous finite JSON') from None
 
 
 class HttpResponse:
@@ -26,10 +64,7 @@ class HttpResponse:
         self.body = body
 
     def json(self):
-        try:
-            return json.loads(self.body.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise InvalidResponse("provider response is not JSON") from exc
+        return decode_provider_json(self.body)
 
 
 class Transport(Protocol):
@@ -40,9 +75,17 @@ class Transport(Protocol):
 @dataclass
 class RequestsTransport:
     def request(self, method: str, url: str, headers: dict, body: bytes | None, timeout: float) -> HttpResponse:
-        parsed = urlsplit(url)
-        if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS or parsed.username or parsed.password or parsed.port not in (None,443):
+        try:
+            parsed = urlsplit(url)
+            allowed = (parsed.scheme == 'https' and parsed.hostname in ALLOWED_HOSTS
+                       and not parsed.username and not parsed.password and parsed.port in (None, 443))
+        except ValueError:
+            allowed = False
+        if not allowed:
             raise TelegraphError("Telegraph URL is not the official dev node")
+        if type(timeout) not in (int, float) or not Decimal(str(timeout)).is_finite() or timeout <= 0:
+            raise TelegraphError('A finite positive request timeout is required')
+        deadline = time.monotonic() + timeout
         try:
             response = requests.request(
                 method,
@@ -51,20 +94,34 @@ class RequestsTransport:
                 data=body,
                 timeout=timeout,
                 allow_redirects=False,
+                stream=True,
             )
+            try:
+                if 300 <= response.status_code < 400:
+                    raise TelegraphError("Telegraph redirects are forbidden")
+                chunks, size = [], 0
+                for chunk in response.iter_content(chunk_size=8192):
+                    if time.monotonic() >= deadline:
+                        raise ProviderTimeout('Telegraph response exceeded its streaming deadline')
+                    size += len(chunk)
+                    if size > MAX_RESPONSE_BYTES:
+                        raise InvalidResponse('provider response exceeds the JSON limit')
+                    chunks.append(chunk)
+                if time.monotonic() >= deadline:
+                    raise ProviderTimeout('Telegraph response exceeded its streaming deadline')
+                return HttpResponse(response.status_code, dict(response.headers), b''.join(chunks))
+            finally:
+                response.close()
         except requests.Timeout as exc:
             raise ProviderTimeout("Telegraph request timed out") from exc
         except requests.RequestException as exc:
             raise ProviderTimeout("Telegraph request failed before a response") from exc
-        if 300 <= response.status_code < 400:
-            raise TelegraphError("Telegraph redirects are forbidden")
-        return HttpResponse(response.status_code, dict(response.headers), response.content)
 
 
 def parse_offerings(payload: object) -> list[Offering]:
     rows = payload
     if isinstance(payload, dict):
-        rows = payload.get("miners") or payload.get("data") or []
+        rows = payload.get("miners", payload.get("data", []))
     if not isinstance(rows, list):
         raise InvalidResponse("miner catalog is not a list")
     offerings: list[Offering] = []
@@ -72,10 +129,15 @@ def parse_offerings(payload: object) -> list[Offering]:
         if not isinstance(row, dict):
             continue
         intents = tuple(str(item) for item in (row.get("supported_intents") or []) if isinstance(item, str))
-        try:
-            price = int(row.get("min_price_usdc") or 0)
-        except (TypeError, ValueError):
-            price = 0
+        raw_price = row.get('min_price_usdc')
+        if type(raw_price) is int:
+            price = raw_price
+        elif isinstance(raw_price, str) and re.fullmatch(r'[0-9]{1,20}', raw_price):
+            price = int(raw_price)
+        else:
+            continue
+        if not 0 <= price < 10**20:
+            continue
         offerings.append(
             Offering(
                 miner_id=str(row.get("id") or ""),
@@ -136,6 +198,52 @@ class TelegraphClient:
             raise
         except TimeoutError as exc:
             raise ProviderTimeout("Telegraph request timed out") from exc
+
+    def require_published_intent(self, name: str) -> dict:
+        """Unpaid preflight; HTTP 200 alone does not establish an active intent.
+
+        This does not authorize a purchase or authenticate an eventual receipt.
+        Existing purchase paths retain their independent financial gates.
+        """
+        if not isinstance(name, str) or not re.fullmatch(r'[A-Z][A-Z0-9_]{1,79}', name):
+            raise UnsupportedIntent('An exact published intent name is required')
+        response = self._request('GET', self.base_url + '/engine/v1/intents',
+                                 {'Accept': 'application/json'}, None)
+        if response.status != 200:
+            raise InvalidResponse('Intent catalog is unavailable')
+        catalog = response.json()
+        rows = catalog.get('intents') if isinstance(catalog, dict) else None
+        if not isinstance(rows, list) or len(rows) > 1024:
+            raise InvalidResponse('Intent catalog is invalid')
+        matches = [row for row in rows if isinstance(row, dict) and row.get('intent_name') == name]
+        if (len(matches) != 1 or matches[0].get('canonical') is not True
+                or type(matches[0].get('miner_count')) is not int or matches[0]['miner_count'] <= 0):
+            raise UnsupportedIntent('No canonical served intent matches the request')
+        response = self._request('GET', self.base_url + '/engine/v1/intents/' + name,
+                                 {'Accept': 'application/json'}, None)
+        if response.status != 200:
+            raise InvalidResponse('Intent schema is unavailable')
+        schema = response.json()
+        if (not isinstance(schema, dict) or schema.get('intent_name') != name
+                or type(schema.get('miner_count')) is not int or schema['miner_count'] <= 0
+                or not isinstance(schema.get('lifecycle'), dict)
+                or schema['lifecycle'].get('state') != 'active'):
+            raise UnsupportedIntent('Intent schema does not confirm an active served intent')
+        for section, field in [('request', 'params'), ('response', 'fields')]:
+            parent = schema.get(section)
+            fields = parent.get(field) if isinstance(parent, dict) else None
+            if not isinstance(fields, list) or not 1 <= len(fields) <= 100:
+                raise InvalidResponse('Intent schema fields are missing')
+            names = set()
+            for item in fields:
+                if (not isinstance(item, dict) or not isinstance(item.get('name'), str)
+                        or not re.fullmatch(r'[a-z][a-z0-9_]{0,79}', item['name'])
+                        or item['name'] in names or not isinstance(item.get('type'), str)
+                        or not re.fullmatch(r'[a-z][a-z0-9_]{0,39}', item['type'])
+                        or ('required' in item and type(item['required']) is not bool)):
+                    raise InvalidResponse('Intent schema has ambiguous fields')
+                names.add(item['name'])
+        return schema
 
     def discover(self, intent: str | None = None, limit: int = 20) -> list[Offering]:
         url = f"{self.base_url}/api/miners?limit={int(limit)}"

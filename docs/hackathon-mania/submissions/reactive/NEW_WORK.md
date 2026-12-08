@@ -15,3 +15,22 @@ post-inference catalog consistency check. Compare the checkpoint against parent
 The official Omni library remains pinned at
 `3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8`; retain its license and the project's
 applicable notices. Confirm final event-window/reuse compliance before submission.
+
+The next 30 November runtime checkpoint, `cf21614`, adds foreground scheduling,
+retained worker fences and correlation progress (017), the separate sample profile,
+verified-session private dashboard, private unsigned-wallet intent journal,
+browser step approvals and canonical receipt/actual-fee verification. It includes
+regressions for unknown sends, replay, authority loss, restart and budget/UI
+findings, plus prepared CI coverage. New-work attribution is to these increments,
+not to the entire reused Flask/commerce/AI platform. Genuine deployment/inference
+and the submitted source revision still require evidence.
+
+The 30 November increment after `685af20` adds publisher authorization/cooldown,
+immutable-aware unsigned deployment preparation, bounded model provenance,
+post-model chain/catalog publication checks, explicit016 operating history,
+revocable grant epochs, atomic discovery/dispatch binding and bounded log helpers.
+It also consolidates unchanged Python pins and updates local/CI verification.
+Source `36fdfe6` remains a local candidate. These additions do not establish actual
+deployed execution, an automatically running service or a completed submission.
+The original platform remains disclosed prior work, and final event-window
+eligibility still needs the exact submitted revision and controlling rules check.

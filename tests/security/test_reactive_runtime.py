@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-pytest.importorskip('eth_hash.auto', reason='Install requirements-reactive.txt')
+pytest.importorskip('eth_hash.auto', reason='Install requirements.txt')
 
 from integrations.reactive.runtime import PublicTestnetRPC, _NoRedirect, load_manifest
 from integrations.reactive.verified_loop import LoopUnverified
@@ -88,6 +88,32 @@ def test_transport_rejects_ambiguous_or_unbounded_responses(body):
     with pytest.raises(LoopUnverified) as error:
         rpc.call('eth_chainId', [])
     assert 'sensitive-marker' not in str(error.value)
+
+
+@pytest.mark.parametrize('body', [
+    b'{"jsonrpc":"2.0","jsonrpc":"2.0","id":1,"result":"0x1"}',
+    b'{"jsonrpc":"2.0","id":2,"id":1,"result":"0x1"}',
+    b'{"jsonrpc":"2.0","id":1,"result":"0x0","result":"0x1"}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"status":"0x0","status":"0x1"}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"logs":[{"status":"0x0","status":"0x1"}]}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":NaN}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":Infinity}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":-Infinity}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":1e999}}',
+    b'{"jsonrpc":"2.0","id":1,"result":{"extra":-1e999}}',
+])
+def test_transport_rejects_duplicate_keys_and_nonfinite_rpc_values(body):
+    rpc = PublicTestnetRPC(5318007)
+    rpc.opener = SimpleNamespace(open=lambda *args, **kwargs: Reply(body))
+    with pytest.raises(LoopUnverified, match='unavailable or malformed'):
+        rpc.call('eth_getTransactionReceipt', ['0x' + '11' * 32])
+
+
+def test_rpc_extensions_retain_json_native_finite_values():
+    rpc = PublicTestnetRPC(84532)
+    body = b'{"jsonrpc":"2.0","id":1,"result":{"status":"0x1","extra":0.125}}'
+    rpc.opener = SimpleNamespace(open=lambda *args, **kwargs: Reply(body))
+    assert rpc.call('eth_getTransactionReceipt', []) == {'status': '0x1', 'extra': 0.125}
 
 
 def arguments(manifest, output):

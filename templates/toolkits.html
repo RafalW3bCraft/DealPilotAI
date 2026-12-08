@@ -1,0 +1,28 @@
+{% extends 'commerce_base.html' %}
+{% block title %}DealPilot Tools · Free digital resources{% endblock %}
+{% block content %}
+<main class="dp-page dp-platform-page" id="main-content">
+  <section class="dp-page-heading">
+    <div><p class="dp-eyebrow">DEALPILOT TOOLS</p><h1>Free digital resources</h1>
+      <p>Practical, editable tools for buyers and small merchants. No account or payment required.</p>
+    </div>
+  </section>
+  <div class="dp-product-grid">
+    {% for kit in kits %}
+    <article class="dp-card">
+      <h2>{{ kit.title }}</h2>
+      <p>{{ kit.description }}</p>
+      <p>Free · Markdown and CSV · ZIP download</p>
+      <a class="dp-btn dp-btn-primary" href="{{ url_for('toolkits.download', slug=kit.slug) }}">Download {{ kit.title }}</a>
+      <details><summary>File verification</summary><p>Compare the downloaded file's SHA-256 checksum:</p><p class="dp-toolkit-hash">{{ kit.sha256 }}</p></details>
+    </article>
+    {% endfor %}
+  </div>
+  <section class="dp-card">
+    <h2>Use the templates with your own information</h2>
+    <p>Each ZIP includes the editable files and MIT license. You can use, adapt and share them under that license. These materials are also part of the public DealPilotAI source.</p>
+    <p>The worksheets are manual tools. They do not fetch prices, reserve stock, verify payments or authorize a purchase. Fill blank sheets with accurate information before using them.</p>
+    <p>Want to list your own goods or services? Open the <a href="/workspace">merchant workspace</a>. Publishing requires an approved merchant and accurate offering details.</p>
+  </section>
+</main>
+{% endblock %}

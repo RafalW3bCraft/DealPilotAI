@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-11-29T13:19:06.535643+00:00",
+  "source_commit": "d43848e6d9ff846e7a63ddf7ad0946a43568b429",
+  "reviewer": "ecc_native_review",
+  "scope_files": [
+    "commerce/merchant_directory.py",
+    "commerce/merchant_catalog.py",
+    "commerce/tenant_reservations.py",
+    "web/platform.py",
+    "web/platform_auth.py"
+  ],
+  "conclusion": "No material approval/publication, cross-tenant SKU or quote-ownership bypass found in this subset. Not a repository-wide security certification.",
+  "checks": [
+    "Verified server-session actor supplies identity; stored owner/merchant role and status control approvals",
+    "Public listing requires approved storefront and active product",
+    "Catalog SQL scopes organization and SKU; quote/hold rechecks canonical price/currency/version/stock",
+    "Hold requires exact shopper and literal consent; stock locks and compare-and-swap preserve reservations"
+  ],
+  "initial_test_command": ".venv/bin/python -m pytest -q tests/commerce/test_merchant_directory.py tests/commerce/test_merchant_catalog.py tests/commerce/test_platform_routes.py tests/commerce/test_tenant_reservations.py tests/commerce/test_tenant_order_routes.py",
+  "initial_result": {
+    "passed": 34,
+    "fixture_errors": 4,
+    "duration_seconds": 13.27,
+    "cause": "Stale project .venv lacked firebase_admin; not counted as passing HTTP tests."
+  },
+  "corrected_test_command": "/tmp/dealpilot-verify-nov29/bin/python -m pytest -q tests/commerce/test_platform_routes.py tests/commerce/test_tenant_order_routes.py",
+  "corrected_result": {
+    "passed": 4,
+    "duration_seconds": 5.72
+  },
+  "unique_existing_test_cases_passed": 38,
+  "supplementary_inline_smoke_assertions": 18,
+  "supplementary_script_retained": false,
+  "supplementary_limit": "Inline synthetic HTTP assertions are not a retained reproducible test artifact; no file/hash invented.",
+  "remote_or_live_identity_calls": false,
+  "source_edits": false,
+  "limits": [
+    "This independent reviewer did not exercise PostgreSQL or live Firebase; parent regression/evidence remains separate.",
+    "Another preexisting reviewer could not access repository tools and contributed no audit finding or code change."
+  ]
+}

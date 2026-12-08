@@ -1,4 +1,132 @@
-# Release candidates and deployed staging — 2026-11-29
+# Release candidates and deployed staging
+
+## Local Reactive foreground candidate — 30 November 2026
+
+`cf21614` contains the foreground worker, migration 017, private sample dashboard
+and wallet workflow. Scoped independent security/code review accepted the final
+corrections; local prepared CI passed 474 tests at 89.74% selected line/branch
+coverage, followed by 25 final UI passes. Full parallel runs were interrupted by
+resource pressure/browser timeouts. Final serial actual 3.14.9 passes
+2,397 tests /5 live opt-in skips /43 warnings, 89.08% overall lines, including
+94 browser cases. Current full 3.13 acceptance is not claimed.
+This is not exact-candidate remote CI, deployment, a genuine sponsor loop or
+production/submission acceptance. [Evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+The isolated server is loopback-only with disclosed sample data, verified-owner
+bootstrap and payments/public AI disabled. Fresh user sign-in, funded wallet,
+trusted aggregate preflight, concrete transaction/model approval, real receipts
+and useful model output remain required. Hosted staging stays 4d943dc/00044-ber.
+[Operator guide](REACTIVE_LOCAL_OPERATOR.md). Earlier candidates below are historical.
+
+## Local Reactive engineering candidate — 30 November 2026
+
+Runtime source `36fdfe6` is local on `hackathon-mania`, not pushed or deployed.
+Canonical dependencies, unsigned deployment preparation, operating grants and
+bounded discovery are implemented. [Checkpoint](evidence/reactive_operating_checkpoint_2026-11-30.json)
+records focused checks, actual isolated PostgreSQL/restore scope and synthetic
+chain/model boundaries. Full actual Python 3.13/3.14 regressions each pass 2,151 tests with 8 skips /44 warnings;
+coverage 89.07%/ 88.99%. Each includes 86 browser cases; three missing database cases
+also pass separately per interpreter, leaving five live opt-ins unrun.
+[Final verification](evidence/reactive_candidate_verification_2026-11-30.json).
+No new exact-candidate CI, independent operating/discovery acceptance, hosted
+migration, wallet signature or external model result is claimed. The complete
+foreground/setup/dashboard workflow remains engineering work; this is not a
+submission-ready or production-ready release. Deployed staging below is unchanged.
+
+## Current verified release — 30 November 2026
+
+Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
+Free original toolkit downloads and bounded CMC parsing are released. Full local
+**1983 passed /5 explicit live skips /44 warnings,88.87% lines**; all7 exact-source
+CI jobs pass. Actual domain downloads, responsive browser states and old-to-new
+guest session/CSRF continuity pass. Independent scoped release review is clear.
+[Current release and remaining engineering](HOSTED_RELEASE_2026-11-30.md) ·
+[Exact evidence](evidence/staging_release_2026-11-30.json).
+Payments/hosted CMC remain off; catalog0. No remaining sponsor submission or
+whole-platform production readiness is claimed. Earlier dated entries below are
+historical where they differ. Runtime remains pinned even after docs-only commits.
+
+## Current deployed candidate — 29 November 2026
+
+Source **c9117cc**, revision **00040-geq**, 100% traffic at https://ifdeal.tech;
+Firebase Hosting succeeded. Rollback: **00038-kow**. Full local **1939 passed /
+5 live-test skips**,88.68% lines; all 7 exact-source CI jobs pass. Runtime/source,
+image digest, resource limits and test provenance are in the
+[current release](HOSTED_RELEASE_2026-11-29.md) and
+[release evidence](evidence/staging_release_2026-11-29.json).
+This accepts limited staging only; public payments and remaining sponsor/production
+gates remain unpassed. Subsequent documentation does not change the runtime pin.
+Earlier dated candidates below are historical where they differ.
+
+## Latest local candidate —54e06f8, PostgreSQL escrow persistence
+
+58 focused checks pass against actual isolated PostgreSQL;96.70% selected
+lines+branches; independent17 adapter and10 PostgreSQL checks pass. Scope includes
+concurrency, unknown commit acknowledgement, role escalation, schema drift,
+immutable history, migration failure and actual snapshot restore. Full candidate
+regression passes: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; runtime source unchanged.
+[Exact evidence](evidence/telegraph_postgres_2026-11-29.json). Older full counts
+below are historical.
+
+[Persistence/cutover contract](TELEGRAPH_POSTGRES_STORE.md). The new backend is not
+wired to hosted/public payment routes. Default runtime requires a restricted login;
+canonical-store cutover, all legacy unresolved holds, hosted role/restore/monitoring,
+current account/payer/token and receipt verification still require acceptance.
+No new image/deployment/CI/paid call, no public payment activation. Genuine provider
+runtime/settlement, authentic offerings and production operating gates remain open.
+Local code readiness does not establish sponsor, hosted, pilot or live-money readiness.
+
+## Latest local source —690d814, shipping controls only
+
+Restored read-only Telegraph access and fresh native ECC skill activation;
+317 focused passes,92.65% selected lines+branches, independently161. Explicit
+shipping scope and exact durable request binding preserve legacy crypto guards.
+[Source/test evidence](evidence/telegraph_shipping_2026-11-29.json).
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+No current-candidate CI, push, deployment, paid response, chain settlement or
+remaining submission acceptance. Experimental file-backed ledger is not a durable
+shared Cloud Run store; reviewed hosted persistence remains an activation gate.
+Authentic merchant data, official receipt/payer verification, useful actual runtime
+and operations remain. The previous source/test/deployment snapshots below are
+historical; their key401/native-activation-pending claims are superseded above.
+
+## Previous verified local source — d43848e
+
+Final Python1794 passed/5 opt-in live skips/38 warnings,88.59% overall lines;
+actual disposable PostgreSQL/Chromium. Telegraph189/90.30% scoped lines+branches,
+Reactive112/91.65%; offline compiler6+independent6 and local EVM suite pass.
+[Exact source/test limits](evidence/post_flagsmith_candidate_2026-11-29.json).
+No current-candidate CI/push/deploy, genuine sponsor purchase or actual chain loop.
+
+Fresh Cloud Run metadata confirms00038-kow at100% traffic with saved7878875 image
+digest; inherited45d30c7 label is stale. Hosted health/readiness/catalog200/catalog0.
+[Read-only evidence](evidence/hosted_metadata_2026-11-29_post_flagsmith.json).
+Fictional sample remains isolated; merchant-pilot/live-money and remaining sponsor
+submission gates stay open. Flagsmith is frozen/operator-confirmed SUBMITTED; exact
+submission artifacts unverified. Native ECC installed/cache verified; current-session
+activation unverified. The previous paragraphs below are historical checkpoints.
+
+
+## Current local post-Flagsmith checkpoint
+
+Runtime source `face066b4557eae68ace39b614810e882501f90b`; unpromoted, no current-candidate CI.189 focused
+passes90.30% selected lines/branches; full1,542/246skips/38warnings80.43%; separate
+actual disposable PostgreSQL232. [Exact evidence](evidence/telegraph_hardening_2026-11-29.json).
+Native ECC installed; fresh-session activation unverified. Flagsmith SUBMITTED by
+operator confirmation, exact receipt/revision/video pending; original package frozen.
+No other entry is submission-ready. Hosted fresh HTTPS health/readiness/catalog200,
+catalog0; no new image, deployment, schema, permissions, traffic or financial change.
+Merchant-pilot/live-money gates stay open; real account data, approved sponsor
+execution/settlement, operations and historical credential revocation remain.
+
+### Historical checkpoints below
 
 ## Verified Terminal 3 checkpoint — 9afb513
 

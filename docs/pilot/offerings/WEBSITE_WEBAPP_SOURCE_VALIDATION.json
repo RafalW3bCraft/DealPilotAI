@@ -1,0 +1,46 @@
+{
+  "created_utc_date": "2026-12-02",
+  "product_sku": "DP-WEB-SOURCE-001",
+  "published": false,
+  "accepting_orders": false,
+  "hosted_data_written": false,
+  "price_status": "Proposed evaluation value only; commercial terms unapproved",
+  "license": "Project MIT notice included; original source, nonexclusive",
+  "archive": "docs/pilot/offerings/bundles/dealpilot-website-webapp-source.zip",
+  "archive_sha256": "e197301bc57f5e9257b15c86dbd546acc27a970ba0e6c4df65e7d60875643393",
+  "files": {
+    "LICENSE": "92854fc37b1c84a92ae6c4052d092a762a6cbf9315d9d024953072409a88cad0",
+    "README.md": "f2b1db13e4712a044e275ae627a54c9ba263ab9f246b8dbecff4489c7a9d0743",
+    "app.js": "08de9d294e992c87808ea32335aaeb020d07bd61c2e4a9693da3f64addeb44e5",
+    "index.html": "351b6f6e16a937d54bea09443c50f7c384274b5ad5f1b9b9f931e34037145e6c",
+    "styles.css": "07e69af6c90674aabb7aeb89356198a3ef0034718e3d99e9e0e158066adc2569"
+  },
+  "catalog_validation": "CatalogProduct, MerchantCatalog bounds and exact CSV roundtrip passed",
+  "browser_validation": [
+    {
+      "viewport_width": 320,
+      "brief_generation": "passed",
+      "untrusted_text_rendering": "passed",
+      "horizontal_overflow": false,
+      "explicit_copy_or_manual_fallback": "passed",
+      "external_requests": 0,
+      "browser_errors": 0
+    },
+    {
+      "viewport_width": 1280,
+      "brief_generation": "passed",
+      "untrusted_text_rendering": "passed",
+      "horizontal_overflow": false,
+      "explicit_copy_or_manual_fallback": "passed",
+      "external_requests": 0,
+      "browser_errors": 0
+    }
+  ],
+  "zip_integrity": "passed",
+  "static_review": {
+    "bounded_staged_text_and_archive_secret_patterns": "passed; not a dedicated full secret scan",
+    "dedicated_gitleaks": "unavailable in current environment",
+    "python_ruff": "passed; platform Python source unchanged",
+    "csv_line_endings": "Initial CRLF triggered git diff whitespace check; normalized to LF and revalidated exact JSON roundtrip"
+  }
+}

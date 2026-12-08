@@ -199,6 +199,8 @@ def create_app(config: Config):
     register_identity(app,config)
     from web.market_references import register_market
     register_market(app,config)
+    from web.toolkits import register_toolkits
+    register_toolkits(app)
 
     if getattr(config, 'ENABLE_SHOPPER_ACCOUNTS', False):
         from commerce.firebase_shopper_bootstrap import FirebaseShopperRuntime
@@ -531,20 +533,13 @@ def create_app(config: Config):
                 db_ok = False
         checks['database'] = db_ok
 
-        if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False):
-            try:
-                from commerce.storage import CommerceStorage
-                storage = getattr(app, 'commerce_storage', None)
-                checks['commerce_storage'] = bool(storage and storage.ready())
-                if not checks['commerce_storage']:
-                    ready = False
-            except Exception:
-                checks['commerce_storage'] = False
-                ready = False
-
-        checks['paypal_credentials_present'] = bool(getattr(config, 'paypal_configured', False))
-        if getattr(config, 'ENABLE_MERCHANT_CHECKOUT', False) and not checks['paypal_credentials_present']:
-            ready = False  # checkout enabled without credentials is not ready
+        from web.readiness import commerce_readiness
+        ready, commerce_checks = commerce_readiness(
+            config, getattr(app, 'commerce_storage', None),
+            qday=app.extensions.get('qday_orders'),
+            paypal=app.extensions.get('tenant_orders'),
+        )
+        checks.update(commerce_checks)
 
         status = 200 if ready else 503
         return jsonify({

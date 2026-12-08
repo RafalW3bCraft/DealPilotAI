@@ -84,7 +84,7 @@ No live-money production or complete submission is certified by this boundary.
 
 ## Reproduction
 
-Use pinned `requirements-dev.txt` and `requirements-qday.txt`. Point
+Install the pinned canonical `requirements.txt`. Point
 `TEST_POSTGRES_URL` only to a disposable database named `dealpilot_test`:
 
 ```bash

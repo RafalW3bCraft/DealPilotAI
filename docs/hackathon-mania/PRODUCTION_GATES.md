@@ -1,5 +1,121 @@
 # Production and submission gates
 
+## Reactive foreground candidate gates — 30 November 2026
+
+`cf21614`: local components and scoped independent review pass. The isolated
+profile has working health/readiness, three disclosed samples and private-session
+route protection. It is not a hosted restricted-role deployment. Final serial actual Python 3.14.9 regression passes
+2,397 tests /5 live opt-in skips /43 warnings, 89.08% overall lines and 94 browser
+cases. Interrupted parallel attempts remain failures/incomplete evidence, not
+passing runs; no current full 3.13 acceptance is claimed. [Exact evidence](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+**Not accepted:** genuine chain/model execution, Reactive submission, hosted
+foreground scheduling, merchant pilot or live-money production. Remaining gates
+include actual funded-wallet/preflight/approval, deployed runtime/receipt proofs,
+real inference, fresh operator sign-in, hosted restricted roles and restore,
+monitoring/alerting, approved source/video publication and submission. Public
+payments remain disabled. Earlier historical local checks do not close these gates.
+
+## Local Reactive extension — 30 November 2026
+
+Source `36fdfe6` does not advance hosted, merchant-pilot, live-money or sponsor
+submission acceptance. Local PG role checks, immutable grant/cursor/claim storage,
+restore tests, bounded discovery and publication-race regressions pass within
+their recorded scopes. [Evidence](evidence/reactive_operating_checkpoint_2026-11-30.json).
+Full candidate checks and new independent review remain separate gates. Private
+foreground/setup/results implementation, concrete surcharge-aware spend limits,
+genuine deployment/AI evidence, hosted migration/restore/monitoring and approved
+rollout remain required. Public payments and hosted runtime stay unchanged.
+
+## Current verified release — 30 November 2026
+
+Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
+Free original toolkit downloads and bounded CMC parsing are released. Full local
+**1983 passed /5 explicit live skips /44 warnings,88.87% lines**; all7 exact-source
+CI jobs pass. Actual domain downloads, responsive browser states and old-to-new
+guest session/CSRF continuity pass. Independent scoped release review is clear.
+[Current release and remaining engineering](HOSTED_RELEASE_2026-11-30.md) ·
+[Exact evidence](evidence/staging_release_2026-11-30.json).
+Payments/hosted CMC remain off; catalog0. No remaining sponsor submission or
+whole-platform production readiness is claimed. Earlier dated entries below are
+historical where they differ. Runtime remains pinned even after docs-only commits.
+
+## Current acceptance — 29 November 2026
+
+Source **c9117cc / 00040-geq** is published and deployed; full local 1939/ 5 live skips
+and all 7 exact-source CI jobs pass. Account-storage/per-rail readiness is repaired.
+Limited staging route/rendering/guest-session persistence passes; backups verified
+and deletion protection enabled. **Payments remain off; merchant-pilot, remaining
+sponsor submissions and live-money production are not accepted.**
+See [current scope and outstanding gates](HOSTED_RELEASE_2026-11-29.md).
+Earlier checkpoints below are historical where they differ.
+
+## Latest local candidate —54e06f8, PostgreSQL escrow persistence
+
+58 focused checks pass against actual isolated PostgreSQL;96.70% selected
+lines+branches; independent17 adapter and10 PostgreSQL checks pass. Scope includes
+concurrency, unknown commit acknowledgement, role escalation, schema drift,
+immutable history, migration failure and actual snapshot restore. Full candidate
+regression passes: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; runtime source unchanged.
+[Exact evidence](evidence/telegraph_postgres_2026-11-29.json). Older full counts
+below are historical.
+
+[Persistence/cutover contract](TELEGRAPH_POSTGRES_STORE.md). The new backend is not
+wired to hosted/public payment routes. Default runtime requires a restricted login;
+canonical-store cutover, all legacy unresolved holds, hosted role/restore/monitoring,
+current account/payer/token and receipt verification still require acceptance.
+No new image/deployment/CI/paid call, no public payment activation. Genuine provider
+runtime/settlement, authentic offerings and production operating gates remain open.
+Local code readiness does not establish sponsor, hosted, pilot or live-money readiness.
+
+## Latest verified local source —690d814
+
+Scoped shipping controls:317 focused passes,92.65% selected lines+branches,
+independent161. Exact-runtime full regression:1,855 passed /5 genuine-provider
+opt-in skips /38 warnings in772.19s,88.58% overall lines; isolated PostgreSQL and
+Chromium. [Source/results/limits](evidence/telegraph_shipping_2026-11-29.json).
+No candidate CI, promotion or payment occurred. Key access is restored with1USDC
+reported balance; native ECC skills are active in this fresh session. Neither
+observation is financial authorization or independent settlement evidence.
+
+Gates remain: supported useful paid output, reviewed actual transport and durable
+shared-store integration, trusted receipt/epoch/payer binding, authentic merchant
+data, approved sponsor/wallet execution and hosted operations. Experimental SQLite
+is not durable shared Cloud Run storage; rollback compatibility needs review.
+All readiness levels remain separate; earlier source/test/activation snapshots
+below are historical. Flagsmith submission and frozen artifacts are preserved.
+
+## Previous verified local source — d43848e
+
+Final Python1794 passed/5 opt-in live skips/38 warnings,88.59% overall lines;
+actual disposable PostgreSQL/Chromium. Telegraph189/90.30% scoped lines+branches,
+Reactive112/91.65%; offline compiler6+independent6 and local EVM suite pass.
+[Exact source/test limits](evidence/post_flagsmith_candidate_2026-11-29.json).
+No current-candidate CI/push/deploy, genuine sponsor purchase or actual chain loop.
+
+Fresh Cloud Run metadata confirms00038-kow at100% traffic with saved7878875 image
+digest; inherited45d30c7 label is stale. Hosted health/readiness/catalog200/catalog0.
+[Read-only evidence](evidence/hosted_metadata_2026-11-29_post_flagsmith.json).
+Fictional sample remains isolated; merchant-pilot/live-money and remaining sponsor
+submission gates stay open. Flagsmith is frozen/operator-confirmed SUBMITTED; exact
+submission artifacts unverified. Native ECC installed/cache verified; current-session
+activation unverified. The previous paragraphs below are historical checkpoints.
+
+
+## Current local post-Flagsmith checkpoint
+
+Runtime source `face066b4557eae68ace39b614810e882501f90b`; unpromoted, no current-candidate CI.189 focused
+passes90.30% selected lines/branches; full1,542/246skips/38warnings80.43%; separate
+actual disposable PostgreSQL232. [Exact evidence](evidence/telegraph_hardening_2026-11-29.json).
+Native ECC installed; fresh-session activation unverified. Flagsmith SUBMITTED by
+operator confirmation, exact receipt/revision/video pending; original package frozen.
+No other entry is submission-ready. Hosted fresh HTTPS health/readiness/catalog200,
+catalog0; no new image, deployment, schema, permissions, traffic or financial change.
+Merchant-pilot/live-money gates stay open; real account data, approved sponsor
+execution/settlement, operations and historical credential revocation remain.
+
+### Historical checkpoints below
+
 New [private procurement component and confidential transport gate](TERMINAL3_PROTECTED_PROCUREMENT.md)
 are tested locally and independently reviewed. Fresh keyless Testnet TLS-attestation
 request remainsHTTP400; no agent key was sent. Local component/PG/SDK tests are

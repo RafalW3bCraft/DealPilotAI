@@ -1,0 +1,93 @@
+{
+  "recorded_at_utc": "2026-11-29T15:29:14.273108+00:00",
+  "branch": "hackathon-mania",
+  "source_commit": "690d814a47cfabc477f7e5c0dd051c9f03a83c9e",
+  "initial_commit": "80802ee6fd108a9d1a8a1402afadce90e9928287",
+  "test_environment": "/tmp/dealpilot-verify-nov29/bin/python;Python3.13.5;synthetic providers/keys/routes;local disposable SQLite",
+  "tdd": {
+    "feature_red_commit": "73e9fbf",
+    "feature_red_failed": 49,
+    "review_regression_tests_commit": "616fea1",
+    "review_regression_failed": 8,
+    "review_regression_passed": 53,
+    "review_regression_limit": "Executed against provisional uncommitted shipping implementation with the initial loose place validator;616fea1 checkpoints tests only, not that provisional implementation.",
+    "green_commit": "690d814"
+  },
+  "source_sha256": {
+    "integrations/telegraph/anjoman_chat.py": "fad476895539641737caa74bda974d20bf9a4c870d53d2b91696eaea0ef6a9cd",
+    "integrations/telegraph/escrow_ledger.py": "14aea32dd2c77bcf96dd9a66458251585bc711bda7afd5af582e1943ffc96eda",
+    "integrations/telegraph/anjoman_transport.py": "5f29e100abe211d5ecdf3426ddb046b3cb98531b5c0d8f70e112b83601502496",
+    "tests/commerce/test_anjoman_shipping.py": "7ce757666ccb4223ee926664da181263d7df929f382eb6e4ad8cd2fa44d3ee06"
+  },
+  "focused": {
+    "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_anjoman_*.py tests/commerce/test_telegraph_*.py --cov=integrations.telegraph.anjoman_chat --cov=integrations.telegraph.anjoman_transport --cov=integrations.telegraph.escrow_ledger --cov-branch --cov-report=term-missing",
+    "passed": 317,
+    "failed": 0,
+    "exit_code": 0,
+    "duration_seconds": 6.37,
+    "selected_combined_line_branch_percent": 92.6509186351706,
+    "line_percent": 94.13919413919415,
+    "branch_percent": 88.88888888888889,
+    "log_sha256": "a0174904d75d4aad2457f81e87ea541f17cfd99a2da83589891290f43629d8a9"
+  },
+  "independent_review": {
+    "plan": "Required explicit intent scope; preserved legacy crypto payload bytes; canonical request persistence and shared checks.",
+    "initial_focused_passes": 149,
+    "final_focused_passes": 161,
+    "remaining_material_scoped_findings": 0,
+    "repaired_finding": "Initial label check accepted uppercase URL and Unicode separators; stricter place-character subset and honest untrusted-label description.",
+    "additional_inline_probes": [
+      "Wrong configured shipping key:zero HTTP calls,unchanged reserved state.",
+      "Grant-intent mutation rejected by database trigger.",
+      "Failed additive payload migration rolls back added scope/trigger,preserving30000-unit hold."
+    ],
+    "inline_probe_artifact_retained": false,
+    "private_credential_reads": false,
+    "paid_provider_calls": 0,
+    "final_code_review_network_calls": 0,
+    "plan_review_public_schema_lookup": true
+  },
+  "static": {
+    "compile": "passed",
+    "whole_project_ruff": "passed",
+    "pip_check": "passed",
+    "diff_check": "passed",
+    "requirements_lock_audit": "passed;No known vulnerabilities found",
+    "new_commit_gitleaks": "passed through runtime690d814;documentation checkpoint is rescanned after commit",
+    "dependency_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732"
+  },
+  "full_candidate": {
+    "command": "PYTHON_DOTENV_DISABLED=1 [explicit isolated TEST_POSTGRES_URL,EVIDENCE_TEST_POSTGRES_URL,FLAGSMITH_TEST_POSTGRES_URL;live opt-ins unset] python -m pytest -q -rs --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term --cov-fail-under=80 --junitxml=<private temporary artifact>",
+    "source_commit": "690d814",
+    "source_changes_during_run": [],
+    "exit_code": 0,
+    "passed": 1855,
+    "failed": 0,
+    "skipped": 5,
+    "warnings": 38,
+    "duration_seconds": 772.19,
+    "overall_line_percent": 88.57841753692728,
+    "infrastructure": "Actual isolated loopback PostgreSQL17.12/UTF8,dealpilot_test and separate dealpilot_flagsmith_test;Chromium;synthetic identity,provider,merchant,model and chain boundaries.",
+    "live_skip_reasons": [
+      "AEVUM_LIVE",
+      "BCH_LIVE",
+      "CORTENSOR_LIVE",
+      "REACTIVE_LIVE",
+      "TELEGRAPH_LIVE"
+    ],
+    "log_sha256": "0c0a6d3a815ba7bd24872fe39d323395269f54db739956f647ada6c15f2425c2",
+    "junit_sha256": "8f410e6f89ffd0678bd16f600329d1e74bf8266a767427512dfd969963dfd401",
+    "coverage_json_sha256": "ea6547f218cdbe52a2036236d8b015b7a635e9f5e3d33f10b7d4424070bff716",
+    "owned_test_cluster_cleanup": "Only the task-owned temporary PostgreSQL cluster was stopped after successful tests;existing services/Flagsmith data untouched."
+  },
+  "release_limits": [
+    "No default paid HTTP transport; injected transport only.",
+    "Grant API is internal and cannot establish real-user consent by itself.",
+    "No supported typed chat shipping-result envelope or useful paid result is claimed.",
+    "No independently verified receipt,account/payer binding or genuine chain transaction.",
+    "Budget coordination is limited to one canonical ledger file.",
+    "No push,deployment,post,new submission or change to frozen Flagsmith package.",
+    "Cloud Run instance filesystem is not durable shared storage; persistent integration and rollback compatibility are unverified."
+  ],
+  "candidate_ci": "not run;publication remains local-only"
+}

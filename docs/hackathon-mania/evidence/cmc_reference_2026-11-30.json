@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-11-30T04:45:11.681216+00:00",
+  "source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+  "scope": "One bounded read-only BTC request using finaldepthguard; no payment,inference,hostedactivation orcampaigneligibility",
+  "status": "TESTED_LIVE",
+  "http_status": 200,
+  "http_calls": 1,
+  "cached_second_read": true,
+  "quote": {
+    "id": 1,
+    "symbol": "BTC",
+    "price": "60250.086802985614",
+    "last_updated": "2026-11-30T04:44:05.000Z",
+    "attribution": "CoinMarketCap",
+    "reference_only": true
+  },
+  "client_sha256": "be9458efca897ca7e063da8d50f7464acead6dffc3a8dbb5b0d10241c2a14ca0",
+  "market_sha256": "9eeb3924140d05a5ea45b8bb65c373bc88bdf5eaab7aac2e969442eb15ab55b8",
+  "previous_capture": {
+    "recorded_at_utc": "2026-11-30T04:34:22.836572+00:00",
+    "source_commit": "1b87b02",
+    "scope": "One bounded read-only BTC request; no payment, inference, hosted activation or campaign eligibility claim",
+    "status": "TESTED_LIVE",
+    "http_status": 200,
+    "http_calls": 1,
+    "cached_second_read": true,
+    "quote": {
+      "id": 1,
+      "symbol": "BTC",
+      "price": "60199.265760677685",
+      "last_updated": "2026-11-30T04:33:05.000Z",
+      "attribution": "CoinMarketCap",
+      "reference_only": true
+    },
+    "client_sha256": "ab7efd472fcce161935c55fea566015354249b7bc081172d0aae0b9c2cbdf7c5",
+    "market_sha256": "9eeb3924140d05a5ea45b8bb65c373bc88bdf5eaab7aac2e969442eb15ab55b8"
+  }
+}

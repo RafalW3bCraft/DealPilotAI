@@ -1,4 +1,292 @@
+## Reactive operating checkpoint — 30 November 2026
+
+## 30 November 2026 — Reactive foreground acceptance checkpoint
+
+Runtime `cf21614`. Prepared Reactive CI command under actual Python 3.14.9:
+**474 passed in 228.33s; 89.74% selected line/branch coverage**, before the final
+UI safety-precedence correction. Final workspace/PostgreSQL/Chromium scope:
+**25 passed in 39.33s**. Wallet/journal/routes/RPC/injected-browser scope:
+**83 passed in 33.27s; 89.41% selected line/branch coverage**. Independent worker
+scope: 30 passes plus four adversarial probes; store scope: 75 passes; independent
+final wallet scope: 77 passes plus the reproduced-and-fixed UI safety probe.
+These scopes overlap; do not add their counts.
+
+Compilation, Ruff, both pinned-environment dependency checks, staged Gitleaks and
+local contract/build/deployment tests pass; npm audit reports no vulnerabilities.
+The two broad parallel attempts were interrupted: Python 3.13 had 1,464 passes;
+Python 3.14 had 1,468 passes and four browser timeouts. Neither is a completed
+full regression. Severe memory pressure and tool-runtime replacement were
+observed; no tests were removed or timeouts increased. A single-process 3.14
+rerun passes **2,397 tests /5 live opt-in skips /43 warnings in 596.22s**,
+**89.08% overall line coverage**, including **94 Chromium cases**. This resolves
+the 3.14 browser failures without application/test changes or increased timeouts.
+Current full 3.13 acceptance is not claimed. Five provider opt-ins remain separate
+from local verification.
+
+Actual local HTTP health/readiness/catalog/login responses pass, including three
+sample disclosures and protected-page redirect. Actual Firebase identity lookup
+passes; no operator browser sign-in, wallet approval, funds or model execution is
+claimed. [Commands, diagnostics and limitations](evidence/reactive_foreground_checkpoint_2026-11-30.json).
+
+Source `36fdfe6` on `hackathon-mania`; local only. Canonical Python dependencies
+now contain 160 unchanged pins. Fresh actual Python 3.13.5 and 3.14.9 installations
+pass dependency consistency and 224 SDK/projection contracts each. Runtime images
+still project the original 114 core pins (131 with QDay). Projection contracts 22
+pass at 97.22% selected line/branch coverage; known-vulnerability audit is clear.
+
+Implemented immutable operating deployments, expiring/revocable grant epochs,
+atomic discovery cursors and leases, append-only observations/reconciliation, and
+claim/queue/quota binding. Fixed runtime role/catalog write privileges, stale
+catalog publication after post-model checks, and legacy-worker cutover bypass.
+The operating schema is additive 016; 014 is unchanged. Actual disposable PG 17
+backup/restore and direct restricted LOGIN tests pass. Final affected integration
+scope: 15 passes; discovery: 28 passes at 87.69% selected line/branch coverage.
+[Commands, earlier failures, hashes and limits](evidence/reactive_operating_checkpoint_2026-11-30.json).
+
+Discovery uses bounded fixed endpoint/contract/topic filters and a shared 500-read,
+15-minute soft budget. These are components, not a completed foreground watcher.
+Scheduling/search progress, private wallet setup and result UI, isolated sample
+profile, L2 surcharge preflight and genuine authorized execution remain engineering
+and external gates. New independent review is pending: delegated reviewers returned
+a workspace credit error. Native ECC skills work; standalone Codex CLI and the
+Chrome MCP executable remain unavailable. Playwright is the installed browser QA path.
+
+Final full local regressions pass on both actual Python versions: 2,151 passed,
+8 skipped and 44 warnings each; line coverage 89.07% (3.13) / 88.99% (3.14).
+Each includes 86 browser cases. Three skipped database cases subsequently pass
+separately on both interpreters; five live opt-in checks remain unrun.
+[Final verification](evidence/reactive_candidate_verification_2026-11-30.json).
+An earlier superseded full run was interrupted and is not counted as passed. No new source push, deployment, funding, wallet signature,
+external model call, sponsor transaction or Flagsmith experiment traffic occurred.
+Hosted 4d943dc/00044 remains unchanged; public payments remain disabled.
+
+## 30 November — explicit cross-version CMC depth bound
+
+## Reactive-first execution — 30 November 2026
+
+Approved [execution plan](REACTIVE_EXECUTION_PLAN_2026-11-30.md) now takes priority.
+REDc9ed702 established missingpublisher/dependency/store behavior. Originpublisher
+and60-secondtimestampcooldown now pass localEVM and independent review; existing
+callbackauth/dedup preserved. Independent genuinecompiler tests6pass.
+[Exact source/results/limits](evidence/reactive_publisher_2026-11-30.json).
+This is local contract engineering, not deployment or sponsor evidence. Parallel
+work: canonicalrequirements and newoperatingstore. No inference/funding/signing,
+hostedmigration/deploy or submission occurred. Hosted4d943dc/00044 unchanged.
+
+## Current verified release — 30 November 2026
+
+Runtime **4d943dc /00044-ber** is pushed and serving https://ifdeal.tech at100%.
+Free original toolkit downloads and bounded CMC parsing are released. Full local
+**1983 passed /5 explicit live skips /44 warnings,88.87% lines**; all7 exact-source
+CI jobs pass. Actual domain downloads, responsive browser states and old-to-new
+guest session/CSRF continuity pass. Independent scoped release review is clear.
+[Current release and remaining engineering](HOSTED_RELEASE_2026-11-30.md) ·
+[Exact evidence](evidence/staging_release_2026-11-30.json).
+Payments/hosted CMC remain off; catalog0. No remaining sponsor submission or
+whole-platform production readiness is claimed. Earlier dated entries below are
+historical where they differ. Runtime remains pinned even after docs-only commits.
+
+Failed Python3.14 deep-JSON candidate1b87b02/CI46354067749 is preserved;
+explicit depth32 guard fixed it in4d943dc. Original regression retained. Actual
+PG test cluster stopped after verification; existing Flagsmith infrastructure/results
+untouched. Provider boundary mocks and real read-only CMC evidence remain separate.
+
+Exact-source CI46354067749 caught a Python3.14 mismatch:30k nesting parsed
+successfully although3.13 rejected it. Added iterative container-depth limit32
+and explicit32/33/429boundary regressions.90 scoped tests pass,91.72% combined
+coverage;6 standalone real Python3.14.9 parser probes pass. Old full run was
+interrupted at1509passes because its runtime was superseded, not marked complete.
+Old candidate00043-wif stays zero-traffic;00040-geq remains live pending corrected
+CI/full acceptance. No financial/provider/hosted flag is enabled.
+
+## 30 November 2026 — Public tools and CMC safety candidate
+
+Implemented `/tools` with three free original MIT ZIP resources, fixed download
+allowlist, digest/size verification, generic failure, attachment headers, strict
+CSP and responsive checksum details. Separate from merchant inventory/payments;
+operator-delegated store default is DealPilot Tools. Commercial drafts remain
+inactive; no fictitious stock, service payment or delivery SLA.
+
+CMC transport now bounds success/error reads at64KiB, closes responses, preserves
+429 under malformed/interrupted bodies, and contains decode failures. Shared exact
+price parsing bounds coefficient/scale/integral digits before formatting; bounded
+status conversion rejects fractional/tiny-underflow values. Independent review
+found and repaired numeric amplification and parser errors. **87 focused passes**,
+91.45% selected lines+branches;toolkits100%. Build/lint/pip/diff pass.
+[Candidate evidence](evidence/toolkits_cmc_hardening_2026-11-30.json).
+
+Full candidate/CI/hosted checks pending at this checkpoint. Previous hosted runtime
+remainsc9117cc/00040-geq. Public payments and CMC remain off. Genuine Telegraph
+receipts, chain evidence, paid offerings and operating acceptance remain open.
+
+# 2026-11-29 — Original offering artifact validation
+
+Base `19330ce`; native ECC product-capability guidance. Three inactive service
+models pass both `MerchantCatalog._validate_products` and `parse_catalog_csv`
+with equal contents. All3 ZIPs/17 members match source hashes/sizes and CRC,
+include the unchanged MIT license, and reject unsafe paths/symlinks/formula cells.
+The blank buyer-fill catalog worksheet contains no invented rows and is correctly
+rejected as completed inventory. Rubric weights total100. Validator header typo
+corrected and full artifact checks rerun; [record](../pilot/offerings/VALIDATION.json).
+
+`PYTHON_DOTENV_DISABLED=1 /tmp/dealpilot-verify-nov29/bin/python -m pytest -q
+ tests/commerce/test_published_catalog.py tests/commerce/test_merchant_catalog.py
+ tests/commerce/test_service_requests.py`: exit0, **20 passed in14.60s**,Python3.13.5.
+Local deterministic regression only; no live merchant import, hosted change,
+provider request, service payment support or genuine settlement inferred.
+
+# 2026-11-29 — Exact deployed source c9117cc
+
+[Sanitized full evidence](evidence/staging_release_2026-11-29.json) ·
+[Deployment/scope](HOSTED_RELEASE_2026-11-29.md).
+
+- RED:26 readiness failures; GREEN49 affected tests; selected26 tests100% combined
+  line/branch coverage; independent27 tests pass. Counts overlap.
+- Full: `PYTHON_DOTENV_DISABLED=1 [explicit isolated PostgreSQL fixture URLs;
+  provider keys absent;live opt-ins unset] python -m pytest -q -rs --cov=ai
+  --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations
+  --cov-fail-under=80 [private JSON coverage/JUnit]`: exit0, **1939 passed,5 skipped,
+  45 warnings in479.25s**,88.67994% lines. Actual UTF8 PostgreSQL17.12/Chromium;
+  provider,identity,model and chain doubles. The5 live opt-ins were not executed.
+- First full run had2 safety-fixture errors from the wrong Flagsmith test DB name
+  and was interrupted by the operator agent. Corrected isolated fixture2/2 passes;
+  complete full rerun above supersedes it. No frozen experiment traffic generated.
+- Compile,Ruff,pipcheck,requirements.lock vulnerability audit,diffcheck pass.
+  Three new source commits secret-scan0;242 image files verified by SHA256.
+  Four image-directory alerts are generated-manifest hashes, independently
+  recomputed;0 source-file alerts, no suppression added.
+- Exact [CI46289712719](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46289712719):
+  all7 jobs pass. Python3.14 core1799/29skips/36warnings,83.27% lines. Optional SDK,
+  WASI/local EVM/signature, browser and PostgreSQL jobs are separate local evidence.
+- Two fresh container app processes and actual old→new hosted guest session/CSRF
+  continuity pass. Public health/readiness/catalog200; anonymous session401;
+  protected pages302; empty catalogAI409 and checkout503. Desktop/mobile six-page
+  probes before and after promotion show no overflow/uncaught JS error.
+- Fresh CMC: one successful bounded urllib API request, current stable-ID USD
+  validation and cached second read; two prior requests resets retained.
+  [Provider result](evidence/cmc_reference_2026-11-29.json). No inference/payment.
+
+No fresh real hosted login, provider settlement, hosted restore, customer adoption
+or additional submission is inferred. Older checkpoints below retain their own
+source/env limitations.
+
 # Test evidence
+
+## 2026-11-29 — PostgreSQL escrow persistence candidate
+
+Source `54e06f8`; RED `dbc6759`:46 failed because backend absent. Initial GREEN
+45pass/1failure diagnosed as test account-alias mismatch; helper corrected.
+Expanded51/54-pass runs preceded final role hardening. Final focused **58passed
+in34.68s**,137/140 lines and39/42 branches,**96.70% combined**. Revised snapshot
+transport test separately1pass; count overlaps. Actual isolated PostgreSQL17.12,
+synthetic provider/account/grant data; no real provider calls. Root private logs:
+`/tmp/dealpilot-escrow-pg-nov29/green-final.log`, focused JUnit/coverage in that folder.
+
+Independent review corrected read-context writes without lock and privileged
+session/NOINHERIT membership escalation. Final adapter17pass; independent actual
+DB selection9pass/6.24s plus restore1pass/1.64s. The10 selected DB tests overlap
+root tests. No remaining critical/high scoped review finding; this is not an
+all-platform audit. Matching-version Docker service backup-tool path is configured
+for CI but not executed locally; hostpg_dump/psql restoration was executed.
+
+Compile, whole-project Ruff, pipcheck, locked dependency audit and diff pass;
+Gitleaks16 local commits through54e06f8 reports0 findings. Full new-source Python
+regression passes: **1,913 passed /5 genuine-provider opt-in skips /38 warnings in579.83s;88.74% overall line coverage**; actual isolated PostgreSQL and Chromium.
+All five genuine-provider opt-ins remained unset; those tests were skipped.
+No runtime source changed during the run. Snapshot/schema checks were local;
+no exact-source CI or hosted persistence is claimed. Only the task-owned test
+cluster was stopped afterward; pre-existing services/data remain untouched.
+[Hashes, commands and review limits](evidence/telegraph_postgres_2026-11-29.json).
+
+## 2026-11-29 — Scoped shipping control increment and restored read-only account
+
+Source `690d814`; Python3.13.5, verified `/tmp/dealpilot-verify-nov29` environment.
+New feature RED49 failures at73e9fbf. Independent review exposed8 additional
+place-label failures against the provisional shipping implementation (tests
+checkpoint616fea1); source not checkpointed at that provisional point. GREEN317
+selected passes in6.37s. Selected3 modules:257/273 lines,96/108 branches,
+92.65% combined; independent final selection161 passes. Counts overlap.
+[Exact commands, source hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Compilation of ai/commerce/paypal_checkout/web/core/scripts/tests/integrations,
+whole-project Ruff, pipcheck, requirements.lock audit and diff check pass. Locked
+dependency audit reports no known vulnerabilities. No dependency changes.
+
+Full exact-runtime regression: **1,855 passed /5 genuine-provider opt-in skips /
+38 warnings in772.19s;88.58% overall line coverage**. Actual isolated PostgreSQL
+17.12/UTF8 and Chromium; synthetic financial/provider/identity/model data. No Python,
+CJS,dependency-lock or TOML source changed during the run. Compilation,Ruff,pipcheck,
+locked dependency audit and diff checks pass. No new-candidate CI or live settlement
+claim. [Exact commands, hashes and limits](evidence/telegraph_shipping_2026-11-29.json).
+
+Actual replacement-key GETs: balance200 (1USDC available/escrow,0debt), payment
+methods200 (email account, default escrow, Solana x402 capability). No paid POST,
+wallet action, new account or fabricated network/contract/receipt binding.
+[Account evidence](evidence/telegraph_account_restored_2026-11-29.json).
+Native ECC skills are advertised and applied in this fresh session; scoped CLI
+list confirms enabled2.2.3. Hooks not run; browser tools registered but not invoked.
+Independent receipt research still lacks a complete current proof/ABI/payer-binding
+contract; matching provider accounting must not be relabeled settled payment.
+
+## 2026-11-29 — Final local candidate and Reactive offline build
+
+Source `d43848e6d9ff846e7a63ddf7ad0946a43568b429`; Python code unchanged from4fa3f11 while separately tested
+CJS build landed. Final full command with all three explicitly disposable DB URLs:
+**1,794 passed /5 skipped /38 warnings,537.58s,88.59% lines**. The five skips are
+Aevum/BCH/Cortensor/Reactive/Telegraph opt-in genuine-provider probes. Actual
+PostgreSQL17.12/UTF8 and Chromium; synthetic identities/catalog/payment/model
+boundaries. [Commands, hashes and limits](evidence/post_flagsmith_candidate_2026-11-29.json).
+
+Reactive six-module Python112 passes with91.65% selected line+branch coverage;
+independent runtime35 passes plus adversarial checks. Compiler6 actual pinned-lib
+checks, independent6, local EVM suite, node syntax and npm audit pass. Guarded
+artifacts match separate invocations byte-for-byte; no deployed-runtime claim.
+[Build source/hash evidence](evidence/reactive_local_build_2026-11-29.json).
+
+Whole-project Ruff/compilation/pipcheck pass. Requirements.lock audit and Reactive
+npm audit report no known vulnerabilities. Exact-candidate CI remains unrun. Real
+x402 optional signer SDK compatibility is not verified; warnings are not hidden.
+One own-cluster restart failed because task socket/port options were omitted;
+dependent run interrupted, explicit options/connectivity verified, then final
+successful run. This did not stop any preexisting service or use hosted data.
+
+Scoped merchant review: original mixed selection34 passes/4 environment errors;
+correct interpreter rerun of those4 passes. Additional18 inline synthetic smoke
+assertions were not retained as a script; not presented as a reproducible artifact.
+[Independent review record](evidence/merchant_scoped_review_2026-11-29.json).
+
+Fresh read-only Cloud Run revision/digest corroborates the historical deployment;
+its inherited SHA label is stale. No deploy/push/spend/post/experiment traffic.
+
+## 2026-11-29 — Telegraph credential and HTTP hardening
+
+Runtime source `face066b4557eae68ace39b614810e882501f90b`, local Python3.13.5. [Exact commands/results](evidence/telegraph_hardening_2026-11-29.json).
+
+- Credential binding/global hold cap/migration suite:80 passes, independent80 passes.
+- Focused combined suite:189 passes in4.84s;90.30% selected lines/branches.
+- Full normal suite with core+integration line coverage:1,542 passes /246 skips /
+  38 warnings in441.52s;80.43%. Real browser journeys use synthetic provider data.
+- Separate actual PostgreSQL17.12/UTF8 regression:232 passes in116.98s,15 modules,
+  isolated loopback `dealpilot_test` and `dealpilot_flagsmith_test`; original
+  Flagsmith experiment is never used. Selections overlap; do not sum counts.
+- Compilation, whole-project Ruff, dependency consistency, requirements.lock audit,
+  new-commit Gitleaks and diff validation pass. Tracked archive scanner initially
+  reports12 historical non-secrets; unscoped directory includes20 ignored private
+  matches. [Classification](evidence/secret_review_2026-11-29_post_flagsmith.json),
+  not an assertion of a zero-finding unscoped scan or historical key revocation.
+- Independent scoped review repaired explicit nesting bounds, unusual Decimal
+  exponent handling and fractional extension behavior. Fractional timestamp test
+  uses a signer double, not a real x402 SDK; unknown numeric extensions fail closed.
+- Additional PG run first failed SQL_ASCII driver decoding, then dedicated fixture
+  name protection (96 pass/1error). Only new disposable databases were corrected;
+  final232 passes. Initial interrupted/error attempts are not counted as passes.
+- Current public schema GETs and hosted route GETs are genuine read-only evidence.
+  Paid transport remains off; replacement key's payment-method401 is retained.
+  No inference, wallet signature, provider purchase, deployment, push or post.
+
+No standalone type check/all-language rebuild/real-provider settlement/current CI
+claim. The38 warnings include existing SQLite resource and UTC deprecation debt.
+Historical 1,557-test optional-environment results below are separate checkpoints.
 
 ## 2026-11-29 — Verified isolated Flagsmith setup
 
@@ -1555,3 +1843,23 @@ fresh pinned environment, generated isolated config and Compose validation pass.
 no exclusions added. No new provider instance, production operation or publication.
 See submissions/flagsmith/evidence/fresh-export.json. Publication approval remains
 pending, with exact public-candidate CI and actual submission still required.
+
+## 2026-11-29 — Narrated media candidate
+
+Starting source `aa32f9f`; media/documentation changes only. One ElevenLabs
+eleven_v4 speech take completed; Scribe transcription matches all 330 words of
+NARRATION.md. Caption timing is monotonic, with 39 blocks of at most two lines.
+All twelve layout bounds checks and per-scene encoders passed after documented
+local editing repairs. The final video/audio FFmpeg decode with `-xerror` exited0.
+Chromium loaded WATCH.html, advanced playback and sought to 3/38/52/86/125 seconds;
+all returned readyState4 and no media error. Final container: H.264/AAC,
+1920×1080,132.68s. Narration: −16.29 LUFS integrated, −1.26 dBTP true peak.
+The original silent edit retains SHA256
+`0a499c03599d806069f361367dd5ca19820e510c7ff2ff986d195d35220564ff`.
+
+No application test rerun, new experiment traffic, publication, deployment or
+submission is claimed. [Media provenance](submissions/flagsmith/evidence/narrated-video-provenance.json)
+records inputs, output hashes, voice/model, transcript, exact checks and failures.
+Gitleaks scanned the public submission directory (~20.30MB), exit0, no leaks.
+Private signed download URLs are ignored. Package artifact/provenance hashes
+and unchanged silent-video hash were independently recomputed and passed.

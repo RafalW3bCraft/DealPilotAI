@@ -2,7 +2,7 @@
 import pytest
 from sqlalchemy import select, text
 
-pytest.importorskip('eth_account', reason='Install requirements-qday.txt for wallet cryptography')
+pytest.importorskip('eth_account', reason='Install requirements.txt for wallet cryptography')
 
 from commerce.qday_orders import MerchantTokenTerms, QDayOrders, _CHECKS, _canonical_check, migrate_qday_orders
 from commerce.tenant_orders import TenantOrders

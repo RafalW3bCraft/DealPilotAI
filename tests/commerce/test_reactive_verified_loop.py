@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-pytest.importorskip('eth_hash.auto', reason='Install requirements-reactive.txt')
+pytest.importorskip('eth_hash.auto', reason='Install requirements.txt')
 from eth_hash.auto import keccak
 
 from integrations.reactive.verified_loop import (

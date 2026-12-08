@@ -1,0 +1,273 @@
+{
+  "recorded_utc": "2026-11-30T12:52:34.251509+00:00",
+  "branch": "hackathon-mania",
+  "runtime_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625",
+  "local_only": true,
+  "implementation": [
+    "Foreground worker: one fenced organization worker, 10-second polling, 900-second soft deadline, shared 500-RPC-read limit, durable correlation progress and no automatic rebilling",
+    "Additive migration017: retained fence epochs, progress CAS, direct restricted-login tests, immutable history, half-revoked grant integrity repair without silent data edits",
+    "Separate UTF-8 loopback sample database and explicit verified Firebase owner bootstrap; three labelled synthetic cables, not merchant inventory",
+    "Private verified-session workspace, pending/review/invalidation states and bounded historical provenance",
+    "Private unsigned wallet journal, nonce reservation, UNKNOWN-before-prompt, exact reviewed transactions, canonical receipt/runtime checks and actual execution/L1/operator fee accounting",
+    "Clean-source foreground CLI, provider configuration and exact starting blocks validated before Firebase/provider dispatch"
+  ],
+  "verification": {
+    "prepared_reactive_ci": {
+      "python": "3.14.9",
+      "passed": 474,
+      "elapsed_seconds": 228.33,
+      "selected_line_and_branch_coverage_percent": 89.74,
+      "exit_code": 0,
+      "note": "Before final persistent-REVIEW display correction; actual local execution of prepared CI command, not GitHub CI.",
+      "junit_sha256": "36be45d5ee62b534f7fa2dfa1cdac3583ed5b0174ab5d6ceeb2fa753bc56acb1"
+    },
+    "final_workspace_and_browser": {
+      "passed": 25,
+      "elapsed_seconds": 39.33,
+      "exit_code": 0,
+      "command": "python -m pytest tests/integration/test_reactive_workspace.py tests/e2e/test_reactive_workspace_browser.py -q --tb=short"
+    },
+    "wallet_scope": {
+      "passed": 83,
+      "elapsed_seconds": 33.27,
+      "selected_line_and_branch_coverage_percent": 89.41,
+      "exit_code": 0,
+      "note": "Includes six injected-wallet Chromium cases, not real wallet signing.",
+      "command": "python -m pytest tests/commerce/test_reactive_wallet.py tests/commerce/test_reactive_wallet_routes.py tests/security/test_reactive_wallet_rpc.py tests/e2e/test_reactive_wallet_ui.py -q --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc --cov=web.reactive_wallet --cov-branch --cov-fail-under=85"
+    },
+    "independent_review": {
+      "status": "SCOPED_ACCEPTANCE",
+      "worker_postgres_passed": 30,
+      "worker_selected_line_and_branch_coverage_percent": 86.97,
+      "additional_worker_adversarial_probes": 4,
+      "operating_foreground_store_passed": 75,
+      "operating_store_selected_line_and_branch_coverage_percent": 93.75,
+      "final_wallet_journal_routes_rpc_passed": 77,
+      "final_wallet_elapsed_seconds": 6.46,
+      "final_ui_safety_probe_passed": 1,
+      "limits": "Scopes overlap; do not sum. Final wallet browser cases not repeated by reviewer due memory pressure. No actual provider/chain actions."
+    },
+    "node": [
+      {
+        "command": "npm test --prefix integrations/reactive",
+        "exit_code": 0
+      },
+      {
+        "command": "npm run test:build --prefix integrations/reactive",
+        "exit_code": 0
+      },
+      {
+        "command": "npm run test:deployment --prefix integrations/reactive",
+        "exit_code": 0
+      },
+      {
+        "command": "npm audit --prefix integrations/reactive --audit-level=low",
+        "exit_code": 0
+      }
+    ],
+    "static": {
+      "ruff": "exit0",
+      "compileall_actual_python314": "exit0",
+      "pip_check_actual313": "exit0",
+      "pip_check_actual314": "exit0",
+      "staged_secret_scan": "Gitleaks stdin --redact, 230560 bytes, exit0 no leaks",
+      "diff_check": "exit0",
+      "type_checks": "No configured project-wide checker; not claimed"
+    },
+    "interrupted_full_runs": {
+      "313": {
+        "passed_before_interrupt": 1464,
+        "exit_code": 2
+      },
+      "314": {
+        "passed_before_interrupt": 1468,
+        "failed_before_interrupt": 4,
+        "exit_code": 2,
+        "failures": [
+          "BrowserType.launch: Timeout 180000ms exceeded",
+          "Page.goto: Timeout 30000ms exceeded while waiting for networkidle"
+        ],
+        "tests": [
+          "test_open_offer_page_expires_and_has_no_internal_checkout",
+          "test_browser_mocked_checkout_desktop_and_mobile[viewport0]",
+          "test_browser_mocked_checkout_desktop_and_mobile[viewport1]",
+          "test_treatment_shows_server_budget_and_currency_in_both_assistants[False-375]"
+        ]
+      },
+      "diagnosis": "Parallel verification and compiler work coincided with host available RAM falling to264MiB; tool runtime restarted. Task-owned duplicate runs were interrupted, not passed. No existing containers or user processes were stopped.",
+      "next_check": "RESOLVED for actual3.14 by single-process full run:2397 passed,5 explicit live skips,43 warnings,89.08% lines. Actual3.13 broad run remains interrupted; no current full3.13 acceptance claimed.",
+      "mitigation": "Stopped only the task-owned verification processes. Moved two inactive completed task build/verification directories from RAM-backed /tmp to ~/.cache/dealpilot-verification/retained-tmp, preserved all contents and original paths as symlinks. Host available RAM increased from397MiB to1338MiB; original containers/user processes unchanged."
+    },
+    "final_full_actual314": {
+      "passed": 2397,
+      "skipped": 5,
+      "failed": 0,
+      "browser_cases_passed": 94,
+      "python": "3.14.9",
+      "exit_code": 0,
+      "elapsed_seconds": 596.22,
+      "warnings": 43,
+      "overall_line_coverage_percent": 89.08,
+      "command": "python -m pytest -q --maxfail=1 --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-fail-under=80 --cov-report=term-missing --junitxml=<private output>",
+      "environment": {
+        "PYTHON_DOTENV_DISABLED": "1",
+        "TEST_POSTGRES_URL": "Task-owned loopback PostgreSQL17.12 database dealpilot_test; generated isolated schemas only; credentials excluded",
+        "EVIDENCE_TEST_POSTGRES_URL": "Same task-owned isolated test database",
+        "FLAGSMITH_TEST_POSTGRES_URL": "Separate task-owned dealpilot_flagsmith_test database; SDK doubles, no submitted experiment access",
+        "REACTIVE_LIB": "Pinned Omni3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+        "COVERAGE_FILE": "Unique private serial coverage output"
+      },
+      "junit_sha256": "85a516dc345134858770469556472693623fc92b69734a814e773d6593326b6d",
+      "live_skip_details": [
+        {
+          "test": "tests.integration.test_aevum_live.test_aevum_chain_id_is_44005",
+          "reason": "set AEVUM_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_bch_live.test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+          "reason": "set BCH_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_cortensor_live.test_openminion_echo_turn_stays_catalog_priced",
+          "reason": "set CORTENSOR_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_reactive_live.test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+          "reason": "set REACTIVE_LIVE=1"
+        },
+        {
+          "test": "tests.integration.test_telegraph_live.test_live_discovery_and_unpaid_ask_returns_402",
+          "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+        }
+      ]
+    },
+    "node_test_counts": {
+      "offline_build_passed": 6,
+      "offline_deployment_passed": 16,
+      "local_evm_contract_assertions": "passed; authorization, event identity and callback deduplication",
+      "npm_known_vulnerabilities": 0
+    },
+    "final_secret_scan_local_commits": {
+      "command": "gitleaks git --redact --no-banner --log-opts='origin/hackathon-mania..HEAD'",
+      "commits_scanned": 23,
+      "bytes_scanned": 460100,
+      "exit_code": 0,
+      "findings": 0
+    },
+    "full_actual313": "Interrupted after1464 passes under memory pressure. Independent final wallet/routes/RPC77 cases pass on actual3.13; historical full3.13 evidence is not claimed for current source."
+  },
+  "actual_local_profile": {
+    "recorded_utc": "2026-11-30T11:57:41.939065+00:00",
+    "source_commit": "cf216142c0c312a36ec5015c2ab0569eda24a625",
+    "base_url": "http://127.0.0.1:5061",
+    "checks": [
+      {
+        "path": "/api/health",
+        "http_status": 200,
+        "final_path": "/api/health",
+        "no_store": true
+      },
+      {
+        "path": "/api/ready",
+        "http_status": 200,
+        "final_path": "/api/ready",
+        "no_store": true
+      },
+      {
+        "path": "/api/catalog",
+        "http_status": 200,
+        "final_path": "/api/catalog",
+        "no_store": true,
+        "product_count": 3,
+        "sample_disclosures_present": true
+      },
+      {
+        "path": "/shopper/account",
+        "http_status": 200,
+        "final_path": "/shopper/account",
+        "no_store": true
+      },
+      {
+        "path": "/workspace/reactive",
+        "http_status": 200,
+        "final_path": "/shopper/account",
+        "no_store": true
+      },
+      {
+        "path": "/api/shopper/session",
+        "http_status": 401,
+        "final_path": "/api/shopper/session",
+        "no_store": true,
+        "authenticated": false
+      },
+      {
+        "path": "/api/ai/recommend",
+        "method": "POST",
+        "http_status": 503,
+        "no_store": true
+      }
+    ],
+    "diagnostic_correction": "Read-only inspection initially assumed a catalog object/name field; actual API returns a list/title field. Confirmed all three SAMPLE titles and not-for-sale descriptions without application changes.",
+    "real_model_called": false,
+    "funds_moved": false,
+    "operator_browser_sign_in_verified": false
+  },
+  "actual_external_read_only_checks": {
+    "firebase_owner": "Existing requested UID enabled and email-verified through Firebase Admin; no identity write or user session creation.",
+    "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "chain_ids_verified": [
+      84532,
+      5318007,
+      1301
+    ],
+    "native_balance_wei_by_chain": {
+      "84532": "0",
+      "5318007": "0",
+      "1301": "0"
+    },
+    "nonce_pending_by_chain": {
+      "84532": "0",
+      "5318007": "0",
+      "1301": "0"
+    },
+    "diagnostic": "Initial generic Base HTTP transport failed; implemented bounded WalletReadRPC with application headers succeeded. Raw error retained privately; not counted as a chain failure or purchase."
+  },
+  "fixed_findings": [
+    "SQL NULL CHECK allowed half-revoked grants; additive017 now rejects them",
+    "Polling failed to renew pending lease every10seconds",
+    "Source CLI validated missing key/response format/starting blocks after account lookup",
+    "Disclosure SAMPLE prefix displaced meaningful procurement search term",
+    "Python canonical JSON ordering differed from actual JavaScript numeric-index enumeration",
+    "Wallet UI required original full balance after prefix spend",
+    "Renewed wallet budget ignored actual prefix costs and could count prior surcharge twice",
+    "Pending progress masked retained REVIEW observation",
+    "CI unquoted --only-binary=:all: run value produced invalid YAML"
+  ],
+  "activation_gates": [
+    "Confirm and fund selected public testnet wallet; no secret key enters backend",
+    "Independently obtain authentic aggregate preflight; manually asserted report booleans are not proof",
+    "Review exact unsigned transaction plan and fee/reserve allowances; obtain explicit transaction approval",
+    "Actual verified deployments and correlated origin/reactive/callback receipts",
+    "Explicit provider/model spending approval and retained grant; genuine useful model-backed result",
+    "Fresh user browser sign-in to isolated profile",
+    "Hosted restricted roles, persistence/restore, monitoring and rollout acceptance",
+    "Exact-candidate CI/publication, final video, controlling portal cutoff, final submission approval/receipt"
+  ],
+  "unchanged": [
+    "Hosted4d943dc/00044-ber",
+    "Public payments disabled",
+    "Flagsmith submitted experiment/results/media frozen"
+  ],
+  "not_claimed": [
+    "Genuine sponsor transaction or model execution",
+    "Reactive submission-ready",
+    "Whole-platform production-ready",
+    "New hosted deployment or source push"
+  ],
+  "funding_documentation_verified_utc_date": "2026-11-30",
+  "funding_documentation": [
+    "https://docs.base.org/get-started/get-funds",
+    "https://dev.reactive.network/reactive-mainnet",
+    "https://developers.uniswap.org/docs/unichain/tools/faucets"
+  ]
+}

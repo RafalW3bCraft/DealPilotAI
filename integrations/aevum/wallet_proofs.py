@@ -35,7 +35,7 @@ def _crypto():
         from eth_account.messages import encode_defunct
         from eth_utils import to_checksum_address
     except ImportError:
-        raise RuntimeError('Install the pinned optional requirements-qday.txt verifier') from None
+        raise RuntimeError('Install the pinned optional requirements.txt verifier') from None
     return Account, encode_defunct, to_checksum_address
 
 

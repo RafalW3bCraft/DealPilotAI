@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-11-29T12:44:53.626768+00:00",
+  "read_only": true,
+  "paid": false,
+  "balance_error": "Anjoman balance request failed; check account and key",
+  "payment_methods_http_status": 401,
+  "source_commit": "face066b4557eae68ace39b614810e882501f90b",
+  "limitation": "Read-only server rejection; no account network/token binding or spending verified. Key value omitted.",
+  "local_format_only_follow_up": {
+    "configured": true,
+    "recognized_prefix": true,
+    "looks_masked": false,
+    "has_outer_whitespace": false,
+    "contains_obvious_placeholder": false
+  },
+  "local_format_only_limitation": "No key value/length/digest exposed; these checks do not establish entitlement or validity. No additional network request."
+}

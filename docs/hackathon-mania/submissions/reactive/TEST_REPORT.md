@@ -1,5 +1,45 @@
 # Verification scope
 
+## Current foreground/private candidate — cf21614
+
+Prepared Reactive CI command on actual Python 3.14.9: **474 passed in 228.33s**,
+**89.74% selected line/branch coverage**, before the final UI REVIEW correction.
+Final corrected workspace/browser scope: **25 passed in 39.33s**. Wallet scope:
+**83 passed in 33.27s**, **89.41% selected line/branch coverage**, including six
+injected-wallet browser cases. Independent final wallet/route/RPC review reran
+77 tests and the UI safety probe; no remaining material scoped finding.
+
+The new tests use actual disposable PostgreSQL and Chromium with synthetic
+chain/model/wallet inputs. Sample initialization and Firebase Admin owner lookup
+are real local/account checks, not sponsor execution or operator browser sign-in.
+Compilation, Ruff, dependency consistency, local contract/build/deployment tests,
+npm vulnerability audit and staged secret scan pass. Full parallel attempts were
+interrupted with browser timeouts under host memory pressure. The final serial
+actual Python 3.14.9 regression passes **2,397 tests /5 live opt-in skips /43
+warnings in 596.22s**, **89.08% overall lines**, including **94 browser cases**.
+Current full 3.13 acceptance is not claimed. [Exact results/limits](../../evidence/reactive_foreground_checkpoint_2026-11-30.json).
+Older counts below describe their own source, not this candidate.
+
+The 30 November local operating checkpoint is source `36fdfe6`. It retains
+actual disposable PostgreSQL role/concurrency/restore checks and synthetic chain
+and model inputs. The final affected integration scope passed 15 tests, discovery
+passed 28 at 87.69% selected lines+branches, and the offline unsigned planner passed 16
+local EVM tests. Earlier broader 104 tests passed at 87.54% selected lines+branches
+before the final legacy-worker fence; these suites overlap and must not be summed.
+See [exact commands and failure history](../../evidence/reactive_operating_checkpoint_2026-11-30.json).
+Full actual Python 3.13/3.14 suites each pass 2,151 tests/8 skips /44 warnings,
+including 86 browser cases; line coverage 89.07%/ 88.99%. Three skipped database cases
+subsequently pass separately on both interpreters. Five live opt-ins remain unrun.
+[Final local verification](../../evidence/reactive_candidate_verification_2026-11-30.json).
+New independent review, remote CI and target execution remain separate gates.
+
+Dependency consolidation preserves 160 exact pins. Fresh actual Python 3.13.5 and
+3.14.9 installs pass 224 SDK/projection tests each and dependency consistency.
+[Dependency scope and limits](../../evidence/canonical_dependencies_2026-11-30.json).
+No genuine external provider, deployed transaction or submission proof is added.
+
+## Original worker evidence
+
 The initial independently reviewed worker passed121 focused checks and8 additional
 adversarial probes. An actual disposable PostgreSQL backup/restore/reopen/replay
 check passed separately. Synthetic catalog/RPC/model inputs are used; the model's

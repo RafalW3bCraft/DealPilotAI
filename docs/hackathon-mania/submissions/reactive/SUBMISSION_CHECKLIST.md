@@ -5,7 +5,8 @@
 - [ ] Exact candidate CI and local verification evidence recorded.
 - [ ] Reviewed immutable origin/reactive/callback deployments and actual pins.
 - [ ] Authorized testnet funding/deployment and genuine full transaction loop.
-- [ ] Authentic merchant offerings and correct trusted SKU mapping.
+- [ ] Disclosed, correctly mapped evaluation catalog accepted for the demonstration;
+      any commercial claims use authentic merchant offerings.
 - [ ] Authorized real nonfallback AI result on that observed loop.
 - [ ] Single authoritative DB/history cutover, grants, monitoring and restore accepted.
 - [ ] Judge can reproduce negative cases and restart without duplicate dispatch.

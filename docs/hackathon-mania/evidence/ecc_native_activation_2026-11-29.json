@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-11-29T15:16:07.928113+00:00",
+  "source_commit": "690d814a47cfabc477f7e5c0dd051c9f03a83c9e",
+  "plugin": "ecc@ecc",
+  "version": "2.2.3",
+  "result": "fresh_session_native_skills_verified",
+  "installed_enabled_cli_exit_code": 0,
+  "cli_command": "/tmp/dealpilot-ecc-native/node_modules/.bin/codex plugin list --marketplace ecc --json",
+  "source": "https://github.com/affaan-m/ECC.git",
+  "installed_skill_count": 328,
+  "fresh_session_observations": [
+    "Native ecc:* skills are advertised by the active host skill catalog.",
+    "Selected native SKILL.md files were opened and applied in this session.",
+    "ECC Chrome DevTools tools are registered in ALL_TOOLS; no browser invocation claimed."
+  ],
+  "applied_skills": [
+    {
+      "name": "ecc:agent-payment-x402",
+      "sha256": "dcd0cb5fa77eea493324c2321026132384282f211f076e1b81a345bf1c471e69"
+    },
+    {
+      "name": "ecc:tdd-workflow",
+      "sha256": "32cadd702f7430e87a626c1e9f4044b11b288ed41588c625f0c3e2a73fea15ce"
+    },
+    {
+      "name": "ecc:security-review",
+      "sha256": "58fe0f172e73c3f870cb2e65b9dc171316643808e95e8c1a2b6ea59fc3291760"
+    },
+    {
+      "name": "ecc:verification-loop",
+      "sha256": "9ee288d426660b0c785f534a003a4960fb4d8083a21302d8a4fd9b035b2edbb1"
+    },
+    {
+      "name": "ecc:production-audit",
+      "sha256": "3ab3dd8a364ee17566e9361f0ebed2aec3b3146ede44e1db0a72c5ceae1ca0a4"
+    }
+  ],
+  "verification_limits": [
+    "Not all 328 skills were invoked; only task-relevant skills were selected.",
+    "Hooks were neither trusted nor executed.",
+    "Browser MCP runtime smoke was not performed.",
+    "Bundled role templates are not installed as project roles.",
+    "Isolated Codex CLI remains in temporary storage."
+  ],
+  "supersedes_activation_only": "ecc_native_2026-11-29.json; installation provenance and original limitations remain historical evidence."
+}

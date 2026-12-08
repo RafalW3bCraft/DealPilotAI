@@ -1,0 +1,18 @@
+{
+  "recorded_at_utc": "2026-11-29T12:57:35.038694+00:00",
+  "event": "Flagsmith Toggle Wars Track 01",
+  "submission_status": "SUBMITTED",
+  "confirmation_type": "operator_statement",
+  "statement": "Operator confirms Toggle Wars Track 01 has been submitted.",
+  "actual_submission_timestamp": null,
+  "receipt_url": null,
+  "submitted_git_revision": null,
+  "submitted_video_url": null,
+  "local_preserved_media_revision": "dbdcab7c7c124d0e163a83d7eb8e59e662c786b9",
+  "limitations": [
+    "Submission receipt and exact submitted artifacts not independently verified.",
+    "Historical package manifests describe their earlier pre-submission state and remain unchanged.",
+    "No additional events generated; no flags, allocation, results or original/narrated media changed.",
+    "Confirmation does not authorize publication, deployment, spending or other entries."
+  ]
+}

@@ -1,3 +1,102 @@
+# Scoped production audit
+
+## Reactive foreground scope — 30 November 2026
+
+Runtime `cf21614` received ECC security/verification guidance and independent
+worker/store/wallet review. This is scoped local acceptance, not a certificate
+for every repository function or for hosted production. The
+[checkpoint](evidence/reactive_foreground_checkpoint_2026-11-30.json) records
+overlapping focused tests, incomplete broad runs and external acceptance gates.
+Final serial actual 3.14.9 regression passes 2,397 tests /5 live opt-in skips,
+89.08% overall lines and 94 browser cases. No current full 3.13 acceptance is claimed.
+
+| Finding ID | Severity | File/function | Evidence | Fix and regression | Status |
+|---|---|---|---|---|---|
+| RX-FG-01 | High | 016 revocation-pair constraint | SQL NULL allowed half-revoked grants | Additive 017 rejects both inconsistent pairs; actual PostgreSQL migration/rollback cases | Fixed locally |
+| RX-FG-02 | High | Foreground authority/fence | Competing or disconnected worker must not publish | Retained epoch plus original backend advisory lock; loss, takeover and billed-claim probes | Fixed locally; hosted role acceptance open |
+| RX-FG-03 | Medium | Foreground pending lease | Polling did not renew the 60-second lease every 10 seconds | Renew only owned, unbilled leases; restart/renewal regressions | Fixed locally |
+| RX-FG-04 | Medium | Foreground CLI preflight | Invalid model configuration/starting blocks reached account lookup | Validate supported provider/key/format and strict bounded JSON before Firebase; RED-to-GREEN cases | Fixed locally |
+| RX-FG-05 | Medium | Sample procurement search | Disclosure prefix became the catalog search term | Exclude anchored SAMPLE disclosure only from term extraction; retain displayed disclosure | Fixed locally |
+| RX-FG-06 | Medium | Wallet plan digest | Python key sorting differed from real JavaScript integer-key enumeration | Match actual canonical ordering; independent Node golden vector and compiled-plan import | Fixed locally |
+| RX-FG-07 | High | Wallet budget/confirmation | Renewal ignored actual prefix spend; prior surcharge could count twice | Prior actual debit plus remaining maximum and future surcharge; browser checks remaining cap; independent 77-test scope | Fixed locally; real preflight remains open |
+| RX-FG-08 | Medium | Workspace pending-state projection | Pending revision masked retained REVIEW warning | Safety observations dominate progress; reproduced RED and independent GREEN PostgreSQL probe | Fixed locally |
+| RX-FG-09 | Medium | CI workflow scalar | Unquoted `--only-binary=:all:` made YAML invalid | Folded run scalars; parser/projection regressions | Fixed locally; remote candidate CI pending |
+
+Still blocked: genuine independent preflight and receipt/model execution, funded
+wallet and exact approval, fresh operator sign-in, hosted restricted credentials,
+backup/restore/monitoring and final submission evidence. Wallet assertions and
+synthetic RPC/model tests cannot close those gates. Public payments stay disabled.
+
+## Current scoped audit — 29 November 2026
+
+Deployed source **c9117cc / 00040-geq** fixes account-storage and per-rail readiness;
+26 selected tests have 100% line/branch coverage; independent source/release review
+has no blocker for unchanged limited staging. Full local 1939/ 5 live skips and all 7
+exact-source CI jobs pass. The [remediation matrix](AUDIT_REMEDIATION_2026-11-29.md)
+records fixed findings and open legacy CSP, CMC track/transport, merchant-data,
+financial-proof and operating gates. [Exact release evidence](evidence/staging_release_2026-11-29.json).
+No repository-wide security certificate or financial acceptance is claimed.
+Earlier dated audit snapshots below retain their own source/deployment scope.
+
+## Added scoped audit — PostgreSQL escrow54e06f8
+
+Native ECC security/TDD/verification/migration guidance and independent review
+applied. Actual isolated PostgreSQL58 focused cases (96.70% selected combined
+coverage); independent17 adapter/10 actual PostgreSQL checks. Full candidate
+regression passes1,913/5 opt-in skips/38warnings,88.74% lines.
+No whole-repository independent certification.
+
+| Finding | Evidence | Correction / limit |
+|---|---|---|
+| TG-PG-01 high: read context could execute unlocked policy writes | Independent source and no-driver probes | Closed adapter enforces write mode; database read-only transactions; regression passes |
+| TG-PG-02 high: restricted-looking SET ROLE session could regain administrator authority | Independent review and privileged-session negative test | Require direct current/session login identity; unsafe role memberships fail closed |
+| TG-PG-03 high: NOINHERIT privileged role escalation | Actual restricted-login/MEMBER regression | Check dangerous flags/schema/forbidden DML/immutable columns across reachable role closure each transaction |
+| TG-PG-04 hosted persistence acceptance | Local actual snapshot/restore retains unresolved hold/job/payload | Hosted canonical-store/legacy-hold cutover, roles and recovery not performed; no activation |
+
+[Store/migration/trust model](TELEGRAPH_POSTGRES_STORE.md). Immutable marker and
+catalog fingerprints detect drift under a trusted DDL owner; they cannot defend
+against a hostile database administrator replacing both. Restored snapshots do
+not exclude later accepted provider jobs. Official proof/payer binding, useful
+paid runtime, authentic offerings and production operating gates remain open.
+Earlier audit/test/deployment statements below are historical snapshots.
+
+Runtime work: Telegraph `41b40c9`/`face066`/`690d814`, Reactive `4fa3f11`, offline build
+`d43848e`. Reviewed source is local, not deployed. Native ECC2.2.3 installed/cache
+verified; native skills are now active in the fresh session and selected guidance
+and independent review were applied. Hooks remain untrusted/unexecuted. No claim that every repository file
+or function received a new independent audit.
+
+| Finding / scope | Evidence | Remediation and status |
+|---|---|---|
+| TG-01 high: configured key not bound to grant | Wrong-key synthetic regression | Digest of actual normalized header key checked before state mutation/HTTP; fixed and independently reviewed |
+| TG-02 high: aliases could partition held ceiling | Alias/key/legacy/revoked hold cases | Global sum across one canonical ledger; fixed, separate databases remain a deployment limitation |
+| TG-03 medium: migration lock lost by executescript | Concurrent legacy upgrade / failed DDL rollback | Individual statements under BEGIN IMMEDIATE; fixed |
+| TG-04 medium: ambiguous/unbounded provider input | Duplicate/nonfinite/deep/oversized/stream tests | Strict decoder and bounded closed response; fixed; optional x402 compatibility not exercised |
+| TG-08 high: cross-intent grant reuse in proposed shipping extension | Old price grant rejected for shipping; reverse scope and payload tampering tests | Explicit immutable intent scope and durable request binding in690d814; independently reviewed |
+| TG-09 medium: shipping place-label URL/separator acceptance | Eight independent-review regression failures | Restricted untrusted place-name subset;161 independent passes, no remaining material scoped finding |
+| RX-01 medium: duplicate/nonfinite RPC evidence accepted | Eight failing RED cases, expanded nested/overflow checks | Recursive duplicate and nonfinite/overflow rejection;112 focused pass,91.65% scope coverage, independent35 pass |
+| RX-02 build prerequisite: compiled outputs discarded | Existing compilation only embedded in local EVM test | New pinned, deterministic offline artifact CLI;6 actual compiler tests, independent6; template is not deployed runtime |
+| Merchant publication / quote ownership | Directory/catalog/reservation/platform/auth source and tests | No material bypass found in this subset.38 existing tests pass after correcting review interpreter;18 additional synthetic HTTP assertions. Not a live Firebase/merchant audit |
+| Paid sponsor execution / operations | No independently verified Telegraph purchase or Reactive chain loop | Open release gates; source tests cannot supply genuine transaction, user adoption or operating acceptance |
+
+[Telegraph details](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md) ·
+[Reactive build evidence](evidence/reactive_local_build_2026-11-29.json) ·
+[Latest gates](PRODUCTION_GATES.md) · [Status](STATUS.md).
+
+Current hosted routes are available with empty catalog. Genuine provider trust,
+merchant data, deployment/permissions, refunds/disputes/shipping, negative-outcome
+inventory recovery, monitoring/restore and historical secret revocation remain.
+Local regression warnings and skipped genuine-provider tests are disclosed, not
+suppressed. Flagsmith is operator-confirmed submitted and frozen; no other entry
+is declared ready. The dated sections below are preserved historical snapshots.
+New shipping source full regression:1,855 passes /5 genuine-provider skips /
+38 warnings,88.58% lines;317 focused92.65% selected lines+branches. Restored account
+GETs are access evidence only. No useful paid result, accepted receipt, hosted
+persistent escrow store or rollback acceptance is supplied by these tests.
+[Exact source evidence](evidence/telegraph_shipping_2026-11-29.json).
+
+---
+
 # Current audit scope — 2026-11-27
 
 Limited account staging is deployed at ifdeal.tech on 45d30c7/revision 00033.

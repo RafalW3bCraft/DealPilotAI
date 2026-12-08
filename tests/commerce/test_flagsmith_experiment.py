@@ -122,7 +122,7 @@ def test_sdk_errors_have_sanitized_outcomes_and_no_logs(caplog):
 
 def _sdk_experiment(overrides=None):
     # The local bootstrap directory is named flagsmith too; require the actual SDK.
-    pytest.importorskip("flagsmith.analytics", reason="Install requirements-flagsmith.txt for official-SDK wire tests")
+    pytest.importorskip("flagsmith.analytics", reason="Install requirements.txt for official-SDK wire tests")
     return FlagsmithExperiment.from_environment({
         "FLAGSMITH_EXPERIMENT_ENABLED": "true", "FLAGSMITH_ENVIRONMENT_KEY": "synthetic-key",
         **(overrides or {}),

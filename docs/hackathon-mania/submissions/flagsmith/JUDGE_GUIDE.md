@@ -11,8 +11,10 @@ Live financial settlement is deliberately outside the experiment.
    93 treatment identities / 45 conversions. These are synthetic sessions.
 3. Read LIVE_EVIDENCE.md for the main 200-session batch, four retained diagnostic
    identities, one walkthrough, and exact reconciliation with 102 persisted quotes.
-4. Watch DEMO.mp4. Its caption identifies the time edit; no synthetic payment or
-   human adoption is claimed. The budget is informational, not payment authority.
+4. Watch DEMO_NARRATED.mp4, the English-narrated presentation with timed captions.
+   DEMO.mp4 preserves the earlier silent edit. Captions disclose actual captures
+   and synthetic evaluation. No payment or human adoption is claimed.
+   The budget is informational, not payment authority.
 5. For an independent run, create a fresh isolated stack with the README commands.
    Bootstrap your own credentials; the operator's private credentials are excluded.
    Preserve existing instances and volumes. Freeze experiment and identity settings.

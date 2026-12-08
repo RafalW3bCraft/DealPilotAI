@@ -9,7 +9,7 @@
 - [x] Synthetic scenario policy and no-human-lift limitation stated.
 - [ ] Public GitHub source contains the exact reviewed candidate and setup README.
 - [x] Prior-work disclosure and dependency licensing present.
-- [x] Actual 126.96-second working MP4 recorded and frames reviewed.
+- [x] Final 132.68-second narrated 1080p MP4, captions, full decode and browser playback verified; original 126.96-second silent edit preserved.
 - [ ] Video published at an accessible URL.
 - [x] Form content matches evidence; no production/payment/adoption overclaims.
 - [ ] Explicit operator approval obtained for publication and actual submission.

@@ -27,8 +27,8 @@ class Response:
     def __exit__(self, *_args):
         pass
 
-    def read(self):
-        return self.raw
+    def read(self, size=-1):
+        return self.raw if size < 0 else self.raw[:size]
 
 
 def test_transport_decodes_live_json_as_exact_decimal(monkeypatch):

@@ -1,0 +1,80 @@
+{
+  "recorded_utc": "2026-11-30T07:50:13.357033+00:00",
+  "branch": "hackathon-mania",
+  "source_parent": "8e9a5db91a55e3d3d4fa79151091c90d710b9959",
+  "source_sha256": {
+    "commerce/reactive_advice.py": "e3e84023bba55c9b0c24fc2745a6433fa270d6541a26e0d858a007d65b5c7541",
+    "commerce/reactive_operations.py": "cb9874867062b37b1573cbd4aa25c8eaf2ae19e6b5709a2c538938540d61cdea",
+    "migrations/016_reactive_operations.sql": "9adfab46dfd90f775156c4713c1935078a246d0ae04ff6fec7d53021d0aab005",
+    "integrations/reactive/discovery.py": "7a28e994838f3f0e351fb5436d3c6f8ac4824c7afcc52f05215cb7444bc85b80",
+    "integrations/reactive/package.json": "4f476a914d859ad73c8043e1b0f0c5bbcd40419a2ec7a7f7fa44776efe4d70b0"
+  },
+  "scope": "Local engineering. Real disposable PostgreSQL17.12 and local EVM; chain/model/network responses are synthetic. No deployment, wallet, external model, hosted migration or Flagsmith traffic.",
+  "acceptance": [
+    {
+      "check": "Runtime cannot update merchant membership, approval or catalog authority",
+      "red": "1 failed: granting UPDATE(role) was accepted",
+      "fix": "Three inert row-lock marker columns; direct restricted LOGIN; every transaction checks effective privileges"
+    },
+    {
+      "check": "Catalog change during post-model chain verification",
+      "red": "1 failed: stale result incorrectly COMPLETED",
+      "fix": "Lock/recheck mapped catalog facts transactionally at publication; REVIEW preserves debited claim"
+    },
+    {
+      "check": "Legacy process cannot bypass durable grant epochs",
+      "red": "1 failed: legacy worker dispatched despite operating grant",
+      "fix": "Same-organization retained-grant cutover fence under storefront lock"
+    },
+    {
+      "check": "Discovery",
+      "red": "Missing module collection error; two added scanner tests failed before scanner implementation",
+      "fix": "Fixed endpoints/contracts/topics, 100-block ranges, 500-log and 1MiB response limits, depth32, shared <=500 reads/<=900s soft deadline; cursor commit only after validated scan"
+    }
+  ],
+  "verification": [
+    {
+      "command": "pytest tests/integration/test_reactive_operations_postgres.py tests/integration/test_reactive_operating_advice.py tests/integration/test_reactive_post_inference.py tests/integration/test_reactive_advice_postgres.py --cov=commerce.reactive_operations --cov=commerce.reactive_advice --cov-branch --cov-fail-under=85",
+      "passed": 104,
+      "elapsed_seconds": 91.72,
+      "combined_coverage_percent": 87.54,
+      "scope": "Before final legacy-fence addition; subsequent focused cutover tests below"
+    },
+    {
+      "command": "pytest tests/integration/test_reactive_operating_advice.py tests/integration/test_reactive_post_inference.py",
+      "passed": 15,
+      "elapsed_seconds": 12.48,
+      "scope": "Final legacy-fence/catalog publication/discovery-to-dispatch cases"
+    },
+    {
+      "command": "pytest tests/commerce/test_reactive_discovery.py --cov=integrations.reactive.discovery --cov-branch --cov-fail-under=85",
+      "passed": 28,
+      "elapsed_seconds": 1.82,
+      "coverage_percent": 87.69
+    },
+    {
+      "command": "REACTIVE_LIB=<verified pinned library> npm --prefix integrations/reactive run test:deployment",
+      "passed": 16,
+      "elapsed_seconds": 6.371,
+      "scope": "Offline local EVM; actual constructor runtimes match predicted immutable patches"
+    }
+  ],
+  "failure_history": [
+    "First operating regression run:57 passed/1 missing-migration diagnostic mismatch; fixed ordering.",
+    "Second broad operating run:103 passed/1 unavailable-vs-review compatibility regression; fixed without weakening test.",
+    "A full 3.13 run was intentionally interrupted after the cutover regression exposed superseded source; not counted as a pass."
+  ],
+  "review": {
+    "completed": "Root security/diff review and existing independent publisher/planner reviews",
+    "pending": "New independent operating/discovery review. Review agents returned workspace out-of-credits; no release acceptance claimed."
+  },
+  "remaining": [
+    "Foreground scheduling and durable cross-chain search progress",
+    "Private operator wallet setup, intent journal and unknown-send recovery",
+    "Private result UI and isolated sample application profile",
+    "L2 surcharge-aware spend preflight and actual deployed subscription/reserve verification",
+    "Approved genuine transactions and bounded real AI evidence",
+    "Exact-candidate remote CI and final submission artifacts"
+  ],
+  "final_verification": "docs/hackathon-mania/evidence/reactive_candidate_verification_2026-11-30.json"
+}

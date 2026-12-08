@@ -1,0 +1,64 @@
+{
+  "recorded_at_utc": "2026-11-29T13:20:23.280536+00:00",
+  "branch": "hackathon-mania",
+  "verified_source_commit": "d43848e6d9ff846e7a63ddf7ad0946a43568b429",
+  "python_source_at_suite_start": "4fa3f11",
+  "python_source_changes_during_run": [],
+  "source_note": "Only offline CJS builder/tests, package script and README changed after Python suite start; Python source and tests unchanged. Build/EVM/Node checks ran separately on d43848e. Final documentation follows without runtime changes.",
+  "python_version": "3.13.5",
+  "dependency_lock_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+  "full_python": {
+    "command": "PYTHON_DOTENV_DISABLED=1 [explicit isolated TEST_POSTGRES_URL, EVIDENCE_TEST_POSTGRES_URL and FLAGSMITH_TEST_POSTGRES_URL] python -m pytest -q -rs --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term --cov-fail-under=80 --junitxml=<private temporary artifact>",
+    "exit_code": 0,
+    "passed": 1794,
+    "skipped": 5,
+    "failed": 0,
+    "warnings": 38,
+    "duration_seconds": 537.58,
+    "overall_line_coverage_percent": 88.59,
+    "skip_reasons": {
+      "set AEVUM_LIVE=1": 1,
+      "set BCH_LIVE=1": 1,
+      "set CORTENSOR_LIVE=1": 1,
+      "set REACTIVE_LIVE=1": 1,
+      "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node": 1
+    },
+    "junit_sha256": "2dcf2f46f48540c154e5e9525f3007aae1193bf8dd4dad686b4a2154351776d5",
+    "log_sha256": "5efcf869e8f5a864e65f95bd56df14090be0b48ccc235c30665188a13b556b7a",
+    "infrastructure": "Actual loopback PostgreSQL17.12/UTF8 isolated dealpilot_test + separate dealpilot_flagsmith_test; Chromium; synthetic provider/identity/merchant/chain/model data"
+  },
+  "focused_telegraph": {
+    "passed": 189,
+    "selected_line_and_branch_coverage_percent": 90.3,
+    "source_commit": "face066"
+  },
+  "focused_reactive": {
+    "passed": 112,
+    "selected_line_and_branch_coverage_percent": 91.65,
+    "source_commit": "4fa3f11"
+  },
+  "offline_contract_build": {
+    "passed": 6,
+    "independent_passed": 6,
+    "source_commit": "d43848e",
+    "artifact_evidence": "reactive_local_build_2026-11-29.json"
+  },
+  "contract_local_evm": "passed; synthetic system contract/local EDR; not on-chain evidence",
+  "compile_ruff_pipcheck": "passed after source changes",
+  "dependency_audit": "requirements.lock and Reactive npm audit passed; zero known vulnerabilities reported",
+  "independent_review": "Credential/ledger, HTTP/schema, RPC, compiler-build, documentation and scoped merchant approval/catalog/quote boundaries reviewed; no material finding left in those scopes. This is not every-file security certification.",
+  "genuine_paid_or_wallet_actions": false,
+  "remote_publication_or_deployment": false,
+  "candidate_ci": "not executed; publication remains unapproved",
+  "remaining_test_limitations": [
+    "Five genuine provider opt-in probes skipped.",
+    "Real x402 signing SDK absent from verification environment; signer/parser live compatibility not certified.",
+    "38 warnings include existing resource/deprecation debt; not suppressed.",
+    "No standalone repository-wide type gate, fresh live Firebase login, hosted database restore or all-language production certification."
+  ],
+  "failed_restart_preflight": {
+    "error": "pg_ctl could not create /var/run/postgresql/.s.PGSQL.5432.lock: Permission denied",
+    "cause": "Restart omitted explicit task port/private socket; server exited before becoming usable",
+    "resolution": "Interrupted dependent Python run before final evidence; restarted only own cluster with original loopback port/private socket, verified UTF8 connectivity before final successful run. No existing service stopped."
+  }
+}

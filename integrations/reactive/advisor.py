@@ -27,6 +27,7 @@ class PriceGuardAdvice:
     recommendation: dict
     provider: str
     fallback: bool
+    model_observation: dict | None = None
 
 
 def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id):
@@ -51,7 +52,10 @@ def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id)
         raise AdviceUnavailable('Shopping service and product catalog must match')
     # A single bounded word cannot carry the full instructions from untrusted
     # catalog text into the user message. Titles remain in the data delimiter.
-    words = [word.lower() for word in re.findall(r'\b[A-Za-z]{3,24}\b', product.title)
+    # Preserve the disclosure in catalog/model data. It is not a product type
+    # and should not displace the useful search term in the isolated profile.
+    title = re.sub(r'^\s*SAMPLE\s*·\s*', '', product.title, count=1, flags=re.IGNORECASE)
+    words = [word.lower() for word in re.findall(r'\b[A-Za-z]{3,24}\b', title)
              if search_tokens(word)]
     if not words:
         raise AdviceUnavailable('Product has no supported search term')

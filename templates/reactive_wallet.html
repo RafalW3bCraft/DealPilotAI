@@ -1,0 +1,32 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Private wallet review · DealPilotAI{% endblock %}
+{% block content %}
+<main id="main-content" class="dp-page dp-platform-page" data-reactive-wallet="{{ wallet.id }}">
+  <section class="dp-page-heading"><div><p class="dp-eyebrow">PRIVATE OPERATOR SETUP</p>
+    <h1>Review each wallet transaction</h1>
+    <p>This isolated interface prepares testnet deployment and funding requests. Your wallet holds its keys. Every transaction needs your separate approval.</p>
+  </div></section>
+  <section class="dp-panel" aria-labelledby="review-status"><h2 id="review-status">Review status</h2>
+    <p id="wallet-status" role="status" aria-live="polite">{% if wallet.signing_enabled %}A fresh operator preflight is recorded. Review the next exact transaction before opening your wallet.{% else %}Signing is unavailable. A trusted operator must review a fresh preflight, including L2 data surcharges, before any request.{% endif %}</p>
+    <p>Returned hashes remain unverified. Only independent receipt inspection can unlock the next dependent step. Unknown outcomes require review; refreshing never resends a transaction.</p>
+    <p>Reviewed plan SHA-256: <code class="dp-csv-columns">{{ wallet.plan_sha256 }}</code></p>
+    <p>Deployment wallet: <code class="dp-csv-columns">{{ wallet.plan.actor }}</code></p>
+  </section>
+  <section class="dp-panel"><h2>Transaction sequence</h2><ol>
+    {% for item in wallet.steps %}<li>{{ item.step }} — <strong>{{ item.state }}</strong>{% if item.tx_hash %}<p><code class="dp-csv-columns">{{ item.tx_hash }}</code> · not a settlement receipt</p>{% endif %}</li>{% endfor %}
+  </ol></section>
+  <section class="dp-panel" aria-labelledby="exact-intent"><h2 id="exact-intent">Exact next transaction</h2>
+    <p>Check the network, sender, nonce, recipient, value and maximum execution fees below. Contract creation omits a recipient. The separate operator preflight records reviewed data-fee estimates and reserves; these are not an immutable network-enforced debit cap.</p>
+    <form id="wallet-review-form" aria-label="Private wallet transaction review">
+    <label for="wallet-intent">Unsigned transaction details</label>
+    <textarea id="wallet-intent" readonly rows="12" aria-describedby="wallet-approval-note"></textarea>
+    <p id="wallet-approval-note">Select the displayed network in your wallet, then connect the reviewed account. The browser checks the account, chain, pending nonce, balance and gas estimate. A mismatch locks this plan for review.</p>
+    <button type="button" class="dp-btn dp-btn-secondary" id="wallet-connect" disabled>Connect reviewed wallet</button>
+    <label><input type="checkbox" id="wallet-reviewed" {% if not wallet.signing_enabled %}disabled{% endif %}> I reviewed this exact transaction and approve opening my wallet for this step.</label>
+    <button type="button" class="dp-btn dp-btn-primary" id="wallet-send" disabled>Review and approve in wallet</button>
+    </form>
+    <p><a href="{{ url_for('reactive_wallet.page',identifier=wallet.id) }}">Refresh recorded status</a></p>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/reactive_wallet.js') }}" defer></script>{% endblock %}

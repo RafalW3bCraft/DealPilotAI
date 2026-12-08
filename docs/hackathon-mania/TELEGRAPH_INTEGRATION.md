@@ -2,6 +2,37 @@
 
 Status: **not complete**. A real purchase has not settled.
 
+## Current source checkpoint — 29 November 2026
+
+Read the [current execution plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md) before
+historical examples below. Runtime `690d814` adds scoped shipping grants, fixed
+typed requests, durable exact payload binding and dispatch wrappers to the prior
+credential/global hold/migration/HTTP guards.317 focused tests pass with92.65%
+selected lines+branches; independent161. Full1,855 passes /5 genuine-provider
+skips,88.58% overall lines. No paid purchase or independently verified receipt.
+
+The latest replaced key passes balance/payment-method/spend GETs200; available
+and escrow1USDC,debt0; bounded spend lookup returned no jobs. Earlier401 records
+are historical. Official docs identify default escrow as Sepolia, but runtime
+token-contract and account-to-ledger payer binding remain unverified.
+Account escrow and dev-node wallet escrow are distinct
+rails. Current wallet documentation names a new Diamond and `X-PAYMENT`; do not
+reuse an older example recipient, substitute a header blindly, or assume a balance
+migration/account linkage. The existing exact-rail signer is not a completed
+wallet-escrow adapter and is not enabled by this checkpoint.
+
+Public active shipping/authenticity schemas were read successfully. A useful
+selected-intent workflow, trustworthy epoch receipt/root verification and actual
+bounded authorized execution still require implementation/evidence. Existing
+crypto-price filtering alone is not claimed to complete Consumer Automation.
+See [implemented shipping boundary](submissions/telegraph/IMPLEMENTATION.md),
+[source/test evidence](evidence/telegraph_shipping_2026-11-29.json) and
+[exact receipt prerequisites](evidence/telegraph_receipt_trust_2026-11-29.json).
+A synthetic requested cable is isolated in the [evaluation input](submissions/telegraph/EVALUATION_INPUT.json),
+not published stock. No paid request, wallet signature, deployment or submission.
+
+### Historical observations and earlier application descriptions
+
 ## Current paid-path clarification — 2026-11-21
 
 The application behavior below is historical and does not describe the current
@@ -63,7 +94,7 @@ PayPal checkout is not called.
 ```bash
 python -m venv .venv
 . .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements.txt
 TELEGRAPH_LIVE=1 python -m pytest tests/integration/test_telegraph_live.py -q
 ```
 

@@ -1,0 +1,44 @@
+{
+  "verified_at_utc": "2026-11-30T04:48:47.503474+00:00",
+  "reviewer": "remaining_rules",
+  "scope": "Targeted public primary-source receipt trust recheck; not a paid request or complete protocol audit",
+  "official_deadline_utc": "2026-12-01T23:59:00Z",
+  "rules_url": "https://hackathon.telegraphprotocol.com/rules",
+  "status": "BLOCKED",
+  "findings": [
+    {
+      "source": "https://github.com/telegraphprotocol/telegraph-docs/tree/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4",
+      "pin": "1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4",
+      "finding": "Current docs tree unchanged from prior audit; no executable delivery verifier found in checked sources; only checked-in ABI is miner requalification."
+    },
+    {
+      "source": "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/using/escrow-inference.md",
+      "finding": "Documents delivery proof endpoint and epoch accounting; does not supply all encoding/root anchoring/acceptance material needed for independent verification."
+    },
+    {
+      "source": "https://github.com/telegraphprotocol/telegraph-mcp/blob/02dd95247463001678a84ca315b6b64c7d153035/src/chain.ts",
+      "pin": "02dd95247463001678a84ca315b6b64c7d153035",
+      "finding": "Withdrawal selector checks on node-provided calldata are not a delivery-receipt verifier."
+    },
+    {
+      "source": "https://github.com/telegraphprotocol/telegraph-examples/blob/033ae14edb39aaa9de53e2d464726f878c8a5c39/src/lib/protocol.ts",
+      "pin": "033ae14edb39aaa9de53e2d464726f878c8a5c39",
+      "finding": "Example ABI explicitly targets Base Sepolia84532; not proof of compatibility with the current documented Ethereum Sepolia deployment."
+    },
+    {
+      "source": "https://github.com/telegraphprotocol/telegraph-docs/blob/1e9a09f2e1a5fe68d9639e773afa93fe872e4ab4/using/api-keys.md",
+      "finding": "Documents account-paid jobs and costs, without a verified account/key/job-to-ledger-payer binding."
+    }
+  ],
+  "required_provider_material": [
+    "Version-pinned receipt/delivery encoding, hash/domain separation and proof sibling ordering",
+    "Complete fixture with expected leaf, delivery root and accepted epoch commitment",
+    "Current deployed read ABI, root composition and acceptance/finality rules",
+    "Authenticated API account/job/source-to-ledger-payer binding"
+  ],
+  "limits": [
+    "Scoped source search absence is not proof no implementation exists",
+    "No credentials, provider charge, wallet action, external message, deployment or submission in this research",
+    "Provider narrative, sources and spend history remain corroboration rather than independent settlement proof"
+  ]
+}

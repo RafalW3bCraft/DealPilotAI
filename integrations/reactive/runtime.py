@@ -1,5 +1,6 @@
 """Strict operator manifest and bounded, read-only public testnet transport."""
 import json
+import math
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -10,6 +11,17 @@ ENDPOINTS = {84532: 'https://sepolia.base.org', 1301: 'https://sepolia.unichain.
              5318007: 'https://lasna-rpc.rnk.dev/'}
 READS = frozenset({'eth_chainId', 'eth_getTransactionReceipt', 'eth_getBlockByNumber',
                   'eth_blockNumber', 'eth_getCode'})
+
+
+def _nonfinite(_):
+    raise ValueError('Non-finite RPC number')
+
+
+def _finite_float(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError('Non-finite RPC number')
+    return result
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -36,7 +48,8 @@ class PublicTestnetRPC:
                 raw = response.read(1_048_577)
             if len(raw) > 1_048_576:
                 raise ValueError('oversized response')
-            body = json.loads(raw)
+            body = json.loads(raw, object_pairs_hook=_object,
+                              parse_constant=_nonfinite, parse_float=_finite_float)
             if (not isinstance(body, dict) or body.get('jsonrpc') != '2.0' or type(body.get('id')) is not int
                     or body['id'] != 1 or 'error' in body or 'result' not in body):
                 raise ValueError('invalid envelope')

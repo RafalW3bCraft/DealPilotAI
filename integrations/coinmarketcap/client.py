@@ -10,7 +10,8 @@ from __future__ import annotations
 import json
 import os
 from decimal import Decimal, InvalidOperation
-from urllib.error import HTTPError, URLError
+from http.client import HTTPException
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -22,6 +23,9 @@ ENDPOINT_PATH = "/v3/cryptocurrency/quotes/latest"
 ATTRIBUTION = "Data provided by CoinMarketCap"
 ATTRIBUTION_URL = "https://coinmarketcap.com/"
 RATE_LIMIT_CODES = {1008, 1009, 1010, 1011}
+MAX_RESPONSE_BYTES = 65536
+MAX_PRICE_DIGITS = 64
+MAX_RESPONSE_DEPTH = 32
 
 
 class CmcClient:
@@ -82,6 +86,19 @@ def _unique_pairs(pairs):
     return result
 
 
+def _validate_depth(body):
+    # CPython versions differ in which nesting depths json.loads accepts. Apply
+    # our own fixed container-depth bound without recursively walking the tree.
+    pending = [(body, 1)]
+    while pending:
+        value, depth = pending.pop()
+        if depth > MAX_RESPONSE_DEPTH:
+            raise ValueError('JSON container depth exceeds supported limit')
+        children = value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()
+        pending.extend((child, depth + 1) for child in children
+                       if isinstance(child, (dict, list)))
+
+
 class UrllibTransport:
     """Used only when a real campaign key is present. Tests inject their own transport."""
 
@@ -93,21 +110,32 @@ class UrllibTransport:
             url,
             headers={**headers, "User-Agent": "DealPilotAI/coinmarketcap"},
         )
+        status = None
         try:
-            with build_opener(_NoRedirects()).open(request, timeout=self.timeout) as response:
-                raw = response.read()
-                status = response.status
-        except HTTPError as exc:
-            raw = exc.read()
-            status = exc.code
-        except (URLError, TimeoutError) as exc:
-            raise QuoteUnavailable("CoinMarketCap did not return a quote") from exc
-        try:
-            body = json.loads(raw.decode(), parse_float=Decimal, parse_int=int, object_pairs_hook=_unique_pairs)
-        except (UnicodeDecodeError, ValueError) as exc:
+            try:
+                response = build_opener(_NoRedirects()).open(request, timeout=self.timeout)
+            except HTTPError as exc:
+                response = exc
+            # Bound both success and error streams before JSON parsing. Always
+            # close the response, including interrupted reads and HTTP errors.
+            with response:
+                status = response.code if isinstance(response, HTTPError) else response.status
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+        except (OSError, HTTPException):
             if status == 429:
                 return status, {}
-            raise QuoteUnavailable("CoinMarketCap did not return a quote") from exc
+            raise QuoteUnavailable("CoinMarketCap did not return a quote") from None
+        if len(raw) > MAX_RESPONSE_BYTES:
+            if status == 429:
+                return status, {}
+            raise QuoteUnavailable("CoinMarketCap did not return a quote")
+        try:
+            body = json.loads(raw.decode(), parse_float=Decimal, parse_int=int, object_pairs_hook=_unique_pairs)
+            _validate_depth(body)
+        except (UnicodeDecodeError, ValueError, RecursionError, InvalidOperation):
+            if status == 429:
+                return status, {}
+            raise QuoteUnavailable("CoinMarketCap did not return a quote") from None
         return status, body
 
 
@@ -125,9 +153,20 @@ def _error_code(body: object) -> int | None:
     if not isinstance(status, dict):
         return None
     code = status.get("error_code")
-    if isinstance(code, bool) or not isinstance(code, (int, Decimal)):
+    if code is None:
         return None
-    return int(code)
+    if isinstance(code, str):
+        return int(code) if code.isascii() and code.isdigit() and len(code) <= 4 else -1
+    if isinstance(code, bool) or not isinstance(code, (int, Decimal)):
+        return -1
+    if isinstance(code, Decimal) and not code.is_finite():
+        return -1
+    # Check bounds/integrality before int(): a short scientific-notation input
+    # must not expand to a huge integer or truncate a nonzero code to success.
+    if not 0 <= code <= 2147483647:
+        return -1
+    bounded = int(code)
+    return bounded if code == bounded else -1
 
 
 def _usd_price(body: object, symbol: str) -> tuple[str, str | None]:
@@ -161,8 +200,12 @@ def _exact_price(value: object) -> str:
         if isinstance(value, Decimal):
             amount = value
         elif isinstance(value, int):
+            if value.bit_length() > 256:
+                raise QuoteUnavailable("price exceeds supported precision")
             amount = Decimal(value)
         elif isinstance(value, str):
+            if len(value) > 256:
+                raise QuoteUnavailable("price exceeds supported precision")
             amount = Decimal(value)
         else:
             raise QuoteUnavailable("price must be an exact decimal from the API")
@@ -170,4 +213,8 @@ def _exact_price(value: object) -> str:
         raise QuoteUnavailable("price must be an exact decimal from the API") from exc
     if not amount.is_finite() or amount <= 0:
         raise QuoteUnavailable("price must be a positive decimal from the API")
+    digits = amount.as_tuple()
+    if (len(digits.digits) > MAX_PRICE_DIGITS or digits.exponent < -MAX_PRICE_DIGITS
+            or amount.adjusted() >= MAX_PRICE_DIGITS):
+        raise QuoteUnavailable("price exceeds supported precision")
     return format(amount, "f")

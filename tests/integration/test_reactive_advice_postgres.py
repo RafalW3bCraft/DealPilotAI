@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from sqlalchemy import delete, select, update
 
-pytest.importorskip('eth_hash.auto', reason='Install requirements-reactive.txt')
+pytest.importorskip('eth_hash.auto', reason='Install requirements.txt')
 
 from commerce.merchant_directory import platform_memberships
 from commerce.reactive_advice import AdviceGrant, ReactiveAdvice, migrate_advice, runs, usage

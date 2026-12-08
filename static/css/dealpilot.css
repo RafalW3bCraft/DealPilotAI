@@ -664,6 +664,7 @@ select:focus-visible, textarea:focus-visible {
 #platform-product-form fieldset[hidden] { display: none; }
 #platform-product-form legend { padding-inline: .3rem; font-weight: 700; }
 .dp-csv-columns { overflow-wrap: anywhere; }
+.dp-toolkit-hash { overflow-wrap: anywhere; font-family: monospace; font-size: .8rem; }
 #platform-import-preview { white-space: pre-wrap; overflow-wrap: anywhere; }
 .dp-network-guide { border-top: 1px solid var(--dp-line); padding-top: 1rem; margin-top: 1rem; }
 .dp-network-guide summary { cursor: pointer; font-weight: 700; }

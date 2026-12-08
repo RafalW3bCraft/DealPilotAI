@@ -1,5 +1,82 @@
 # Decisions
 
+## 2 December 2026 — interactive testing and source-code offering
+
+Operator confirmed public wallet0x8C885F09623149d94771F79a9bc3E316a8b5889C and
+selected an unpublished hosted merchant draft, rather than publishing sample
+inventory. Reuse the existing verified account; create no temporary password or
+email-based role link. Prepare the actual original source kit and inactive service
+CSV; the operator completes secure merchant UI steps. No commercial price/SLA,
+public publication, wallet spending or model charge is inferred. Reactive comes
+first; Telegraph Season II is closed and any December event needs separate rules.
+
+## 2026-11-29 — Reuse escrow policy with explicit PostgreSQL ownership
+
+Reuse the existing bounded financial policy through a closed SQL adapter rather
+than duplicate authorization logic. One canonical database/schema and fixed
+advisory lock serialize all writes. Set READ COMMITTED before beginning and acquire
+the lock separately before policy reads. No DDL at runtime and no automatic
+fallback/retry/import. Preserve all legacy unknown holds through a separately
+approved frozen-writer cutover; an empty replacement store is not a reset budget.
+
+Keep the structural fingerprint's trusted migration-owner assumption explicit.
+Require a direct restricted login each transaction; reject privileged session role
+switching, owner/NOINHERIT escalation and excessive DML/DDL rights. Snapshot restore
+retains known holds but does not prove absence of later accepted provider work.
+No restore authorizes replay or release; reconcile post-snapshot activity before
+resuming dispatch. [Implementation/cutover](TELEGRAPH_POSTGRES_STORE.md).
+
+## 2026-11-29 — Shipping authority is separate from price authority
+
+Explicitly scope new shipping approvals to SHIP_RATE_ETA_GENERAL. Existing grants
+and authorization callers remain price-only by default. Both intent paths use the
+same atomic actor/merchant/credential/expiry/cancellation/global-hold checks.
+Persist canonical outgoing JSON and compare it and the digest before dispatch;
+legacy NULL payload is supported only for old price attempts. Neither successful
+discovery nor a restored account balance grants spending authority.
+
+Use a fixed shipping message, typed params, restricted untrusted place labels and
+positive six-decimal weight subset. Do not derive executable shipping prices from
+chat narrative. Provider job/cost/source reports stay unverified accounting until
+authoritative current receipt/proof/contract/payer binding can be checked. No paid
+HTTP implementation is enabled by this local increment. Native skills are active
+in this fresh session; hook trust is a separate unperformed action.
+
+## 2026-11-29 — Compile artifacts separately from deployed evidence
+
+Reactive RPC evidence rejects duplicate fields recursively and non-finite/overflow
+numbers; Ethereum quantity/type validation remains independent. Keep fixed read
+methods/endpoints and do not treat an HTTP reply as a trusted on-chain event alone.
+
+Use a pinned clean Omni source and compiler to export deterministic ABI/creation
+bytecode/runtime templates with source/import/settings hashes. Guard file imports
+and new-only output, use trusted local parent directories and label constructor
+immutable templates explicitly. Never copy a template hash into deployed runtime
+policy. Future chain deployment/constructor/runtime-code checks require separate
+review and authorization. Preserve the operator-confirmed submitted experiment.
+
+## 2026-11-29 — Freeze confirmed submission; fail closed on escrow and provider input
+
+Record Flagsmith SUBMITTED only as an operator statement until receipt/artifacts
+are supplied. Preserve pre-submission manifests as historical evidence and never
+rewrite experiment results. Publication/deployment/spending limits for other work
+remain unchanged. A synthetic requested product belongs in isolated evaluation
+input, never authentic merchant inventory or checkout.
+
+Bind grants to the normalized actual credential using a domain-separated digest;
+account aliases are not identities. Count all held funds globally within the
+canonical ledger, including revoked/legacy attempts. Persist dispatch before HTTP;
+no timeout automatically releases authority or authorizes a retry. Legacy unbound
+grants remain readable/cancellable but cannot dispatch. Additive migrations retain
+an explicit write lock and roll back on failure.
+
+Use strict bounded exact JSON for provider/challenge data. Reject ambiguous keys,
+non-finite/unsupported metadata rather than rounding. Intent/schema discovery is
+unpaid and does not certify settlement. Document account API escrow separately
+from wallet escrow; do not invent their network/account linkage or Merkle verifier.
+Native ECC plugin installation does not retroactively inject skills into this
+session or authorize hooks. [Evidence and plan](TELEGRAPH_EXECUTION_PLAN_2026-11-29.md).
+
 ## 2026-11-29 — Private eligibility is fixed to one quote and cannot spend
 
 Use server-owned buyer-held quote commitments and bounded integer money in the
@@ -446,3 +523,24 @@ upload, deployment, production flag change or competition submission is authoriz
 by this response. Retain all implementation, tests, recordings and evidence;
 resume external publication only on a later explicit instruction. Public-candidate
 CI and actual submission remain open. No runtime or package artifact changed.
+
+## 2026-11-29 — Limited staging publication and honest activation gates
+
+Current operator instruction supersedes local-only publication for reviewed source
+push and existing staging deployment. Deployed runtime is c9117cc, independently
+reviewed at zero traffic before promotion. Preserve old00038 rollback, exact image
+and source provenance, all credentials and frozen Flagsmith originals/results.
+
+Readiness checks enabled account storage and each enabled payment rail without
+constructing services or making provider calls. QDay-only does not depend on
+PayPal; configured checkout with no working installed rail fails closed.
+
+Reuse immutable verified runtime only after dependency lock equality and actual
+image source hashes are verified; record the PyPI fresh-build failure rather than
+claiming it passed. Source CI installs dependencies afresh. No financial schema,
+role or flag is implicitly activated by copying source into the image.
+
+Latest CMC reference200/cache check does not implement an agent or confirm campaign
+eligibility; the present panel aligns more closely with Data/Visualisation.
+Authentic merchant data, agreed token recipient/terms and actual wallet settlement
+remain independent release gates even when public activation is requested.

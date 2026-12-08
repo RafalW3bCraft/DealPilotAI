@@ -9,7 +9,10 @@ Selection order: explicit callable > OpenAI > Featherless > none
 from __future__ import annotations
 
 from typing import Any
+from dataclasses import dataclass
+import hashlib
 import math
+import re
 
 OPENAI_DEFAULT_MODEL = "gpt-4o-mini"
 FEATHERLESS_DEFAULT_MODEL = "meta-llama/Meta-Llama-3.1-8B-Instruct"
@@ -68,8 +71,43 @@ def build_client(client_kwargs: dict) -> Any:
     return openai.OpenAI(**client_kwargs)
 
 
-def complete(client: Any, model: str, messages: list[dict], response_format='json_object', *, provider='') -> str | None:
+@dataclass(frozen=True)
+class CompletionUsage:
+    prompt_tokens: int
+    completion_tokens: int
+    total_tokens: int
+
+
+@dataclass(frozen=True)
+class CompletionObservation:
+    kind: str
+    provider: str | None
+    requested_model: str | None
+    reported_model: str | None
+    response_id: str | None
+    usage: CompletionUsage | None
+    output_sha256: str | None
+
+
+def _metadata_label(value):
+    return value if isinstance(value, str) and re.fullmatch(r'[A-Za-z0-9_.:/@+\-]{1,200}', value) else None
+
+
+def _observation(response, content, model, provider):
+    usage = getattr(response, 'usage', None)
+    counts = tuple(getattr(usage, key, None) for key in ('prompt_tokens', 'completion_tokens', 'total_tokens'))
+    valid = all(type(number) is int and 0 <= number <= 10**9 for number in counts)
+    usage = CompletionUsage(*counts) if valid and counts[2] >= counts[0] + counts[1] else None
+    return CompletionObservation('provider-api-response', _metadata_label(provider),
+        _metadata_label(model), _metadata_label(getattr(response, 'model', None)),
+        _metadata_label(getattr(response, 'id', None)), usage,
+        hashlib.sha256(content.encode('utf-8')).hexdigest() if isinstance(content, str) else None)
+
+
+def complete(client: Any, model: str, messages: list[dict], response_format='json_object', *, provider='', observer=None) -> str | None:
     """Prompt JSON for incompatible gateways; all outputs still require validation."""
+    if observer is not None and not callable(observer):
+        raise ValueError('A callable completion observer is required')
     options = {'response_format': {'type': 'json_object'}} if response_format == 'json_object' else {}
     if provider == 'featherless' and model.startswith('Qwen/Qwen3'):
         # A single structured ranking response does not require an interleaved
@@ -83,4 +121,9 @@ def complete(client: Any, model: str, messages: list[dict], response_format='jso
         max_tokens=768,
         **options,
     )
-    return response.choices[0].message.content
+    content = response.choices[0].message.content
+    if observer is not None:
+        # No prompt, credential, raw reply, reasoning or executable instruction is
+        # passed to the sink. A failing sink cannot cause another SDK request.
+        observer(_observation(response, content, model, provider))
+    return content

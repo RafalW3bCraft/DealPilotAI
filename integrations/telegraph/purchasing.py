@@ -6,12 +6,14 @@ import base64
 import hashlib
 import json
 import time
+from decimal import Decimal
 from collections.abc import Callable
 
-from .client import TelegraphClient, parse_payment_options
+from .client import TelegraphClient, decode_provider_json, parse_payment_options
 from .discovery import select_offering
 from .errors import (
     InvalidQuote,
+    InvalidResponse,
     AttemptRequiresReview,
     AuthorizationDenied,
     PaymentRejected,
@@ -40,10 +42,12 @@ def _idempotency_key(actor_id: str, intent: str, params: dict) -> str:
 def _challenge_document(response) -> dict:
     header = response.headers.get("payment-required")
     if header:
-        padded = header + "=" * (-len(header) % 4)
         try:
-            decoded = json.loads(base64.b64decode(padded))
-        except (ValueError, json.JSONDecodeError) as exc:
+            if not isinstance(header, str) or len(header) > 16384:
+                raise ValueError('Invalid challenge length')
+            padded = header + "=" * (-len(header) % 4)
+            decoded = decode_provider_json(base64.b64decode(padded, validate=True))
+        except (ValueError, InvalidResponse) as exc:
             raise InvalidQuote("PAYMENT-REQUIRED header is not base64 JSON") from exc
         if isinstance(decoded, dict):
             return decoded
@@ -141,7 +145,8 @@ class IntelligencePurchaser:
                 or not 0 < option.max_timeout_seconds <= 300):
             raise InvalidQuote("Payment option is outside the persisted authorization")
         expires = challenge.get('expiresAt')
-        if expires is not None and (type(expires) not in (int,float) or expires <= time.time()):
+        if expires is not None and (type(expires) not in (int, float, Decimal)
+                or not Decimal(str(expires)).is_finite() or expires <= time.time()):
             raise InvalidQuote("Payment challenge is expired")
         if self.signer is None:
             raise PaymentRequired("payment signer is not configured", challenge)
@@ -156,9 +161,16 @@ class IntelligencePurchaser:
             and item.get('payTo')==option.pay_to and str(item.get('amount'))==str(option.amount_atomic)]
         if len(candidates) != 1:
             raise InvalidQuote("Ambiguous payment requirement")
+        # Never round unknown extension values or silently turn numbers into
+        # strings to persist them. Only JSON-native requirements are supported
+        # by this legacy exact-rail snapshot/signing adapter.
+        try:
+            json.dumps(candidates[0], allow_nan=False)
+        except (TypeError, ValueError):
+            raise InvalidQuote('Payment requirement contains unsupported numeric extensions') from None
         selected = dict(challenge, accepts=[candidates[0]])
-        deadline=min(grant['expires'],time.time()+option.max_timeout_seconds,
-                     expires if expires is not None else grant['expires'])
+        deadline=float(min(grant['expires'],time.time()+option.max_timeout_seconds,
+                     expires if expires is not None else grant['expires']))
         snapshot=dict(network=option.network,asset=option.asset.lower(),recipient=option.pay_to.lower(),
                       payer=grant['payer'],amount=option.amount_atomic,deadline=deadline,requirement=candidates[0])
         attempt,created = self.ledger.reserve(authorization_id,actor=actor_id,merchant=merchant_id,

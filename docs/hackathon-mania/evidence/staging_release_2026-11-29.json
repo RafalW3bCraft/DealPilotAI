@@ -1,0 +1,747 @@
+{
+  "recorded_at_utc": "2026-11-29T17:47:18.796894+00:00",
+  "branch": "hackathon-mania",
+  "initial_source_commit": "1709c66b0fa0d10301c1e0c2d49dacf4a5f151f7",
+  "source_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+  "publication": {
+    "authorized_by": "Current operator request explicitly authorizes push and deployment; earlier local-only preference superseded for these actions.",
+    "remote": "https://github.com/RafalW3bCraft/DealPilotAI",
+    "branch": "hackathon-mania",
+    "pushed_source": true,
+    "main_modified": false,
+    "user_note_preserved": "docs/hackathon-mania/task-check-dec22.md"
+  },
+  "tdd": {
+    "red_commits": [
+      "e75de62",
+      "b9d2307"
+    ],
+    "red_failures": 26,
+    "green_commit": "c9117cc",
+    "fixes": [
+      "Enabled shopper/merchant/platform storage must pass readiness even when payments are off.",
+      "Each enabled platform payment rail must be installed; QDay-only does not require PayPal.",
+      "No service construction, migration, provider call or financial action in readiness."
+    ],
+    "affected_passed": 49,
+    "focused_passed": 26,
+    "focused_line_and_branch_coverage_percent": 100,
+    "independent_passed": 27,
+    "counts_overlap": true
+  },
+  "local_full": {
+    "start": {
+      "started_at": "2026-11-29T17:34:50.169810+00:00",
+      "source": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "command": "PYTHON_DOTENV_DISABLED=1 [isolated TEST_POSTGRES_URL,EVIDENCE_TEST_POSTGRES_URL;FLAGSMITH_TEST_POSTGRES_URL loopback/dealpilot_flagsmith_test;provider keys absent;live opt-ins unset] python -m pytest -q -rs --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-fail-under=80 [private coverage/junit]"
+    },
+    "finish": "2026-11-29T17:42:55.401147+00:00",
+    "exit_code": 0,
+    "passed": 1939,
+    "failed": 0,
+    "skipped": 5,
+    "warnings": 45,
+    "duration_seconds": 479.25,
+    "coverage": {
+      "covered_lines": 9573,
+      "num_statements": 10795,
+      "percent_covered": 88.67994441871237,
+      "percent_covered_display": "89",
+      "missing_lines": 1222,
+      "excluded_lines": 30,
+      "percent_statements_covered": 88.67994441871237,
+      "percent_statements_covered_display": "89"
+    },
+    "python": "3.13.5",
+    "infrastructure": "Actual disposable PostgreSQL17.12/UTF8 and Chromium; synthetic identities/catalog/provider/chain/model boundaries; no frozen Flagsmith instance traffic.",
+    "skip_reasons": [
+      "AEVUM_LIVE",
+      "BCH_LIVE",
+      "CORTENSOR_LIVE",
+      "REACTIVE_LIVE",
+      "TELEGRAPH_LIVE"
+    ],
+    "log_sha256": "00f8a97d5dcc92247ad5cdc243c2408a547bf67d32bdb8b3427ecf1c72b6f985",
+    "junit_sha256": "300afab6becaf2692839787a5f3ab5923a1b7f6c50d3bc1d7e4aecd9dee3f479",
+    "coverage_json_sha256": "5d1d57ff2c186f345e13fee5a0b5e66de0216ad36d55c80980b5fe77f6bf7365"
+  },
+  "ci": {
+    "run_id": 46289712719,
+    "url": "https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46289712719",
+    "source_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Terminal 3 SDK and private procurement component (local only, no credits)",
+        "conclusion": "success",
+        "databaseId": 141430303845
+      },
+      {
+        "name": "Pinned OpenMinion SDK contracts (no external inference)",
+        "conclusion": "success",
+        "databaseId": 141430304110
+      },
+      {
+        "name": "QDay invoice protocol (local EVM only)",
+        "conclusion": "success",
+        "databaseId": 141430304123
+      },
+      {
+        "name": "Reactive contracts and governed AI (local EVM, synthetic RPC/model, PostgreSQL)",
+        "conclusion": "success",
+        "databaseId": 141430304148
+      },
+      {
+        "name": "Flagsmith presentation experiment (synthetic SDK, real PostgreSQL, browser)",
+        "conclusion": "success",
+        "databaseId": 141430304152
+      },
+      {
+        "name": "QDay ownership and goods settlement (local signatures, synthetic RPC, PostgreSQL)",
+        "conclusion": "success",
+        "databaseId": 141430304168
+      },
+      {
+        "name": "Python 3.14 checks",
+        "conclusion": "success",
+        "databaseId": 141430304192
+      }
+    ],
+    "python_3_14": {
+      "passed": 1799,
+      "skipped": 29,
+      "warnings": 36,
+      "duration_seconds": 292.13,
+      "overall_line_percent": 83.27
+    },
+    "scope": "Optional SDK and signature/model/chain tests use synthetic external boundaries; real local services are explicitly identified by job."
+  },
+  "static": {
+    "compile": "PASS: python -m compileall -q ai commerce paypal_checkout web core scripts tests integrations",
+    "ruff": "PASS: python -m ruff check .",
+    "pip_check": "PASS: no broken requirements",
+    "requirements_lock_audit": "PASS: no known vulnerabilities",
+    "diff_check": "PASS",
+    "new_commits_secret_scan": "PASS:3 commits1709c66..c9117cc;0 findings",
+    "image_context_scan": {
+      "scan_findings": 4,
+      "actual_source_findings": 0,
+      "checksum_false_positives": [
+        {
+          "rule": "generic-api-key",
+          "line": 13,
+          "manifest_source_path": "commerce/access_cleanup.py",
+          "value_type": "recomputed source file SHA256, not credential",
+          "matches_actual_file": true
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 110,
+          "manifest_source_path": "integrations/telegraph/credentials.py",
+          "value_type": "recomputed source file SHA256, not credential",
+          "matches_actual_file": true
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 228,
+          "manifest_source_path": "web/auth.py",
+          "value_type": "recomputed source file SHA256, not credential",
+          "matches_actual_file": true
+        },
+        {
+          "rule": "generic-api-key",
+          "line": 238,
+          "manifest_source_path": "web/platform_auth.py",
+          "value_type": "recomputed source file SHA256, not credential",
+          "matches_actual_file": true
+        }
+      ],
+      "suppressions_added": false
+    }
+  },
+  "image": {
+    "source_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+    "local_image_id": "sha256:ca17a137eb91eea6705b7f1e0adc6cf9525988bef3591d7034cd61e1b3a6d537",
+    "expected_registry_digest": "sha256:92ee309bc83d0edaa17c20fa928124c1c41a432e3747b876c373c7e61557e6fb",
+    "actual_cloud_run_image": "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:92ee309bc83d0edaa17c20fa928124c1c41a432e3747b876c373c7e61557e6fb",
+    "revision": "dealpilotai-staging-00040-geq",
+    "source_manifest_sha256": "e6be3c212ea24954c9f409eef997c18cec15fc5d36ab663da78b9912c62bbc03",
+    "source_file_count": 242,
+    "all_exported_file_hashes_match_manifest": true,
+    "all_image_source_file_hashes_match_manifest": true,
+    "image_verification_command": "podman run --rm <candidate> python [compare each /app/SOURCE_MANIFEST.json path/hash to actual image file]",
+    "dependency_lock_sha256": {
+      "requirements.lock": {
+        "base": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+        "candidate": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732"
+      },
+      "requirements-qday.txt": {
+        "base": "8e9441a998318a294468504054986a0824acb4b8bdc6178e31f6ab6db148e41b",
+        "candidate": "8e9441a998318a294468504054986a0824acb4b8bdc6178e31f6ab6db148e41b"
+      }
+    },
+    "base_runtime": {
+      "base_local_image_id": "dc0a1e0178fa644e41902d049dfca8c4a97026840259edda1fec453e7f0e070a",
+      "base_registry_digest": "sha256:7733aacf3cb4b0da04d9583c8bc6dbdca9fcb7d150ea70369e65cab12e4f1076",
+      "changed_runtime_files": [
+        "web/readiness.py",
+        "web_dashboard_clean.py"
+      ],
+      "reason": "Original fresh build failed PyPI metadata network timeout; dependency hashes unchanged; immutable verified runtime reused without dependency change.",
+      "recipe_sha256": "4b70473a0a44f861e0d8a0ddbd714147d643c3c8e0b2565a590b944c57675af6"
+    },
+    "private_files_in_context": false,
+    "config_comparisons": {
+      "env": true,
+      "resources": true,
+      "ports": true
+    },
+    "service_spec_comparisons": {
+      "serviceAccountName": true,
+      "containerConcurrency": true,
+      "timeoutSeconds": true
+    },
+    "revision_ready": true
+  },
+  "local_container_processes": [
+    {
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/shop": 200,
+        "/stores": 200,
+        "/community": 200,
+        "/shopper/account": 200,
+        "/api/shopper/session": 401,
+        "/api/catalog": 200,
+        "/api/csrf": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "authenticated": false,
+      "inventory_empty": true,
+      "reused_after_restart": false,
+      "manifest_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "cookie_sha256": "28c7e1825d1b29b32cb3c5d2eaae35c3dca18b8fba2683eb6565440d61919862"
+    },
+    {
+      "routes": {
+        "/api/health": 200,
+        "/api/ready": 200,
+        "/shop": 200,
+        "/stores": 200,
+        "/community": 200,
+        "/shopper/account": 200,
+        "/api/shopper/session": 401,
+        "/api/catalog": 200,
+        "/api/csrf": 200,
+        "/owner": 302,
+        "/workspace": 302,
+        "/messenger": 302
+      },
+      "authenticated": false,
+      "inventory_empty": true,
+      "reused_after_restart": true,
+      "manifest_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+      "cookie_sha256": "28c7e1825d1b29b32cb3c5d2eaae35c3dca18b8fba2683eb6565440d61919862"
+    }
+  ],
+  "candidate_preflight": {
+    "time": "2026-11-29T17:31:52.849577+00:00",
+    "candidate_revision": "dealpilotai-staging-00040-geq",
+    "url": "https://verify-c9117cc---dealpilotai-staging-fxncv2x2kq-uc.a.run.app",
+    "configuration_preserved": true,
+    "routes": {
+      "/api/health": {
+        "status": 200,
+        "cache_control": "no-store"
+      },
+      "/api/ready": {
+        "status": 200,
+        "cache_control": "no-store",
+        "result": {
+          "checks": {
+            "commerce_storage": true,
+            "database": true,
+            "paypal_credentials_present": false
+          },
+          "ready": true,
+          "timestamp": "2026-11-29T17:32:01.225002"
+        }
+      },
+      "/api/catalog": {
+        "status": 200,
+        "cache_control": "no-store",
+        "count": 0
+      },
+      "/shop": {
+        "status": 200,
+        "cache_control": "no-store"
+      },
+      "/stores": {
+        "status": 200,
+        "cache_control": "no-store"
+      },
+      "/community": {
+        "status": 200,
+        "cache_control": "no-store"
+      },
+      "/shopper/account": {
+        "status": 200,
+        "cache_control": "no-store"
+      },
+      "/api/shopper/session": {
+        "status": 401,
+        "cache_control": "no-store"
+      },
+      "/owner": {
+        "status": 302,
+        "cache_control": "no-store"
+      },
+      "/workspace": {
+        "status": 302,
+        "cache_control": "no-store"
+      },
+      "/messenger": {
+        "status": 302,
+        "cache_control": "no-store"
+      }
+    },
+    "empty_catalog_ai": {
+      "status": 409,
+      "error": "No verified merchant catalog is published yet.",
+      "provider_invocation": false
+    },
+    "inactive_checkout_status": 503
+  },
+  "candidate_browser": {
+    "driver": "Playwright Chromium; ECC Chrome connector missing /opt/google/chrome/chrome",
+    "checks": [
+      {
+        "path": "/shop",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "status": 200,
+        "title": "DealPilot Store \u00b7 DealPilot",
+        "h1": "Find your next favorite.Skip the guesswork.",
+        "horizontalOverflow": false,
+        "fields": 5
+      },
+      {
+        "path": "/shopper/account",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "status": 200,
+        "title": "Your account \u00b7 DealPilot",
+        "h1": "Good decisions.A place to keep them.",
+        "horizontalOverflow": false,
+        "fields": 2
+      },
+      {
+        "path": "/community",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "status": 200,
+        "title": "Community \u00b7 DealPilotAI",
+        "h1": "Ask, compare, and learn before buying",
+        "horizontalOverflow": false,
+        "fields": 0
+      },
+      {
+        "path": "/shop",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "status": 200,
+        "title": "DealPilot Store \u00b7 DealPilot",
+        "h1": "Find your next favorite.Skip the guesswork.",
+        "horizontalOverflow": false,
+        "fields": 5
+      },
+      {
+        "path": "/shopper/account",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "status": 200,
+        "title": "Your account \u00b7 DealPilot",
+        "h1": "Good decisions.A place to keep them.",
+        "horizontalOverflow": false,
+        "fields": 2
+      },
+      {
+        "path": "/community",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "status": 200,
+        "title": "Community \u00b7 DealPilotAI",
+        "h1": "Ask, compare, and learn before buying",
+        "horizontalOverflow": false,
+        "fields": 0
+      }
+    ],
+    "uncaught_javascript_errors": [],
+    "interaction_scope": "GET/read-only anonymous pages, no real sign-in or inference"
+  },
+  "independent_release_review": {
+    "reviewer": "independent_platform_review",
+    "result": "CLEAR for unchanged limited staging profile; no blocking finding",
+    "verified": "Source provenance, actual image digest, immutable-base/dependency-lock comparison, HTTP/browser and session evidence, seven CI job conclusions; full local result accepted as root-reported, not independently rerun.",
+    "initial_provenance_gap": "Resolved by actual Cloud Run imageDigest read and recomputed context/source hashes.",
+    "limits": [
+      "No fresh real hosted login/owner check",
+      "No hosted restore acceptance",
+      "Runtime reused after fresh-build network failure",
+      "No financial activation or sponsor settlement acceptance"
+    ]
+  },
+  "deployment": {
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "service": "dealpilotai-staging",
+    "revision": "dealpilotai-staging-00040-geq",
+    "traffic_percent": 100,
+    "source_label": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
+    "rollback_revision": "dealpilotai-staging-00038-kow",
+    "firebase_hosting_job": "1795974243070",
+    "firebase_hosting_version": "projects/dealpilotai-hackathon-261126/sites/dealpilotai-hackathon-261126/versions/1e94dd490f52dbbf",
+    "firebase_hosting_status": "success",
+    "preview_tag_removed": true,
+    "managed_platform_schema": 9,
+    "environment_and_secret_references_preserved": true,
+    "resources_preserved": true,
+    "maximum_instances": 1,
+    "concurrency": 4,
+    "new_paid_database_or_service": false
+  },
+  "public_verification": {
+    "recorded_at_utc": "2026-11-29T17:44:38.840221+00:00",
+    "domain": "https://ifdeal.tech",
+    "guest_session_preserved_across_promotion": true,
+    "csrf_preserved_across_promotion": true,
+    "cookie_sha256": "cd1735b074eb9894f646c7b6c7f2f0a20736fb1b58aa9459f4b6cf7e5862415d",
+    "routes": {
+      "/api/health": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": false,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/api/ready": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": false,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        },
+        "result": {
+          "checks": {
+            "commerce_storage": true,
+            "database": true,
+            "paypal_credentials_present": false
+          },
+          "ready": true,
+          "timestamp": "2026-11-29T17:44:39.897950"
+        }
+      },
+      "/api/catalog": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": false,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        },
+        "count": 0
+      },
+      "/shop": {
+        "status": 200,
+        "cache_control": "private",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": false,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/stores": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/community": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/shopper/account": {
+        "status": 200,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/api/shopper/session": {
+        "status": 401,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": false,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/owner": {
+        "status": 302,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/workspace": {
+        "status": 302,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      },
+      "/messenger": {
+        "status": 302,
+        "cache_control": "no-store",
+        "security_headers": {
+          "Strict-Transport-Security": true,
+          "Content-Security-Policy": true,
+          "X-Content-Type-Options": true,
+          "Referrer-Policy": true
+        }
+      }
+    },
+    "empty_catalog_ai": {
+      "status": 409,
+      "error": "No verified merchant catalog is published yet.",
+      "model_call": false
+    },
+    "inactive_checkout_status": 503,
+    "financial_controls": {
+      "merchant_checkout_enabled": false,
+      "demo_mode": false,
+      "external_affiliate_enabled": false
+    }
+  },
+  "public_browser": {
+    "recorded_at_utc": "2026-11-29T17:45:51.541174+00:00",
+    "domain": "https://ifdeal.tech",
+    "checks": [
+      {
+        "path": "/shop",
+        "width": 1440,
+        "height": 900,
+        "status": 200,
+        "title": "DealPilot Store \u00b7 DealPilot",
+        "h1": "Find your next favorite.Skip the guesswork.",
+        "horizontalOverflow": false
+      },
+      {
+        "path": "/shopper/account",
+        "width": 1440,
+        "height": 900,
+        "status": 200,
+        "title": "Your account \u00b7 DealPilot",
+        "h1": "Good decisions.A place to keep them.",
+        "horizontalOverflow": false
+      },
+      {
+        "path": "/community",
+        "width": 1440,
+        "height": 900,
+        "status": 200,
+        "title": "Community \u00b7 DealPilotAI",
+        "h1": "Ask, compare, and learn before buying",
+        "horizontalOverflow": false
+      },
+      {
+        "path": "/shop",
+        "width": 390,
+        "height": 844,
+        "status": 200,
+        "title": "DealPilot Store \u00b7 DealPilot",
+        "h1": "Find your next favorite.Skip the guesswork.",
+        "horizontalOverflow": false
+      },
+      {
+        "path": "/shopper/account",
+        "width": 390,
+        "height": 844,
+        "status": 200,
+        "title": "Your account \u00b7 DealPilot",
+        "h1": "Good decisions.A place to keep them.",
+        "horizontalOverflow": false
+      },
+      {
+        "path": "/community",
+        "width": 390,
+        "height": 844,
+        "status": 200,
+        "title": "Community \u00b7 DealPilotAI",
+        "h1": "Ask, compare, and learn before buying",
+        "horizontalOverflow": false
+      }
+    ],
+    "uncaught_javascript_errors": [],
+    "scope": "Anonymous real hosted read-only rendering, not private login or payment execution"
+  },
+  "database_operations": {
+    "baseline": [
+      {
+        "name": "dealpilot-staging-pg",
+        "state": "RUNNABLE",
+        "region": "us-central1",
+        "database_version": "POSTGRES_17",
+        "tier": "db-f1-micro",
+        "disk_gb": "10",
+        "backup": {
+          "backupRetentionSettings": {
+            "retainedBackups": 7,
+            "retentionUnit": "COUNT"
+          },
+          "enabled": true,
+          "pointInTimeRecoveryEnabled": false,
+          "transactionLogRetentionDays": 7
+        },
+        "deletion_protection": false
+      }
+    ],
+    "verified_after": {
+      "name": "dealpilot-staging-pg",
+      "settings": {
+        "backupConfiguration": {
+          "enabled": true
+        },
+        "deletionProtectionEnabled": true
+      },
+      "state": "RUNNABLE"
+    },
+    "recent_backups": [
+      {
+        "endTime": "2026-11-29T04:04:03.905Z",
+        "id": "1795921200000",
+        "startTime": "2026-11-29T04:03:23.242Z",
+        "status": "SUCCESSFUL",
+        "type": "AUTOMATED"
+      },
+      {
+        "endTime": "2026-11-28T04:47:35.746Z",
+        "id": "1795834800000",
+        "startTime": "2026-11-28T04:46:55.100Z",
+        "status": "SUCCESSFUL",
+        "type": "AUTOMATED"
+      },
+      {
+        "endTime": "2026-11-27T17:17:42.006Z",
+        "id": "1795799821307",
+        "startTime": "2026-11-27T17:17:01.314Z",
+        "status": "SUCCESSFUL",
+        "type": "ON_DEMAND"
+      }
+    ],
+    "change": "Enabled deletion protection on existing staging instance; no data, grants, backup schedule or new database changes.",
+    "hosted_restore_verified": false,
+    "point_in_time_recovery_enabled": false
+  },
+  "genuine_provider_result": "docs/hackathon-mania/evidence/cmc_reference_2026-11-29.json",
+  "diagnostics_and_repairs": [
+    {
+      "failure": "Docker info --format ServerVersion unsupported by Podman wrapper",
+      "resolution": "Verified approved native rootless Podman; no existing service stopped."
+    },
+    {
+      "failure": "Initial isolated release DB inherited SQL_ASCII template; SQLAlchemy expected UTF8",
+      "resolution": "Created a different explicitly UTF8 local test DB; preserved empty failed DB; no hosted DB altered."
+    },
+    {
+      "failure": "Local probe assumptions: mounted script module path, anonymous401, catalog list shape, test-client cookie attributes",
+      "resolution": "Corrected harness to actual documented contracts; two fresh container app processes passed. Not application fixes."
+    },
+    {
+      "failure": "Fresh candidate build failed PyPI cyclonedx metadata timeout",
+      "resolution": "Verified unchanged dependency hashes and reused immutable verified base runtime; fresh dependency installs passed exact-source CI."
+    },
+    {
+      "failure": "First local full run used flagsmith_test instead of required dealpilot_flagsmith_test",
+      "resolution": "Safety fixture refused both tests; root interrupted only task-owned pytest after1525passes/3skips/2fixtureerrors. Corrected isolated URL; separate2passes, then complete1939-pass rerun."
+    },
+    {
+      "failure": "ECC Chrome connector missing /opt/google/chrome/chrome",
+      "resolution": "Actual installed Playwright Chromium checked candidate and public pages; no native Chrome connector success claimed."
+    },
+    {
+      "failure": "Gitleaks source manifest has4 checksum alerts",
+      "resolution": "All4 are recomputed actual source SHA256 values,0 source-file findings; no suppression added."
+    },
+    {
+      "failure": "Post-promotion display parser expected service object, gcloud returned traffic list",
+      "resolution": "Traffic mutation itself succeeded; separate fresh describe confirmed100% on00040; no repeated promotion."
+    },
+    {
+      "failure": "Two CMC requests reads reset before HTTP",
+      "resolution": "Independent bounded application-style urllib opener succeeded; no TLS/authentication bypass, provider response fabrication or automatic retry."
+    }
+  ],
+  "financial_acceptance": {
+    "public_payments_enabled": false,
+    "activation_requested": true,
+    "reason_not_activated": "Required authentic merchant offering/recipient/token terms, reviewed deployed router/asset, hosted optional ledger/grants/cutover, buyer wallet consent and genuine authoritative settlement evidence are not satisfied.",
+    "wallet_signatures_or_transfers": 0,
+    "telegraph_paid_requests": 0,
+    "new_competition_submissions": 0
+  },
+  "remaining_gates": [
+    "Authentic merchant offering and approved primary storefront selection",
+    "Telegraph useful paid transport/recovery and official independently verifiable receipt/payer binding, scoped spend approval",
+    "Reactive actual deployed origin/reactive/callback loop and triggered model result",
+    "CMC campaign/originality ruling, genuine live-data-to-model workflow or explicitly choose matching data track, demo and approved linked social post",
+    "QDay authentic token terms and recipient, reviewed actual router/asset, hosted migration/grants/cutover and buyer-approved verified tUSD8 payment",
+    "Cortensor official controlling destination/cutoff, operator video review/publication and actual submission",
+    "Terminal3 accepted confidential transport, bounded protected workflow, identity consent, scoped permissions and truthful adoption",
+    "Eligible AlgoBharat regional participant event/access; BCH closed without organizer exception",
+    "Hosted restore/restricted-role/monitoring/incident/refund/dispute acceptance and historical credential revocation"
+  ],
+  "cleanup": "Only task-owned temporary PG cluster stopped; files retained. Original Flagsmith package/results/media untouched."
+}

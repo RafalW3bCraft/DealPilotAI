@@ -113,8 +113,9 @@ podman build -f deployment/Dockerfile --build-arg INSTALL_QDAY_VERIFIER=true \
   -t dealpilot-qday:<candidate> <runtime-source-bundle>
 ```
 
-The default image profile omits the optional verifier. `requirements-qday.txt`
-pins its dependencies against core requirements. Do not build/upload secrets,
+The default image profile omits the optional verifier. The `qday` profile in
+canonical `requirements.txt` pins its dependencies; the Docker build generates
+a temporary projection with the original core plus QDay packages. Do not build/upload secrets,
 private notes, local databases, `node_modules`, or the repository history.
 
 ## Remaining activation and submission gates
@@ -131,7 +132,7 @@ or resolution. No live-money readiness or submission completeness is certified.
 
 ## Reproduction and evidence classification
 
-Install pinned `requirements-dev.txt` and `requirements-qday.txt`, plus Chromium
+Install pinned canonical `requirements.txt`, plus Chromium
 using `python -m playwright install chromium`. Set `TEST_POSTGRES_URL` only to an
 isolated disposable database named `dealpilot_test`:
 
