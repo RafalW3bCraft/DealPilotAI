@@ -4,6 +4,8 @@ import threading
 import time
 from concurrent.futures import Future
 from datetime import datetime
+from decimal import Decimal
+from functools import partial
 from .client import _exact_price
 
 from .errors import MissingApiKey, QuoteUnavailable, RateLimited
@@ -31,28 +33,34 @@ class MarketService:
     def latest_usd_quote(self, symbol):
         if not isinstance(symbol, str) or symbol not in SUPPORTED_IDS:
             raise QuoteUnavailable("Unsupported reference asset")
+        return self._cached(symbol, partial(self._fetch, symbol))
+
+    def bitcoin_market_share(self):
+        return self._cached("btc_dominance", self._fetch_market_share)
+
+    def _cached(self, key, fetch):
         with self._lock:
             now = self._clock()
-            cached = self._cache.get(symbol)
+            cached = self._cache.get(key)
             if cached and now < cached[1]:
                 return dict(cached[0])
-            self._cache.pop(symbol, None)
-            flight = self._inflight.get(symbol)
+            self._cache.pop(key, None)
+            flight = self._inflight.get(key)
             leader = flight is None
             if leader:
                 if now < self._blocked_until:
                     raise RateLimited("rate_limited", "Reference service is throttled")
                 flight = Future()
-                self._inflight[symbol] = flight
+                self._inflight[key] = flight
         if leader:
             try:
-                quote, source_time = self._fetch(symbol)
+                quote, source_time = fetch()
                 now = self._clock()
                 expires = min(now + self._ttl, source_time + self._max_age)
                 if expires <= now:
                     raise QuoteUnavailable("Reference quote has expired")
                 with self._lock:
-                    self._cache[symbol] = (quote, expires)
+                    self._cache[key] = (quote, expires)
                     self._rate_failures = 0
                 flight.set_result((quote, expires))
             except Exception as exc:
@@ -60,7 +68,7 @@ class MarketService:
                 flight.set_exception(exc)
             finally:
                 with self._lock:
-                    self._inflight.pop(symbol, None)
+                    self._inflight.pop(key, None)
         quote, expires = flight.result()
         if self._clock() >= expires:
             raise QuoteUnavailable("Reference quote has expired")
@@ -83,6 +91,10 @@ class MarketService:
     def _fetch(self, symbol):
         asset_id = SUPPORTED_IDS[symbol]
         url = f"{ENDPOINT}?id={asset_id}&convert=USD"
+        body = self._request(url)
+        return self._parse_quote(symbol, asset_id, body)
+
+    def _request(self, url):
         try:
             status, body = self._transport.send(
                 url, {"X-CMC_PRO_API_KEY": self._key, "Accept": "application/json"})
@@ -103,6 +115,41 @@ class MarketService:
             self._throttled(code)
         if type(code) is not int or code != 0:
             raise QuoteUnavailable("Reference service rejected the request")
+        return body
+
+    def _source_time(self, updated):
+        if not isinstance(updated, str):
+            raise ValueError
+        parsed = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError
+        source_time = parsed.timestamp()
+        if not -5 <= self._clock() - source_time < self._max_age:
+            raise ValueError
+        return source_time
+
+    def _fetch_market_share(self):
+        body = self._request("https://pro-api.coinmarketcap.com/v1/global-metrics/quotes/latest")
+        try:
+            data = body["data"]
+            updated = data["last_updated"]
+            source_time = self._source_time(updated)
+            value = data["btc_dominance"]
+            # CMC encodes this percentage as a JSON number. Zero is valid.
+            if type(value) not in (int, Decimal, str):
+                raise ValueError
+            raw = str(value)
+            if len(raw) > 80:
+                raise ValueError
+            share = Decimal(raw)
+            if not share.is_finite() or not 0 <= share <= 100:
+                raise ValueError
+            percent = "0" if share.is_zero() else _exact_price(share)
+        except (KeyError, TypeError, ValueError, ArithmeticError, QuoteUnavailable):
+            raise QuoteUnavailable("Invalid or expired global market metrics") from None
+        return {"btc_dominance": percent, "last_updated": updated}, source_time
+
+    def _parse_quote(self, symbol, asset_id, body):
         try:
             data = body["data"]
             if not isinstance(data, list) or len(data) != 1:
@@ -120,15 +167,7 @@ class MarketService:
                 raise ValueError
             price = _exact_price(usd[0]["price"])
             updated = usd[0]["last_updated"]
-            if not isinstance(updated, str):
-                raise ValueError
-            parsed = datetime.fromisoformat(updated.replace("Z", "+00:00"))
-            if parsed.tzinfo is None or parsed.utcoffset() is None:
-                raise ValueError
-            source_time = parsed.timestamp()
-            age = self._clock() - source_time
-            if age < -5 or age >= self._max_age:
-                raise ValueError
+            source_time = self._source_time(updated)
         except Exception:
             raise QuoteUnavailable("Invalid or expired reference quote") from None
         return {
