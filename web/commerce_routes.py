@@ -428,7 +428,8 @@ def _populate_services(config, app, ext):
     if catalog is not None:
         try:
             from ai.agent import AIShoppingService  # type: ignore
-            ai_service = AIShoppingService(config, catalog)
+            from web.market_references import configured_market_service
+            ai_service = AIShoppingService(config, catalog, market_service=configured_market_service(app, config))
             logger.info('DealPilot: ai.agent.AIShoppingService loaded')
         except Exception as e:
             logger.warning(f'DealPilot: ai.agent unavailable ({e}); using deterministic fallback')

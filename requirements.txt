@@ -3,9 +3,10 @@
 # Project a temporary runtime subset: python scripts/project_requirements.py --profile runtime
 # Add --profile qday to preserve the optional Docker wallet verifier.
 # Profile membership includes each original profile's pinned dependency closure.
-# core retains the original runtime unchanged, including its audit/test tools.
+# core retains the original runtime dependencies, including its audit/test tools.
 # Additional profiles: dev, reactive, qday, cortensor, flagsmith; all selects every pin.
 # No version changes were made when consolidating the 160 existing package pins.
+# Reviewed security maintenance: lxml-html-clean0.4.7 fixes CVE-2026-141555.
 
 aiofiles==25.1.0 # profiles: core
 aiogram==3.31.0 # profiles: core
@@ -86,7 +87,7 @@ jsonschema-specifications==2025.9.1 # profiles: cortensor
 justext==3.0.2 # profiles: core
 license-expression==30.4.4 # profiles: core
 lxml==6.1.3 # profiles: core
-lxml-html-clean==0.4.6 # profiles: core
+lxml-html-clean==0.4.7 # profiles: core
 magic-filter==1.0.12 # profiles: core
 mako==1.4.3 # profiles: cortensor
 markdown-it-py==4.2.0 # profiles: core,cortensor
