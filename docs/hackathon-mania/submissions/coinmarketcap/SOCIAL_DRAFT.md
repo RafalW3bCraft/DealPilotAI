@@ -1,12 +1,8 @@
-# CoinMarketCap post draft — do not publish yet
+# X draft
 
-Eligibility remains unconfirmed: the original CMC integration predates the
-round. The post must link the actual DoraHacks submission and demo and contain
-`#BuildwithCMC`; verify the final content against the running demo.
+**OPERATOR-ONLY.** Replace both placeholders with public links and check the finished post in X’s composer. The submission form needs the published post permalink.
 
-> Building DealPilotAI for the #BuildwithCMC AI Agents track: a commerce advisor
-> that uses CoinMarketCap market data to help buyers understand asset-denominated
-> budgets while keeping merchant prices authoritative.
+> DealPilotAI uses live CoinMarketCap references to find merchant catalog items within a crypto budget. Prices and cart totals come from the merchant catalog. #BuildwithCMC
 >
-> Demo: [demo link]
-> Submission: [DoraHacks link]
+> DoraHacks [ENTRY_URL]
+> Demo [VIDEO_URL]

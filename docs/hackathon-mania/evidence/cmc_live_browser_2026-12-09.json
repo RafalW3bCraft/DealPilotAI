@@ -1,0 +1,76 @@
+{
+  "recorded_at_utc": "2026-12-09T09:16:22.530165+00:00",
+  "source_commit": "8d652748af9a8f14de59abacf41f60a8c0b72692",
+  "endpoint": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest",
+  "parameters": {
+    "id": 1,
+    "convert": "USD"
+  },
+  "cmc_http_statuses": [
+    200
+  ],
+  "browser_recommendation_http_status": 200,
+  "cached_across_panel_and_advisor": true,
+  "query": "Desk organizer under 0.00051613 BTC",
+  "search_cap_usd": "24.99983161766798345278",
+  "market_reference": {
+    "symbol": "BTC",
+    "currency": "USD",
+    "price": "48437.082939701206",
+    "last_updated": "2026-12-09T09:15:00+00:00",
+    "attribution": "CoinMarketCap",
+    "reference_only": true,
+    "checkout_rate": false
+  },
+  "provider_observation": {
+    "kind": "provider-api-response",
+    "provider": "featherless",
+    "requested_model": "Qwen/Qwen3.8-27B",
+    "reported_model": "Qwen/Qwen3.8-27B",
+    "usage": {
+      "prompt_tokens": 678,
+      "completion_tokens": 332,
+      "total_tokens": 1010
+    },
+    "output_sha256": "92936bdcf3c3dbb8bf5a4453b392296e47784c418661bac542a9f8dbc6dcd5d8"
+  },
+  "provider_attempts": 1,
+  "advisor_fallback": false,
+  "grounded_items": [
+    {
+      "sku": "DP-TRAY-002",
+      "price": "18.50",
+      "currency": "USD"
+    },
+    {
+      "sku": "DP-CABLE-004",
+      "price": "12.99",
+      "currency": "USD"
+    }
+  ],
+  "cart_proposal": [
+    {
+      "quantity": 1,
+      "sku": "DP-TRAY-002"
+    },
+    {
+      "quantity": 1,
+      "sku": "DP-CABLE-004"
+    }
+  ],
+  "catalog_cart_total_usd": "31.49",
+  "runtime": "local loopback with existing fictional demo catalog",
+  "payments_enabled": false,
+  "entry_eligibility_verified": false,
+  "registration": "operator_confirmed",
+  "account_check": {
+    "endpoint": "https://pro-api.coinmarketcap.com/v1/key/info",
+    "http_status": 200,
+    "published_plan_match": "Startup",
+    "verified_limits": {
+      "credit_limit_monthly": 450000,
+      "rate_limit_minute": 600
+    },
+    "campaign_key_link_confirmed": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "live_evidence": "../../../evidence/cmc_live_browser_2026-12-09.json",
+  "model_capture_commit": "8d652748af9a8f14de59abacf41f60a8c0b72692",
+  "presentation": "browser replay of the verified live CMC and Featherless response",
+  "voiceover": {
+    "provider": "ElevenLabs",
+    "model": "eleven_multilingual_v2",
+    "voice": "Rachel - Warm"
+  },
+  "files": [
+    {
+      "file": "DEMO.mp4",
+      "bytes": 1749483,
+      "sha256": "fec5af6a22c031cc77c76d107d896ebc1caa49cad5b3573ad8db5e3cc8afa2e8",
+      "duration_seconds": 54.0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "DEMO.srt",
+      "bytes": 1351,
+      "sha256": "5499bc743af0ab8a1600a08c00f9465218c1c2e3c7d93e2865c27e1998fe3a50"
+    },
+    {
+      "file": "DEMO_POSTER.png",
+      "bytes": 348810,
+      "sha256": "b83b7ff9fc5ad682cdd03184ca945a468a57da16918edae21370660adb6a6df2",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "BROWSER_REPLAY.mp4",
+      "bytes": 337232,
+      "sha256": "c07d5ffee96f9a503e3611eea83725fd747628826a6e37011af57a9cc5bf6de5",
+      "duration_seconds": 9.6,
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "NARRATION.mp3",
+      "bytes": 865208,
+      "sha256": "857ea234cbfbc785d5430aa4f7981fb3261fe54cb518068bf0f0603d19481eb5",
+      "duration_seconds": 52.976
+    }
+  ]
+}
