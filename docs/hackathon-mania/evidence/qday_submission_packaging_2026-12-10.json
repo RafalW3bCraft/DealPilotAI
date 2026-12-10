@@ -1,0 +1,514 @@
+{
+  "recorded_utc": "2026-12-10T12:28:29.630327+00:00",
+  "scope": "QDay documentation, local verification and media packaging only",
+  "branch": "hackathon-mania",
+  "starting_head": "35b0d3f1d9e4a0aa603197a2d764458ecc10a412",
+  "worktree": "uncommitted inherited QDay source/preparation plus this docs/media increment; preserved Reactive narration",
+  "tests": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/commerce/test_aevum.py",
+      "tests/commerce/test_aevum_bound_invoices.py",
+      "tests/commerce/test_aevum_shared_replay.py",
+      "tests/commerce/test_aevum_invoice_protocol.py",
+      "tests/commerce/test_aevum_router_dispatch.py",
+      "tests/commerce/test_qday_deployment_plan.py",
+      "tests/commerce/test_qday_offering_gates.py",
+      "tests/commerce/test_qday_offering_terms_draft.py",
+      "tests/security/test_qday_checkout_config.py",
+      "tests/security/test_qday_rpc_budget.py",
+      "tests/integration/test_aevum_journal_postgres.py",
+      "tests/integration/test_aevum_wallet_proofs_postgres.py",
+      "tests/integration/test_qday_goods_orders_postgres.py",
+      "tests/integration/test_qday_checkout_http.py",
+      "tests/e2e/test_qday_checkout.py",
+      "tests/e2e/test_qday_wallet_controls.py",
+      "tests/e2e/test_qday_wallet_connection.py",
+      "tests/commerce/test_web_routes.py",
+      "tests/e2e/test_storefront_recovery.py::test_disabled_checkout_is_explained_and_controls_are_disabled",
+      "tests/e2e/test_storefront_recovery.py::test_empty_selection_keyboard_focus_and_ai_network_error",
+      "tests/e2e/test_storefront_recovery.py::test_expired_cart_can_be_requoted_without_losing_items",
+      "tests/e2e/test_storefront_recovery.py::test_assistant_popup_recommends_and_closes_with_escape",
+      "tests/e2e/test_storefront_recovery.py::test_assistant_selections_follow_catalog_and_other_assistant"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 338.51,
+    "runtime": "3.14.9",
+    "disposable_postgres": true,
+    "public_chain_writes": false,
+    "live_provider_requests": false,
+    "passed": 463,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_reported_seconds": 333.56,
+    "browser_cases": 21
+  },
+  "media_capture": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "tests.conftest",
+      "/tmp/qday_packaging_capture_test.py"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 23.79,
+    "runtime": "3.14.9",
+    "disposable_postgres": true,
+    "public_chain_writes": false,
+    "live_provider_requests": false,
+    "passed": 1,
+    "scope": "task-local capture helper, not an additional product regression case"
+  },
+  "static_checks": [
+    {
+      "name": "compile",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "integrations/aevum",
+        "commerce",
+        "web",
+        "tests/commerce",
+        "tests/integration",
+        "tests/e2e"
+      ],
+      "exit_code": 0,
+      "seconds": 0.26,
+      "output": ""
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 0.18,
+      "output": "All checks passed!\n"
+    },
+    {
+      "name": "pip_check",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "seconds": 1.45,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03,
+      "output": ""
+    }
+  ],
+  "native_contract_check": {
+    "command": "QDAY_TEST_PYTHON=<verified Python> PYTHON_DOTENV_DISABLED=1 npm --prefix integrations/aevum test",
+    "exit_code": 0,
+    "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+    "environment": "local EDR",
+    "abi_python_solidity_agree": true,
+    "replay_and_failure_atomicity": true,
+    "public_deployment": false
+  },
+  "unsigned_plan": {
+    "command": "node scripts/plan_qday_deploy.cjs",
+    "exit_code": 0,
+    "broadcast": false,
+    "contract": {
+      "name": "QDayInvoicePayments",
+      "source": "integrations/aevum/contracts/QDayInvoicePayments.sol",
+      "compiler": "0.8.39+commit.ce47f2c8.Emscripten.clang",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "evm_version": "shanghai",
+      "creation_bytecode_bytes": 2790,
+      "deployed_bytecode_bytes": 2566,
+      "creation_sha256": "2040fba086e52bc05b75dc939dc9bd01f52dc78fa2e2254cf71014a4bac18144",
+      "runtime_sha256": "d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864",
+      "artifact": "integrations/aevum/artifacts/QDayInvoicePayments.json"
+    },
+    "gas": {
+      "estimated_create_gas": "635737",
+      "recommended_gas_limit": "762884",
+      "assumed_gas_price_wei": "1000000000",
+      "assumed_gas_price_gwei": "1",
+      "bounded_max_fee_wei": "762884000000000",
+      "bounded_max_fee_tqday": "0.00076288",
+      "note": "Gas estimate is from a disposable local EDR create with placeholder token code at tUSD8. Re-check eth_gasPrice read-only before operator signing. Buyer wallet historically holds 1 tQDAY; keep deployment under 0.05 tQDAY unless a fresh observation requires more."
+    }
+  },
+  "read_only_rpc": {
+    "recorded_utc": "2026-12-10T12:24:34.443658+00:00",
+    "rpc": "https://rpc-test.qday.info",
+    "asset": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "observations": [
+      {
+        "method": "eth_chainId",
+        "result": 44005
+      },
+      {
+        "method": "eth_blockNumber",
+        "result": 5350401
+      },
+      {
+        "method": "eth_getCode",
+        "result": {
+          "runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8",
+          "code_bytes": 1496
+        }
+      },
+      {
+        "method": "eth_call",
+        "result": 6
+      }
+    ],
+    "allowed_methods_only": true,
+    "broadcast": false
+  },
+  "secret_scan": {
+    "tool": "gitleaks8.30.1",
+    "command": [
+      "/home/watcher/.cache/dealpilot-tools/gitleaks-8.30.1/gitleaks",
+      "dir",
+      "/tmp/dealpilot-qday-packaging-20261210/scan-scope",
+      "--redact=100",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/tmp/dealpilot-qday-packaging-20261210/secret-scan.json"
+    ],
+    "scope_files": 45,
+    "exit_code": 1,
+    "scope": "QDay docs/media text, Aevum source, selected QDay app/planner/tests; copied review scope; no private configuration",
+    "findings": 1,
+    "triage": [
+      {
+        "file": "docs/hackathon-mania/submissions/qday/checkout_manifest.draft.json",
+        "line": 47,
+        "field": "activation_manifest_shape_when_complete.policy.token_runtime_sha256",
+        "classification": "VERIFIED_FALSE_POSITIVE_PUBLIC_RUNTIME_DIGEST",
+        "evidence": "SHA256 equals recomputation of public token runtime in this pass read-only RPC observations",
+        "credential": false
+      }
+    ],
+    "unresolved_credential_findings": 0,
+    "scanner_configuration_changed": false
+  },
+  "audio": {
+    "provider": "ElevenLabs",
+    "status": "BLOCKED_TOOL_AVAILABILITY",
+    "script": "NARRATION.txt",
+    "audio_file": null,
+    "generation_id": null,
+    "connection_confirmed": true,
+    "tts_scope_confirmed": true,
+    "generation_tools_exposed": false,
+    "api_fallback_used": false,
+    "note": "Operator requests connected plugin only. Connection permissions are present but no ElevenLabs generation tools are exposed in this session. No credits consumed; no audio generated.",
+    "script_sha256": "3f2a2fb93f769cbb5f124db3ca1f8f1f942c6b46dc8a472c6b8156abfeafc9b7",
+    "script_words": 385,
+    "estimated_duration_seconds_at_145wpm": 159,
+    "measured_audio_duration_seconds": null,
+    "operator_selected_plugin_only": true
+  },
+  "recovery_notes": [
+    {
+      "initial_check": "git diff --check",
+      "result": "README trailing spaces",
+      "correction": "Trimmed QDay Markdown whitespace; rerun exit0."
+    },
+    {
+      "initial_check": "task-local screenshot capture",
+      "result": "1 failed: platform fixture environment persisted into legacy sample-storefront capture; sample SKU absent.",
+      "correction": "Explicitly disabled platform/accounts in the independent offline sample profile. Product assertions and application source unchanged; capture rerun1passed."
+    }
+  ],
+  "review": {
+    "method": "ECC-guided scoped root review; no independent reviewer or whole-platform certification claimed",
+    "corrections": [
+      "Sample100units and generated merchant UUID explicitly labeled simulated/unmapped.",
+      "Payment confirmation and manual delivery states not represented as shipping.",
+      "Local SKU-1/2tUSD8 fixture captures distinguished from DP-PLANT-008/1tUSD8 draft.",
+      "ElevenLabs connected permissions distinguished from absent generation tools/audio."
+    ],
+    "remaining_presentation_limits": [
+      "Deterministic invoice clock2023 in existing fixtures.",
+      "Legacy PayPal demo banner retained in regression fixture shell.",
+      "Final activated-candidate footage still required."
+    ]
+  },
+  "source_fingerprints": [
+    {
+      "file": "commerce/qday_orders.py",
+      "sha256": "ca862385768111e23c9581770c2213258bb81e4bbb4b0b658bd7cc0a01a38dbd"
+    },
+    {
+      "file": "commerce/quote_wallet_proofs.py",
+      "sha256": "0799644a7412a1ced96c38dae3ccf9505f73cf87f1e48796e20b919a222e9ccd"
+    },
+    {
+      "file": "commerce/tenant_reservations.py",
+      "sha256": "7730104440de6b51f15e431bfa8b4c08bf4a30645f53b4720c0d7cf71c2e90b4"
+    },
+    {
+      "file": "integrations/aevum/__init__.py",
+      "sha256": "dc49e09a019e324bd6b6feabc478b0f81933bb64dd7275d5380d57e00bd3c1b1"
+    },
+    {
+      "file": "integrations/aevum/bound_invoices.py",
+      "sha256": "c29ffeff988742ec508578e0d328005c0f64873d9769c04b7439ac34c8a7dc87"
+    },
+    {
+      "file": "integrations/aevum/checkout_config.py",
+      "sha256": "4b38297de5a71feebc78173bffb7a654d757be317108d45b0412b8d33dbf0a62"
+    },
+    {
+      "file": "integrations/aevum/config.py",
+      "sha256": "ad3d0cce9a4ee7e81074e1473b61767fba6c2ab993d7e2e47b58353d69d48adc"
+    },
+    {
+      "file": "integrations/aevum/contracts/QDayInvoicePayments.sol",
+      "sha256": "bebcf561f760d25288cfb8f5301e939e295f0664654985d122c4a0373bf83d17"
+    },
+    {
+      "file": "integrations/aevum/deployment_plan.py",
+      "sha256": "d6f913db24c1bd146ce49756c95da0b3fa5d62ea78e2c19bf5403383a70a3a5d"
+    },
+    {
+      "file": "integrations/aevum/errors.py",
+      "sha256": "46197f8eb501571a0daa4ccabf2743743b5cf720f40edeab44e973b39ea07f0a"
+    },
+    {
+      "file": "integrations/aevum/invoice_protocol.py",
+      "sha256": "e2fe6160f0c8c27276239a0563b51c18dc7a42594292031b2f1c648d1c337e22"
+    },
+    {
+      "file": "integrations/aevum/invoices.py",
+      "sha256": "3164eca610f15529de6e46c62c5cf9c3c246e82cc8ec1e544cee9c407c099b3b"
+    },
+    {
+      "file": "integrations/aevum/journal.py",
+      "sha256": "b4b5355bec628949520ca2dec244178549815c80bd5c9da96052306ce31e28eb"
+    },
+    {
+      "file": "integrations/aevum/package-lock.json",
+      "sha256": "901f8c01bbdb025314d0983c241c06944608b77fa5eb797cd59ff6562b8d7180"
+    },
+    {
+      "file": "integrations/aevum/package.json",
+      "sha256": "953182417a9c37fc3b5cc0461deee93f0cf2d122dec40069951b07956b0c5a36"
+    },
+    {
+      "file": "integrations/aevum/replay.py",
+      "sha256": "7d7b78c5537e40a5cca783a91949999b2594bd9f048788d212e4b80ddd6b4ebb"
+    },
+    {
+      "file": "integrations/aevum/router_dispatch.py",
+      "sha256": "0a081b84cd14d19e0fcda2733bb30c6c7632b8115beb81e1b411a8f0f07fdac2"
+    },
+    {
+      "file": "integrations/aevum/rpc.py",
+      "sha256": "208ec437b149f9e4c171576dd987504eae5c7433a8de1f7b5d9ab23c6e4cd760"
+    },
+    {
+      "file": "integrations/aevum/verification.py",
+      "sha256": "456567e5c0fcdd3cddd32152e080bb4f5a005be35fdc64af9cc53fdacf1ed5d6"
+    },
+    {
+      "file": "integrations/aevum/wallet_proofs.py",
+      "sha256": "2297651b64f940561be93202154fc9935059032c7a5c72da38b954b6a6726d25"
+    },
+    {
+      "file": "scripts/plan_qday_deploy.cjs",
+      "sha256": "1a1f81aedbc3bd4695e9f6625a3885b8f8265ed46097807228675c15fd8a96bb"
+    },
+    {
+      "file": "static/js/qday_checkout.js",
+      "sha256": "d2567f08b98f91e0d5915573c9d1236dbe65dcd7c5789b3de7aee048a2bcac53"
+    },
+    {
+      "file": "tests/commerce/test_aevum.py",
+      "sha256": "738abcc4696c24cdccd3bbeb1e0618d761a113c1941d25c7f58c7567a022dc8a"
+    },
+    {
+      "file": "tests/commerce/test_aevum_bound_invoices.py",
+      "sha256": "dce9fe1d53d1680c384f7253288bcf0df704e168cfd1e0d7f4c41717bf41fa8c"
+    },
+    {
+      "file": "tests/commerce/test_aevum_invoice_protocol.py",
+      "sha256": "90312072a9cf835f47a0970b9266126455e77d1cb53e5bd76d56441bea4cf92c"
+    },
+    {
+      "file": "tests/commerce/test_aevum_router_dispatch.py",
+      "sha256": "14cbb16739bd3288f35b41659af62906576704469550041a767a897d81acd2d5"
+    },
+    {
+      "file": "tests/commerce/test_aevum_shared_replay.py",
+      "sha256": "097908fafe5b7bf7f0ed2696897684e5c41be3accdcda24b62a028d0fe43d06e"
+    },
+    {
+      "file": "tests/commerce/test_qday_deployment_plan.py",
+      "sha256": "40698c8f810c0c33da61c0f0b18fad1481a9c2daf889abe62c4b6e7dbd2368e1"
+    },
+    {
+      "file": "tests/commerce/test_qday_offering_gates.py",
+      "sha256": "2bb6a8e9f2f95e99c65e14beb3d26fe06e20502f04e6619851f247165d71ecbe"
+    },
+    {
+      "file": "tests/commerce/test_qday_offering_terms_draft.py",
+      "sha256": "9967e0e06a9d5359c68940eb874a0b7c9b21b418cf281ba34732da1a182bab36"
+    },
+    {
+      "file": "tests/commerce/test_tenant_reservations.py",
+      "sha256": "b9cffca5ff81f9ea42ccdb3a586ac9322dded3a39f44e0ba41040d69b17d1362"
+    },
+    {
+      "file": "tests/commerce/test_web_routes.py",
+      "sha256": "3d5302666fa6b14aa634ba4c5f95d369ba954bffcf9ceee473b61cbbd028e6d8"
+    },
+    {
+      "file": "tests/e2e/test_qday_checkout.py",
+      "sha256": "412d8f7480438c585ee3bd46e2cc81170faf99e59cc8e0fddd461708d2125d68"
+    },
+    {
+      "file": "tests/e2e/test_qday_wallet_connection.py",
+      "sha256": "d4bb94817915bc135145ad8010b2e80faba1ad22aff95ba9cc7e57798d4a42e5"
+    },
+    {
+      "file": "tests/e2e/test_qday_wallet_controls.py",
+      "sha256": "6b412f2482c8fcece26308869ab785c766f1df7f6dc27a6be9eba51f50a6c3c5"
+    },
+    {
+      "file": "tests/e2e/test_storefront_recovery.py",
+      "sha256": "6c3c47d6455fdecf45e40217712f5e0d20589d8da69d5db701926520ccba01e1"
+    },
+    {
+      "file": "tests/integration/test_aevum_journal_postgres.py",
+      "sha256": "f16bb9e7a888f0c2cf8185855e56f830f98de074a830d93dea2df787cfd6b5fa"
+    },
+    {
+      "file": "tests/integration/test_aevum_live.py",
+      "sha256": "899abdcdbdd58184166873a0d613c908f1f0130c792549e640fc680067cc4349"
+    },
+    {
+      "file": "tests/integration/test_aevum_wallet_proofs_postgres.py",
+      "sha256": "684f71825ed750d17e63c8250647b9c992c65de23bfae54ead675e2efddcc142"
+    },
+    {
+      "file": "tests/integration/test_qday_checkout_http.py",
+      "sha256": "d8e14e89260eabec2858bb2e6304b5dfbc55f4e1aa0f402a1d9727d4ac22faa4"
+    },
+    {
+      "file": "tests/integration/test_qday_goods_orders_postgres.py",
+      "sha256": "67545ca81a714f1dc3ebc516974de4648c84d0bef1b8286ad25c6e736a9b8b3c"
+    },
+    {
+      "file": "tests/integration/test_quote_wallet_proofs_postgres.py",
+      "sha256": "a00d53936e5aafe24fa2daa43fdd6a7c8d6b826625d4386b21e1a50954056cb8"
+    },
+    {
+      "file": "tests/integration/test_tenant_reservations_postgres.py",
+      "sha256": "f0bd20f5f34b97b4b738257d9337c51c2f7c6f2f00f12ed8cdee81c0ae24e0d1"
+    },
+    {
+      "file": "tests/security/test_qday_checkout_config.py",
+      "sha256": "fb6beb0ce99ce61afb244c17d884db2feba603d77b53520d3cdae8e593f88ea8"
+    },
+    {
+      "file": "tests/security/test_qday_rpc_budget.py",
+      "sha256": "a70777f83d3a57d749a18d7326a35f9c428500ec3124f062a60056e4babe350c"
+    },
+    {
+      "file": "web/qday_checkout.py",
+      "sha256": "fc2000d7eeb20e0a8d7000ddd86cb65c50768b0d37a789893a6d172ee53bfc9a"
+    }
+  ],
+  "not_performed": [
+    "chain broadcast",
+    "test-token spend",
+    "public checkout activation",
+    "hosted migration/deployment",
+    "source push",
+    "ElevenLabs speech generation",
+    "public media upload",
+    "competition submission",
+    "full regression or new coverage measurement",
+    "fresh vulnerability audit",
+    "independent security certification"
+  ],
+  "final_package_checks": {
+    "checks": {
+      "markdown_links": "PASS",
+      "asset_hashes": "PASS",
+      "svg": "PASS",
+      "required_package_files": "PASS",
+      "final_diff": "PASS"
+    },
+    "secret_scan": {
+      "command": [
+        "/home/watcher/.cache/dealpilot-tools/gitleaks-8.30.1/gitleaks",
+        "dir",
+        "/tmp/dealpilot-qday-packaging-20261210/scan-scope",
+        "--redact=100",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/tmp/dealpilot-qday-packaging-20261210/secret-scan-final.json"
+      ],
+      "exit_code": 1,
+      "findings": 2,
+      "scope_files": 47,
+      "triage": [
+        {
+          "file": "docs/hackathon-mania/submissions/qday/TEST_REPORT.md",
+          "line": 50,
+          "classification": "PUBLIC_TOKEN_RUNTIME_SHA256",
+          "credential": false
+        },
+        {
+          "file": "docs/hackathon-mania/submissions/qday/checkout_manifest.draft.json",
+          "line": 47,
+          "classification": "PUBLIC_TOKEN_RUNTIME_SHA256",
+          "credential": false
+        }
+      ],
+      "unresolved_credentials": 0,
+      "scanner_configuration_changed": false
+    }
+  },
+  "final_source_fingerprints_unchanged": true,
+  "ecc": {
+    "installed_skill_version": "2.2.3",
+    "applied_guidance": [
+      "verification-loop",
+      "security-review",
+      "production-audit"
+    ],
+    "plan": "QDay IMPLEMENTATION.md packaging sequence; no broad feature plan applied",
+    "chrome_plugin": "available tool returned missing stable executable; local Playwright used",
+    "independent_agent_review": false
+  }
+}

@@ -1,63 +1,100 @@
-# DealPilotAI — invoice payments on Aevum
+# DealPilotAI — Verified Merchant Invoices
 
-**Submission draft, not ready to submit.** Track: Invoice Payments.
+**Track: Invoice Payments · Local package prepared; actual Aevum execution pending.**
 
-DealPilotAI is a governed merchant commerce application. This event-period
-work adds invoice-specific token-payment commitments and independent server
-observations, keeping catalog prices and financial authority outside the model.
-The pre-existing Flask application, identity and catalog are disclosed dependencies.
+DealPilotAI connects a merchant quote to an exact tUSD8 invoice while preserving
+buyer approval and server-owned commercial facts. The invoice commitment and
+independent verification boundary distinguish an order payment from an arbitrary
+token transfer. Merchant fulfillment stays separate from settlement.
 
-Use the [recording and evidence walkthrough](DEMO_SCRIPT.md) after activation
-gates pass. It is a plan for a genuine run, not a completed demonstration.
+## Implemented product capabilities
 
-The new protocol is implemented and tested on a local EVM. It has **not** been
-deployed to Aevum, connected to a public wallet workflow or used for a genuine
-tUSD8 payment. The live staging site is not a working QDay payment demonstration.
+- Immutable merchant quotes and expiring stock holds.
+- Quote/session-bound wallet ownership proof, separate explicit buyer consent,
+  and exact unsigned allowance/payment instructions.
+- Original `QDayInvoicePayments` router with invoice-specific commitments,
+  expiry, replay protection and exact token debit/credit checks.
+- Independent transaction/receipt/log/runtime/block verification and durable,
+  atomic receipt/payment/stock handling; uncertain outcomes retain their claims.
+- Account/tenant-scoped order inspection and manual fulfillment controls.
+- Protocol, local contract, PostgreSQL, signature and browser regression coverage.
 
-The internal PostgreSQL goods adapter now supports atomic PayPal/QDay quote
-exclusion, separately approved integer token terms, session-bound wallet proof,
-durable buyer consent, receipt/stock settlement and manual fulfillment permissions.
-Independent review ran **47 local signature/PostgreSQL/restore tests plus 5
-adversarial probes**, with synthetic RPC only. [Implementation and activation
-limits](../../QDAY_GOODS_ORDERS.md). A genuine read-only balance check confirmed
-the operator's buyer wallet has **1 tQDAY and 5 tUSD8**; this is not a purchase.
-[Funding evidence](../../evidence/qday_wallet_funding_2026-11-28.json).
+The pre-existing Flask, identity, AI/catalog and commerce foundation is disclosed
+in [NEW_WORK.md](NEW_WORK.md). AI assistance has no price or payment authority.
 
-The optional protected browser workflow is implemented in source **efdc841**:
-canonical held quote → readable wallet-control proof → exact persisted consent →
-separate unsigned allowance/payment prompts → independent server reconciliation →
-scoped manual fulfillment. **175 tests pass in the optional exact-source CI job**, with real
-PostgreSQL/signatures/TLS Chromium and synthetic identity/wallet/RPC data.
-The final MVCC repair additionally passed 66 affected local tests and independent
-race probes. [Code CI](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505).
-Unsupported merchant terms are rejected before signing. This is not a genuine
-wallet purchase or hosted activation. See [wallet guide](../../QDAY_WALLET_CHECKOUT.md).
+## Prepared TestNet scenario
 
-## Source and reproduction
+| Field | Sample terms |
+|---|---|
+| Merchant | Cedar Lane Desk Co. (TESTNET DEMO MERCHANT) |
+| Offering | Faux Desk Plant / `DP-PLANT-008` |
+| Catalog display | USD 9.99; 100 **simulated** fixture units |
+| Agreed test invoice | 1 tUSD8 = 1,000,000 atomic units; not a USD conversion |
+| Merchant recipient | `0xacA92E438df0B2401fF60dA7E4337B687a2435DA` |
+| Buyer used in preparation | `0x8C885F09623149d94771F79a9bc3E316a8b5889C` |
+| Network/asset | Aevum 44005; official six-decimal tUSD8 |
 
-- Contract: [QDayInvoicePayments.sol](../../../../integrations/aevum/contracts/QDayInvoicePayments.sol).
-- Durable internal reservation: [router_dispatch.py](../../../../integrations/aevum/router_dispatch.py),
-  tested locally with same-ID concurrency/restart guards; no broadcast/settlement.
-- Wallet plan and verifier: [invoice_protocol.py](../../../../integrations/aevum/invoice_protocol.py).
-- Internal goods financial boundary: [qday_orders.py](../../../../commerce/qday_orders.py).
-- Exact architecture, safeguards, local setup, dependency notices and remaining
-  activation gates: [protocol guide](../../QDAY_INVOICE_PROTOCOL.md).
-- Python adversarial tests: [protocol cases](../../../../tests/commerce/test_aevum_invoice_protocol.py).
-- Compiler/local-chain/cross-language checks: [contract checks](../../../../tests/commerce/qday_contracts.cjs).
+[Offering terms](OFFERING_TERMS.md) and [draft manifest](checkout_manifest.draft.json)
+are reviewable preparation. Stored sample stock and a generated organization UUID
+are not evidence of actual physical goods or an approved tenant deployment.
+No commercial listing or physical delivery is promised by this package.
 
-## Required before a judge can reproduce the qualifying flow
+## Demo-tested locally
 
-- [ ] Registration and all participant eligibility requirements confirmed.
-- [ ] Review and approved deployment on Aevum Testnet; authentic address and runtime.
-- [ ] Persisted actor-bound invoice, atomic dispatch and shared replay protection.
-- [ ] Buyer-owned wallet review, exact approval and actual payment workflow.
-- [ ] Real tUSD8 receipt/event/block evidence matched to the invoice exactly once.
-- [ ] Pending/failure/retry/restart and merchant receipt workflows verified.
-- [ ] Working interface or packaged application, genuine demo and security notes.
-- [ ] Public source/new-work disclosure and completed submission form.
-- [ ] Representative available for the organizer's December 15 live demo if selected.
+Fresh Python 3.14.9: **463 passed, zero failed/skipped**, including **21 browser
+cases**; real disposable PostgreSQL and cryptographic signatures, with synthetic
+identity/wallet/RPC boundaries. Local EDR contract/ABI/replay checks, unsigned
+planner, compilation, configured Ruff and dependency consistency pass.
+Read-only observations confirm chain 44005, official token code and six decimals.
+These are not a genuine deployed router or paid invoice.
 
-Official [requirements and UTC deadline](https://qday.io/builder-challenge):
-December 11, 2026 at 08:00 UTC. The organizer requires core work during its build
-window; adding a token to an existing product alone does not qualify. This draft
-does not establish participant eligibility, final qualification or a submitted entry.
+Five labeled local app captures and three editorial card/diagram PNGs are provided,
+plus the SVG, self-contained slide deck, exact 385-word narration and estimated
+subtitles. Invoice captures use the existing SKU-1 / 2 tUSD8 regression fixture,
+not an executed plant invoice. See [test report](TEST_REPORT.md) and
+[asset captions/provenance](assets/README.md).
+
+**ElevenLabs audio is not generated:** the connected plugin's permissions are
+confirmed, but this session exposes no generation tools. The operator requested
+plugin-only generation; no API fallback or imitation audio was used.
+
+## Judge and submission material
+
+- [Official rules/eligibility](RULES.md)
+- [Architecture](ARCHITECTURE.md) · [implementation](IMPLEMENTATION.md)
+- [New-work disclosure](NEW_WORK.md) · [scoped security review](SECURITY_NOTES.md)
+- [Exact local results](TEST_REPORT.md) · [judge reproduction](JUDGE_GUIDE.md)
+- [2–4 minute recording script](DEMO_SCRIPT.md) · [narration/visual assets](assets/README.md)
+- [Paste-ready current-candidate form text](SUBMISSION_DRAFT.md)
+- [Final release checklist](SUBMISSION_CHECKLIST.md)
+
+## Remaining activation and submission work
+
+1. Operator-controlled router deployment and independent Aevum runtime verification.
+2. Actual organization/catalog/version/policy mapping; accepted migrations, roles,
+   restore/recovery and candidate configuration; separate activation approval.
+3. Genuine buyer-approved allowance/payment, authoritative settlement, repeated
+   reconciliation and restart evidence. No such transaction is claimed here.
+4. ElevenLabs generation when tools are available; final evidence-matched recording,
+   operator-approved public candidate/CI/media links and actual form submission.
+
+Public checkout remains disabled by the existing activation policy; this pass
+changes no runtime flags. The hosted site is not a verified QDay demonstration.
+Source remains local, with inherited uncommitted preparation. Existing remote CI
+and public source are not exact-candidate acceptance for these changes.
+
+Official [deadline and requirements](https://qday.io/builder-challenge):
+**11 December 2026 at 08:00 UTC**, checked 10 December. The operator reports form
+access; participant eligibility and a submitted-entry receipt remain unverified.
+If selected, a member must attend the 15 December 06:00 UTC live Demo Day.
+
+## Canonical source and operational references
+
+- [Router source](../../../../integrations/aevum/contracts/QDayInvoicePayments.sol)
+- [Unsigned planning and receipt verification](../../../../integrations/aevum/invoice_protocol.py)
+- [Durable dispatch](../../../../integrations/aevum/router_dispatch.py)
+- [Commerce settlement boundary](../../../../commerce/qday_orders.py)
+- [Wallet workflow](../../QDAY_WALLET_CHECKOUT.md) · [protocol guide](../../QDAY_INVOICE_PROTOCOL.md)
+- [Unsigned deploy plan](../../QDAY_AEVUM_DEPLOYMENT_PLAN.md) · [operator deployment review](METAMASK_DEPLOY.md)
+- [Historical browser/CI checkpoint](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/46130534505)
+- [Current packaging evidence](../../evidence/qday_submission_packaging_2026-12-10.json)

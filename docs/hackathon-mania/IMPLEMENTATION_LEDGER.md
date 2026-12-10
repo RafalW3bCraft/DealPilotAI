@@ -1,5 +1,18 @@
 ## 4 December 2026 — main application wiring and repository surface audit
 
+## 10 December 2026 — QDay submission packaging (local, uncommitted)
+
+Branch`hackathon-mania`, starting HEAD`35b0d3f`. Preserved inherited QDay
+planner/tests/drafts and all Reactive narration changes. Refined only QDay docs,
+media and corresponding ledgers.463focused passes/0skips,21browser cases;
+separate capture helper1pass; local EDR/static checks pass. Read-only chain/token
+verification only. Secret scanner's public runtime-digest finding is reviewed,
+not suppressed. No hosted/public/financial change. ElevenLabs plugin is connected
+but tools absent; exact script/subtitles prepared, no audio generated.
+Next executable operator task: reviewed router deployment and public runtime
+verification; activation/payment/publication remain separately approved gates.
+[Evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
 Runtime9fcea60; branch hackathon-mania. Added explicit Config fields, main-factory
 registration before background start, a separate restricted PostgreSQL history
 connection with actual namespace/server binding, schema verification/cleanup and

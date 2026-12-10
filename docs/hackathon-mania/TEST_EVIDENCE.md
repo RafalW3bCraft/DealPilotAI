@@ -1,3 +1,69 @@
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay offering terms draft — 10 December 2026
+
+Physical demo SKU `DP-PLANT-008` + 1 tUSD8 terms wired into
+`docs/hackathon-mania/submissions/qday/`. Merchant recipient set to
+`0xacA92E438df0B2401fF60dA7E4337B687a2435DA` (≠ buyer). Router placeholder remains;
+draft still rejected by `read_checkout_manifest` until router is filled.
+Focused draft tests: `tests/commerce/test_qday_offering_terms_draft.py`.
+No deploy, payment or public checkout. See OFFERING_TERMS.md / METAMASK_DEPLOY.md.
+
+## QDay Aevum preparation — 10 December 2026
+
+Branch `hackathon-mania` at `35b0d3f` (docs checkpoint); no commit/push for this
+prep. Official deadline still **11 December 2026, 08:00 UTC**.
+
+Read-only RPC (`https://rpc-test.qday.info`): chain `0xabe5`/44005, block
+5339950, buyer `0x8C885F09623149d94771F79a9bc3E316a8b5889C` holds **1 tQDAY** and
+**5 tUSD8**, token decimals 6 / code present, gas 1 gwei, nonce 0.
+Live tUSD8 runtime SHA256 `631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8`.
+
+Unsigned planner `node scripts/plan_qday_deploy.cjs`:
+runtime SHA256 `d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864`
+(matches historical local pin), estimated create gas 635737, recommended limit
+762884, bounded fee ≈ **0.00076288 tQDAY** at 1 gwei. `--broadcast` refused.
+
+Focused acceptance: **17 passed**
+(`tests/commerce/test_qday_deployment_plan.py`,
+`tests/commerce/test_qday_offering_gates.py`). Combined with invoice protocol +
+checkout config: **103 passed**. Local EVM
+`npm --prefix integrations/aevum test` passed with
+`public_deployment=false`. `.venv` Ruff clean on new Python; compileall ok.
+No genuine payment, hosted activation or submission.
+[Exact evidence](evidence/qday_aevum_prep_2026-12-10.json).
+
 ## Main-platform increment9fcea60 — 4 December 2026
 
 Canonical Python3.14.9, actual expendable PostgreSQL17.12, pinned Node22/Omni and

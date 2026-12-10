@@ -1,5 +1,65 @@
 # Current blockers — 30 November 2026 UTC
 
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay Invoice Payments — 10 December 2026 UTC
+
+Deadline **11 December 2026, 08:00 UTC** is still open. Offering path is now
+**physical** via in-repo SKU `DP-PLANT-008` with demo org / 1 tUSD8 terms
+documented. Still **not** a genuine Aevum payment or submission.
+
+Ordered remaining gates:
+
+1. Operator confirms DoraHacks registration/form access.
+2. ~~Offering path / demo org / tUSD8 price / fulfillment terms~~ — draft recorded
+   in [OFFERING_TERMS.md](submissions/qday/OFFERING_TERMS.md).
+3. ~~Merchant recipient~~ — `0xacA92E438df0B2401fF60dA7E4337B687a2435DA`
+   (≠ buyer; must ≠ router).
+4. **Next:** operator-approved MetaMask deploy of `QDayInvoicePayments`
+   ([METAMASK_DEPLOY.md](submissions/qday/METAMASK_DEPLOY.md)); report tx hash +
+   deployed address + block + deployer; independent runtime verification.
+   ≈0.00076 tQDAY create bound; no auto-broadcast.
+5. Complete activation manifest; migrations/roles/restore review; keep public
+   checkout off until activation approval.
+6. Genuine buyer allowance/pay, authoritative reconciliation, fulfillment and
+   negative-case evidence.
+7. Reviewed public artifacts and DoraHacks submission only after gates pass.
+
+Buyer funding still observes **1 tQDAY / 5 tUSD8** (read-only). Funding ≠ consent.
+[Draft manifest](submissions/qday/checkout_manifest.draft.json) ·
+[Prep evidence](evidence/qday_aevum_prep_2026-12-10.json).
+
 ## Current code versus external gates — 4 December 2026
 
 The main-app history registration/role separation, availability/navigation and

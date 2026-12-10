@@ -1,5 +1,104 @@
 # Hackathon Mania status
 
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay offering terms wired — 10 December 2026 UTC
+
+Working tree remains on `hackathon-mania` @ `35b0d3f` with preserved Reactive
+uncommitted narration edits. No commit, push, broadcast or public checkout flip.
+
+Operator selected the physical-goods path. Reviewable sandbox terms are now
+documented (still **not** submission-ready):
+
+- SKU **`DP-PLANT-008`** (Faux Desk Plant) from
+  `config/merchant_catalog.json`: active MERCHANT physical demo item, stock
+  **100**, catalog USD 9.99 (display only). Chosen as cheapest/highest-stock
+  in-repo physical demo SKU; no invented warehouse stock; not a digital kit.
+- Demo merchant org: **Cedar Lane Desk Co. (TESTNET DEMO MERCHANT)** /
+  UUID `940d95b3-8234-4d68-a907-5eafb5148975` — generated test label only.
+- tUSD8 test price: **1 tUSD8** = **1000000** atomic (6 decimals); fits observed
+  5 tUSD8 buyer balance. Test tokens only.
+- Fulfillment: payment settles invoice; fulfillment stays manual
+  UNFULFILLED→…→DELIVERED; no shipping claim until operator marks delivered;
+  returns N/A for testnet demo.
+- Merchant recipient: **`0xacA92E438df0B2401fF60dA7E4337B687a2435DA`**
+  (validated; ≠ buyer; must ≠ router). Read-only: 0 tQDAY / 0 tUSD8 on merchant
+  (OK for receive). Router still PLACEHOLDER.
+- Artifacts: [OFFERING_TERMS.md](submissions/qday/OFFERING_TERMS.md),
+  [checkout_manifest.draft.json](submissions/qday/checkout_manifest.draft.json),
+  [METAMASK_DEPLOY.md](submissions/qday/METAMASK_DEPLOY.md).
+
+**Next manual gate:** Art explicitly approves MetaMask deploy of
+`QDayInvoicePayments` on chain 44005 per METAMASK_DEPLOY.md and reports tx hash,
+deployed address, block, deployer public address. Public checkout off.
+
+## QDay Aevum preparation — 10 December 2026 UTC
+
+Official cutoff still **11 December 2026, 08:00 UTC** (open at check). Track:
+Invoice Payments. Proposed title: DealPilotAI — Verified Merchant Invoices.
+Unsigned deploy planner + validator ready; create ≈ **0.00076 tQDAY** at 1 gwei;
+runtime pin `d3bcfebe…efa864`. Prior focused tests 17/103 + local EVM passed.
+[Evidence](evidence/qday_aevum_prep_2026-12-10.json). No genuine payment.
+
+## Interactive submission checkpoint — 10 December 2026 UTC
+
+Source remains `35b0d3f` on `hackathon-mania`; the existing Reactive narration
+changes are preserved. This is a documentation and official-rules check, not a
+new runtime verification, deployment, transaction or submission.
+
+The official [Reactive announcement](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/)
+still states 5 December,20:00UTC and the [CMC campaign](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/)
+states 9 December,23:59UTC. Both published submission cutoffs have passed.
+No extension or accepted DealPilotAI entry was verified in this check; retain
+their code and evidence without treating either as an open submission target.
+
+Prioritize [QDay Invoice Payments](https://qday.io/builder-challenge), whose
+official cutoff is **11 December2026,08:00UTC**. First manual step: operator
+opens the DoraHacks event while signed in and confirms registration/form access.
+Next gates are authentic physical goods and approved merchant recipient/token
+terms, reviewed Aevum deployment, buyer wallet consent, genuine payment and
+authoritative settlement/recovery evidence, then reviewed public artifacts.
+The current digital source kit and other service drafts do not qualify as stock
+for the goods-only adapter. Do not relabel them or enable payments to bypass this.
+
+[Cortensor technical rules](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+still list deadline and submission repository as TBD. Preserve the genuine
+model-backed run/video; obtain the controlling organizer destination before
+publication. Terminal3 transport/adoption and AlgoBharat event-access gates remain
+as previously recorded and were not reverified here. Flagsmith stays frozen and
+operator-confirmed submitted. No keys, private sessions or funds were accessed.
+
 ## Current main-app integration and code audit — 4 December 2026
 
 Runtime **9fcea60** integrates private PriceGuard history with the main Flask app

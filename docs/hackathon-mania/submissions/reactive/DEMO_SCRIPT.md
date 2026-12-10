@@ -1,5 +1,9 @@
 # Recording plan — unexecuted
 
+The complete future live-demo narration and section-by-section production notes
+are in [NARRATION_FINAL_AFTER_LIVE.md](NARRATION_FINAL_AFTER_LIVE.md). It is
+conditional on actual execution and is not a completed recording or live proof.
+
 Record under three minutes only after the genuine evidence gates pass.
 
 1. **0:00–0:25** — Explain the merchant buying problem and clearly label the

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-04T12:34:18.809327+00:00",
+  "updated_utc": "2026-12-10T11:47:19.226769+00:00",
   "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -92,7 +92,10 @@
         "commerce/quote_wallet_proofs.py",
         "migrations/012_aevum_wallet_proofs.sql",
         "commerce/qday_orders.py",
-        "migrations/013_qday_goods_orders.sql"
+        "migrations/013_qday_goods_orders.sql",
+        "integrations/aevum/deployment_plan.py",
+        "scripts/plan_qday_deploy.cjs",
+        "integrations/aevum/checkout_config.py"
       ],
       "test_files": [
         "tests/commerce/test_aevum.py",
@@ -105,10 +108,13 @@
         "tests/integration/test_aevum_journal_postgres.py",
         "tests/integration/test_aevum_wallet_proofs_postgres.py",
         "tests/integration/test_quote_wallet_proofs_postgres.py",
-        "tests/integration/test_qday_goods_orders_postgres.py"
+        "tests/integration/test_qday_goods_orders_postgres.py",
+        "tests/commerce/test_qday_deployment_plan.py",
+        "tests/commerce/test_qday_offering_gates.py",
+        "tests/security/test_qday_checkout_config.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain. Fresh4December read-only diagnostic confirms1tQDAY and5tUSD8 at the official6-decimal token contract on Aevum44005 for the confirmed buyer wallet. Balance is funding evidence only, not an invoice transfer/settlement.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain. Fresh4December read-only diagnostic confirms1tQDAY and5tUSD8 at the official6-decimal token contract on Aevum44005 for the confirmed buyer wallet. Balance is funding evidence only, not an invoice transfer/settlement. 10December2026 prep: official deadline still 11Dec08:00UTC open. Fresh read-only RPC confirms chain44005,1tQDAY+5tUSD8 for buyer wallet,6decimals. Unsigned deploy planner+validator added; local create≈0.00076tQDAY at1gwei; runtime SHA256 matches historical d3bcfebe…efa864. 17 new plan/offering-gate tests and 103 combined protocol/config/gate tests pass; local EVM public_deployment=false. No Aevum deploy, public checkout, authentic offering confirmation or genuine payment. Offering path wired 10Dec: physical SKU DP-PLANT-008 from config/merchant_catalog.json, demo org Cedar Lane Desk Co. (TESTNET DEMO MERCHANT) / 940d95b3-8234-4d68-a907-5eafb5148975, 1 tUSD8 (1000000 atomic), manual fulfillment terms documented; recipient PLACEHOLDER MERCHANT_RECIPIENT_PUBLIC_ADDRESS; draft manifest not activatable; public checkout off. Merchant recipient accepted 10Dec: 0xacA92E438df0B2401fF60dA7E4337B687a2435DA (format OK, ≠ buyer, must ≠ router); read-only merchant balances 0/0. Router still undeployed; public checkout off.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
@@ -121,11 +127,73 @@
         "docs/hackathon-mania/QDAY_GOODS_ORDERS.md",
         "docs/hackathon-mania/evidence/qday_goods_orders_2026-11-28.json",
         "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json",
-        "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json"
+        "docs/hackathon-mania/evidence/reactive_recheck_2026-12-04.json",
+        "docs/hackathon-mania/QDAY_AEVUM_DEPLOYMENT_PLAN.md",
+        "docs/hackathon-mania/evidence/qday_aevum_prep_2026-12-10.json",
+        "docs/hackathon-mania/submissions/qday/SUBMISSION_CHECKLIST.md",
+        "docs/hackathon-mania/submissions/qday/OFFERING_TERMS.md",
+        "docs/hackathon-mania/submissions/qday/checkout_manifest.draft.json",
+        "docs/hackathon-mania/submissions/qday/METAMASK_DEPLOY.md"
       ],
       "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
-      "blocker": "Optional atomic goods/stock/consent/settlement and protected wallet UI are implemented locally; authentic approved merchant terms, reviewed asset/router deployment, hosted migration/grants/legacy cutover/operations and genuine buyer-approved settlement remain.",
-      "next_action": "Prepare reviewed hosted rollout after authentic merchant offering/recipient/token terms and deployment policy are available; preserve explicit wallet approval."
+      "blocker": "Operator-approved Aevum QDayInvoicePayments deploy + independent verification, activation manifest/migrations review, genuine buyer-approved settlement and public artifacts remain. Public checkout stays off.",
+      "next_action": "Art explicitly approves MetaMask deploy per submissions/qday/METAMASK_DEPLOY.md; report tx hash, deployed address, block, deployer; no auto-broadcast."
+    },
+    {
+      "id": "QDAY-DEPLOY-PLAN-001",
+      "integration": "aevum",
+      "requirement": "Produce a reproducible unsigned Aevum router deployment plan with bounded test-gas cost and no automatic broadcast",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "scripts/plan_qday_deploy.cjs",
+        "integrations/aevum/deployment_plan.py",
+        "integrations/aevum/contracts/QDayInvoicePayments.sol"
+      ],
+      "test_files": [
+        "tests/commerce/test_qday_deployment_plan.py",
+        "tests/commerce/qday_contracts.cjs"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_qday_deployment_plan.py; QDAY_TEST_PYTHON=python npm --prefix integrations/aevum test",
+      "observed_result": "Offline planner emits valid non-broadcast plan; --broadcast refused; runtime SHA256 d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864; create estimate 635737 gas / ~0.00076 tQDAY at 1 gwei under 0.05 ceiling. Local EVM suite still public_deployment=false. Not an on-chain deployment.",
+      "evidence_paths": [
+        "docs/hackathon-mania/QDAY_AEVUM_DEPLOYMENT_PLAN.md",
+        "docs/hackathon-mania/evidence/qday_aevum_prep_2026-12-10.json",
+        "docs/hackathon-mania/submissions/qday/METAMASK_DEPLOY.md"
+      ],
+      "verified_commit": "",
+      "blocker": "Operator-approved wallet deploy and independent Aevum address/runtime verification remain.",
+      "next_action": "Present METAMASK_DEPLOY.md for explicit Art spend/sign now that recipient is set; collect tx hash and deployed address; never auto-broadcast."
+    },
+    {
+      "id": "QDAY-OFFERING-GATE-001",
+      "integration": "aevum",
+      "requirement": "Refuse digital/service drafts as physical QDay goods stock; require explicit operator offering path",
+      "source_url": "https://qday.io/builder-challenge",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/tenant_reservations.py",
+        "integrations/aevum/deployment_plan.py",
+        "docs/pilot/offerings/website-webapp-draft.json",
+        "docs/pilot/offerings/catalog-drafts.json"
+      ],
+      "test_files": [
+        "tests/commerce/test_qday_offering_gates.py",
+        "tests/commerce/test_qday_deployment_plan.py",
+        "tests/commerce/test_qday_offering_terms_draft.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_qday_offering_gates.py tests/commerce/test_qday_deployment_plan.py",
+      "observed_result": "Website-source and digital-kit drafts remain offering_type=service stock=0. TenantReservations reject active service SKUs and inactive physical SKUs for QDay quote path. offering_path_gate requires exactly one operator path and blocks unreviewed digital payment. Operator physical path selected: DP-PLANT-008 validated against catalog stock100; draft terms/tests pass; digital kits still rejected; activation still blocked on recipient PLACEHOLDER and undeployed router. Recipient PLACEHOLDER replaced with operator address 0xacA92E438df0B2401fF60dA7E4337B687a2435DA; draft still not activatable until router.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/qday_aevum_prep_2026-12-10.json",
+        "docs/hackathon-mania/submissions/qday/SUBMISSION_CHECKLIST.md",
+        "docs/hackathon-mania/submissions/qday/OFFERING_TERMS.md",
+        "docs/hackathon-mania/submissions/qday/checkout_manifest.draft.json",
+        "tests/commerce/test_qday_offering_terms_draft.py"
+      ],
+      "verified_commit": "",
+      "blocker": "Router undeployed; activation and genuine payment remain.",
+      "next_action": "Proceed to MetaMask deploy approval; keep recipient ≠ router."
     },
     {
       "id": "CMC-API-001",
@@ -418,7 +486,7 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims. On29 November,actual guest session and CSRF survived00038\u219200040 promotion;fresh private signin was not repeated.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims. On29 November,actual guest session and CSRF survived00038→00040 promotion;fresh private signin was not repeated.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -888,9 +956,10 @@
       ],
       "test_files": [],
       "test_command": "Bounded eth_chainId/eth_getBlockByNumber/eth_getCode/eth_getBalance/eth_call read-only requests",
-      "observed_result": "At block4326196, chain44005,1 tQDAY and5 tUSD8 with six decimals; same-block hash rechecked. No correlated faucet TX, wallet control signature, buyer consent or invoice settlement.",
+      "observed_result": "2026-11-28 funding and 2026-12-10 recheck: at latest read-only observation, chain44005, 1 tQDAY and 5 tUSD8 with six decimals for buyer 0x8C885F09623149d94771F79a9bc3E316a8b5889C; gasPrice 1 gwei; nonce 0. No correlated faucet TX claim in this prep, no wallet control signature, buyer consent or invoice settlement.",
       "evidence_paths": [
-        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json"
+        "docs/hackathon-mania/evidence/qday_wallet_funding_2026-11-28.json",
+        "docs/hackathon-mania/evidence/qday_aevum_prep_2026-12-10.json"
       ],
       "verified_commit": "b2dac56d0fed1cdf8e86ef0935d96cccb516fa9f",
       "blocker": "",
@@ -1085,7 +1154,7 @@
       ],
       "test_files": [],
       "test_command": "Isolated pinned full SDK5.44.1: verified encrypted admin session; myOrgs/createOrganisation/amIAdmin/listAgents/createAgent/agentCardGet. Local operator scripts and hashes in evidence; no secret-bearing reproduction command.",
-      "observed_result": "2026-11-28 12:02\u201312:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
+      "observed_result": "2026-11-28 12:02–12:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
       ],
@@ -1256,7 +1325,7 @@
       ],
       "test_files": [],
       "test_command": "gcloud sql instances describe <existing staging> [explicit owner/project,selected non-sensitive fields];gcloud sql backups list <same instance>",
-      "observed_result": "Actual SQL metadata:PostgreSQL17,automatic backups true,7retained,successful recent backups. Deletion protection changedfalse\u2192true and read backtrue. PITRfalse. No hosted restore,role/data/schedule change or new database/service.",
+      "observed_result": "Actual SQL metadata:PostgreSQL17,automatic backups true,7retained,successful recent backups. Deletion protection changedfalse→true and read backtrue. PITRfalse. No hosted restore,role/data/schedule change or new database/service.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
       ],

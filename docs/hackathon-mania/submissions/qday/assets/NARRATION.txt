@@ -1,0 +1,17 @@
+Buying from an independent merchant should not require guessing whether a wallet transfer matches an order. DealPilotAI connects the shopping decision, the invoice and the verification record, while keeping the buyer in control.
+
+This is Verified Merchant Invoices, built for the QDay Invoice Payments track. The application combines a merchant catalog, immutable quotes, stock reservations and a buyer-controlled wallet journey. Commercial facts come from the server, and AI assistance has no authority to change prices or send payments.
+
+Our prepared TestNet scenario uses Cedar Lane Desk Company, a clearly labeled sample merchant, and a Faux Desk Plant. The catalog display price and the agreed test-token price are separate. The agreed sample amount is one tUSD8 test token, or one million atomic units of tUSD8. The sample stock is simulated, and test tokens are not revenue.
+
+The journey starts with a published item and a quote. A temporary reservation protects availability. The buyer then proves control of a wallet through a readable challenge tied to that quote and browser session. This proves wallet control; it does not authorize a transfer.
+
+Next, the invoice makes the network, asset, recipient, amount and expiry explicit. The buyer reviews those terms and gives consent before the application releases unsigned instructions. Exact allowance approval and invoice payment remain separate wallet decisions. The server never asks for a private key.
+
+The invoice router binds the buyer, merchant, amount and deadline into a unique commitment on Aevum. Its payment logic rejects repeated commitments and checks exact token balance changes. On the application side, a transaction hash alone never means paid. Independent verification checks the transaction, receipt, events, runtime fingerprints and canonical block confirmations.
+
+Successful verification records the receipt and stock change together. Uncertain outcomes stay available for reconciliation instead of freeing stock for another sale. Merchant processing and delivery remain separate from payment, and completion requires the appropriate participant.
+
+The local demonstration exercises these controls with real database transactions, cryptographic signatures and browser checks, using synthetic identity, wallet and chain responses. The architecture diagram explains the intended Aevum flow; it is not transaction evidence. Operator deployment, activation review and a genuine TestNet invoice payment remain the next verification steps.
+
+DealPilotAI brings a practical commerce boundary to stablecoin invoices: clear terms before approval, independent evidence before settlement, and fulfillment tracked on its own merits.

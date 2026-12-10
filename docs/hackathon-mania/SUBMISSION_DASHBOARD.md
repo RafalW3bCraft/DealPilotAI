@@ -1,5 +1,34 @@
 # Submission dashboard
 
+## Deadline correction and next manual action — 10 December 2026 UTC
+
+This supersedes the deadline-feasibility column of the historical tables below;
+it does not alter genuine historical component evidence.
+
+- **Reactive Omni: published cutoff passed** (5December20:00UTC). No extension
+  or accepted entry verified. [Official final announcement](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/).
+- **CMC Round2: published cutoff passed** (9December23:59UTC). No extension
+  or accepted entry verified. [Official campaign](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/).
+- **QDay: urgent, blocked for submission**, cutoff11December08:00UTC (**still open**).
+  [Official challenge](https://qday.io/builder-challenge). Independent prep on
+  10December: RPC/token/buyer balances rechecked (1 tQDAY + 5 tUSD8), unsigned
+  deploy plan + acceptance tests ready, public checkout still off.
+  [Deploy plan](QDAY_AEVUM_DEPLOYMENT_PLAN.md) · [Checklist](submissions/qday/SUBMISSION_CHECKLIST.md).
+  Offering draft now uses physical SKU `DP-PLANT-008` / 1 tUSD8 under demo org
+  Cedar Lane Desk Co. (TESTNET DEMO MERCHANT).
+  Merchant recipient set to `0xacA92E438df0B2401fF60dA7E4337B687a2435DA`.
+  **Next manual gate:** Art explicitly approves MetaMask router deploy and
+  reports tx hash + deployed address + block + deployer
+  ([METAMASK_DEPLOY.md](submissions/qday/METAMASK_DEPLOY.md)). Registration/form
+  access at <https://dorahacks.io/hackathon/qday/detail> also remains
+  operator-confirmed. No genuine payment or submission claimed.
+- **Cortensor: technical live evidence retained; submission destination blocked**.
+  The [technical rules](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+  still list timeline and submission repository as TBD on this check.
+
+Other program gates remain unchanged and were not refreshed in this check.
+No new code tests, hosted change, wallet request, publication or submission occurred.
+
 ## Current cross-project readiness audit — 4 December 2026
 
 The main-app PriceGuard history is now implemented locally behind default-off
