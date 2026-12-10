@@ -2,7 +2,7 @@
 
 Governed AI commerce for merchant products and manually fulfilled services, with account ownership, merchant approval, public discussions and private merchant support.
 
-**Latest verified release:** source `4d943dc`, Cloud Run `00044-ber`, serving
+**Recorded hosted release (30 November 2026):** source `4d943dc`, Cloud Run `00044-ber`, serving
 https://ifdeal.tech. All seven exact-source CI jobs pass; local regression:
 1,983 passed /5 live-provider opt-in skips,88.87% line coverage. Free original
 [DealPilot Tools](https://ifdeal.tech/tools) downloads are available. CMC parsing
@@ -50,6 +50,12 @@ adds fenced foreground polling, durable correlation progress, a disclosed sample
 catalog, an authenticated dashboard and a reviewed-step unsigned wallet journal.
 It remains inactive hosted; real deployment/preflight, wallet approval, correlated
 transactions and associated genuine inference are required before submission.
+The normal Flask app also supports this private history through explicit
+`ENABLE_REACTIVE_WORKSPACE` activation and a separate restricted history database
+connection. It verifies the shared database/schema and preserves existing account
+and merchant permissions; the flag starts no model worker or wallet flow. See the
+[activation steps](docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md#main-platform-integration-disabled-by-default)
+and [scoped production audit](docs/hackathon-mania/PRODUCTION_AUDIT.md).
 
 The optional [Terminal 3 SDK inspector](docs/hackathon-mania/TERMINAL3_SDK_READS.md)
 uses the official pinned stateless SDK for identity, descriptor and delegation

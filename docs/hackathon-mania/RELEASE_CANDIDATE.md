@@ -1,5 +1,56 @@
 # Release candidates and deployed staging
 
+## Current local integration candidate — 4 December 2026
+
+Source **9fcea60b2e20ed987d5904f311609b4e194b047d**, hackathon-mania. Main-app private
+history is implemented, explicitly off, with dedicated restricted connection and
+actual namespace/schema checks. Full2515pass/5live skips/89.57% lines; Reactive
+592pass/90.22% selected lines+branches. Scoped independent review accepted named
+changes. Current user narration edits remain uncommitted and untouched; no entire
+worktree-clean or live foreground activation claim is made.
+
+Read-only target query: dealpilotai-staging-00044-ber,100%traffic, image8bc7314b,
+matching historical build/source4d943dc; service app-git-sha labelc9117cc is stale.
+No new image, deployment, remote CI, migration, secret/role grant or promotion was
+performed. Target dependency/security rollout, restricted history activation and
+hosted operational acceptance remain required. This is a **blocked submission
+candidate**, not unrestricted production, because mandatory sponsor chain/model
+and approved public source/video evidence are still absent.
+[Exact candidate verification](evidence/reactive_platform_integration_2026-12-04.json).
+
+## Current local Reactive candidate — 4 December 2026
+
+Runtime **01845af83fe5d7465b2bf3eb9d744e6e66eec928**, branch hackathon-mania.
+Fresh canonical Python3.14.9:2,491passed/5live opt-in skips/44warnings in668.67s,
+89.54% overall lines; prepared Reactive568passed in216.57s,90.20% selected
+lines+branches. Actual isolated PostgreSQL/browser tests and local restore pass.
+Scoped independent review accepts the plan/UI, dependency patch and pricing reads.
+No current full3.13/type-check result, remote CI or deployment is claimed.
+
+The active local profile uses5080 and the operator confirmed authenticated
+workspace access. It runs the patched0.4.7 cleaner; no old database history was
+silently replaced. This remains a **blocked submission candidate**: unfunded
+Reactive chains, full fee/trust review and exact approvals, real transaction/model
+loop and public source/video/submission are outstanding. Hosted source/image/schema
+and production operations were not accepted or changed. Public payments off.
+[Evidence](evidence/reactive_activation_preparation_2026-12-04.json).
+
+## Local Reactive operator preparation — 4 December 2026
+
+Source **97422f2**, branch hackathon-mania, remains local. Explicit service
+evaluation profile, retained-catalog isolation and recompiling unsigned-plan CLI
+pass63 focused cases at92.44% selected lines+branches. Prepared Reactive scope
+passes521 cases at89.86%, including eight browser cases; Node build/deployment22
+and contract local-EVM checks pass. No new full-codebase run or remote CI claimed.
+Root diff/security review completed; new independent review remains pending.
+
+This is a **blocked submission candidate**, not production acceptance. Correct
+testnet funding, recovered isolated runtime/sign-in, trusted live preflight,
+explicit wallet/model approvals, actual correlated chain/model evidence,
+independent review and final public source/video/submission remain. No image,
+deployment, traffic promotion, public payment activation or Flagsmith change.
+[Exact evidence](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Local Reactive foreground candidate — 30 November 2026
 
 `cf21614` contains the foreground worker, migration 017, private sample dashboard

@@ -1,5 +1,57 @@
 # Scoped production audit
 
+## Main-platform integration and duplicate-code audit — 4 December 2026
+
+**Unrestricted production and remaining hackathon releases remain BLOCKED.**
+This increment integrates existing PriceGuard history into the main Flask factory,
+behind explicit default-off configuration, without starting inference or financial
+operations. It also inventories tracked primary Python source and exact duplicate
+files/functions; inventory and line coverage do not establish that every feature
+has executed live or that every function received individual human review.
+
+| Finding ID | Severity | File/function | Evidence and fix | Status |
+|---|---|---|---|---|
+| RX-MAIN-001 | Medium | `create_app`, private workspace registration | Previously registered only by the isolated launcher. Add explicit main-app activation, shared session/tenant controls and truthful availability/navigation;13 new RED failures preceded implementation. | Fixed locally; hosted activation unperformed |
+| RX-MAIN-002 | High activation risk | `configure_reactive_workspace`, `_database_scope` | Avoid coupling broader merchant writes to the restricted Reactive role. Dedicated direct LOGIN, same explicit host/actual database/schema/server, verified014/016/017, failure cleanup, no credential fallback or repeated replacement. Actual disposable PostgreSQL and non-owner-role rejection checks pass. | Guarded locally; target role/monitoring acceptance required |
+| CLEANUP-001 | Low | `web/commerce_routes._get`, `web/views._get` | Identical mapping getter consolidated as a compatibility alias to the view helper; keep dictionary method/key safety and existing callers. | Fixed locally; regression scope retained |
+| CLEANUP-002 | Informational | Repeated licenses and Flagsmith screenshots | Exact duplicate licenses belong to separately distributable kits. Identical screenshots belong to a frozen submitted package. | Intentionally retained; not unused runtime files |
+| VERIFY-001 | High release gate | Sponsor runtime evidence | Reactive receipts/model loop, QDay settlement, accepted T3 protected invocation/adoption and Algorand event/protocol evidence remain incomplete. Existing CMC API and Cortensor real-model records must not be downgraded to mocks or mistaken for complete entries. | Blocked; see submission dashboard |
+| OPERATIONS-001 | High release gate | Hosted catalog and operations | Fresh anonymous HTTPS health/readiness200, catalog0; hosted PriceGuard heading absent. New local source is not the deployed runtime. Authentic offerings, financial acceptance, restricted hosted roles, restore/monitoring and historical revocation remain separate gates. | Blocked/unverified for affected target |
+| OP-PROV-001 | Medium | Hosted revision provenance | Read-only Cloud Run query confirms00044-ber and the immutable8bc7314b image, matching the recorded4d943dc build evidence. The service's app-git-sha label still saysc9117cc, so labels alone are not exact-source proof. The hosted artifact predates the local0.4.7 cleaner patch. | Keep target dependency verification/approved rollout open; align labels and actual image/source on the next reviewed release |
+
+Independent review accepted the new registration, role binding, cleanup,
+authorization, navigation and compatibility alias without material findings;
+22 overlapping non-PG cases passed independently. Root checks include actual
+PostgreSQL and browser infrastructure. Source, commands, final regression and
+inventory are recorded in the current evidence/ledgers. No provider call, wallet
+signature, public deployment, push, payment activation or Flagsmith traffic is
+authorized or performed by this code audit.
+
+The [machine-readable inventory](evidence/project_code_inventory_2026-12-04.json)
+records175primary Python files,1353function declarations,261classes and122declared
+route candidates, with parameter/binding/import and source-span coverage metadata.
+There are no parse errors or identical nonempty production Python files.276function
+spans are outside configured coverage; these are not automatically untested or dead.
+Final full2515pass/5live skips/89.57% lines; prepared Reactive592pass/90.22% selected
+lines+branches. [Commands, target observations and recovery](evidence/reactive_platform_integration_2026-12-04.json).
+
+Static incoming-reference analysis cannot identify all CLI/framework/dynamic
+consumers. Similar financial journal, receipt, schema-verifier and row-lock helpers
+are not safe deletion candidates merely because their AST is alike. No broad
+financial/storage refactor or source-file deletion is accepted by this scan.
+
+## RX-SERVICE-001 — 4 December 2026
+
+Medium correctness finding: `advise_callback`, `_operating_authority` and
+`_catalog_binding` required physical stock for every offering, excluding available
+zero-stock services. RED6fail16pass; GREEN `4a5a6b4` adopts `CatalogProduct.available`
+with legacy fixture fallback.79 focused passes at85.98% selected lines+branches;
+independent64 cases/scoped acceptance. Closed/inactive services, exhausted goods,
+post-model closure, tenant/grant/provider/version, pricing and replay/quota tests
+remain enforced. Full actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases; target activation is not accepted.
+[Exact commands and limits](evidence/reactive_services_2026-12-04.json).
+
 ## Reactive foreground scope — 30 November 2026
 
 Runtime `cf21614` received ECC security/verification guidance and independent

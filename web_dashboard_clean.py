@@ -238,6 +238,10 @@ def create_app(config: Config):
             register_platform(app, directory, config)
             atexit.register(directory.close)
 
+    if getattr(config, 'ENABLE_REACTIVE_WORKSPACE', False):
+        from web.reactive_workspace import configure_reactive_workspace
+        configure_reactive_workspace(app, config)
+
     data_manager = AsyncDataManager(config)
     data_manager.start()
     atexit.register(data_manager.stop)

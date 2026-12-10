@@ -131,3 +131,51 @@ def test_model_is_not_called_if_catalog_context_changes_after_preflight():
                              shopping_service=service, actor_id='buyer')
     assert advice.fallback is True
     provider.assert_not_called()
+
+
+def service_catalog(*, active=True, accepting=True):
+    from commerce.schemas import CatalogProduct
+    catalog=Catalog()
+    catalog.product=CatalogProduct(sku='HP-1',title='Website source kit',description='Editable website source',
+        price='25.00',currency='USD',stock=0,category='Websites and web apps',version=1,
+        rights_evidence='Original evaluation fixture',active=active,offering_type='service',
+        service_scope='One source bundle',delivery_terms='Manual evaluation only',accepting_orders=accepting)
+    return catalog
+
+
+def test_active_zero_stock_service_can_receive_advice_without_a_purchase():
+    catalog=service_catalog();provider=Mock(return_value='{"intent_summary":"Compare source","items":[{"sku":"HP-1","reason":"match","price":"0.01","currency":"USD"}]}')
+    service=AIShoppingService(None,catalog,provider=provider)
+    advice=advise_callback(EVENT,sku_bindings={SKU_HASH:'HP-1'},catalog=catalog,shopping_service=service,actor_id='buyer')
+    assert provider.call_count==1 and advice.catalog_price=='25.00' and not advice.fallback
+    assert advice.recommendation['items'][0]['price']=='25.00' and 'cart_proposal' not in advice.recommendation
+    assert catalog.product.stock==0
+
+
+@pytest.mark.parametrize('active,accepting',[(False,True),(True,False),(False,False)])
+def test_inactive_or_closed_service_cannot_invoke_model(active,accepting):
+    catalog=service_catalog(active=active,accepting=accepting);provider=Mock()
+    with pytest.raises(AdviceUnavailable):
+        advise_callback(EVENT,sku_bindings={SKU_HASH:'HP-1'},catalog=catalog,
+            shopping_service=AIShoppingService(None,catalog,provider=provider),actor_id='buyer')
+    provider.assert_not_called()
+
+
+def test_service_closed_during_inference_withholds_result():
+    catalog=service_catalog();calls=[]
+    def provider(messages):
+        calls.append(messages)
+        catalog.product=catalog.product.model_copy(update={'accepting_orders':False})
+        return '{"intent_summary":"Compare source","items":[{"sku":"HP-1","reason":"match","price":"25.00","currency":"USD"}]}'
+    with pytest.raises(AdviceUnavailable):
+        advise_callback(EVENT,sku_bindings={SKU_HASH:'HP-1'},catalog=catalog,
+            shopping_service=AIShoppingService(None,catalog,provider=provider),actor_id='buyer')
+    assert len(calls)==1
+
+
+def test_zero_stock_physical_product_remains_unavailable():
+    catalog=Catalog();catalog.product.stock=0;provider=Mock()
+    with pytest.raises(AdviceUnavailable):
+        advise_callback(EVENT,sku_bindings={SKU_HASH:'HP-1'},catalog=catalog,
+            shopping_service=AIShoppingService(None,catalog,provider=provider),actor_id='buyer')
+    provider.assert_not_called()

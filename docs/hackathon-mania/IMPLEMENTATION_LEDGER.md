@@ -1,4 +1,118 @@
+## 4 December 2026 — main application wiring and repository surface audit
+
+## 10 December 2026 — QDay submission packaging (local, uncommitted)
+
+Branch`hackathon-mania`, starting HEAD`35b0d3f`. Preserved inherited QDay
+planner/tests/drafts and all Reactive narration changes. Refined only QDay docs,
+media and corresponding ledgers.463focused passes/0skips,21browser cases;
+separate capture helper1pass; local EDR/static checks pass. Read-only chain/token
+verification only. Secret scanner's public runtime-digest finding is reviewed,
+not suppressed. No hosted/public/financial change. ElevenLabs plugin is connected
+but tools absent; exact script/subtitles prepared, no audio generated.
+Next executable operator task: reviewed router deployment and public runtime
+verification; activation/payment/publication remain separately approved gates.
+[Evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+Runtime9fcea60; branch hackathon-mania. Added explicit Config fields, main-factory
+registration before background start, a separate restricted PostgreSQL history
+connection with actual namespace/server binding, schema verification/cleanup and
+no implicit credential reuse. Reused existing authenticated history projections;
+main navigation and integrations page reflect installed routes. Sample launcher
+forces ambient main activation off. Consolidated the identical route/view getter
+through a compatibility alias; no financial/domain helper or historical artifact
+deleted. Added24regression cases and their prepared Reactive CI selectors.
+
+RED13fail/1.88s. Root actual PostgreSQL/browser scope84pass/41.06s, units54pass/5.29s;
+independent22pass/1.03s/no material findings. Final full2515pass/5live skips,
+89.57% lines; prepared Reactive592pass/90.22% selected lines+branches. Counts overlap.
+The first full run's test-URL replacement also changed a username; corrected with
+URL.set(database=...), verified2recovery cases and revoked its trace-exposed
+loopback task credential. Existing private session DB/secret and all user narration
+contents are retained. No production credentials changed.
+
+Generated a source/class/function/route/import/coverage inventory; observed hosted
+health/image/catalog and correct-network gas through read-only calls. Updated
+architecture, operator setup, current track queue and historical Cortensor setup
+limits. No real inference, chain write, push/deploy, public payment or Flagsmith
+experiment traffic. Next: correct-network funding and exact runtime approvals;
+other sponsor and target operations gates remain explicit.
+[Exact commands, observations and scope](evidence/reactive_platform_integration_2026-12-04.json).
+
+## 4 December 2026 — submission handoff and fresh funding check
+
+Documentation-only increment after4e65290: completed delivery/index steps, corrected
+eligibility cutoff, separated official submission gates from hosted production
+acceptance, and added conditional narration. Fresh9 fixed-RPC reads confirm gas0
+and pending nonce0 on all3selected chains. Preparing exact tracked-source ZIP and
+local Git bundle/manifest, excluding ignored private state. No inference, signing,
+chain write, push, deployment or submission. Local2,491/568 overlapping checks
+remain runtime01845af evidence. Next: funding, authentic preflight/exact approvals
+and the genuine loop, followed by reviewed public source/video and submission.
+[Audit](evidence/reactive_submission_audit_2026-12-04.json) ·
+[Delivery](submissions/reactive/DELIVERY.md).
+
+## 4 December 2026 — browser recovery, bounded inspection and security patch
+
+Branch hackathon-mania; runtime01845af, following cd9d62d and164436a. Added
+`integrations/reactive/plan_preflight.py` and `scripts/inspect_reactive_plan.py`:
+pinned whole-plan recompilation, exact prior-receipt prefix, fixed RPCs, observed
+balances/nonces/EOA/service state and exact official debt/reserves/pricing. No
+state overrides/default pricing, arbitrary calls, signing or approval. Corrected
+browser-blocked5061 to5080 in sample configuration; storefront now represents
+zero-stock services and the isolated event-worker workflow honestly.
+
+Reproduced CVE-2026-141555 in actual offline Chromium, bumped only
+lxml-html-clean0.4.6→0.4.7, retained original dependency goldens with the reviewed
+single-line exception and built a fresh160-pin environment. Full2491pass/5live
+skips/89.54% lines, prepared Reactive568pass/90.20% selected lines+branches.
+Scoped independent reviews accept all three increments with zero material findings;
+counts overlap. Fresh requirements audit and eight-commit Gitleaks pass.
+
+New isolated profile retains old files/history, uses a real existing verified UID
+and own database/secret; manual operator confirms dashboard and authenticated
+session. Actual local pg_dump/restore matches. Latest39-read diagnostic still finds
+zero native gas on all3chains; it is explicitly unapproved and signing disabled.
+No chain/model execution, funds, hosted deployment, publication or Flagsmith traffic.
+Next executable dependency: obtain correct-network gas, then rebuild from fresh
+nonces and perform exact review/approvals. [Commands and hashes](evidence/reactive_activation_preparation_2026-12-04.json).
+
+## 4 December 2026 — explicit service profile and unsigned-plan operator command
+
+Branch hackathon-mania; runtime checkpoint **97422f2**. Added explicit source-kit
+evaluation selection, retained owner/catalog verification and startup-derived store
+slug in commerce/reactive_sample.py and scripts/run_reactive_profile.py. Added
+scripts/plan_reactive.py: strict bounded input, pinned compiler verification, exact
+six intents, Python journal validation, stripped child environment, private/new
+output only; signing stays disabled. Extended PostgreSQL/security/CI tests and
+operator/judge instructions. Cable manifest pinned against actual efa1f6e.
+
+Tests:63 focused/92.44% selected lines+branches;521 prepared Reactive/89.86%, eight
+browser cases;22 Node build/deployment and local contract checks. An initial direct
+contract command omitted NODE_PATH and failed with Cannot find module solc; the
+documented package configuration resolves it, with no dependency/source change.
+Root review completed; independent review blocked by agent workspace credits.
+No chain transaction/model call, real profile provisioning, push or deployment.
+Next: correct-network gas, recover private runtime/history and sign-in, perform
+trusted live preflight and exact approvals, then genuine loop/model verification.
+[Evidence](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Reactive operating checkpoint — 30 November 2026
+
+## 4 December 2026 — service availability correction
+
+RED `93fd62e`:6failed16passed confirms zero-stock service exclusion. GREEN
+`4a5a6b4` uses authoritative catalog availability at adapter, operating and final
+publication boundaries. Goods stock, closed-service, tenant/grant/provider/version,
+fixed pricing, quota/replay and post-model safety remain enforced. Reactive CI now
+includes the new service PostgreSQL tests.79 focused passes at85.98% selected
+line/branch coverage; independent64 passes and scoped acceptance. Final full actual3.14.9 regression
+passes2,411 tests/5 live opt-in skips/43 warnings in1,059.29s;89.05% overall lines
+and94 browser cases. Actual PostgreSQL17.12 uses only a new disposable
+loopback cluster; existing sample/hosted data and history remain untouched.
+
+[Exact commands, test-design correction and limitations](evidence/reactive_services_2026-12-04.json).
+Wallet gas remains0 on all three chains. Organizer now confirms5December20:00UTC.
+No funding, signature, provider charge, public rollout or submission occurred.
 
 ## 2 December 2026 — interactive test preparation
 

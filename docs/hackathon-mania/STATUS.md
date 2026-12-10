@@ -1,5 +1,228 @@
 # Hackathon Mania status
 
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay offering terms wired — 10 December 2026 UTC
+
+Working tree remains on `hackathon-mania` @ `35b0d3f` with preserved Reactive
+uncommitted narration edits. No commit, push, broadcast or public checkout flip.
+
+Operator selected the physical-goods path. Reviewable sandbox terms are now
+documented (still **not** submission-ready):
+
+- SKU **`DP-PLANT-008`** (Faux Desk Plant) from
+  `config/merchant_catalog.json`: active MERCHANT physical demo item, stock
+  **100**, catalog USD 9.99 (display only). Chosen as cheapest/highest-stock
+  in-repo physical demo SKU; no invented warehouse stock; not a digital kit.
+- Demo merchant org: **Cedar Lane Desk Co. (TESTNET DEMO MERCHANT)** /
+  UUID `940d95b3-8234-4d68-a907-5eafb5148975` — generated test label only.
+- tUSD8 test price: **1 tUSD8** = **1000000** atomic (6 decimals); fits observed
+  5 tUSD8 buyer balance. Test tokens only.
+- Fulfillment: payment settles invoice; fulfillment stays manual
+  UNFULFILLED→…→DELIVERED; no shipping claim until operator marks delivered;
+  returns N/A for testnet demo.
+- Merchant recipient: **`0xacA92E438df0B2401fF60dA7E4337B687a2435DA`**
+  (validated; ≠ buyer; must ≠ router). Read-only: 0 tQDAY / 0 tUSD8 on merchant
+  (OK for receive). Router still PLACEHOLDER.
+- Artifacts: [OFFERING_TERMS.md](submissions/qday/OFFERING_TERMS.md),
+  [checkout_manifest.draft.json](submissions/qday/checkout_manifest.draft.json),
+  [METAMASK_DEPLOY.md](submissions/qday/METAMASK_DEPLOY.md).
+
+**Next manual gate:** Art explicitly approves MetaMask deploy of
+`QDayInvoicePayments` on chain 44005 per METAMASK_DEPLOY.md and reports tx hash,
+deployed address, block, deployer public address. Public checkout off.
+
+## QDay Aevum preparation — 10 December 2026 UTC
+
+Official cutoff still **11 December 2026, 08:00 UTC** (open at check). Track:
+Invoice Payments. Proposed title: DealPilotAI — Verified Merchant Invoices.
+Unsigned deploy planner + validator ready; create ≈ **0.00076 tQDAY** at 1 gwei;
+runtime pin `d3bcfebe…efa864`. Prior focused tests 17/103 + local EVM passed.
+[Evidence](evidence/qday_aevum_prep_2026-12-10.json). No genuine payment.
+
+## Interactive submission checkpoint — 10 December 2026 UTC
+
+Source remains `35b0d3f` on `hackathon-mania`; the existing Reactive narration
+changes are preserved. This is a documentation and official-rules check, not a
+new runtime verification, deployment, transaction or submission.
+
+The official [Reactive announcement](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/)
+still states 5 December,20:00UTC and the [CMC campaign](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/)
+states 9 December,23:59UTC. Both published submission cutoffs have passed.
+No extension or accepted DealPilotAI entry was verified in this check; retain
+their code and evidence without treating either as an open submission target.
+
+Prioritize [QDay Invoice Payments](https://qday.io/builder-challenge), whose
+official cutoff is **11 December2026,08:00UTC**. First manual step: operator
+opens the DoraHacks event while signed in and confirms registration/form access.
+Next gates are authentic physical goods and approved merchant recipient/token
+terms, reviewed Aevum deployment, buyer wallet consent, genuine payment and
+authoritative settlement/recovery evidence, then reviewed public artifacts.
+The current digital source kit and other service drafts do not qualify as stock
+for the goods-only adapter. Do not relabel them or enable payments to bypass this.
+
+[Cortensor technical rules](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
+still list deadline and submission repository as TBD. Preserve the genuine
+model-backed run/video; obtain the controlling organizer destination before
+publication. Terminal3 transport/adoption and AlgoBharat event-access gates remain
+as previously recorded and were not reverified here. Flagsmith stays frozen and
+operator-confirmed submitted. No keys, private sessions or funds were accessed.
+
+## Current main-app integration and code audit — 4 December 2026
+
+Runtime **9fcea60** integrates private PriceGuard history with the main Flask app
+behind default-off configuration. A separate restricted LOGIN must bind to the
+same actual platform database/schema/server; startup verifies014/016/017 without
+migrating, granting, starting inference or enabling a wallet. Session/tenant
+boundaries and truthful navigation remain enforced. One identical mapping helper
+is consolidated; separate financial/storage helpers and frozen evidence remain.
+
+Fresh canonical3.14.9 regression: **2,515passed /5live opt-in skips /41warnings
+in600.28s,89.57% overall lines**, including94 E2E cases. Prepared Reactive:
+**592passed in214.27s,90.22% selected lines+branches**. Independent scoped review:
+22overlapping passes, no material findings. Compilation377tracked Python files,
+Ruff, pipcheck and code secret scan pass. The initial full run failed from a test
+URL/username mutation, not application code; structured URL selection and focused
+recovery passed, and the task-local credential exposed in its trace was revoked.
+No hosted/operator credential was changed.
+
+The [inventory](evidence/project_code_inventory_2026-12-04.json) records175primary
+Python files,1353functions,261classes and122route candidates.276function source
+spans are outside configured coverage, not proven unused. This is not individual
+human review or live verification of every function. Current local mobile/desktop
+navigation passes. Existing user narration changes remain untouched/uncommitted.
+
+Fresh hosted health/readiness200, catalog0. Read-only Cloud Run observation confirms
+00044-ber and the immutable image previously mapped to4d943dc; its stale c9117cc
+label is not source attestation. New local integration/security changes are not
+hosted. Fresh12:17UTC reads still find native gas0 on all3Reactive chains. Actual
+chain/model execution, authentic commercial data, target operations and approved
+public submission assets remain gates. Public payments stay off; no push/deploy,
+model call, chain write or submitted Flagsmith traffic occurred.
+[Exact evidence and recovery](evidence/reactive_platform_integration_2026-12-04.json) ·
+[All nine targets](SUBMISSION_DASHBOARD.md) · [Audit findings](PRODUCTION_AUDIT.md).
+
+## Submission handoff audit — 4 December 2026, 09:16 UTC
+
+Fresh bounded RPC checks still observe native gas0/pending nonce0 on Base Sepolia,
+Lasna and Unichain Sepolia. No transaction/model call or public change occurred.
+Prepared an ordered [delivery guide](submissions/reactive/DELIVERY.md), updated
+eligibility/checklist and conditional narration script, and a local source/Git-bundle
+handoff. It is **not submission-ready**: genuine loop/model evidence, exact review
+and approvals, approved public candidate/CI/video and submission remain missing.
+Prior local runtime tests remain valid because this increment changes documents
+only; no unnecessary full rerun or new production acceptance is claimed.
+[Read-only audit and scope](evidence/reactive_submission_audit_2026-12-04.json).
+
+## Current Reactive activation checkpoint — 4 December 2026
+
+Local runtime **01845af** on `hackathon-mania` passes **2,491 tests /5 live opt-in
+skips /44 warnings**, **89.54% overall line coverage**. Prepared Reactive scope:
+**568 passed,90.20% selected lines+branches**. Counts overlap. Fresh Python3.14.9
+installation matches all160 canonical pins; the HTML-cleaner vulnerability is
+patched to0.4.7. Scoped independent reviews accept the plan/UI and security/pricing
+increments. Eight local commits pass Gitleaks; no push or hosted deployment.
+
+The isolated source-kit profile now works at **http://127.0.0.1:5080**; the operator
+confirmed the dashboard loads and session is authenticated. This is a manual report,
+not access to the operator's private cookie. Actual local backup/restore matches.
+The old5061 browser-port failure is fixed; old profile/history remains preserved.
+The current catalog is an explicitly disclosed evaluation reference, not an active
+commercial listing. Orders, public inference and public payments remain disabled.
+
+**Still BLOCKED for Reactive submission:** live read-only inspection finds zero
+native gas on Base Sepolia84532, Lasna5318007 and Unichain Sepolia1301. Observed
+protocol debt/reserves/pricing are component evidence only. Finish funding, rebuild
+the plan from fresh nonces, review full fees/service trust and exact approvals,
+then execute and verify the actual origin→Reactive→callback→model workflow.
+Public candidate/CI, real recording under3minutes and submission remain gates.
+The confirmed deadline is **5December2026,20:00UTC**. Earlier statuses below are
+historical; this checkpoint supersedes their runtime/sign-in/review blockers.
+[Exact commands, hashes and scope](evidence/reactive_activation_preparation_2026-12-04.json) ·
+[Current operator steps](REACTIVE_LOCAL_OPERATOR.md).
+
+## Operator preparation checkpoint — 4 December 2026, 06:44UTC funding check
+
+Local source **97422f2** adds an explicit isolated website source-kit service
+catalog and a safe offline deployment-plan command. Existing cable profiles retain
+their original manifest; another catalog/owner cannot overwrite them. Serving
+derives the store from retained identity. Plans recompile the pinned Omni source,
+validate all six intents and remain unsigned/inactive.
+
+Prepared Reactive regression: **521 passed, 89.86% selected lines+branches**,
+including eight browser cases. Focused profile/planner: **63 passed, 92.44%**;
+22 Node build/deployment cases and contract authorization/deduplication pass on
+the local EVM. Counts overlap; the prior2,411-pass full regression belongs to
+4a5a6b4. New independent review remains unperformed after agent-credit failure.
+[Exact commands, initial invocation error and limits](evidence/reactive_operator_preparation_2026-12-04.json).
+
+Fresh reads still find native gas0/pending nonce0 on Base Sepolia, Lasna and
+Unichain Sepolia. **Not submission-ready:** recovered isolated runtime/sign-in,
+trusted live preflight and concrete approvals, genuine chain/model loop,
+independent review, public candidate/CI and under-three-minute video remain.
+No historical data/profile was reset; no live model/chain write, push, deployment,
+payment activation, submission or Flagsmith traffic occurred. Deadline is
+**5 December2026,20:00UTC**. [Operator instructions](REACTIVE_LOCAL_OPERATOR.md).
+
+## Current recheck — 4 December 2026
+
+Read-only checks at05:53UTC: Base Sepolia, Unichain Sepolia and Lasna each show
+native gas0 and pending nonce0 for the confirmed wallet. Hosted health/readiness
+return200; catalog0; approved `art-hq` storefront200 with no visible source-kit
+listing. Private draft state is not independently inspected. No new runtime tests,
+wallet action, model call or deployment occurred.
+
+The organizer's2December announcement now explicitly confirms **5December2026,
+20:00UTC** as the submission cutoff. This replaces the earlier portal-only timing
+uncertainty. Public source, actual deployed addresses/full-loop hashes and a
+video under3minutes remain required. Primary source:
+[organizer final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/).
+
+Reactive is still not submission-ready: gas/faucet proof, isolated runtime
+recovery, authentic preflight/approvals, genuine chain/model execution and final
+recording/submission remain. The zero-stock-service correction is now implemented
+locally at `4a5a6b4`: 79 focused passes, 85.98% selected line/branch coverage;
+independent 64 overlapping passes and scoped acceptance. Final actual3.14.9
+regression passes **2,411 tests /5 live opt-in skips /43 warnings in1,059.29s**,
+**89.05% overall lines**, including **94 browser cases**.
+[Service correction evidence](evidence/reactive_services_2026-12-04.json). Funding is one
+gate, not the entire remaining implementation. [Fresh observations](evidence/reactive_recheck_2026-12-04.json).
+Fresh Aevum diagnostic finds **1tQDAY and5tUSD8** in the same wallet, matching
+the earlier QDay faucet report. That funding does not supply gas on the selected
+Reactive chains. No invoice payment/settlement is implied.
+Earlier source/status entries below remain historical where they differ.
+
 ## Interactive Reactive completion — 2 December 2026
 
 Fresh fetch: HEAD and origin/hackathon-mania both `25055c0`; no source push in

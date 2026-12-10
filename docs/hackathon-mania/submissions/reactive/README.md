@@ -11,6 +11,17 @@ Start with [current private local setup](../../REACTIVE_LOCAL_OPERATOR.md),
 [required evidence](LIVE_EVIDENCE.md), [submission gates](SUBMISSION_CHECKLIST.md)
 and the [unexecuted recording plan](DEMO_SCRIPT.md).
 
+For the packaged source, current readiness decision and ordered completion steps,
+start with [DELIVERY.md](DELIVERY.md). The handoff remains blocked for submission
+until genuine chain/model evidence and the approved public assets exist.
+
+The current isolated source-kit profile uses **http://127.0.0.1:5080**. The prior
+5061 URL is browser-blocked. Setup preserves prior history, uses an existing
+verified Firebase account and has no public inference or checkout. The inspector
+observes real public-chain state but never approves or signs. Current source is
+local9fcea60; publication and genuine chain/model execution remain gates. See
+[current status](../../STATUS.md) and [verification](TEST_REPORT.md).
+
 This package prepares review and reproduction; it is not registration, a posted
 video or a submitted DoraHacks entry. No invented demo URL, contract address,
 transaction hash, user count or adoption metric is supplied.

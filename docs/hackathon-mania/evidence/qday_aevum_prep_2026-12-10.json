@@ -1,0 +1,104 @@
+{
+  "recorded_utc": "2026-12-10T07:28:00Z",
+  "purpose": "Independent QDay/Aevum preparation checkpoint; not a genuine payment or submission",
+  "branch": "hackathon-mania",
+  "head_commit": "35b0d3f1d9e4a0aa603197a2d764458ecc10a412",
+  "runtime_integration_checkpoint": "9fcea60b2e20ed987d5904f311609b4e194b047d",
+  "official_sources": {
+    "builder_challenge": "https://qday.io/builder-challenge",
+    "dorahacks": "https://dorahacks.io/hackathon/qday/detail",
+    "deadline_utc": "2026-12-11T08:00:00Z",
+    "window_status": "open_at_check",
+    "track": "Invoice Payments",
+    "proposed_title": "DealPilotAI \u2014 Verified Merchant Invoices"
+  },
+  "read_only_rpc": {
+    "url": "https://rpc-test.qday.info",
+    "chain_id_hex": "0xabe5",
+    "chain_id": 44005,
+    "block_hex": "0x517b2e",
+    "block_number": 5339950,
+    "buyer": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "native_balance_wei_hex": "0xde0b6b3a7640000",
+    "native_tqday": "1",
+    "tusd8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "token_code_present": true,
+    "token_code_bytes": 1496,
+    "decimals": 6,
+    "tusd8_balance_atomic_hex": "0x4c4b40",
+    "tusd8_balance": "5",
+    "gas_price_wei_hex": "0x3b9aca00",
+    "gas_price_gwei": "1",
+    "pending_nonce": 0,
+    "note": "Balances are funding evidence only; buyer is not merchant recipient; no transfer occurred",
+    "token_runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8"
+  },
+  "unsigned_deploy_plan": {
+    "command": "node scripts/plan_qday_deploy.cjs",
+    "broadcast": false,
+    "runtime_sha256": "d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864",
+    "creation_sha256": "2040fba086e52bc05b75dc939dc9bd01f52dc78fa2e2254cf71014a4bac18144",
+    "creation_bytecode_bytes": 2790,
+    "deployed_bytecode_bytes": 2566,
+    "estimated_create_gas": "635737",
+    "recommended_gas_limit": "762884",
+    "bounded_max_fee_tqday_at_1_gwei": "0.00076288",
+    "review_ceiling_tqday": "0.05",
+    "matches_historical_local_runtime_hash": true
+  },
+  "local_tests": {
+    "focused_new_acceptance": {
+      "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_qday_deployment_plan.py tests/commerce/test_qday_offering_gates.py",
+      "passed": 17,
+      "failed": 0
+    },
+    "combined_protocol_and_gates": {
+      "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_aevum_invoice_protocol.py tests/security/test_qday_checkout_config.py tests/commerce/test_qday_deployment_plan.py tests/commerce/test_qday_offering_gates.py",
+      "passed": 103,
+      "failed": 0
+    },
+    "local_evm": {
+      "command": "QDAY_TEST_PYTHON=python npm --prefix integrations/aevum test",
+      "public_deployment": false,
+      "genuine_aevum_payment": false,
+      "runtime_sha256": "d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864"
+    },
+    "ruff": "All checks passed for new Python modules/tests",
+    "compileall": "integrations/aevum/deployment_plan.py ok"
+  },
+  "not_claimed": [
+    "router_deployed_on_aevum",
+    "public_qday_checkout_enabled",
+    "authentic_offering_confirmed",
+    "merchant_recipient_confirmed",
+    "genuine_tusd8_payment",
+    "submission_ready",
+    "submitted",
+    "activation_manifest_complete"
+  ],
+  "manual_gate_waiting": "explicit_metamask_deploy_approval",
+  "offering_terms_draft": {
+    "sku": "DP-PLANT-008",
+    "demo_merchant": "Cedar Lane Desk Co. (TESTNET DEMO MERCHANT)",
+    "organization_id": "940d95b3-8234-4d68-a907-5eafb5148975",
+    "human_tusd8": "1",
+    "unit_amount_atomic": 1000000,
+    "merchant_recipient": "0xacA92E438df0B2401fF60dA7E4337B687a2435DA",
+    "artifacts": [
+      "docs/hackathon-mania/submissions/qday/OFFERING_TERMS.md",
+      "docs/hackathon-mania/submissions/qday/checkout_manifest.draft.json",
+      "docs/hackathon-mania/submissions/qday/METAMASK_DEPLOY.md"
+    ],
+    "focused_draft_tests_passed": 51,
+    "note": "Draft not activatable; public checkout off; no deploy/payment"
+  },
+  "merchant_recipient": {
+    "address": "0xacA92E438df0B2401fF60dA7E4337B687a2435DA",
+    "format_ok": true,
+    "distinct_from_buyer": true,
+    "read_only_tqday": "0",
+    "read_only_tusd8": "0",
+    "note": "Receiving does not require merchant prefunding; must not equal router"
+  },
+  "focused_recipient_wiring_tests_passed": 23
+}

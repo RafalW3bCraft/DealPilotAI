@@ -1,0 +1,75 @@
+{
+  "status": "REVIEWABLE_DRAFT_NOT_ACTIVATABLE",
+  "broadcast": false,
+  "public_checkout_enabled": false,
+  "note": "Sandbox draft: merchant recipient is filled. Router remains PLACEHOLDER until Art explicitly approves MetaMask deploy of QDayInvoicePayments and the address is independently verified. Do not point ENABLE_QDAY_TESTNET_CHECKOUT at this file until router is real and reviewed.",
+  "demo_merchant": {
+    "display_name": "Cedar Lane Desk Co. (TESTNET DEMO MERCHANT)",
+    "organization_id": "940d95b3-8234-4d68-a907-5eafb5148975",
+    "claim": "Generated test/demo merchant label only; not a real registered company or real-money seller"
+  },
+  "offering": {
+    "sku": "DP-PLANT-008",
+    "title": "Faux Desk Plant",
+    "catalog_path": "config/merchant_catalog.json",
+    "catalog_usd_price": "9.99",
+    "catalog_stock": 100,
+    "product_version": 1,
+    "offering_type": "physical",
+    "selection_reason": "Cheapest active MERCHANT physical demo SKU with highest stock already stored in-repo; not affiliate or digital-kit."
+  },
+  "token_price": {
+    "human_tusd8": "1",
+    "unit_amount_atomic": 1000000,
+    "decimals": 6,
+    "asset_contract_address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "test_tokens_only": true
+  },
+  "parties": {
+    "buyer_public_address": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "merchant_recipient_public_address": "0xacA92E438df0B2401fF60dA7E4337B687a2435DA",
+    "router_contract_address": "ROUTER_CONTRACT_ADDRESS_AFTER_DEPLOY"
+  },
+  "fulfillment_terms": {
+    "payment_settles_invoice_only": true,
+    "fulfillment_separate": true,
+    "states": ["UNFULFILLED", "PROCESSING", "READY", "DELIVERED", "COMPLETED"],
+    "test_delivery": "Manual merchant mark after verified PAID; no automatic shipping claim",
+    "returns": "N/A for Aevum testnet demo"
+  },
+  "activation_manifest_shape_when_complete": {
+    "version": 1,
+    "chain_id": 44005,
+    "asset_contract_address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "policy": {
+      "router": "ROUTER_CONTRACT_ADDRESS_AFTER_DEPLOY",
+      "runtime_sha256": "d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864",
+      "token_runtime_sha256": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8",
+      "min_confirmations": 12
+    },
+    "merchant_terms": {
+      "940d95b3-8234-4d68-a907-5eafb5148975": {
+        "DP-PLANT-008": {
+          "recipient": "0xacA92E438df0B2401fF60dA7E4337B687a2435DA",
+          "unit_amount": 1000000,
+          "product_version": 1
+        }
+      }
+    }
+  },
+  "pins": {
+    "expected_router_runtime_sha256": "d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864",
+    "observed_tusd8_runtime_sha256_latest": "631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8",
+    "network": {
+      "chain_id": 44005,
+      "rpc": "https://rpc-test.qday.info",
+      "explorer": "https://explorer-test.qday.info"
+    },
+    "merchant_recipient_checks": {
+      "format_ok": true,
+      "distinct_from_buyer": true,
+      "must_not_equal_router": true,
+      "read_only_balance_note": "Merchant address observed 0 tQDAY / 0 tUSD8 on 2026-12-10; receiving does not require prefunding"
+    }
+  }
+}

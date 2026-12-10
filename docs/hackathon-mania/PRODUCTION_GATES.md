@@ -1,5 +1,72 @@
 # Production and submission gates
 
+## Main-app code acceptance versus target acceptance — 4 December 2026
+
+**Local integration checks PASS; target activation NOT PERFORMED; unrestricted
+production and affected sponsor submissions BLOCKED.** Source9fcea60 passes2515
+full tests/5live opt-in skips and592overlapping Reactive cases. Independent scoped
+review accepts config/factory, separate role/namespace binding, cleanup, session
+and tenant boundaries, navigation and the identical getter alias. No exhaustive
+function-by-function or whole-platform production certificate is claimed.
+
+The main-app history flag stays off. New restricted target credentials,014/016/017,
+recovery and component monitoring need reviewed activation. It starts no wallet
+or model worker. Existing hosted00044-ber/recorded4d943dc is not this candidate;
+target dependency verification/security rollout and accurate source labels remain.
+Catalog0 means authentic merchant data is still required for commercial AI use.
+Reactive gas0 and missing real loop/model evidence, plus other sponsor-specific
+gates, prevent submission readiness. Public payments stay disabled. Historical
+secret revocation and live-money operating authorization remain separate; rotating
+one task-local test credential does not close either.
+[Evidence](evidence/reactive_platform_integration_2026-12-04.json) ·
+[Remediation matrix](PRODUCTION_AUDIT.md) · [Track queue](SUBMISSION_DASHBOARD.md).
+
+## Current scope decision — 4 December 2026
+
+**Local engineering PASS; Reactive submission BLOCKED; hosted/financial production
+NOT ACCEPTED.** Runtime01845af passes2,491tests/5live opt-in skips and568 overlapping
+Reactive checks. The actual isolated profile, local restore and operator-reported
+fresh browser session pass. Scoped independent review is complete for named new
+increments, including the0.4.7 dependency security patch. This supersedes the
+older local sign-in/review blockers below.
+
+The read-only inspector observes official protocol pricing/debt/reserves and exact
+plan state but supplies no spending authority. All3 selected chains remain unfunded.
+Full fee/trust preflight, wallet/provider approval, genuine correlated chain/model
+execution, replay/restart demonstration and published candidate/recording remain.
+Authentic commercial offerings, hosted restricted permissions/restore, operational
+acceptance and historical secret rotation remain separate gates. No public payment,
+hosted deployment or provider execution was enabled.
+[Verification and limits](evidence/reactive_activation_preparation_2026-12-04.json).
+
+## Operator preparation97422f2 — 4 December 2026
+
+Local source-kit profile and offline deployment-plan preparation pass their
+focused and521-case Reactive checks. They grant no hosted, financial or sponsor
+execution acceptance. Current selected-network gas is0; private runtime recovery,
+fresh sign-in, trusted live preflight, exact wallet/model approvals, genuine
+chain/model evidence, independent review and operational acceptance remain.
+No new image/deployment or public-payment activation. The prior service-only
+independent review does not accept this new operator increment.
+[Exact scope](evidence/reactive_operator_preparation_2026-12-04.json).
+
+## 4 December 2026 — current gates and service correction
+
+The confirmed wallet has **1tQDAY and5tUSD8 on Aevum44005**, matching the earlier
+QDay faucet report. Independent bounded RPC reads verify that chain, current token
+contract code and6decimals. These are balances, not payment or settlement evidence.
+Base Sepolia, Unichain Sepolia and Lasna native balances remain0.
+[Fresh diagnostic](evidence/reactive_recheck_2026-12-04.json).
+
+Service availability is now fixed locally at `4a5a6b4`:79 focused passes,
+85.98% selected lines+branches; independent64 overlapping passes and scoped
+acceptance. Final actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases. No hosted rollout. Next gates are
+correct-network gas, isolated runtime recovery, authentic preflight and exact
+wallet/model scope approvals, genuine chain→model execution, video and submission.
+The organizer now confirms **5December2026 at20:00UTC**. Gas alone cannot close
+the remaining engineering and evidence gates. Public payments remain disabled.
+
 ## Reactive foreground candidate gates — 30 November 2026
 
 `cf21614`: local components and scoped independent review pass. The isolated

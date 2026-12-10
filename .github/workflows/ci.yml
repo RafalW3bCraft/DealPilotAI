@@ -66,6 +66,7 @@ jobs:
       - name: Verify correlation, governed inference, restart and authorization
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
+          REACTIVE_LIB: ${{ github.workspace }}/.vendor/reactive-lib-omni
         run: >-
           python -m pytest tests/commerce/test_reactive_verified_loop.py
           tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py
@@ -74,12 +75,22 @@ jobs:
           tests/commerce/test_ai_completion_observation.py
           tests/integration/test_reactive_operations_postgres.py
           tests/integration/test_reactive_operating_advice.py
+          tests/integration/test_reactive_services.py
           tests/integration/test_reactive_post_inference.py
           tests/integration/test_reactive_foreground.py
           tests/integration/test_reactive_foreground_store.py
           tests/integration/test_reactive_workspace.py
+          tests/integration/test_reactive_main_registration.py
+          tests/security/test_reactive_platform_activation.py
+          tests/commerce/test_reactive_project_navigation.py
           tests/security/test_reactive_foreground_cli.py
           tests/security/test_reactive_sample_profile.py
+          tests/security/test_reactive_plan_cli.py
+          tests/security/test_reactive_plan_read_rpc.py
+          tests/security/test_reactive_inspect_cli.py
+          tests/commerce/test_reactive_plan_preflight.py
+          tests/commerce/test_reactive_sample_storefront.py
+          tests/integration/test_reactive_sample_catalog.py
           tests/security/test_reactive_wallet_rpc.py
           tests/commerce/test_reactive_wallet.py
           tests/commerce/test_reactive_wallet_routes.py
@@ -92,6 +103,8 @@ jobs:
           --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc
           --cov=web.reactive_workspace --cov=web.reactive_wallet
           --cov=scripts.reactive_advice --cov=scripts.reactive_foreground
+          --cov=integrations.reactive.plan_preflight --cov=scripts.inspect_reactive_plan
+          --cov=scripts.plan_reactive
           --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:reactive-workflow-coverage.xml
           --junitxml=reactive-workflow-junit.xml -q

@@ -1,4 +1,4 @@
-# Reactive Omni contract prototype
+# Reactive PriceGuard integration
 
 The optional [verified commerce advice worker](../../docs/hackathon-mania/REACTIVE_WORKFLOW.md)
 now checks three runtime-pinned receipt legs and bridges them to a PostgreSQL
@@ -70,3 +70,61 @@ directory; these path checks do not isolate it from concurrent replacement by
 another local process. The build never loads `.env`, wallets, RPC configuration,
 deployment tools or inference providers. Package script additions do not change
 the dependency graph or require lockfile changes.
+
+## Offline unsigned deployment plan
+
+`scripts/plan_reactive.py` joins the pinned compiler and six-intent planner into
+one explicit offline command. It requires Node22, the canonical Python
+dependencies, a clean pinned library and a reviewed input file. It never loads
+`.env`, sends RPC requests, starts a wallet, issues an inference grant or broadcasts.
+
+The input is one JSON object with **only** these fields:
+
+| Field | Required contents |
+|---|---|
+| `actor` | Direct deployer public EOA address; never a key |
+| `nonces` | Exact `84532`, `5318007`, `1301` keys with canonical decimal strings |
+| `gas` | Exact `deploy-origin`, `deploy-reactive`, `deploy-callback`, `set-destination`, `fund-reactive`, `fund-callback` objects; each contains decimal-string `gasLimit`, `maxFeePerGas`, `maxPriorityFeePerGas` |
+| `funding` | Decimal-string `reactiveWei`, `callbackWei`, and `maxCostWei` object with the same three chain keys |
+
+Use observed nonces and separately reviewed fee/reserve allowances. There are no
+default operator budgets or implicit approvals. Duplicate JSON keys, JSON numbers,
+unknown fields, oversized inputs, prototype keys and unsupported topology fail
+closed. Use absolute paths, an existing operator-owned output directory mode700
+and a new output filename:
+
+```sh
+python scripts/plan_reactive.py --library "$PINNED_OMNI_CHECKOUT" \
+  --node "$ABSOLUTE_NODE22_EXECUTABLE" --input "$REVIEWED_PLAN_INPUT_JSON" \
+  --output "$NEW_PRIVATE_UNSIGNED_PLAN_JSON"
+```
+
+The result contains actual compiled calldata, predicted constructor/runtime
+bindings, explicit fee ceilings and a reproducible SHA-256. It is validated against
+the Python wallet-journal schema before writing mode600. Existing files and
+symlink paths are rejected. Inherited Node preloads and provider credentials are
+excluded from the compiler child environment. Importing this plan into the
+journal still leaves signing disabled. It is not current chain verification or
+authorization to spend the indicated maxima. L2 data/operator fees, current gas
+estimates, system/proxy configuration, prior receipts and explicit wallet
+approvals remain separate gates; see the
+[private operator guide](../../docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md).
+
+## Bounded read-only plan inspection
+
+`scripts/inspect_reactive_plan.py` first reproduces the entire plan through the
+pinned compiler, then uses fixed public testnet RPCs. It re-verifies an exact
+ordered prior-receipt prefix and observes wallet balances/nonces/EOA code,
+canonical headers, system/proxy code, plan-bound debt/reserves and the official
+pricing getters documented in [Reactive's economy guide](https://dev.reactive.network/economy).
+There are no pricing defaults. Only the next exact intent may use
+`eth_estimateGas`; the observer does not simulate future undeployed dependencies.
+All reads share a100-request/60-second budget with no automatic retries.
+
+Outputs are private **BLOCKED** or **REVIEW_REQUIRED** observations, never wallet
+approval or settlement evidence. They cannot enter the journal's approval API.
+Current L2 data/operator fees, trusted service configuration and explicit spending
+authorization remain review requirements. An observed runtime hash alone does
+not authenticate an upgradeable service implementation. The
+[operator guide](../../docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md) supplies the
+exact command, exit codes, funding/nonce sequencing and manual origin-event flow.

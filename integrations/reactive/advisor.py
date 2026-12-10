@@ -46,7 +46,8 @@ def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id)
     if not isinstance(sku, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', sku):
         raise AdviceUnavailable('Callback SKU is not mapped')
     product = catalog.get_product(sku)
-    if product is None or not product.active or product.stock <= 0 or product.currency != 'USD':
+    if (product is None or not getattr(product, 'available', product.active and product.stock > 0)
+            or product.currency != 'USD'):
         raise AdviceUnavailable('Mapped merchant product is unavailable')
     if shopping_service.catalog is not catalog:
         raise AdviceUnavailable('Shopping service and product catalog must match')
@@ -66,7 +67,7 @@ def advise_callback(event, *, sku_bindings, catalog, shopping_service, actor_id)
         raise AdviceUnavailable('Mapped product is absent from the model catalog context')
     recommendation = shopping_service.recommend(query=query, actor_id=actor_id, required_context_sku=sku)
     current = catalog.get_product(sku)
-    if (current is None or not current.active or current.stock <= 0
+    if (current is None or not getattr(current, 'available', current.active and current.stock > 0)
             or (current.price, current.currency, getattr(current, 'version', None)) !=
                (product.price, product.currency, getattr(product, 'version', None))):
         raise AdviceUnavailable('Mapped product changed during inference')
