@@ -293,3 +293,6 @@ def register_platform(app, directory, config):
     app.register_blueprint(bp)
     from web.community_routes import register_community
     register_community(app, directory)
+    if not getattr(config, 'REACTIVE_SAMPLE_PROFILE', False):
+        from web.order_assistance import register_order_assistance
+        register_order_assistance(app)

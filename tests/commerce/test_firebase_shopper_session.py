@@ -55,12 +55,15 @@ def test_verified_recent_login_and_revocation_checked_on_every_resolution(setup)
 
 @pytest.mark.parametrize('change', [
     {'email_verified': False}, {'email_verified': 'true'}, {'aud': 'other'},
-    {'uid': ''}, {'auth_time': 0}, {'auth_time': int(time.time()) + 600},
+    {'uid': ''}, {'auth_time': 0},
+    # Compute relative claims during execution, not collection: a full suite
+    # can take longer than the 600-second offset before this case runs.
+    pytest.param(lambda: {'auth_time': int(time.time()) + 600}, id='future-auth-time'),
     {'auth_time': True},
 ])
 def test_login_rejects_unverified_wrong_project_or_stale_claims(setup, change):
     _, sdk, service = setup
-    sdk.claims.update(change)
+    sdk.claims.update(change() if callable(change) else change)
     with pytest.raises(ShopperAuthenticationError):
         service.create_session('valid')
     assert not any(call[0] == 'create' for call in sdk.calls)

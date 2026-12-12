@@ -9,7 +9,22 @@ https://ifdeal.tech. All seven exact-source CI jobs pass; local regression:
 and response limits are hardened; public payments remain off.
 [Release, evidence and remaining gates](docs/hackathon-mania/HOSTED_RELEASE_2026-11-30.md).
 
-**Current status:** https://ifdeal.tech has limited staging accounts, merchant applications, community and private-support routes enabled. Real hosted sign-in, session read, owner access and logout passed; current release details and evidence are recorded below. The merchant catalog is empty until authentic offerings are published. New purchases, crypto transfers and affiliate fetching remain disabled. Runtime readiness is 200; production and hackathon submission gates remain open. See [current status](docs/hackathon-mania/STATUS.md), [activation record](docs/hackathon-mania/HOSTED_ACCOUNTS_2026-11-27.md) and [test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
+**Current local work (12 December 2026):** [account and order assistance](docs/SMART_ASSISTANCE.md)
+adds private buyer-owned status, guarded cancellation, and merchant-reviewed
+return/refund requests at `/assistant`. An accessible help icon connects commerce
+pages to these tools. The local `/tools` library now has five original free kits;
+two additional commercial service drafts remain unpublished. No real user accounts
+or merchant inventory were generated. Shopping AI remains catalog-grounded;
+account actions use deterministic server checks and cannot execute payments.
+
+**Hosted acceptance:** the earlier staging account/session/owner/logout checks
+passed, but they do not verify this newer code. On 12 December anonymous HTTPS
+checks timed out from the verification environment; Cloud Run's control plane
+still reports `00044-ber` ready with 100% traffic. Current public HTTP, catalog and
+AI behavior therefore remain unverified. No new deployment or payment activation
+occurred. See [current status](docs/hackathon-mania/STATUS.md),
+[activation history](docs/hackathon-mania/HOSTED_ACCOUNTS_2026-11-27.md) and
+[test evidence](docs/hackathon-mania/TEST_EVIDENCE.md).
 
 On November 27, operator-led real Firebase login established a local server session.
 Separately, the optional OpenMinion advisor completed two real model-backed runs
@@ -34,6 +49,10 @@ and other sponsor submissions.
 ## Platform workflow
 
 Verified accounts apply for a merchant store at `/workspace`. The platform owner reviews applications at `/owner`. Approved merchants publish their own catalog; the same database records feed the storefront and AI. Shoppers can request a service, ask public questions at `/community`, and contact the merchant privately through `/messenger`. Service fulfillment is independent of payment settlement.
+
+See [account assistance](docs/SMART_ASSISTANCE.md), the
+[API index](docs/API_REFERENCE.md) and [security boundaries](docs/SECURITY.md)
+for the local candidate's contracts and release limits.
 
 An optional [QDay Testnet invoice workflow](docs/hackathon-mania/QDAY_WALLET_CHECKOUT.md)
 connects held goods quotes to wallet-control proof, exact buyer consent, separate

@@ -1,0 +1,38 @@
+{
+  "purpose": "SYNTHETIC_LOCAL_EVALUATION_ONLY",
+  "accounts_created": false,
+  "personas": [
+    {
+      "persona": "shopper_comparison",
+      "actor_id": "synthetic-shopper-comparison",
+      "display_name": "Synthetic shopper: comparison",
+      "organization_role": null,
+      "platform_owner": false,
+      "scenario": "Compare editable buyer resources and ask for checkout guidance without placing an order."
+    },
+    {
+      "persona": "shopper_service",
+      "actor_id": "synthetic-shopper-service",
+      "display_name": "Synthetic shopper: service request",
+      "organization_role": null,
+      "platform_owner": false,
+      "scenario": "Prepare minimal service requirements and a support request; inactive offerings must reject booking."
+    },
+    {
+      "persona": "merchant",
+      "actor_id": "synthetic-merchant-drafts",
+      "display_name": "Synthetic merchant",
+      "organization_role": "owner",
+      "platform_owner": false,
+      "scenario": "Apply for a local synthetic store and maintain private drafts; cannot approve its own application."
+    },
+    {
+      "persona": "platform_owner",
+      "actor_id": "synthetic-platform-owner",
+      "display_name": "Synthetic platform owner",
+      "organization_role": null,
+      "platform_owner": true,
+      "scenario": "Review the local synthetic merchant application; platform ownership alone does not grant catalog membership."
+    }
+  ]
+}

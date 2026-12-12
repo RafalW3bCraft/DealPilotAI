@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}DealPilot{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+  {% if order_assistant_available %}<link rel="stylesheet" href="{{ url_for('static', filename='css/order_assistance.css') }}">{% endif %}
   {% block head %}{% endblock %}
 </head>
 <body class="dp-body">
@@ -26,6 +27,7 @@
         <a href="{{ url_for('community.messenger') }}">Messenger</a>
         <details class="dp-nav-more"><summary>Your workspace</summary><div class="dp-nav-menu">
           <a href="/shopper/account">Account & sign in</a>
+          {% if order_assistant_available %}<a href="/assistant">Account & order help</a>{% endif %}
           <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
           {% if reactive_workspace_available %}<a href="{{ url_for('reactive_workspace.index') }}">PriceGuard history</a>{% endif %}
           <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
@@ -61,6 +63,8 @@
       <a href="/tools">Free buyer & merchant tools</a>
     </div>
   </footer>
+  {% if order_assistant_available and request.path not in ['/shop', '/assistant'] %}{% include '_order_assistance_widget.html' %}{% endif %}
+  {% if order_assistant_available %}<script src="{{ url_for('static', filename='js/order_assistance.js') }}" defer></script>{% endif %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

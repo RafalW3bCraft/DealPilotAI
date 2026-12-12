@@ -22,15 +22,25 @@ BASELINE = {
 
 
 def reviewed_baseline_bytes(projected):
-    """Retain every historical golden, allowing only this reviewed CVE fix.
+    """Retain every historical golden, allowing only reviewed security fixes.
 
     GHSA-vfhw-gfwp-vxfj / CVE-2026-141555 fixes the former0.4.6 pin in0.4.7.
     All profiles include core. Reject missing, older or unreviewed newer pins;
-    normalize this one line solely to compare every other pin/profile unchanged.
+    GHSA-v72p-9mx4-gh3c and related local lock advisories require filelock4.3.0.
+    Normalize exactly these two reviewed lines, preserving all other goldens.
     """
     assert projected.splitlines().count('lxml-html-clean==0.4.7') == 1
     assert 'lxml-html-clean==0.4.6\n' not in projected
-    return projected.replace('lxml-html-clean==0.4.7\n', 'lxml-html-clean==0.4.6\n').encode()
+    assert projected.splitlines().count('filelock==4.3.0') == 1
+    assert 'filelock==4.2.5\n' not in projected
+    return projected.replace('lxml-html-clean==0.4.7\n', 'lxml-html-clean==0.4.6\n').replace(
+        'filelock==4.3.0\n', 'filelock==4.2.5\n').encode()
+
+
+@pytest.mark.parametrize('version', ['4.2.5', '4.2.12', '4.5.1'])
+def test_baseline_rejects_vulnerable_or_unreviewed_filelock_versions(version):
+    with pytest.raises(AssertionError):
+        reviewed_baseline_bytes(f'filelock=={version}\nlxml-html-clean==0.4.7\n')
 
 
 @pytest.mark.parametrize("profiles,expected", list(BASELINE.items()))

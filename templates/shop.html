@@ -136,6 +136,7 @@
     <button type="button" class="dp-popup-close" id="dp-assistant-close" aria-label="Close shopping assistant">×</button>
   </div>
   <p id="dp-popup-description">Ask about products or a budget. You stay in control of your cart and any payment.</p>
+  {% if order_assistant_available %}<p class="dp-assistant-hint">Need help with an existing order? <a href="/assistant">Account & order help</a> uses private, verified account tools.</p>{% endif %}
   <form id="dp-popup-form" class="dp-assistant-form">
     <label class="dp-visually-hidden" for="dp-popup-query">Describe what you need</label>
     <input type="text" id="dp-popup-query" name="query" maxlength="500" required placeholder="A desk lamp under $30" autocomplete="off">

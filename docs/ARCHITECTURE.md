@@ -4,6 +4,28 @@
 
 Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The platform includes Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. Deployed source and enabled features are a separate release observation; consult the current [release ledger](hackathon-mania/RELEASE_CANDIDATE.md) rather than treating a historical image as the current checkout. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
 
+## Private account assistance
+
+The protected platform registers `web/order_assistance.py` after the catalog,
+orders, services and support dependencies. It resolves the verified shopper actor
+server-side and delegates to `commerce/order_assistance.py`. The module projects
+only buyer-owned, rail-specific records and reuses existing locked cancellation
+and durable support methods. Merchant or platform roles do not make another
+shopper's order their purchase.
+
+The `/assistant` page and commerce help icon use these deterministic tools.
+Explicitly confirmed return/refund requests create merchant correspondence;
+they cannot execute refunds, authorize transfers or change payment/fulfillment.
+Stored status is distinct from fresh provider reconciliation. QDay views separate
+catalog reference prices from exact atomic invoice units and chain metadata.
+Shopping recommendations continue through the existing real-provider AI boundary;
+private order records are not included in its prompts.
+
+No new schema, worker, payment activation or implicit role grant is introduced.
+CSRF, current verified identity, shared quotas and no-store responses are reused.
+Browser state stays in memory; deadline/abort/lifecycle guards prevent stale
+responses from reappearing after navigation. See [usage and API](SMART_ASSISTANCE.md).
+
 ## Optional Reactive history in the main application
 
 `create_app` can explicitly register the existing private PriceGuard workspace.
