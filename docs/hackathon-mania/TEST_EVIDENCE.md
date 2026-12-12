@@ -1,3 +1,76 @@
+# Test evidence
+
+## Final local verification — 12 December 2026 UTC
+
+Verified runtime source `79db183051d9e2c57423d97e44b29a4dce1e207c` on `hackathon-mania`. Full Python3.14.9
+regression: **2,585 passed /7 skipped /0 failed /12 warnings in764.77s**, including
+105 browser cases. The two offline-compiler skips subsequently **pass separately
+in7.32s** with actual pinned Reactive library3ade0dcf and Node22.23.5. Five live
+opt-in cases remain unexecuted; these results do not establish real chain payments.
+
+Focused account:44passed/94.59% combined line+branch coverage; fresh3.13.5
+feature/resource/profile/browser scope83passed; Cortensor/profile post-upgrade
+121passed. Counts overlap. Whole configured Ruff, compileall, JS syntax, pipcheck
+and diffcheck pass. All160 canonical installed pins match; dependency audit reports
+0known vulnerabilities after the reviewed filelock4.3.0 fix. A strict full-file
+secret scan found seven empty API environment-assignment identifier false positives
+in historical examples, not credentials; raw scanner exit1 is retained, with no
+suppression added. This does not close historical credential-revocation gates.
+
+[Exact commands, hashes, scopes and recovery](evidence/smart_assistance_2026-12-12.json).
+No new remote CI, deployment, account provisioning, inference, financial activation
+or sponsor submission occurred. Public payment configuration is unchanged.
+
+## Smart account assistance verification — 12 December 2026 UTC
+
+Starting source `fcb09dd` on `hackathon-mania`; current runtime/test fingerprints
+are in [the evidence record](evidence/smart_assistance_2026-12-12.json). User work,
+QDay's separate branch and Flagsmith's frozen submission are preserved.
+
+| Check | Observed result and scope |
+|---|---|
+| Account help RED | Missing `commerce.order_assistance` import failed before implementation. |
+| Toolkit RED/GREEN | New-title/download assertion failed before two allowlist entries;16 toolkit cases pass after implementation. |
+| Focused account run, Python3.14.9 |44 passed in67.70s; actual local PostgreSQL and Chromium, synthetic identities/provider/wallet boundaries. Combined line/branch coverage94.59% (164/170 lines,46/52 branches). Threshold85 unchanged. |
+| Independent account review |31 overlapping checks; ownership, rail separation, explicit cancellation, retries, error redaction and UI lifecycle reviewed.16 concurrent requests/8threads create one conversation/message, unchanged order. No remaining high/critical finding in this increment's reviewed scope. |
+| Resource/draft review |18 overlapping cases; exact ZIP/source/MIT match, fixed hashes, no commercial publication or real accounts. |
+| Fresh Python3.13.5 environment | Canonical dev projection installed in a new isolated venv; upgraded reviewed wheel. Final changed-scope83 cases pass in73.29s. User's original venv is unchanged; its initial missing Firebase Admin setup errors were environmental. |
+| Cortensor + profile security, post-upgrade3.14.9 |121 passed in45.69s, including96 Cortensor cases. Controlled HTTP/model doubles, not new paid inference. |
+| Dependency audit | Initial canonical audit:30 advisories in filelock4.2.5. Verified minimal common patched4.3.0 wheel; canonical160-package rescan reports0known vulnerabilities. All160 installed pins match under PEP440; pipcheck passes. |
+| Dependency guard RED/GREEN | Nine original profile-golden checks rejected the intentional pin change. Original seven count/hash goldens remain intact; only exact reviewed security pins normalize for comparison. Three negative cases reject older/intermediate/unreviewed filelock versions. |
+| Compilation / lint / JS | compileall of application/tests/integrations, whole configured Ruff, JS syntax and CI YAML parsing pass; no separate type checker is configured. |
+| Secret scan | Initial thin-scope scan exit0. Final strict complete-file scan reports7 reviewed empty-assignment identifier false positives in historical command examples; no credential values or suppression. Private configuration/workspaces were not copied or printed. |
+| Broad-run recovery | Initial output-pipe interruption was not a test pass. The subsequent run reported2571pass/10fail/7skip: nine stale loaded dependency guards during the pin update, plus a browser predicate rejected by CSP. Changed the test to a function predicate; application CSP remains strict. Fresh focused tests pass. Reordered full run then exposed a collection-time future-claim fixture after747s; deferred its construction to execution, preserving the production policy and no-cookie assertion.25 related checks plus11 independent checks pass. Frozen-source final regression is recorded separately. |
+
+Exact local-safe selectors:
+
+```sh
+PYTHON_DOTENV_DISABLED=1 python -m compileall -q ai commerce paypal_checkout web core scripts tests integrations
+python -m ruff check .
+python -m pip check
+node --check static/js/order_assistance.js
+PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_order_assistance.py tests/commerce/test_order_assistance_routes.py tests/integration/test_order_assistance_postgres.py tests/e2e/test_order_assistance.py tests/commerce/test_pilot_draft_assets.py --cov=commerce.order_assistance --cov=web.order_assistance --cov-branch --cov-fail-under=85
+python -m pip_audit -r requirements.txt --progress-spinner off
+git diff --check
+```
+
+PostgreSQL selectors require explicitly configured disposable loopback test URLs,
+not production. The task runner removes provider credentials and prevents commerce
+`.env` loading. The full suite uses its separate Flagsmith test database and unique
+evidence schemas. Native/SDK/provider opt-in skips are recorded, never counted as
+genuine sponsor or payment success. No current remote CI or hosted rollout is claimed.
+
+Anonymous `ifdeal.tech` checks timed out from this environment; read-only Cloud Run
+configuration still reports00044-ber ready/100%traffic. Cloud SQL metadata confirms
+automated backups, seven retained and deletion protection; three latest backup jobs
+report SUCCESSFUL. PITR remains false. No hosted restore, data/schema/grant change,
+model inference, user provisioning, payment, push, deployment or submission occurred.
+
+QDay is operator-confirmed submitted; operator requested no further receipt checks.
+Cortensor's original official GitBook now confirms18December2026 Pacific; exact
+cutoff and dedicated PR repository remain unverified. The Chromium DoraHacks check
+stopped at HTTP405 human verification; the older v2 timeline is still TBD.
+
 ## QDay documentation/media checkpoint — 10 December 2026 UTC
 
 Invoice Payments package now includes judge overview, official-rules mapping,

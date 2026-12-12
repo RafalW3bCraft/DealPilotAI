@@ -1,4 +1,23 @@
-# Eligibility and official-source refresh — 29 November 2026 UTC
+# Eligibility and official-source register
+
+## Superseding refresh — 12 December 2026 UTC
+
+Five published cutoffs have passed: Telegraph1Dec23:59UTC, Reactive5Dec20:00UTC,
+CMC9Dec23:59UTC, QDay11Dec08:00UTC and BCH22Nov14:00UTC. QDay is now
+operator-confirmed submitted before cutoff; receipt/candidate and organizer
+acceptance are unverified. No extension or accepted entry for the other four
+rounds is independently verified. Flagsmith remains operator-confirmed submitted
+and frozen.
+
+Cortensor's [original official page](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5)
+confirms18December2026 Pacific. Exact UTC cutoff and dedicated PR destination
+remain unverified; the v2 TBD timeline is stale. Community-projects H5 PRs
+without maintainer confirmation do not establish the controlling destination. Terminal3's supplied24Dec15:59UTC time is corroborated
+by secondary listings but not independently read from its organizer portal.
+AlgoBharat participant-event access remains unresolved; the old sponsorship link
+redirects to the Algorand homepage. No aggregate date establishes eligibility.
+See the [current nine-target dashboard](SUBMISSION_DASHBOARD.md) and
+[Cortensor research/evidence](submissions/cortensor/CURRENT_CANDIDATE.md).
 
 ## Reactive cutoff independently confirmed — 4 December 2026
 

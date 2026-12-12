@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T11:47:19.226769+00:00",
-  "baseline_commit": "76c0b1df9de90aa82ae2b2ecd383f45ab75cc574",
+  "updated_utc": "2026-12-12T18:07:13.746527+00:00",
+  "baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
     {
@@ -114,7 +114,7 @@
         "tests/security/test_qday_checkout_config.py"
       ],
       "test_command": "",
-      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain. Fresh4December read-only diagnostic confirms1tQDAY and5tUSD8 at the official6-decimal token contract on Aevum44005 for the confirmed buyer wallet. Balance is funding evidence only, not an invoice transfer/settlement. 10December2026 prep: official deadline still 11Dec08:00UTC open. Fresh read-only RPC confirms chain44005,1tQDAY+5tUSD8 for buyer wallet,6decimals. Unsigned deploy planner+validator added; local create≈0.00076tQDAY at1gwei; runtime SHA256 matches historical d3bcfebe…efa864. 17 new plan/offering-gate tests and 103 combined protocol/config/gate tests pass; local EVM public_deployment=false. No Aevum deploy, public checkout, authentic offering confirmation or genuine payment. Offering path wired 10Dec: physical SKU DP-PLANT-008 from config/merchant_catalog.json, demo org Cedar Lane Desk Co. (TESTNET DEMO MERCHANT) / 940d95b3-8234-4d68-a907-5eafb5148975, 1 tUSD8 (1000000 atomic), manual fulfillment terms documented; recipient PLACEHOLDER MERCHANT_RECIPIENT_PUBLIC_ADDRESS; draft manifest not activatable; public checkout off. Merchant recipient accepted 10Dec: 0xacA92E438df0B2401fF60dA7E4337B687a2435DA (format OK, ≠ buyer, must ≠ router); read-only merchant balances 0/0. Router still undeployed; public checkout off.",
+      "observed_result": "Invoice-specific original contract and exact-amount planner/verifier implemented. 58 Python protocol checks and local EVM ABI/calldata/receipt/replay/failure checks pass. Real read-only RPC confirms chain 44005 and 6 decimals. Output is verified_observation, settlement_journaled=false; existing invoice states unchanged. No genuine Aevum payment. Internal same-ID persistent router reservation now passes205 combined QDay checks including independent review; no automatic expiry release or paid transition. Separate internal PostgreSQL journal now passes 42 actual isolated DB tests with synthetic chain evidence, independently 42; no hosted journal or payment activation. Internal EOA control proofs and canonical held-quote preparation now pass 55 local crypto/PostgreSQL cases; they do not create a financial order or authorize transfer. Source d3f1499 adds optional PostgreSQL goods-order conversion, exact consent, receipt/stock settlement and manual fulfillment; 47 focused tests plus5 adversarial probes independently pass using synthetic RPC. Actual read-only buyer funding confirmed1 tQDAY/5 tUSD8; not a purchase. Protected wallet/merchant-term UI is implemented locally in efdc841; authentic terms, hosted/legacy cutover, genuine wallet validation and real network payment evidence remain. Fresh4December read-only diagnostic confirms1tQDAY and5tUSD8 at the official6-decimal token contract on Aevum44005 for the confirmed buyer wallet. Balance is funding evidence only, not an invoice transfer/settlement. 10December2026 prep: official deadline still 11Dec08:00UTC open. Fresh read-only RPC confirms chain44005,1tQDAY+5tUSD8 for buyer wallet,6decimals. Unsigned deploy planner+validator added; local create\u22480.00076tQDAY at1gwei; runtime SHA256 matches historical d3bcfebe\u2026efa864. 17 new plan/offering-gate tests and 103 combined protocol/config/gate tests pass; local EVM public_deployment=false. No Aevum deploy, public checkout, authentic offering confirmation or genuine payment. Offering path wired 10Dec: physical SKU DP-PLANT-008 from config/merchant_catalog.json, demo org Cedar Lane Desk Co. (TESTNET DEMO MERCHANT) / 940d95b3-8234-4d68-a907-5eafb5148975, 1 tUSD8 (1000000 atomic), manual fulfillment terms documented; recipient PLACEHOLDER MERCHANT_RECIPIENT_PUBLIC_ADDRESS; draft manifest not activatable; public checkout off. Merchant recipient accepted 10Dec: 0xacA92E438df0B2401fF60dA7E4337B687a2435DA (format OK, \u2260 buyer, must \u2260 router); read-only merchant balances 0/0. Router still undeployed; public checkout off. 12December operator confirms submission before cutoff; actual receipt, submitted source/video and organizer acceptance remain unverified. No new chain settlement is claimed.",
       "evidence_paths": [
         "docs/hackathon-mania/IMPLEMENTATION_STATUS_2026-11-20.md",
         "docs/hackathon-mania/QDAY_REPLAY_2026-11-27.md",
@@ -136,8 +136,8 @@
         "docs/hackathon-mania/submissions/qday/METAMASK_DEPLOY.md"
       ],
       "verified_commit": "d3f14990481c7f855be7913383e986ac89958a22",
-      "blocker": "Operator-approved Aevum QDayInvoicePayments deploy + independent verification, activation manifest/migrations review, genuine buyer-approved settlement and public artifacts remain. Public checkout stays off.",
-      "next_action": "Art explicitly approves MetaMask deploy per submissions/qday/METAMASK_DEPLOY.md; report tx hash, deployed address, block, deployer; no auto-broadcast."
+      "blocker": "Operator-reported submitted entry lacks independently verified receipt/candidate. Genuine runtime deployment/settlement and target operational acceptance remain incomplete in inspected evidence.",
+      "next_action": "Preserve operator-confirmed submitted QDay branch/media; operator asked to skip further receipt checks. Do not assume exact submitted source/video or claim missing transaction evidence."
     },
     {
       "id": "QDAY-DEPLOY-PLAN-001",
@@ -193,7 +193,7 @@
       ],
       "verified_commit": "",
       "blocker": "Router undeployed; activation and genuine payment remain.",
-      "next_action": "Proceed to MetaMask deploy approval; keep recipient ≠ router."
+      "next_action": "Proceed to MetaMask deploy approval; keep recipient \u2260 router."
     },
     {
       "id": "CMC-API-001",
@@ -243,7 +243,7 @@
       "id": "CORTENSOR-MODEL-001",
       "integration": "cortensor",
       "requirement": "Demonstrate meaningful real model-backed OpenMinion runtime",
-      "source_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+      "source_url": "https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5",
       "status": "TESTED_LIVE",
       "implementation_files": [
         "integrations/cortensor/advisor.py",
@@ -257,7 +257,7 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published. 29 November local packaging verified19 artifact sizes/hashes and six source pins; offline PR draft/manifest prepared without new model calls. Original model evidence/video unchanged; controlling cutoff/dedicated PR destination/publication remain unverified.",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published. 29 November local packaging verified19 artifact sizes/hashes and six source pins; offline PR draft/manifest prepared without new model calls. Original model evidence/video unchanged; controlling cutoff/dedicated PR destination/publication remain unverified. 12December: preserved historical real-run evidence; current reproduction package repaired for canonical requirements;96 pre-filelock-upgrade local tests,17 current artifact hashes and private video verified. No new inference or publication. Post-filelock upgrade:121 combined Cortensor/profile tests pass; all160 canonical installed pins match and pipcheck passes. No new model call. Original official GitBook confirms18December2026 Pacific deadline day; exact UTC cutoff and dedicated PR destination remain unverified. Final common-source regression:2585pass/7skip; two native skips separately pass with pinned toolchain. No new inference or public submission.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
         "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
@@ -268,10 +268,12 @@
         "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
         "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
-        "docs/hackathon-mania/evidence/cortensor_submission_recheck_2026-11-29.json"
+        "docs/hackathon-mania/evidence/cortensor_submission_recheck_2026-11-29.json",
+        "docs/hackathon-mania/evidence/cortensor_current_candidate_2026-12-12.json",
+        "docs/hackathon-mania/submissions/cortensor/CURRENT_CANDIDATE.md"
       ],
       "verified_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
-      "blocker": "Real sample workflow, fresh local install and local video passed. Operator video review/publication and controlling event cutoff/PR destination/eligibility remain open; no hosted merchant workflow claimed.",
+      "blocker": "Real model workflow/video preserved; exact cutoff, official PR destination/entrant participation and authorized public candidate/video/submission remain open. Deadline day18DecemberPacific is primary-source confirmed.",
       "next_action": "Review the local genuine video, confirm controlling event rules/destination, then prepare its approved publication and actual submission. Do not invent a public demo URL."
     },
     {
@@ -294,14 +296,15 @@
         "tests/commerce/terminal3_sdk.test.mjs"
       ],
       "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass. New quote-bound private procurement Rust/WASI component and owner-only held-quote preparation pass local synthetic-host/actual-PG tests; no deployed protected agent run. Default CLI refuses ordinary TLS.",
+      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass. New quote-bound private procurement Rust/WASI component and owner-only held-quote preparation pass local synthetic-host/actual-PG tests; no deployed protected agent run. Default CLI refuses ordinary TLS. 12December credential-free official attestation returns400 before verification; installed SDK/client match integrity-verified official registry sources that document ALB termination pending passthrough.51 synthetic SDK checks pass; not a protected execution.",
       "evidence_paths": [
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json",
-        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json",
+        "docs/hackathon-mania/evidence/terminal3_confidential_transport_research_2026-12-12.json"
       ],
       "verified_commit": "",
       "blocker": "Accepted confidential transport is unavailable (fresh keyless HTTP400); exact contract deployment/ACL/ABI, website-DID consent, narrow grants/credit approval, durable dispatcher/recovery and real useful protected/adoption evidence remain.",
@@ -415,7 +418,7 @@
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md"
       ],
       "verified_commit": "",
-      "blocker": "Event-specific access and requirements.",
+      "blocker": "Actual eligible participant-event access/rules and official x402 implementation/settlement are absent; former sponsorship URL redirects to Algorand homepage.",
       "next_action": "Identify the event and controlling organizer rules before implementing its submission."
     },
     {
@@ -486,7 +489,7 @@
         "tests/e2e/test_shopper_account_ui.py"
       ],
       "test_command": "python -m pytest -q --cov=ai --cov=commerce --cov=paypal_checkout --cov=web --cov=integrations --cov-report=term",
-      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims. On29 November,actual guest session and CSRF survived00038→00040 promotion;fresh private signin was not repeated.",
+      "observed_result": "Operator-led hosted password sign-in, authenticated read, owner/moderation access, reload and logout passed on 75b1eb7/00024; managed logs corroborate 200/401 outcomes. Current cb58080/00027 changes only public redirects; anonymous opaque-session continuity and SDK/CSRF/revocation checks passed. Full current source tests pass; concurrency/expiry/guest claims remain deterministic evidence, not real order claims. On29 November,actual guest session and CSRF survived00038\u219200040 promotion;fresh private signin was not repeated.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/platform_verification_2026-11-27.json",
         "docs/hackathon-mania/PLATFORM_COMPLETION.md",
@@ -1154,7 +1157,7 @@
       ],
       "test_files": [],
       "test_command": "Isolated pinned full SDK5.44.1: verified encrypted admin session; myOrgs/createOrganisation/amIAdmin/listAgents/createAgent/agentCardGet. Local operator scripts and hashes in evidence; no secret-bearing reproduction command.",
-      "observed_result": "2026-11-28 12:02–12:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
+      "observed_result": "2026-11-28 12:02\u201312:05 UTC: actual developer authenticated; one organization and one private agent created; fresh session verified admin/membership/roster/private card. Agent key saved ignored0600.env; no transfer/delegation/publication. Direct contract grants0.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json"
       ],
@@ -1325,13 +1328,73 @@
       ],
       "test_files": [],
       "test_command": "gcloud sql instances describe <existing staging> [explicit owner/project,selected non-sensitive fields];gcloud sql backups list <same instance>",
-      "observed_result": "Actual SQL metadata:PostgreSQL17,automatic backups true,7retained,successful recent backups. Deletion protection changedfalse→true and read backtrue. PITRfalse. No hosted restore,role/data/schedule change or new database/service.",
+      "observed_result": "Actual SQL metadata:PostgreSQL17,automatic backups true,7retained,successful recent backups. Deletion protection changedfalse\u2192true and read backtrue. PITRfalse. No hosted restore,role/data/schedule change or new database/service.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/staging_release_2026-11-29.json"
       ],
       "verified_commit": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62",
       "blocker": "Hosted restore/restricted-role/monitoring/incident acceptance remain independent gates.",
       "next_action": "Prepare reviewed isolated hosted restore/RPO and least-privilege runtime acceptance before any financial pilot."
+    },
+    {
+      "id": "ACCOUNT-ASSIST-001",
+      "integration": "platform",
+      "requirement": "Buyer-owned private account status, guarded unpaid cancellation and retry-safe merchant-reviewed return/refund requests",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/order_assistance.py",
+        "web/order_assistance.py",
+        "web/platform.py",
+        "static/js/order_assistance.js",
+        "static/css/order_assistance.css",
+        "templates/order_assistance.html",
+        "templates/_order_assistance_widget.html"
+      ],
+      "test_files": [
+        "tests/commerce/test_order_assistance.py",
+        "tests/commerce/test_order_assistance_routes.py",
+        "tests/integration/test_order_assistance_postgres.py",
+        "tests/e2e/test_order_assistance.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_order_assistance.py tests/commerce/test_order_assistance_routes.py tests/integration/test_order_assistance_postgres.py tests/e2e/test_order_assistance.py tests/commerce/test_pilot_draft_assets.py --cov=commerce.order_assistance --cov=web.order_assistance --cov-branch --cov-fail-under=85",
+      "observed_result": "44 focused passes,94.59% selected line/branch coverage with actual local PostgreSQL and browser; provider/identity/wallet boundaries are controlled doubles. Independent ownership/cancellation/retry/error review passes;16 concurrent calls create one correspondence request. No payment/refund/settlement executed. Existing shopping AI remains separate.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/smart_assistance_2026-12-12.json",
+        "docs/SMART_ASSISTANCE.md"
+      ],
+      "verified_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c",
+      "blocker": "New local candidate is not deployed; actual target identity/order journeys and operational acceptance remain. Requests do not execute refunds.",
+      "next_action": "Review exact candidate for approved staging rollout; verify own-account status, cancellation and merchant correspondence through the deployed origin without enabling payments."
+    },
+    {
+      "id": "TOOLS-LIFECYCLE-001",
+      "integration": "platform",
+      "requirement": "Provide original free lifecycle worksheets without fictional inventory/accounts or financial promises",
+      "source_url": "",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "web/toolkits.py",
+        "docs/pilot/offerings/lifecycle-drafts.json",
+        "docs/pilot/offerings/lifecycle-drafts.csv",
+        "docs/pilot/offerings/kits/support-request-organizer/README.md",
+        "docs/pilot/offerings/kits/service-requirements/README.md"
+      ],
+      "test_files": [
+        "tests/commerce/test_toolkits.py",
+        "tests/commerce/test_pilot_draft_assets.py"
+      ],
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_toolkits.py tests/commerce/test_pilot_draft_assets.py",
+      "observed_result": "18 local tests and independent kit/draft review pass. Five exact-hash allowlisted free downloads exist locally. Two commercial service drafts remain inactive/non-orderable. Four personas are synthetic test principals; no real accounts/adoption created.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/smart_assistance_2026-12-12.json",
+        "docs/pilot/offerings/LIFECYCLE_DRAFTS.md",
+        "tests/fixtures/README.md"
+      ],
+      "verified_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c",
+      "blocker": "New resources not deployed; commercial terms/rights/capacity and genuine user registration cannot be supplied by synthetic fixtures.",
+      "next_action": "Review resources and authentic merchant terms before any commercial publication; verify downloads after approved deployment."
     }
-  ]
+  ],
+  "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c"
 }

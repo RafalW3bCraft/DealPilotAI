@@ -1,6 +1,8 @@
 # Cortensor demo and submission preparation
 
 Status: a 110.8-second genuine local recording exists, but is not published or submitted.
+For maintained installation commands, current fingerprints and the 12 December
+official-source recheck, use [the current candidate](CURRENT_CANDIDATE.md).
 Its existence and recorded SHA-256 were rechecked on 2026-11-29; no new recording
 or model call was made. Do not substitute the public storefront for the
 working CLI example or imply that its sample SKU is live merchant inventory.

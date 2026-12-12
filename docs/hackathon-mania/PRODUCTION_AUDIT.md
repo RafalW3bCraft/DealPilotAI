@@ -1,5 +1,29 @@
 # Scoped production audit
 
+## Account assistance and remaining-entry audit — 12 December 2026
+
+Scope: buyer-owned account tools, their UI, resource downloads and sponsor-package
+verification. This is not an exhaustive security certification of every function.
+
+| Finding ID | Severity | File/function | Evidence / correction | Regression and status |
+|---|---|---|---|---|
+| ASST-OWN-001 | High boundary | `commerce/order_assistance.py::_owned` | Actor and rail are derived from verified server identity and fixed allowlists; merchant/platform privilege grants no buyer ownership. | Wrong buyer/staff/rail and forged field rejection; fixed locally. |
+| ASST-CANCEL-001 | High boundary | `cancel`, existing lifecycle methods | Explicit confirmation/current state/version; canonical locked methods recheck eligibility after a racing wallet authorization. Uncertain/dispatched stock is retained. | Real disposable PostgreSQL race plus unit checks; fixed locally with synthetic wallet evidence. |
+| ASST-REQUEST-001 | High boundary | `request_support` | Return/refund is durable merchant correspondence only. Existing uniqueness/conflict rules prevent duplicate messages on same-key retry. | Repeat/conflict/unauthorized checks; independent16-request/8-thread probe yields one conversation/message, unchanged order. No funds executed. |
+| ASST-ERROR-001 | Medium | `web/order_assistance.py` | Independent review found unavailable merchant support and ambiguous QDay evidence needed explicit handling. Added safe503 fallback and sanitized409 review response. | Regression tests pass; no upstream diagnostics or false success. |
+| ASST-UI-001 | Medium | `static/js/order_assistance.js` | Text-only rendering, same-origin links, explicit actions, stable retry key,15s deadline, abort/epoch guards and restored-page reload. No private browser storage. | Browser injection, keyboard/mobile, timeout and stale-response cases pass locally. |
+| VERIFY-CLOCK-001 | Medium test reliability | `tests/commerce/test_firebase_shopper_session.py` | Reordered full run took747s before a claim generated as collection-time now+600; it was correctly accepted as recent. Compute the future claim at case execution. Production age check and denied-cookie assertion are unchanged. |25 related root checks and11 independent fixture checks pass; frozen full regression recorded separately. |
+| ASST-RESOURCE-001 | Low | `web/toolkits.py` | Two original MIT worksheets added to exact-hash allowlist; fixed filenames, bounded reads, symlink/corruption rejection preserved. |16 toolkit tests; independent18 toolkit/draft checks, hashes/licenses verified. Commercial drafts remain unpublished. |
+| DEP-FILELOCK-001 | High release gate until patched | `requirements.txt`, canonical profile guards | Audit reported30 advisories on4.2.5. Verified official4.3.0 wheel and compatible dependent constraint; upgraded only this pin. Historical profile hashes/counts stay intact with an exact reviewed exception and three negative version cases. | Canonical160-package audit now0 known vulnerabilities; fresh3.13 and3.14 targeted checks pass. Hosted dependency rollout remains unperformed. |
+| CT-PACKAGE-001 | Medium | Cortensor current README/setup | Canonical dependency consolidation had invalidated historical install references. Current candidate now has exact setup and a separate manifest; historical real evidence is not rewritten. |96 focused tests;17 current hashes valid; destination/deadline/publication still gated. |
+| T3-TRANSPORT-001 | High release gate | Official attested transport | Credential-free official endpoint still returns400 before attestation verification. Installed SDK matches integrity-verified registry artifacts; official SDK notes ALB termination pending passthrough. |51 synthetic SDK tests pass; no supported local bypass/fix established. Protected workflow remains blocked. |
+| HOSTED-ACCEPT-001 | High release gate | Target `ifdeal.tech` | Anonymous requests timed out in this environment; Cloud Run control plane reports00044-ber ready. Neither proves the current application workflow. | New local code is not deployed. Approved exact-image rollout, HTTP/session/catalog/AI and operational acceptance remain. |
+
+Independent scoped review found no remaining high/critical issue in the assistant
+increment after the two error-handling fixes. Existing payment, hosted restore,
+restricted-role, historical credential-revocation and sponsor-runtime gates remain
+open. [Verification evidence](evidence/smart_assistance_2026-12-12.json).
+
 ## Main-platform integration and duplicate-code audit — 4 December 2026
 
 **Unrestricted production and remaining hackathon releases remain BLOCKED.**

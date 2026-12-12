@@ -1,3 +1,47 @@
+# Implementation ledger
+
+## Verified runtime checkpoint — 12 December 2026 UTC
+
+Committed runtime `79db183051d9e2c57423d97e44b29a4dce1e207c` locally on `hackathon-mania`. Final full regression
+2585pass/7skip/0fail; two native skips separately pass, five live opt-ins remain.
+Focused coverage94.59%; strict scanner's seven empty-assignment false positives
+reviewed without suppression. No push, deployment or financial activation.
+[Canonical commands, counts and recovery](TEST_EVIDENCE.md) ·
+[Source fingerprints](evidence/smart_assistance_2026-12-12.json).
+
+## 12 December 2026 — private account assistance and remaining-entry triage
+
+Branch `hackathon-mania`; starting source `fcb09dd`. Preserved the clean QDay
+submission branch and fast-forwarded its two existing commits. No main/history
+rewrite or remote write. Operator later confirmed QDay submission and requested
+receipt checks be skipped; its exact submitted revision is not inferred.
+
+Added `commerce/order_assistance.py` and protected `web/order_assistance.py`:
+buyer-owned status, bounded overview, original lifecycle/locking cancellation and
+durable support-backed return/refund requests. The full `/assistant` page, accessible
+icon/dialog and shopping-popup link share these deterministic account tools.
+No model receives private records or authorizes payment. QDay facts distinguish
+catalog references from exact atomic units/decimals/chain. Timeout/lifecycle guards
+clear stale private UI, and strict CSP remains unchanged.
+
+Two original MIT kits extend the local free library to five fixed-hash downloads.
+Two commercial service drafts remain unpublished/non-orderable; four local personas
+are synthetic tests only. Added unit, authorization, actual disposable PostgreSQL,
+browser, resource and dependency-guard coverage plus a scoped CI gate/artifacts.
+
+Independent review drove safe503 merchant support and sanitized409 uncertain-payment
+handling. A broad run exposed a CSP-incompatible test predicate and loaded dependency
+goldens during the pin update; those conditions are corrected, with exact results in
+[test evidence](TEST_EVIDENCE.md). The30-advisory filelock4.2.5 pin is now reviewed4.3.0;
+canonical audit is clean. Full final regression is a separately recorded gate.
+
+Cortensor current setup/manifest are repaired without changing real run evidence.
+Primary research now verifies18DecemberPacific deadline day; exact time/dedicated PR
+repository remain unverified. No CAPTCHA bypass. T3 installed artifacts match official
+registry integrity; accepted attested transport remains a provider prerequisite.
+No public/provider/financial activation occurred. Next: close Cortensor organizer/
+publication gates, and review a concrete staging candidate before any target rollout.
+
 ## 4 December 2026 — main application wiring and repository surface audit
 
 ## 10 December 2026 — QDay submission packaging (local, uncommitted)

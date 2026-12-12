@@ -1,5 +1,33 @@
 # Production and submission gates
 
+## Account tools release scope — 12 December 2026 UTC
+
+Verified runtime`79db183051d9e2c57423d97e44b29a4dce1e207c`: full2585pass/7skip; two native skips
+subsequently pass with pinned tools.44focused/94.59%selected combined coverage;
+160-package dependency audit0known vulnerabilities. This is local acceptance
+for the named increment, not target/financial or whole-entry acceptance.
+
+**Local account-tool verification is separate from target/financial acceptance.**
+The new protected assistant reads buyer-owned records, cancels only eligible
+unsent work and persists merchant-reviewed support requests. It cannot capture,
+transfer, refund, grant roles or confirm live settlement. Explicit consent,
+canonical lifecycle locks, identity/CSRF/quotas, no-store responses and browser
+stale-response/deadline protections are covered by focused tests and scoped
+independent review. Two original kits are free local resources; service drafts
+and synthetic personas do not establish authentic inventory or adoption.
+
+| Scope | Decision / outstanding acceptance |
+|---|---|
+| Local account assistance | Focused PostgreSQL/browser tests and independent scoped review pass; exact full/security results in evidence. |
+| Hosted staging candidate | New code not deployed. Anonymous HTTP checks timed out; control plane still reports00044-ber ready. Exact-image rollout and full user journeys remain. |
+| Merchant pilot | Genuine published merchant terms/capacity, operating support, current catalog/AI acceptance and recovery/monitoring/restricted roles remain. |
+| Testnet/sandbox payments | Existing controlled tests are not genuine wallet/provider settlement. Per-rail review and explicit activation remain. |
+| Live-money production | Not accepted. Provider/operator approval, settlement/reconciliation/refund/dispute procedures, security and operational gates remain. |
+| Sponsor submissions | See current dashboard: five published cutoffs passed; Cortensor/T3 have open verification gates, Algo event access unresolved. |
+
+[Account usage](../SMART_ASSISTANCE.md) · [Scoped audit](PRODUCTION_AUDIT.md) ·
+[Exact evidence](evidence/smart_assistance_2026-12-12.json).
+
 ## Main-app code acceptance versus target acceptance — 4 December 2026
 
 **Local integration checks PASS; target activation NOT PERFORMED; unrestricted

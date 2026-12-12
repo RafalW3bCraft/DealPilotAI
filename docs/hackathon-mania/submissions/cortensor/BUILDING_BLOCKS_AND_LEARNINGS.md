@@ -37,6 +37,21 @@ No finding above is claimed as an organizer-acknowledged upstream bug or bonus
 fix. Do not claim a bonus without the required report, acknowledgment and genuine
 substantive upstream PR.
 
+## Documentation discovery finding — 12 December 2026
+
+The [original official Hackathon #5 page](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5)
+confirms18December2026 Pacific as the deadline day, while the
+[v2 page](https://docs-v2.cortensor.network/ecosystem/hackathon-5/) still lists TBD.
+Both leave the dedicated submission repository unannounced. The expected builder
+journey is one canonical rules page with an exact cutoff/timezone and a working
+submission destination. A canonical link/redirect, exact UTC cutoff and direct
+repository URL would remove ambiguity for developers reproducing this workflow.
+
+This is an observed documentation gap, not a model/SDK failure or an acknowledged
+bonus bug. The DoraHacks browser challenge was respected; disabling human
+verification is not proposed as a fix. No issue, organizer acknowledgment or
+upstream fix PR is claimed.
+
 References: [SDK configuration](https://www.openminion.com/docs/reference/config-model/),
 [structured output](https://www.openminion.com/docs/examples/python/structured-output/),
 [compatible providers](https://www.openminion.com/docs/examples/providers/compatible-providers/),

@@ -1,5 +1,36 @@
 # Release candidates and deployed staging
 
+## Account assistance local candidate — 12 December 2026 UTC
+
+| Field | Recorded value |
+|---|---|
+| Release ID | `account-assistance-2026-12-12` |
+| Branch / verified runtime | `hackathon-mania` / `79db183051d9e2c57423d97e44b29a4dce1e207c` |
+| Starting baseline | `fcb09dd7d0843fa261ea541e394a7d323f28869d`; separate QDay branch retained |
+| Environment | Local Python3.14.9; fresh focused3.13.5; actual disposable PostgreSQL17 and Chromium; controlled provider/identity/wallet doubles |
+| Dependency manifest | Canonical160pins; SHA-256 `ff38d1a0f31e55aa8cfe7009d978d06a1ffce4f8843f5083a001c1bab566cfb1` |
+| Database changes | No new schema/migration/grant; existing protected services reused |
+| Added local capabilities | Buyer-owned help/status, guarded cancellation, merchant-reviewed return/refund requests; two free resources and inactive service drafts |
+| Full regression | 2585pass/7skip/0fail; two skipped native cases separately pass with actual pinned tools, five live opt-ins unexecuted |
+| Focused / compatibility |44account cases,94.59% combined line/branch;83fresh3.13 cases;121Cortensor/profile cases; counts overlap |
+| Security | Scoped independent review corrections complete;160-package audit0known vulnerabilities; seven reviewed historical empty-assignment scanner false positives, no suppression |
+| Exact-candidate remote CI | Not run; no push/publication authorized in this pass |
+| New image / deployment / traffic | None; no promotion or public-payment flag change |
+| Observed target | Cloud Run00044-ber ready/100%traffic in read-only metadata; anonymous HTTPS timed out from verification environment |
+| Rollback | Existing revision retained; no new candidate was deployed |
+| Current acceptance | Local named increment PASS; hosted/pilot/live-money and remaining sponsor submissions NOT ACCEPTED |
+
+Cortensor's original official rules confirm18December2026 Pacific; exact cutoff,
+PR destination, entrant participation and approved public source/video remain.
+Terminal3 protected transport/execution/adoption and Algo participant-event/protocol
+gates remain. QDay and Flagsmith are operator-confirmed submitted; QDay receipt
+checks are skipped at the operator's request. Preserve their submitted artifacts.
+Authentic merchant acceptance, genuine provider settlement/refunds, target persistence/
+restore, restricted roles, monitoring and historical credential revocation remain.
+[Exact evidence](evidence/smart_assistance_2026-12-12.json) ·
+[Scope and next tasks](SMART_ASSISTANCE_PLAN_2026-12-12.md).
+
+
 ## Current local integration candidate — 4 December 2026
 
 Source **9fcea60b2e20ed987d5904f311609b4e194b047d**, hackathon-mania. Main-app private

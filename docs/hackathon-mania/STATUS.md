@@ -1,5 +1,61 @@
 # Hackathon Mania status
 
+## Account assistance and submission triage — 12 December 2026 UTC
+
+### Verified code checkpoint
+
+Runtime `79db183051d9e2c57423d97e44b29a4dce1e207c`: **2,585 full passes /7 skips /0 failures**, including105
+browser cases. Two native skips separately pass with pinned tools; five live
+opt-ins remain unexecuted.44focused cases reach94.59% combined line/branch
+coverage. Dependency audit:160packages,0known vulnerabilities. No target rollout
+or payment activation. [Exact verification and limits](TEST_EVIDENCE.md).
+
+Work is on `hackathon-mania`, starting from `fcb09dd`. The clean QDay submission
+branch was preserved and fast-forwarded into this branch. No history rewrite,
+push, hosted change, account creation, model call, wallet signing or payment
+activation occurred in this pass. Flagsmith's submitted evidence stays frozen.
+
+Implemented private account/order help at `/assistant`, an accessible icon/dialog,
+buyer-owned status, secure checkout/reconciliation links, explicitly confirmed
+eligible cancellation, and retry-safe merchant-reviewed return/refund requests.
+Identity/CSRF/shared quotas and original lifecycle locks remain authoritative.
+No private account data is sent to AI. A support request cannot execute a refund
+or change settlement/fulfillment. Shopping AI remains a separate catalog-grounded
+provider workflow. Two original free kits are available in the local `/tools`
+library; commercial service drafts are unpublished. Four evaluation personas are
+synthetic fixtures, not real accounts or adoption evidence.
+
+Local focused checks pass44cases including browser and actual isolated
+PostgreSQL,94.59% selected line/branch coverage. Independent review found and
+helped correct safe503/409 error handling; its concurrency probe persists one
+request under16calls/8threads without altering the order. Toolkit/draft checks
+pass18cases. A clean isolated Python3.13 install passes83assistant/draft/browser/
+resource/dependency cases. These are overlapping scopes, not additive user or live-payment evidence.
+The linked final verification record is authoritative for full regression/security
+results. [Plan](SMART_ASSISTANCE_PLAN_2026-12-12.md) ·
+[Usage](../SMART_ASSISTANCE.md) · [Evidence](evidence/smart_assistance_2026-12-12.json).
+
+Five event cutoffs have passed, now including QDay11Dec08:00UTC. The operator now
+confirms QDay was submitted before cutoff; receipt/exact candidate and organizer
+acceptance remain unverified. Preserve its existing branch/package/media. Closest remaining
+candidate is Cortensor: preserved real model evidence, current setup repaired,
+121post-upgrade Cortensor/dependency checks; controlling deadline/PR destination and approved public assets
+remain gates. T3 protected transport/execution/adoption are blocked; AlgoBharat
+participant-event eligibility is unresolved. See the superseding
+[nine-target dashboard](SUBMISSION_DASHBOARD.md).
+
+QDay media correction: `4b624c2`/`fcb09dd` already contain narration, captions and
+a168.96-second MP4. Its generation metadata identifies **edge-tts / AndrewNeural**,
+not ElevenLabs. The10December no-audio entry below is historical. The video does
+not establish genuine on-chain settlement or a submitted/accepted entry.
+
+Hosted acceptance is unverified: fresh anonymous requests timed out here, while
+Cloud Run reports revision00044-ber ready/100% traffic. A control-plane result
+does not prove public HTTP or the new code. Authentic merchant publication,
+provider settlement/refunds, exact-image rollout, hosted persistence/restore,
+restricted roles, monitoring and historical secret-revocation acceptance remain.
+**This is not unrestricted production or whole-entry submission acceptance.**
+
 ## QDay documentation/media checkpoint — 10 December 2026 UTC
 
 Invoice Payments package now includes judge overview, official-rules mapping,

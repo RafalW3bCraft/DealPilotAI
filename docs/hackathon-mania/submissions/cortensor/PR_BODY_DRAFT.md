@@ -1,9 +1,21 @@
 # DealPilotAI governed catalog advisor — offline PR draft
 
 **Draft only. No PR, public video upload or submission has been created.** The
-dedicated Hackathon #5 PR repository and controlling cutoff remain unconfirmed.
+deadline day is18December2026 Pacific per the original official rules. The exact
+cutoff and dedicated Hackathon #5 PR repository remain unconfirmed.
 This text must be reviewed and adapted to the organizer's actual template before
 any separately authorized publication.
+
+Current application baseline:
+[fcb09dd7d0843fa261ea541e394a7d323f28869d](https://github.com/RafalW3bCraft/DealPilotAI/tree/fcb09dd7d0843fa261ea541e394a7d323f28869d),
+whose [historical baseline requirements](https://github.com/RafalW3bCraft/DealPilotAI/blob/fcb09dd7d0843fa261ea541e394a7d323f28869d/requirements.txt)
+predate the 12 December filelock4.3.0 security update. The current working
+candidate uses the updated canonical manifest; its final published commit and
+full-suite acceptance remain separate gates. Post-upgrade focused verification
+passes121 Cortensor/profile cases.
+Use the maintained setup in this package's README. The recorded model runs below
+retain their original source/dependency provenance. Final package publication
+commit remains to be recorded; see [current gates](CURRENT_CANDIDATE.md).
 
 DealPilotAI uses OpenMinion 0.1.22 to retrieve a catalog through a read-only tool
 and select a SKU. Application validation checks the model's JSON, tool execution,
@@ -32,7 +44,8 @@ Evidence and reproduction:
 - [Recorded third run/video provenance](../../evidence/cortensor_recording_2026-11-27.json).
   **Public video URL: not available; operator review/publication remains pending.**
 - [Building blocks and actionable findings](BUILDING_BLOCKS_AND_LEARNINGS.md).
-- [Artifact sizes and SHA-256 checksums](ARTIFACT_MANIFEST.json).
+- [Historical artifact sizes and SHA-256 checksums](ARTIFACT_MANIFEST.json) and
+  [current candidate fingerprints](CURRENT_CANDIDATE_MANIFEST.json).
 - [Historical source-matched test/CI and fresh-install evidence](../../evidence/cortensor_checkpoint_2026-11-27.json).
   The 29 November packaging recheck did not rerun those tests or inference.
 - Earlier failed attempts remain separate evidence; successful execution is

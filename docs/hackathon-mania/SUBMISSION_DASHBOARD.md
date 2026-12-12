@@ -1,5 +1,36 @@
 # Submission dashboard
 
+## Current remaining-submission decision — 12 December 2026 UTC
+
+This section supersedes historical deadline/readiness statements below. Out of
+the nine targets, five published cutoffs have passed. QDay and Flagsmith are
+operator-reported submitted; four expired rounds have no verified accepted entry.
+Two are potential remaining entries with unresolved controlling gates, and
+AlgoBharat is on hold. This is not three confirmed open submissions.
+
+| Program | Current submission decision | Next executable action |
+|---|---|---|
+| Cortensor #5 | **BLOCKED for submission; closest remaining candidate.** Real OpenMinion model evidence and a private 110.8-second video are preserved; current canonical setup and 96 local tests pass. Original official rules confirm18December2026 Pacific; exact cutoff and dedicated PR repository remain unverified. | Confirm the controlling cutoff/destination and entrant's participation steps; review the preserved footage, approve accessible source/video publication and record the actual submission receipt. [Current candidate](submissions/cortensor/CURRENT_CANDIDATE.md). |
+| Terminal 3 | **BLOCKED.** Expected 24 December cutoff is operator-supplied/secondary, not independently established from the inaccessible organizer portal. Provisioning is genuine; protected execution and adoption are absent. | Resolve official TLS passthrough/attestation availability without bypass; complete exact protected ABI/ACL/delegation, bounded dispatch/recovery, approved credits and genuine use. [Transport research](evidence/terminal3_confidential_transport_research_2026-12-12.json). |
+| AlgoBharat | **HOLD.** No named eligible participant event, access or controlling cutoff verified. The supplied sponsorship URL now redirects to the Algorand homepage. | Obtain the actual participant-event rules/registration before official Algorand x402 implementation and authorized TestNet settlement. A December 31 aggregate listing is insufficient. |
+| QDay Invoice Payments | **SUBMITTED by operator confirmation on12December**, reported before11December08:00UTC. Receipt URL, exact submitted source/video and organizer acceptance are unverified. | Preserve the existing QDay branch/package/media. Operator asked to skip further receipt checks; do not assume `fcb09dd` was the submitted source. Technical evidence gaps remain separate. No new transaction or late-entry claim. |
+| Reactive Meets AI | **CLOSED for new submissions:** 5 December,20:00 UTC. Genuine full-loop chain/model evidence remains absent. | Preserve reusable code; require organizer evidence before claiming an accepted or extended entry. |
+| CMC AI Agents and Automation | **CLOSED for new submissions:** 9 December,23:59 UTC. Historical real API evidence is separate from originality and full-entry acceptance. | Preserve evidence; obtain an actual accepted-entry/extension record before further submission work. |
+| Telegraph Season II | **CLOSED:** 1 December,23:59 UTC. No qualifying paid purchase verified. | Preserve integration; separately announced December challenges do not extend this round. |
+| BCH BLAZE | **CLOSED:** published build cutoff 22 November,14:00 UTC. | Preserve reusable source; no late-entry acceptance verified. |
+| Flagsmith Track 01 | **SUBMITTED by operator confirmation.** | Preserve frozen experiment/results/media; receipt and submitted public revision remain bookkeeping. No new traffic or result modification. |
+
+Official sources: [current Cortensor rules](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5),
+[QDay challenge](https://qday.io/builder-challenge),
+[Reactive final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/),
+[CMC campaign](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/),
+[Telegraph rules](https://hackathon.telegraphprotocol.com/rules),
+[BCH schedule](https://bchblaze.com/). T3/Algo exact participant eligibility is
+unverified. No submission, publication, spending or deployment occurred in this pass.
+
+The [account assistance plan](SMART_ASSISTANCE_PLAN_2026-12-12.md) improves the
+common product; it does not replace any mandatory sponsor runtime evidence.
+
 ## Deadline correction and next manual action — 10 December 2026 UTC
 
 This supersedes the deadline-feasibility column of the historical tables below;

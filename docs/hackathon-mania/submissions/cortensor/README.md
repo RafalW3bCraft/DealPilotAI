@@ -1,21 +1,30 @@
 # DealPilotAI OpenMinion catalog advisor
 
-## Current-code audit note — 4 December 2026
+## Current candidate — 12 December 2026
+
+[Current candidate and submission gates](CURRENT_CANDIDATE.md) separates the
+maintained setup below from the preserved November model runs. The
+[current manifest](CURRENT_CANDIDATE_MANIFEST.json) identifies current files;
+`ARTIFACT_MANIFEST.json` remains the unchanged November packaging snapshot and
+does not describe every current file.
 
 The real-run evidence and pinned application revision below remain historical and
 unchanged. Later dependency consolidation replaced the optional requirement files
 in the current branch with canonical `requirements.txt`; the current canonical
-environment also includes the reviewed HTML-cleaner0.4.7 security patch. Do not
+environment also includes the reviewed HTML-cleaner0.4.7 security patch. The
+12 December canonical candidate additionally pins filelock4.3.0; its affected
+focused verification passes121 Cortensor/profile cases; full regression is separate. Do not
 treat an older recorded dependency set as the current recommended release.
 For current source, install canonical requirements and use the existing SDK tests;
 current local regression does not constitute another real inference run. The
 historical checkout commands below are only for reproducing that recorded source.
 
-Official technical documentation still lists the deadline and submission repository
-as TBD on4December. The operator-supplied DoraHacks cutoff needs controlling-page
-confirmation. Review/publish the actual local video and exact current candidate,
-confirm the PR destination and event access, and resolve the final reproduction
-gates before marking the entry ready. No video or PR was published by this audit.
+The [original official rules](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) confirm
+**18December2026, Pacific Time** as the deadline day. Exact cutoff time and the
+dedicated submission repository remain unverified; the older v2 timeline is stale.
+Review/publish the actual local video and exact current candidate, confirm the
+PR destination and entrant participation, and complete the release gates before
+marking the entry ready. No video or PR was published by this audit.
 
 Status: **real sample workflow verified; submission preparation incomplete**.
 Application source: [`87dddde9f0818355182ecaa12f9cdcda48c42ebc`](https://github.com/RafalW3bCraft/DealPilotAI/tree/87dddde9f0818355182ecaa12f9cdcda48c42ebc),
@@ -29,7 +38,44 @@ using three upstream requests each. The example catalog is synthetic; it is
 neither a merchant's inventory nor a sale. The public storefront is not the
 OpenMinion demonstration and currently has no published merchant inventory.
 
-## Judge reproduction
+## Judge reproduction — current candidate
+
+The reviewed application baseline is
+`fcb09dd7d0843fa261ea541e394a7d323f28869d`. Its advisor, output validator and
+bounded model script have identical bytes to the recorded November revision.
+Dependency consolidation and the HTML-cleaner maintenance patch are newer;
+the current candidate additionally updates filelock to 4.3.0 after the security
+audit. The public baseline above still contains filelock4.2.5 and must not be
+used as the current dependency recommendation. A final published commit with
+the reviewed canonical manifest remains a submission gate.
+the existing model evidence does not prove a fresh inference in this environment.
+From the reviewed working checkout containing the current canonical manifest,
+use Python 3.13 or 3.14. Do not substitute the older baseline's requirements:
+
+```bash
+python3.14 -m venv .venv
+. .venv/bin/activate
+PYTHON_DOTENV_DISABLED=1 python -m pip install -r requirements.txt
+python -m pip check
+PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py -q
+```
+
+For a smaller environment, replace the installation command with this supported
+projection of the same canonical pins. The projector includes `core` automatically:
+
+```bash
+cortensor_requirements="$(mktemp)"
+python scripts/project_requirements.py --profile dev --profile cortensor > "$cortensor_requirements"
+PYTHON_DOTENV_DISABLED=1 python -m pip install -r "$cortensor_requirements"
+rm "$cortensor_requirements"
+```
+
+The focused suite uses local doubles, including the actual SDK against a loopback
+HTTP server. It requires no provider key and performs no paid inference.
+Package documents added after this baseline are retained in this reviewed package;
+the final published package commit must be recorded before submission.
+
+## Historical real-run reproduction — 27 November
 
 Use a new checkout pinned to the recorded application revision and an isolated
 Python 3.13 environment. Install core dependencies before the constrained optional
@@ -90,7 +136,7 @@ capture or fulfillment tool is exposed.
 - [Building blocks and findings](BUILDING_BLOCKS_AND_LEARNINGS.md).
 - [Video and submission checklist](DEMO_AND_SUBMISSION.md).
 - [Offline PR body](PR_BODY_DRAFT.md), with unresolved destination/publication fields.
-- [Artifact checksums](ARTIFACT_MANIFEST.json) and [29 November packaging recheck](../../evidence/cortensor_submission_recheck_2026-11-29.json).
+- [Historical artifact checksums](ARTIFACT_MANIFEST.json), [current candidate checksums](CURRENT_CANDIDATE_MANIFEST.json) and [29 November packaging recheck](../../evidence/cortensor_submission_recheck_2026-11-29.json).
 
 The pinned application checkout predates these evidence/package documents. Use
 this package for the retained evidence and its manifest; do not expect these newer
@@ -105,7 +151,7 @@ SDK with local HTTP doubles). The two real-model runs used the earlier pinned
 environment; no second-machine or hosted-runtime proof is implied. Full tests/CI are tracked
 in the central [test evidence](../../TEST_EVIDENCE.md).
 
-## Rules and prior work
+## Historical rules check — 29 November 2026 (superseded above)
 
 [Organizer requirements](https://docs-v2.cortensor.network/ecosystem/hackathon-5/)
 were rechecked on 2026-11-29. They require a useful SDK workflow, real model demo,

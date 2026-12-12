@@ -1,4 +1,41 @@
-# Current blockers — 30 November 2026 UTC
+# Current blockers
+
+## Superseding blockers — 12 December 2026 UTC
+
+1. **Cortensor:** real model runs and private footage exist; current setup is
+   repaired. Obtain controlling cutoff, dedicated PR destination and entrant
+   participation confirmation, then approve public source/video and actual
+   submission. [Current candidate](submissions/cortensor/CURRENT_CANDIDATE.md).
+2. **Terminal3:** official credential-free attestation request still returns400.
+   Installed SDK artifacts match official registry integrity; supported SDK
+   source notes public-DNS ALB termination pending passthrough. Do not remove
+   attestation. Provider endpoint resolution plus protected ABI/ACL/consent,
+   narrow grants, credit approval, bounded dispatcher/recovery and genuine
+   execution/adoption remain. [Research](evidence/terminal3_confidential_transport_research_2026-12-12.json).
+3. **AlgoBharat:** actual participant-event access/rules/deadline and official
+   x402 endpoint/settlement implementation remain unresolved. Sponsorship or an
+   aggregate December31 listing does not establish eligibility.
+4. **Expired rounds:** QDay11Dec08:00UTC, CMC9Dec23:59UTC, Reactive5Dec20:00UTC,
+   Telegraph1Dec23:59UTC and BCH22Nov14:00UTC. QDay is now operator-confirmed
+   submitted before cutoff; exact receipt/candidate and organizer acceptance are
+   unverified. No accepted entry/extension is verified for the other four rounds.
+   Preserve QDay artifacts; no new chain spend is implied.
+5. **Merchant and accounts:** two new original free resources and unpublished
+   service drafts are not commercial stock/delivery acceptance. Four personas
+   are synthetic fixtures; genuine users must register/verify themselves and
+   receive explicit scoped membership. No fake accounts/adoption were created.
+6. **Financial operations:** account tools can request review, not execute a
+   refund or declare settlement. Authentic merchant terms, genuine provider/
+   wallet transactions, reconciliation, returns/refunds operations and explicit
+   activation approval remain. Public payment flags are unchanged.
+7. **Target operations/security:** anonymous hosted requests timed out here;
+   Cloud Run readiness00044-ber does not verify the new source. Approved image
+   rollout, current HTTP/session/catalog/AI checks, hosted restart/restore,
+   restricted permissions/monitoring and historical credential revocation remain.
+
+Flagsmith is frozen and operator-confirmed submitted; receipt/public-revision
+reconciliation is bookkeeping. The QDay MP4/audio now exist with Edge TTS provenance;
+older missing-audio notes below are superseded, not deleted.
 
 ## QDay documentation/media checkpoint — 10 December 2026 UTC
 
