@@ -130,6 +130,29 @@ for (const change of ['denied','undisclosed','missing','missing_edge','wrong_sco
   });
 }
 
+for (const grant of ['member_delegation', 'org_delegation']) {
+  test(`only the requested function and scopes may appear in the ${grant} observation`, async () => {
+    for (const patch of [
+      {functions:['check','forget']}, {functions:['check','check']},
+      {scopes:['procurement.budget','profile.private']}, {scopes:['procurement.budget','procurement.budget']},
+    ]) {
+      const response=verdict();
+      Object.assign(response.satisfied.find(edge=>edge.grant===grant),patch);
+      const {client}=setup({'delegation.check':response});
+      await assert.rejects(client.inspect(), /DELEGATION_DENIED/);
+    }
+  });
+}
+
+test('invalid host clock fails before making a discovery request', async () => {
+  let calls=0;
+  const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:policy()}, {
+    now:()=>-1,fetchImpl:async()=>{calls++;return new Response(JSON.stringify(whoami()));},
+  });
+  await assert.rejects(client.identity(), /POLICY_EXPIRED/);
+  assert.equal(calls,0);
+});
+
 for(const status of [301,401,403,429,500]) {
   test(`HTTP ${status} never exposes echoed credential or retries`, async()=>{
     let calls=0;
