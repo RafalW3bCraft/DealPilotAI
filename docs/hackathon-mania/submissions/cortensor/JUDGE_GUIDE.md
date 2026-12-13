@@ -9,6 +9,14 @@ A buyer asks for a reading lamp under $20. OpenMinion calls the read-only catalo
 3. Compare the [first successful run](../../evidence/cortensor_hybrid_2026-11-27.json), [independent repeat](../../evidence/cortensor_hybrid_repeat_2026-11-27.json), and [earlier failed selection](../../evidence/cortensor_model_2026-11-27.json). The failure also contains a valid catalog price. Its `verified: false` explains why a price alone does not demonstrate agent execution.
 4. Read [Building Blocks Tested and What We Learned](BUILDING_BLOCKS_AND_LEARNINGS.md) for the tool-encoding and finalization findings. See the [release gate](FINAL_RELEASE_GATE.md) for exact source and verification scopes.
 
+## Check the package without credentials
+
+From the checkout root, run the standard-library checker with Python 3.13 or 3.14. It verifies the shipped source, guide, film, captions and three preserved model records. A missing or altered public artifact fails the check. The ignored original WebM is optional in a public clone. Maintainers can require it with `--require-original`. Checksums establish consistency with this revision; the actual model evidence is linked above.
+
+```sh
+python3 scripts/verify_cortensor_package.py
+```
+
 ## Run the current candidate locally
 
 From the reviewed checkout root, use Python 3.13 or 3.14. This installs the application's supported Cortensor and test dependency profiles. The tests exercise the real SDK against loopback responses and require no provider credential.

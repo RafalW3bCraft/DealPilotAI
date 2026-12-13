@@ -114,8 +114,8 @@
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/JUDGE_GUIDE.md",
-      "bytes": 4190,
-      "sha256": "4270507850e00c679f184cbb10b7fc02d3f02290c32f072f4f942d6dab5a286a"
+      "bytes": 4720,
+      "sha256": "429bbf90c52ab19d4b416e5c68b764c0607cc49247ce604d08327273042b1e77"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/SUBMISSION_FORM.md",
@@ -136,6 +136,31 @@
       "path": "docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4",
       "bytes": 3549589,
       "sha256": "036e7196759ceefd09afe7822bdea5d316001f2106fe0e802ec343006bf5a8cb"
+    },
+    {
+      "path": "scripts/verify_cortensor_package.py",
+      "bytes": 2895,
+      "sha256": "460434bfdbc49886a30e4cce8c790a1410ea4aa254da704d202fcb5b74adb78f"
+    },
+    {
+      "path": "tests/security/test_cortensor_package.py",
+      "bytes": 1727,
+      "sha256": "da38a4f75248e3c1cb1cee8e45b4ca17218892bdb218fa1e13d5e4393b5f5680"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+      "bytes": 1626,
+      "sha256": "7c55d74deaa5dbf90f483730b49ef19210faa9bc191328a8e135cf5265e6c868"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+      "bytes": 1577,
+      "sha256": "e32d76e769904b9868127c5ad757d04752049f50d863a6dc11f3203252e3b514"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+      "bytes": 2213,
+      "sha256": "59b80c488316dbc18135eb5c49a0ae18236f8e155d99396afbb7ed33421d8a94"
     }
   ],
   "limitations": [
