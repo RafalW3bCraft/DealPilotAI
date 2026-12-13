@@ -8,6 +8,27 @@ import pytest
 from scripts.cortensor_model_smoke import InferenceGuard
 
 
+def test_withheld_recommendation_emits_a_failed_summary(tmp_path, monkeypatch, capsys):
+    import logging
+    from integrations.cortensor.advisor import ProcurementAdvisor
+    from scripts.cortensor_model_smoke import child
+
+    config = tmp_path / 'config.json'
+    config.write_text(json.dumps({'providers': {'openai': {'model': 'unit-test'}}}))
+    monkeypatch.setattr(logging, 'disable', lambda level: None)
+    monkeypatch.setattr(ProcurementAdvisor, 'advise', lambda *args: {
+        'model_backed': False, 'selected': None, 'quote': None, 'runtime_note': 'Catalog changed.',
+    })
+    # The child normally runs in the opt-in SDK profile. Stub its metadata in
+    # this provider-free unit test so the default profile can exercise failures.
+    import importlib.metadata
+    monkeypatch.setattr(importlib.metadata, 'version', lambda name: 'test')
+    assert child(config) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report['verified'] is False and report['model_backed'] is False
+    assert report['quote_total'] is None and report['selected_sku'] is None
+
+
 def test_upstream_calls_are_capped_and_real_key_is_not_the_sdk_credential():
     upstream = []
     def handler(request):

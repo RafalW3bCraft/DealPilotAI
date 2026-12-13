@@ -88,6 +88,34 @@ def test_invented_sku_falls_back_to_catalog_ranking():
     assert advice["selected"]["price"] == "25.00"
 
 
+@pytest.mark.parametrize('change', ['price_over_budget', 'price_within_budget', 'currency', 'unavailable', 'rename', 'version'])
+def test_catalog_changed_during_inference_requires_a_fresh_selection(change):
+    catalog = _catalog()
+    catalog.get_product('HP-2').version = 1
+
+    def choose(_query, rows):
+        selected = catalog.get_product('HP-2')
+        if change.startswith('price'):
+            selected.price = Decimal('100' if change == 'price_over_budget' else '27')
+        elif change == 'currency':
+            selected.currency = 'EUR'
+        elif change == 'rename':
+            selected.title = 'Replacement charger'
+        elif change == 'version':
+            selected.version += 1
+        else:
+            selected.stock = 0
+        return {'text': '{"sku":"HP-2","reason":"Within budget"}', 'tool_calls': [
+            {'name': 'lookup_catalog', 'status': 'success', 'result': {'items': rows}}]}
+
+    advice = ProcurementAdvisor(catalog, runner=choose, provider='openai').advise('headphones', '30')
+    assert advice['selected'] is None
+    assert advice['quote'] is None
+    assert advice['products'] == []
+    assert advice['model_backed'] is False
+    assert advice['runtime_note'] == 'Catalog changed. Request a fresh recommendation.'
+
+
 @pytest.mark.parametrize('budget', ['NaN', 'Infinity', '-1', True, 30.5])
 def test_invalid_budget_is_rejected_before_catalog_or_model(budget):
     def forbidden(*args):
@@ -108,6 +136,11 @@ def test_invalid_query_is_rejected_before_model(query):
     ('completed', 'incomplete', 'tool_loop_max_steps', False),
     ('completed', 'blocked', 'final_answer', False),
     ('failed', 'final_answer', 'provider_error', False),
+    ('completed', 'final_answer', 'cancelled', False),
+    ('completed', 'final_answer', 'canceled', False),
+    ('completed', 'final_answer', 'tool_no_success', False),
+    ('completed', 'final_answer', 'model_final', True),
+    ('completed', 'final_answer', None, True),
     (None, 'final_answer', 'final_answer', False),
     ('completed', None, 'unknown', False),
 ])
@@ -130,7 +163,7 @@ def test_openminion_tool_is_read_only_and_runtime_is_closed(monkeypatch, prefix,
             observed['agent']['tools'][0]('headphones')
             return SimpleNamespace(text=prefix + '{"sku":"HP-2","reason":"Within budget"}',
                 run_state=state, metadata={'adaptive.finalization_status': {'status': status},
-                                          'tool_loop_termination_reason': termination})
+                    **({'tool_loop_termination_reason': termination} if termination is not None else {})})
     monkeypatch.setitem(sys.modules, 'openminion', SimpleNamespace(Agent=Agent, tool=tool))
     rows = [{'sku': 'HP-2', 'price': '25.00'}]
     result = OpenMinionRunner('/isolated/config.json', non_thinking=True)('headphones', rows)

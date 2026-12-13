@@ -11,7 +11,7 @@ import os
 import uuid
 from decimal import Decimal, InvalidOperation
 
-from ai.tools import CatalogTools
+from ai.tools import CatalogTools, ToolError
 from .output import select_model_product
 
 
@@ -21,7 +21,9 @@ def safe_sdk_diagnostics(run_state, metadata):
     state = run_state if isinstance(run_state, str) and run_state in {
         'completed', 'failed', 'canceled', 'cancelled', 'timed_out', 'waiting'} else 'unknown'
     reason = metadata.get('tool_loop_termination_reason', metadata.get('termination_reason'))
-    if not isinstance(reason, str) or reason not in {'final_answer', 'completed', 'finalization_contract_missing',
+    if 'tool_loop_termination_reason' not in metadata and 'termination_reason' not in metadata:
+        reason = 'not_reported'
+    elif not isinstance(reason, str) or reason not in {'final_answer', 'completed', 'model_final', 'finalization_contract_missing',
                       'empty_provider_response', 'max_steps_exceeded', 'tool_loop_max_steps', 'no_progress',
                       'provider_error', 'timeout', 'canceled', 'cancelled'}:
         reason = 'unknown'
@@ -29,7 +31,7 @@ def safe_sdk_diagnostics(run_state, metadata):
     if isinstance(final, str) and len(final) <= 8192:
         try:
             final = json.loads(final)
-        except ValueError:
+        except (ValueError, RecursionError):
             final = None
     status = final.get('status') if isinstance(final, dict) else None
     if not isinstance(status, str) or status not in {'final_answer', 'incomplete', 'blocked'}:
@@ -90,8 +92,7 @@ class OpenMinionRunner:
         diagnostics = safe_sdk_diagnostics(result.run_state, result.metadata)
         if (diagnostics['run_state'] != 'completed'
                 or diagnostics['finalization_status'] != 'final_answer'
-                or diagnostics['termination_reason'] in {'finalization_contract_missing', 'empty_provider_response',
-                    'max_steps_exceeded', 'tool_loop_max_steps', 'no_progress', 'provider_error', 'timeout'}):
+                or diagnostics['termination_reason'] not in {'final_answer', 'completed', 'model_final', 'not_reported'}):
             text = ''
         return {"text":text, "tool_calls":trace, "sdk_diagnostics":diagnostics}
 
@@ -115,7 +116,7 @@ class ProcurementAdvisor:
                 raise ValueError('Invalid budget') from exc
             if not limit.is_finite() or limit < 0:
                 raise ValueError('Invalid budget')
-        rows = self.tools.catalog_search(query=query, budget_max=limit, limit=4)
+        rows = self.tools.catalog_search(query=query, budget_max=limit, limit=4, include_version=True)
         if not rows:
             return _result(query, [], None, self.provider, False, "no catalog match")
         model_text = ""
@@ -142,7 +143,16 @@ class ProcurementAdvisor:
                 model_backed = True
             else:
                 note = "model output was not a catalog SKU"
-        quote = self.tools.calculate_quote([{"sku": selected["sku"], "quantity": 1}])
+        # Catalog availability and terms may change during the SDK turn. Only
+        # release advice for the exact terms the model or ranking evaluated.
+        try:
+            quote = self.tools.calculate_quote([{"sku": selected["sku"], "quantity": 1}],
+                                              expected_products={selected["sku"]: selected})
+        except ToolError:
+            quote = None
+        if quote is None or (limit is not None and Decimal(quote['total']) > limit):
+            return _result(query, [], None, self.provider, False,
+                           'Catalog changed. Request a fresh recommendation.')
         result = _result(query, rows, selected, self.provider, model_backed, note)
         result["quote"] = quote
         result["sdk_text"] = model_text

@@ -156,13 +156,15 @@ def child(config):
     result = ProcurementAdvisor(Catalog(), OpenMinionRunner(config,
         non_thinking=model.startswith('Qwen/Qwen3')), 'featherless').advise(
         'A reading desk lamp below twenty dollars', '20.00')
-    valid = (result['model_backed'] and result['selected']['sku'] == item.sku
-             and result['quote']['total'] == '12.50' and bool(result.get('tool_trace')))
+    selected_sku = (result['selected'] or {}).get('sku')
+    quote_total = (result['quote'] or {}).get('total')
+    valid = (result['model_backed'] and selected_sku == item.sku
+             and quote_total == '12.50' and bool(result.get('tool_trace')))
     text = result.get('sdk_text', '')
     # Diagnose format failures without exposing provider text or reasoning.
     print(json.dumps({'verified': bool(valid), 'sdk': 'openminion', 'sdk_version': version('openminion'),
         'provider': 'featherless', 'model_backed': result['model_backed'],
-        'selected_sku': result['selected']['sku'], 'quote_total': result['quote']['total'],
+        'selected_sku': selected_sku, 'quote_total': quote_total,
         'runtime_note': result['runtime_note'], 'catalog_tool_observed': bool(result.get('tool_trace')),
         'output_format': output_format(text), 'output_characters': len(text),
         'sdk_diagnostics': result.get('sdk_diagnostics', {}),
