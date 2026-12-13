@@ -83,13 +83,13 @@
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
-      "bytes": 6243,
-      "sha256": "82dfcfb8bb0dceedc9afec96819d05889486f0f56fb7a943910196a5bdce5553"
+      "bytes": 2405,
+      "sha256": "de3aeffb24c3cb5dec897d7a5fc327e29c551aaccc9f9f6c6323f97e90c6d094"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/README.md",
-      "bytes": 12893,
-      "sha256": "7865e4fa74ad1bdebf899cdbda60053cd2602c38175880babb7cb008a4e359be"
+      "bytes": 2874,
+      "sha256": "58794aa07611f5968ef2dfdd8fb7548c60119c02ff6cf4979e6d4a23215d8928"
     },
     {
       "path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
