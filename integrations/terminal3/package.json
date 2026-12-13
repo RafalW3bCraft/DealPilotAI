@@ -13,5 +13,10 @@
   "dependencies": {
     "@terminal3/t3n-client": "0.8.0",
     "@terminal3/t3n-sdk": "5.44.1"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "8.23.0"
+    }
   }
 }
