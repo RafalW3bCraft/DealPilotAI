@@ -1,5 +1,9 @@
 # Release candidates and deployed staging
 
+## 13 December sponsor review
+
+Cortensor application candidate `47a1f47`. Terminal 3 consent candidate `ef29ff4` with reviewed SDK dependency fix `69e9e07`. CI definition `b4507a0`. Local checks and submitted revisions are tracked separately in the [submission dashboard](SUBMISSION_DASHBOARD.md). The hosted staging revision is still `00044-ber`; these changes have no hosted acceptance.
+
 ## Account assistance local candidate — 12 December 2026 UTC
 
 | Field | Recorded value |

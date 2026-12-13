@@ -1,6 +1,13 @@
 # DealPilotAI OpenMinion catalog advisor
 
-## Current candidate — 12 December 2026
+**13 December judge package** · [Watch the narrated demo](assets/DealPilotAI-Cortensor.mp4) · [Reproduce the workflow](JUDGE_GUIDE.md) · [Release decision](FINAL_RELEASE_GATE.md)
+
+The advisor used OpenMinion, Featherless and a read-only catalog tool to quote a sample reading lamp at $12.50 against a $20 budget. The film preserves the November execution. On 13 December the advisor gained a fresh check of the selected product's catalog terms after inference. The current code is locally verified. The links below retain the earlier checkpoints and their original evidence.
+
+[Current rules](RULES_AND_REQUIREMENTS.md) · [Submission text](SUBMISSION_FORM.md) · [Building blocks and findings](BUILDING_BLOCKS_AND_LEARNINGS.md)
+
+
+## Previous candidate — 12 December 2026
 
 [Current candidate and submission gates](CURRENT_CANDIDATE.md) separates the
 maintained setup below from the preserved November model runs. The
@@ -39,6 +46,8 @@ neither a merchant's inventory nor a sale. The public storefront is not the
 OpenMinion demonstration and currently has no published merchant inventory.
 
 ## Judge reproduction — current candidate
+
+For the December 13 source and test scopes, start with the [maintained judge guide](JUDGE_GUIDE.md). The following notes preserve the December 12 verification environment.
 
 The reviewed application baseline is
 `fcb09dd7d0843fa261ea541e394a7d323f28869d`. Its advisor, output validator and

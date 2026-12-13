@@ -1,10 +1,10 @@
 {
   "format_version": 1,
-  "recorded_at_utc": "2026-12-12T17:26:46.894851+00:00",
+  "recorded_at_utc": "2026-12-13T12:07:04.683869+00:00",
   "status": "LOCAL_ONLY_NOT_SUBMITTED",
-  "application_baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
+  "application_baseline_commit": "47a1f47012e5bbd7d89a390b6118a4f66eec1e9a",
   "recorded_real_model_source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
-  "package_note": "Package docs and filelock4.3.0 canonical security pin updated after application baseline; final publication commit and root post-upgrade verification pending.",
+  "package_note": "December 13 maintainer candidate. See FINAL_RELEASE_GATE.md. Current runtime differs from the historical recorded provider run; source not published.",
   "hash_algorithm": "SHA-256",
   "historical_manifest_preserved": "docs/hackathon-mania/submissions/cortensor/ARTIFACT_MANIFEST.json",
   "exclusions": [
@@ -23,8 +23,8 @@
     },
     {
       "path": "integrations/cortensor/advisor.py",
-      "bytes": 8357,
-      "sha256": "c73d1f703dfea8192b5c4ecf5079ee88f0bc2f1d6c84dfcd19909a71e8b25277"
+      "bytes": 8994,
+      "sha256": "9b38d4565af8710e01272ab8749c772d08b6a8eb3e72b630c9e50a393e3711a3"
     },
     {
       "path": "integrations/cortensor/output.py",
@@ -33,13 +33,13 @@
     },
     {
       "path": "scripts/cortensor_model_smoke.py",
-      "bytes": 11389,
-      "sha256": "346c87325503b5f0cbdc7813fc0c4bdd882130778489b62944cee31d8e8ece4b"
+      "bytes": 11449,
+      "sha256": "2f2c0a000c64855909a8d44f15ed0a60aa4e54a26fafd33818184dfa66edac96"
     },
     {
       "path": "tests/commerce/test_cortensor.py",
-      "bytes": 5528,
-      "sha256": "91c5169fac2e6e2b15df17afd8a15777df08c4f24d0c359f5d65f381880acedc"
+      "bytes": 7087,
+      "sha256": "6d0764128c10d08e9d68b377622eefcded06185cbc0834766024dbd6daa3878f"
     },
     {
       "path": "tests/commerce/test_cortensor_output.py",
@@ -48,13 +48,13 @@
     },
     {
       "path": "tests/security/test_cortensor_diagnostics.py",
-      "bytes": 1478,
-      "sha256": "641851883a5e04876e305b5a4fd293629f0835df27c4b49988a0a93a8c14a0ec"
+      "bytes": 1564,
+      "sha256": "2987ffae685729e9874e693fb64136014d06accf42576594f8afd7e8e4d9246c"
     },
     {
       "path": "tests/security/test_cortensor_smoke_guard.py",
-      "bytes": 6190,
-      "sha256": "689f547f7d639c8759bbd795a55ec170a5670db69e385bdbf1e5d30f90adce18"
+      "bytes": 7277,
+      "sha256": "24772bf1f16bfcc325e48b5c57ccbb7bf9eab9d6a41a2710c6e99c57d7bd7fa8"
     },
     {
       "path": "tests/integration/test_cortensor_sdk_contract.py",
@@ -73,36 +73,75 @@
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/CURRENT_CANDIDATE.md",
-      "bytes": 7573,
-      "sha256": "a8e2bc431e079c88b5a489941ec991435561f5e2051e5391ffb1af1f8cbd6cd7"
+      "bytes": 7867,
+      "sha256": "3e92e74ecdb1fcbcdeb6167658b85b7db24550909dc5fdc0a6102e34c298907b"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/DEMO_AND_SUBMISSION.md",
-      "bytes": 4825,
-      "sha256": "9999f523221d0bea9593a26b52aaa4f7180d5222c429d46cd9f457be735f3d83"
+      "bytes": 5119,
+      "sha256": "931705ea3da95b9d7559df4424ab09dd11097964bb575f3bae79ac78fac51c88"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
-      "bytes": 5696,
-      "sha256": "9fccdb8d1eb73c4f72d8b67be11c721fa3784027c43dbfadcff8693ae1105a38"
+      "bytes": 6243,
+      "sha256": "82dfcfb8bb0dceedc9afec96819d05889486f0f56fb7a943910196a5bdce5553"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/README.md",
-      "bytes": 11986,
-      "sha256": "e9c72d5e9f9c670c49a73bf14bb59ea33d4ef0d727c29ccd1313243c7a66f693"
+      "bytes": 12893,
+      "sha256": "7865e4fa74ad1bdebf899cdbda60053cd2602c38175880babb7cb008a4e359be"
     },
     {
       "path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
       "bytes": 8387109,
       "sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
       "publicly_available": false
+    },
+    {
+      "path": "ai/tools.py",
+      "bytes": 6560,
+      "sha256": "627aa56557fe61b37155dc694146a5231616d9b7e4bfc9ef450fc153420bf429"
+    },
+    {
+      "path": "tests/integration/test_cortensor_live.py",
+      "bytes": 1792,
+      "sha256": "7e5b359c36531e7ac94e921b18ababf72c44e877b733b63844aa77a89523b430"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/RULES_AND_REQUIREMENTS.md",
+      "bytes": 4995,
+      "sha256": "32cbec1c0121d3db77966e7fbdcd974f4a120624c08fd4085ebceaab98ecb559"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/JUDGE_GUIDE.md",
+      "bytes": 4190,
+      "sha256": "4270507850e00c679f184cbb10b7fc02d3f02290c32f072f4f942d6dab5a286a"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/SUBMISSION_FORM.md",
+      "bytes": 2448,
+      "sha256": "0b9dba006db3e8b3e66205e36160c5a9d39aea5d5d314bd2470bade3e7d38cb2"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/FINAL_RELEASE_GATE.md",
+      "bytes": 5051,
+      "sha256": "23a955bb04113a6b77d293f8044aa6ef4ef89f4c23ae8285432abc11b2624975"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/assets/captions.en.vtt",
+      "bytes": 2096,
+      "sha256": "54ed5e8819392da8cf8b618a1f454287a9353abc0a89a42c3ed1193cd61a97ef"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4",
+      "bytes": 3549589,
+      "sha256": "036e7196759ceefd09afe7822bdea5d316001f2106fe0e802ec343006bf5a8cb"
     }
   ],
   "limitations": [
-    "Checksums identify local bytes; not publication, acceptance, runtime attestation or new real-model execution.",
-    "The original private video remains ignored and unpublished.",
-    "Historical requirements paths belong only to their pinned historical revision."
+    "Local fingerprints prove file identity. Provider executions keep their original source commits.",
+    "Original raw video is private; the narrated cut is local until publication approval.",
+    "Historical requirements paths belong to their recorded revisions."
   ],
-  "updated_at_utc": "2026-12-12T18:07:13.746527+00:00",
-  "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c"
+  "verified_runtime_commit": "47a1f47012e5bbd7d89a390b6118a4f66eec1e9a"
 }

@@ -1,5 +1,11 @@
 # Test evidence
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Python 3.13.5 (fresh projected dependency installation) and Python 3.14.9 each passed 161 selected Cortensor/AI tests. The cases include loopback SDK contracts and a real local echo runtime. The real-provider evidence remains dated 27 November. Full MP4 audio/video decode and Chromium playback/seek passed. [Evidence](evidence/cortensor_release_2026-12-13.json)
+
+Terminal 3 passed 43 selected Python tests (two procurement modules at 100% combined coverage), 54 controlled Node tests and 16 native Rust tests. The locked WASI release artifact passed decoded capability checks. Ruff, compilation, pip check and CI YAML parsing passed. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
 ## Final local verification — 12 December 2026 UTC
 
 Verified runtime source `79db183051d9e2c57423d97e44b29a4dce1e207c` on `hackathon-mania`. Full Python3.14.9

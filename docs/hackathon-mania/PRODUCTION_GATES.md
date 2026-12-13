@@ -1,5 +1,9 @@
 # Production and submission gates
 
+## 13 December sponsor scope
+
+Cortensor has local current-source SDK verification and a recorded historical model run. Terminal 3 has buyer-consent persistence and a locally verified component. Neither scope grants payment, credit, deployment or publication authority. See the [Cortensor decision](submissions/cortensor/FINAL_RELEASE_GATE.md) and [Terminal 3 decision](submissions/terminal3/LOCAL_ACCEPTANCE.md).
+
 ## Account tools release scope — 12 December 2026 UTC
 
 Verified runtime`79db183051d9e2c57423d97e44b29a4dce1e207c`: full2585pass/7skip; two native skips

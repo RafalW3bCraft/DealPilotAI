@@ -1,5 +1,8 @@
 # Terminal 3 — submission preparation, not ready
 
+The [13 December local acceptance report](LOCAL_ACCEPTANCE.md) covers the new quote-scoped consent domain, real PostgreSQL tests, native component rebuild, SDK checks and remaining attestation and grant gates.
+
+
 Selected project: trusted procurement assistant. The local Python policy and
 new [official SDK inspector](../../TERMINAL3_SDK_READS.md) implement independent
 commercial restrictions and actual stateless identity/delegation methods. The

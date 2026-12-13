@@ -1,5 +1,9 @@
 # Scoped production audit
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cloud Run reports `dealpilotai-staging-00044-ber` serving 100% of traffic. HTTPS health timed out from the verification environment after seven seconds. The two new local code commits have no hosted acceptance. Site consent, the private procurement component and the narrated SDK demonstration do not enable payments. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md) · [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
 ## Account assistance and remaining-entry audit — 12 December 2026
 
 Scope: buyer-owned account tools, their UI, resource downloads and sponsor-package

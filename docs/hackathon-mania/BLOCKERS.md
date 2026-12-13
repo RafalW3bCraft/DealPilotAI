@@ -1,5 +1,11 @@
 # Current blockers
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cortensor needs a specifically approved current-source inference, judge-accessible release, entrant registration/participation checks and organizer PR destination. The organizer confirms 18 December Pacific. The anonymous portal presented a human-verification page. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+
+Terminal 3 returned HTTP 400 on its credential-free attestation preflight again on 13 December. The [support request draft](submissions/terminal3/PROVIDER_SUPPORT_DRAFT.md) contains the request ID. Explicit component, credit and invocation approvals follow a supported confidential route. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
 ## Superseding blockers — 12 December 2026 UTC
 
 1. **Cortensor:** real model runs and private footage exist; current setup is

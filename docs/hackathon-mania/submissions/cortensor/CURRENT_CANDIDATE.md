@@ -1,5 +1,8 @@
 # Cortensor current candidate — 12 December 2026
 
+**Historical checkpoint.** For the 13 December candidate, use the [release decision](FINAL_RELEASE_GATE.md), [narrated MP4](assets/DealPilotAI-Cortensor.mp4) and [judge guide](JUDGE_GUIDE.md). The account of the silent original and earlier source checks below describes its dated checkpoint.
+
+
 Status: **local preparation; not submitted**. Verified runtime source
 `79db183051d9e2c57423d97e44b29a4dce1e207c` is committed locally; no new public source is claimed. The application baseline is
 `fcb09dd7d0843fa261ea541e394a7d323f28869d`; these package updates follow that

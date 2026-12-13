@@ -1,5 +1,11 @@
 # Hackathon Mania status
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cortensor now has a narrated 2:09 judge video. Source `47a1f47` validates quote changes and conflicting SDK completion. Current-source local tests passed on both Python versions. The filmed inference retains its November provenance. Public links, entrant checks, destination and a new authorized provider run remain open. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+
+Terminal 3 source `ef29ff4` binds consent to an unchanged quote, specific agent and buyer with auditable revocation. PostgreSQL, Node and native Rust checks passed. The public Testnet preflight returned HTTP 400. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
 ## Account assistance and submission triage — 12 December 2026 UTC
 
 ### Verified code checkpoint

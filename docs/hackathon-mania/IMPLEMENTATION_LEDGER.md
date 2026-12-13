@@ -1,5 +1,11 @@
 # Implementation ledger
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cortensor `47a1f47` checks terms against the same catalog read used to quote, including product version if available. Unrecognized explicit termination or canceled runs lose model attribution. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+
+Terminal 3 `ef29ff4` adds the opt-in PostgreSQL consent migration, local preflight and withdrawal operations, and stricter SDK boundary checks. Shared CI `b4507a0` extends existing jobs to the consent and SDK diagnostic tests. No remote run or migration was initiated. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
 ## Verified runtime checkpoint — 12 December 2026 UTC
 
 Committed runtime `79db183051d9e2c57423d97e44b29a4dce1e207c` locally on `hackathon-mania`. Final full regression

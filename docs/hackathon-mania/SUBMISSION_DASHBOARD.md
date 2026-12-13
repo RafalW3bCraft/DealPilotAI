@@ -1,5 +1,12 @@
 # Submission dashboard
 
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+| Entry | Source and demo | External gates | Decision |
+|---|---|---|---|
+| Cortensor #5 | Revised source verified locally; genuine November footage packaged as a narrated MP4. | Current-source model authorization, public links, entrant participation and signed-in submission destination. | Local package ready for review. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md) |
+| Terminal 3 | Consent, SDK read boundary and component verified locally. | Attested transport, website identity proof, delegation, authorized execution, actual adoption and submission. | Blocked. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md) |
+
 ## Current remaining-submission decision — 12 December 2026 UTC
 
 This section supersedes historical deadline/readiness statements below. Out of

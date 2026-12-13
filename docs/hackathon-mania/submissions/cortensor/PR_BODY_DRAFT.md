@@ -1,5 +1,10 @@
 # DealPilotAI governed catalog advisor — offline PR draft
 
+**13 December revision.** Use [the updated Build copy](SUBMISSION_FORM.md) for the product narrative, [the judge guide](JUDGE_GUIDE.md) for setup, [the current release decision](FINAL_RELEASE_GATE.md) for verification, and [the narrated film](assets/DealPilotAI-Cortensor.mp4) for media review. The local advisor source is `47a1f47012e5bbd7d89a390b6118a4f66eec1e9a`. The historical links below document the actual inference. Insert the approved public links before posting to another repository.
+
+## Earlier draft and recorded-source references
+
+
 **Draft only. No PR, public video upload or submission has been created.** The
 deadline day is18December2026 Pacific per the original official rules. The exact
 cutoff and dedicated Hackathon #5 PR repository remain unconfirmed.
