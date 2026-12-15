@@ -21,6 +21,7 @@ def migrate_dispatch(engine):
     """Explicit additive PostgreSQL migration after migrate_consents()."""
     migration = Path(__file__).resolve().parents[1] / 'migrations/019_terminal3_dispatch.sql'
     _migrate(engine, migration, 19, 'terminal3_dispatch')
+    _migrate(engine, migration.with_name('020_terminal3_unsent.sql'), 20, 'terminal3_dispatch')
 
 
 @dataclass(frozen=True)
@@ -66,7 +67,9 @@ def _request(row):
 def _result(row, *, current=False):
     allowed = row['allowed'] if current else None
     state = 'completed' if allowed is not None else 'withheld'
-    if row['charged'] is None:
+    if row['expired_unsent']:
+        state = 'unsubmitted'
+    elif row['charged'] is None:
         state = 'uncertain'
     return {'state': state, 'request_id': row['request_id'], 'allowed': allowed}
 
@@ -152,9 +155,23 @@ class BudgetChecks:
         row, previous = self._claim(actor, quote_id)
         if previous is not None:
             return previous
-        remaining = row['expires_at'] - self.reservations.clock()
+        now = self.reservations.clock()
+        remaining = row['expires_at'] - now
         if remaining <= 0:
-            return _result(row)
+            # Only the original claimant can prove that check() has never
+            # started. Recovery and timeouts must never release by age alone.
+            with self.reservations.engine.begin() as conn:
+                saved = conn.execute(text("""
+                    UPDATE terminal3_dispatch
+                    SET expired_unsent=TRUE, charged=0, recorded_at=:now
+                    WHERE request_id=:request AND charged IS NULL AND expires_at<=:now
+                    RETURNING *
+                """), dict(request=row['request_id'], now=int(now))).mappings().first()
+                if saved is None:
+                    return _result(self._read(conn, actor, quote_id))
+                org = self.reservations._row(conn, quote_id)['organization_id']
+                self.reservations.directory._audit(conn, actor, org, 't3_check_unsent', row['request_id'])
+                return _result(saved)
         return await self._run(actor, row, self.adapter.check, min(remaining, self.timeout_seconds))
 
     async def reconcile(self, actor, quote_id):
@@ -165,6 +182,8 @@ class BudgetChecks:
             row = self._read(conn, actor, quote_id)
             if not row:
                 raise PermissionError('No matching check')
+        if row['expired_unsent']:
+            return _result(row)
         if row['charged'] is not None:
             return self._record(actor, row, None)
         return await self._run(actor, row, self.adapter.lookup, self.timeout_seconds)

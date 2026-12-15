@@ -251,3 +251,81 @@ def test_authority_must_match_current_session_and_merchant(ready):
     with pytest.raises(PermissionError, match='Access verification unavailable'):
         asyncio.run(checks.dispatch('buyer', quote))
     assert not adapter.calls
+
+
+def test_expiry_after_claim_before_send_releases_only_the_unsent_reservation(ready, monkeypatch):
+    checks, adapter, quote = ready
+    service = checks.reservations
+    claim = checks._claim
+    expiry = adapter.expiry
+
+    def expire_after_commit(*args):
+        result = claim(*args)
+        service.clock = lambda: expiry
+        return result
+
+    monkeypatch.setattr(checks, '_claim', expire_after_commit)
+    result = asyncio.run(checks.dispatch('buyer', quote))
+    assert result['state'] == 'unsubmitted' and result['allowed'] is None
+    service.engine.dispose()
+    migrate_dispatch(service.engine)
+    assert asyncio.run(checks.reconcile('buyer', quote)) == result
+    assert not adapter.calls and not adapter.lookups
+    with service.engine.connect() as conn:
+        assert conn.execute(text('SELECT charged, evidence_digest, allowed, expired_unsent FROM terminal3_dispatch')).one() == (
+            0, None, None, True)
+        assert conn.scalar(text("SELECT count(*) FROM platform_audit_events WHERE operation='t3_check_unsent'")) == 1
+    monkeypatch.setattr(checks, '_claim', claim)
+    adapter.expiry += 120
+    assert asyncio.run(checks.dispatch('buyer', quote)) == result
+    second = consent(checks.consents, 'second')
+    assert asyncio.run(checks.dispatch('buyer', second))['state'] == 'completed'
+    assert len(adapter.calls) == 1
+
+
+def test_expiry_after_attempt_never_releases_uncertain_credits(ready):
+    checks, adapter, quote = ready
+
+    async def lost_response(request):
+        adapter.calls.append(request)
+        checks.reservations.clock = lambda: request.expires_at
+        raise TimeoutError
+
+    adapter.check = lost_response
+    assert asyncio.run(checks.dispatch('buyer', quote))['state'] == 'uncertain'
+    adapter.expiry += 120
+    second = consent(checks.consents, 'second')
+    with pytest.raises(PermissionError):
+        asyncio.run(checks.dispatch('buyer', second))
+    with checks.reservations.engine.connect() as conn:
+        assert conn.execute(text('SELECT charged, expired_unsent FROM terminal3_dispatch')).one() == (None, False)
+    assert len(adapter.calls) == 1
+
+
+def test_legacy_unresolved_claim_survives_the_unsent_migration(postgres_inventory):
+    from pathlib import Path
+    from sqlalchemy.exc import IntegrityError
+    from commerce.terminal3_consent import _migrate
+
+    directory, _, service = postgres_inventory
+    engine = directory.engine
+    migrate_consents(engine)
+    migration = Path(__file__).resolve().parents[2] / 'migrations/019_terminal3_dispatch.sql'
+    _migrate(engine, migration, 19, 'terminal3_dispatch')
+    quote = consent(QuoteConsents(service, agent_did=AGENT), 'sku-1')
+    with engine.begin() as conn:
+        conn.execute(text("""
+            INSERT INTO terminal3_dispatch
+                (quote_id, request_id, agent_did, commitment, binding_digest, claimed_at, expires_at, reserved)
+            SELECT quote_id, :request, agent_did, commitment, :binding, consented_at, expires_at, 3
+            FROM terminal3_quote_consents WHERE quote_id=:quote
+        """), dict(request='a' * 32, binding='b' * 64, quote=quote))
+    migrate_dispatch(engine)
+    migrate_dispatch(engine)
+    with engine.connect() as conn:
+        assert conn.execute(text('SELECT charged, expired_unsent, reserved FROM terminal3_dispatch')).one() == (
+            None, False, 3)
+    for invalid in ('expired_unsent=TRUE', 'charged=0, recorded_at=expires_at',
+                    'expired_unsent=TRUE, charged=0, recorded_at=claimed_at'):
+        with pytest.raises(IntegrityError), engine.begin() as conn:
+            conn.execute(text('UPDATE terminal3_dispatch SET ' + invalid))
