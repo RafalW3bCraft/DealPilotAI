@@ -33,7 +33,7 @@ def test_upstream_calls_are_capped_and_real_key_is_not_the_sdk_credential():
     upstream = []
     def handler(request):
         upstream.append(request)
-        return httpx.Response(200, json={'choices': []})
+        return httpx.Response(200, json={'model': json.loads(request.content)['model'], 'choices': []})
     client = httpx.Client(transport=httpx.MockTransport(handler))
     with InferenceGuard('synthetic-provider-secret', 'test-model', client=client) as guard:
         body = json.dumps({'model': 'test-model', 'max_tokens': 1024}).encode()
@@ -77,7 +77,7 @@ def test_qwen_transport_explicitly_disables_thinking_without_changing_sdk_messag
     upstream = []
     def handler(request):
         upstream.append(json.loads(request.content))
-        return httpx.Response(200, json={'choices': []})
+        return httpx.Response(200, json={'model': json.loads(request.content)['model'], 'choices': []})
     payload = {'model': 'Qwen/Qwen3.8-27B', 'max_tokens': 1024,
                'messages': [{'role': 'user', 'content': 'synthetic request'}],
                'chat_template_kwargs': {'enable_thinking': True}}
@@ -119,7 +119,7 @@ def test_response_diagnostics_cannot_export_provider_reasoning_or_content(conten
                 raise RecursionError('Synthetic decoder depth failure')
             return original(value, *args, **kwargs)
         monkeypatch.setattr(json, 'loads', decoder)
-    response = {'choices': [{'finish_reason': 'stop', 'message': {
+    response = {'model': 'test-model', 'choices': [{'finish_reason': 'stop', 'message': {
         'content': content, 'reasoning_content': 'private thoughts'}}]}
     with InferenceGuard('synthetic-secret', 'test-model', client=httpx.Client(
             transport=httpx.MockTransport(lambda request: httpx.Response(200, json=response)))) as guard:
@@ -130,3 +130,175 @@ def test_response_diagnostics_cannot_export_provider_reasoning_or_content(conten
         expected = 'complex-json' if content.startswith('[') else 'non-json'
         assert guard.response_shapes == [{'content_format': expected,
             'native_tool_calls': 0, 'finish_reason': 'stop'}]
+
+
+def test_local_run_never_sends_hosted_credentials_or_follows_redirects():
+    def respond(request):
+        assert str(request.url) == 'http://127.0.0.1:18943/v1/chat/completions'
+        assert 'authorization' not in request.headers
+        return httpx.Response(307, headers={'Location': 'https://example.invalid/'})
+
+    with InferenceGuard(None, 'test-model', local_port=18943,
+                        client=httpx.Client(transport=httpx.MockTransport(respond))) as guard:
+        body = json.dumps({'model': 'test-model', 'max_tokens': 128}).encode()
+        status, _ = guard.dispatch('/v1/chat/completions', 'Bearer ' + guard.client_token,
+                                   str(len(body)), io.BytesIO(body))
+        assert status == 502 and guard.calls == 1
+
+
+@pytest.mark.parametrize('port', [0, 65536, True, '80/other', -1])
+def test_local_inference_accepts_only_a_valid_numeric_port(port):
+    with pytest.raises(ValueError):
+        InferenceGuard(None, 'test-model', local_port=port)
+
+
+def test_local_mode_refuses_a_provider_credential():
+    with pytest.raises(ValueError):
+        InferenceGuard('private', 'test-model', local_port=18943)
+
+
+def test_timeout_stops_further_inference_and_reports_failure():
+    def timeout(request):
+        raise httpx.ReadTimeout('local inference exceeded deadline')
+
+    with InferenceGuard(None, 'test-model', local_port=18943,
+                        client=httpx.Client(transport=httpx.MockTransport(timeout))) as guard:
+        body = json.dumps({'model': 'test-model', 'max_tokens': 128}).encode()
+        for _ in range(2):
+            status, _ = guard.dispatch('/v1/chat/completions', 'Bearer ' + guard.client_token,
+                                       str(len(body)), io.BytesIO(body))
+            assert status == 504
+        assert guard.calls == 1 and guard.timed_out
+
+
+@pytest.mark.parametrize('reported,outcome', [('test-model', 'matched'), ('other-model', 'different'), (None, 'missing')])
+def test_response_model_must_match_without_leaking_provider_metadata(reported, outcome):
+    def respond(request):
+        return httpx.Response(200, json={'model': reported, 'choices': [
+            {'message': {'content': 'private response'}, 'finish_reason': 'stop'}]})
+
+    with InferenceGuard(None, 'test-model', local_port=18943,
+                        client=httpx.Client(transport=httpx.MockTransport(respond))) as guard:
+        body = json.dumps({'model': 'test-model', 'max_tokens': 128}).encode()
+        status, raw = guard.dispatch('/v1/chat/completions', 'Bearer ' + guard.client_token,
+                                    str(len(body)), io.BytesIO(body))
+        assert guard.response_models == [outcome]
+        if outcome == 'matched':
+            assert status == 200 and len(guard.response_shapes) == 1
+        else:
+            assert status == 502 and not guard.response_shapes
+            assert b'private response' not in raw and b'other-model' not in raw
+
+
+@pytest.mark.parametrize('deadline', [0, 601, True, 1.5])
+def test_invalid_sdk_deadline_is_rejected(deadline):
+    from integrations.cortensor.advisor import OpenMinionRunner
+    with pytest.raises(ValueError):
+        OpenMinionRunner('test', timeout_seconds=deadline)
+
+
+@pytest.mark.parametrize('arguments', [
+    ['--local-port', '1234', '--local-model', 'test', '--env-file', 'unused'],
+    ['--local-port', '1234'], ['--local-port', '0', '--local-model', 'test'],
+    ['--local-port', '1234', '--local-model', 'test', '--live'],
+    ['--child-config', 'untrusted'], ['--local-model', 'test', '--live'], ['--llama-cpp', '--live'],
+])
+def test_cli_rejects_ambiguous_profiles_before_initializing(arguments, monkeypatch):
+    import sys
+    from scripts.cortensor_model_smoke import main
+    monkeypatch.setattr(sys, 'argv', ['smoke', *arguments])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+
+
+@pytest.mark.parametrize('calls,exit_code,expected', [(0, 0, 1), (1, 1, 1), (1, 0, 0)])
+def test_local_cli_checks_transport_and_child_exit(monkeypatch, capsys, calls, exit_code, expected):
+    import subprocess
+    import sys
+    from pathlib import Path
+    from scripts.cortensor_model_smoke import main
+
+    monkeypatch.setenv('FEATHERLESS_API_KEY', 'private-synthetic-test-value')
+    monkeypatch.setattr(sys, 'argv', ['smoke', '--local-model', 'test-model', '--local-port', '18943'])
+    original = InferenceGuard.__init__
+
+    def local_guard(self, key, model, **options):
+        assert key is None
+        client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(
+            200, json={'model': 'test-model', 'choices': [{'message': {'content': '{}'}}]})))
+        original(self, key, model, client=client, **options)
+
+    def fake_run(command, **kwargs):
+        directory = Path(kwargs['cwd'])
+        env = kwargs['env']
+        assert env['HOME'] == env['OPENMINION_HOME'] == str(directory)
+        config = directory / '.openminion' / 'agents.json'
+        if 'init' in command:
+            assert 'FEATHERLESS_API_KEY' not in env
+            config.parent.mkdir()
+            config.write_text(json.dumps({'providers': {'openai': {}}, 'runtime': {'tool_selection': {}},
+                                          'security': {'tool_policy': {}}}))
+            return subprocess.CompletedProcess(command, 0)
+        assert command[-2] == 'local' and env['FEATHERLESS_API_KEY'] != 'private-synthetic-test-value'
+        provider = json.loads(config.read_text())['providers']['openai']
+        assert provider['base_url'].startswith('http://127.0.0.1:')
+        for _ in range(calls):
+            response = httpx.post(provider['base_url'] + '/chat/completions', trust_env=False,
+                                  headers={'Authorization': 'Bearer ' + env['FEATHERLESS_API_KEY']},
+                                  json={'model': 'test-model', 'max_tokens': 128})
+            assert response.status_code == 200
+        Path(command[-1]).write_text(json.dumps({'verified': True, 'sdk': 'openminion'}))
+        return subprocess.CompletedProcess(command, exit_code)
+
+    monkeypatch.setattr(InferenceGuard, '__init__', local_guard)
+    monkeypatch.setattr(subprocess, 'run', fake_run)
+    assert main() == expected
+    report = json.loads(capsys.readouterr().out)
+    assert report['verified'] is (expected == 0)
+    assert report['provider_requests'] == calls
+    assert report['response_model_checks'] == ['matched'] * calls
+
+
+@pytest.mark.parametrize('local,role,expected', [(True, 'user', 'required'), (True, 'tool', 'auto'),
+                                                 (False, 'user', 'auto')])
+def test_mandatory_first_catalog_call_only_applies_to_local_inference(local, role, expected):
+    requests = []
+
+    def respond(request):
+        requests.append(json.loads(request.content))
+        return httpx.Response(200, json={'model': 'test', 'choices': []})
+
+    payload = {'model': 'test', 'messages': [{'role': role, 'content': 'sample'}], 'max_tokens': 50,
+               'tools': [{'type': 'function', 'function': {'name': 'lookup_catalog'}}], 'tool_choice': 'auto'}
+    with InferenceGuard(None if local else 'synthetic', 'test', local_port=18943 if local else None,
+                        client=httpx.Client(transport=httpx.MockTransport(respond))) as guard:
+        body = json.dumps(payload).encode()
+        guard.dispatch('/v1/chat/completions', 'Bearer ' + guard.client_token, str(len(body)), io.BytesIO(body))
+    updates = {'parallel_tool_calls': False} if expected == 'required' else {}
+    assert requests == [{**payload, 'tool_choice': expected, **updates}]
+
+
+def test_grammar_keeps_outcomes_open_and_never_supplies_product_or_price():
+    from scripts.cortensor_model_smoke import ANSWER_GRAMMAR, local_decoding
+
+    prompt = [{'role': 'system', 'content': 'Return finalization_status'}]
+    body = {'messages': prompt}
+    local_decoding(body, llama_cpp=True)
+    assert body['grammar'] == ANSWER_GRAMMAR
+    assert all(value in ANSWER_GRAMMAR for value in ('final_answer', 'incomplete', 'blocked'))
+    assert 'TEST-LAMP' not in ANSWER_GRAMMAR and '12.50' not in ANSWER_GRAMMAR
+    assert body['messages'] == prompt
+    judge = {'messages': prompt, 'tools': [{'function': {'name': 'submit_output'}}]}
+    local_decoding(judge, llama_cpp=True)
+    assert 'grammar' not in judge and 'tool_choice' not in judge
+
+
+def test_llama_catalog_schema_keeps_required_request_and_disables_optional_task_edits():
+    from scripts.cortensor_model_smoke import local_decoding
+
+    schema = {'properties': {'request': {'type': 'string'}, 'task_update': {}}, 'required': ['request']}
+    body = {'tools': [{'function': {'name': 'lookup_catalog', 'parameters': schema}}]}
+    local_decoding(body, llama_cpp=True)
+    assert schema == {'properties': {'request': {'type': 'string', 'maxLength': 96}}, 'required': ['request']}
+    assert body['parallel_tool_calls'] is False and body['tool_choice'] == 'required'
