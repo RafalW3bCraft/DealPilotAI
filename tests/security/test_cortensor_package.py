@@ -41,3 +41,10 @@ def test_manifest_rejects_escape_and_duplicate(tmp_path, release, path):
     release['artifacts'].append({'path': path, 'bytes': 0, 'sha256': ''})
     with pytest.raises(ValueError, match='Invalid or duplicate'):
         verify(tmp_path, release)
+
+
+def test_current_cpu_evidence_cannot_be_dropped_from_the_manifest(tmp_path, release):
+    name = 'docs/hackathon-mania/evidence/cortensor_local_2026-12-15.json'
+    release['artifacts'] = [row for row in release['artifacts'] if row['path'] != name]
+    with pytest.raises(ValueError, match='missing required release evidence'):
+        verify(tmp_path, release)

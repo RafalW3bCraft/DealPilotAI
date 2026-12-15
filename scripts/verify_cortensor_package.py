@@ -16,6 +16,7 @@ REQUIRED = {
     f'{EVIDENCE}/cortensor_hybrid_2026-11-27.json',
     f'{EVIDENCE}/cortensor_hybrid_repeat_2026-11-27.json',
     f'{EVIDENCE}/cortensor_recording_2026-11-27.json',
+    f'{EVIDENCE}/cortensor_local_2026-12-15.json',
 }
 
 
