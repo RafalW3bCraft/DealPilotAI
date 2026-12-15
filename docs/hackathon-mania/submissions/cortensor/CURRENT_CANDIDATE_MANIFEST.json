@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "recorded_at_utc": "2026-12-15T19:34:34.984568+00:00",
+  "recorded_at_utc": "2026-12-15T19:40:41.790562+00:00",
   "status": "LOCAL_ONLY_NOT_SUBMITTED",
   "application_baseline_commit": "0576ef09b0a9addbf5281a5425efd33b43e2fc48",
   "recorded_real_model_source_commit": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
@@ -147,6 +147,11 @@
       "sha256": "2958defae2f7e5b883b68ed759290d5d3e1f921a6c16537a3db459d2398f0c15"
     },
     {
+      "path": "docs/hackathon-mania/submissions/cortensor/ARCHITECTURE.md",
+      "bytes": 1456,
+      "sha256": "c39691eaa9c6050ca8be7f1e960a9a87dc65dc0bdc961e6323a8a92a723ec28e"
+    },
+    {
       "path": "docs/hackathon-mania/submissions/cortensor/ARTIFACT_MANIFEST.json",
       "bytes": 6029,
       "sha256": "e65204568d219102521f2090b942b02cebe4c6e5bb110133f83ca3583f558cbe"
@@ -167,14 +172,24 @@
       "sha256": "0493c8077bafdb536553b9aad0ba8000a956d097644727b8eb8df76df7dbc101"
     },
     {
+      "path": "docs/hackathon-mania/submissions/cortensor/DEMO_SCRIPT.md",
+      "bytes": 913,
+      "sha256": "0c91069119293a7ecef322a89e39773ec05e97cb112a7cf701a19f0aa4807c35"
+    },
+    {
       "path": "docs/hackathon-mania/submissions/cortensor/FINAL_RELEASE_GATE.md",
-      "bytes": 5230,
-      "sha256": "3103ab875f726c20af4b3facd4e62213d0ae1f116a972343c2452f69027dfd21"
+      "bytes": 5332,
+      "sha256": "d832bee77a196edd72c015c0bed765102a0b1980cb69484ab197ba4d91fbc69e"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/JUDGE_GUIDE.md",
       "bytes": 6889,
       "sha256": "b4c8b2504d177a6cbde77ecc9fb20b7c2f1631497b6c044e8e4fb18ecd5f705e"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/LIVE_EVIDENCE.md",
+      "bytes": 1083,
+      "sha256": "8f89cf348d0325563806df8367f9f5c8e3520c442af4a80540783fc67dae1ce6"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
@@ -183,8 +198,8 @@
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/README.md",
-      "bytes": 3361,
-      "sha256": "2e82c6925d305ddddee9d17fd643b2bd41e644dbaedcdd5e34ddbe13988dfa13"
+      "bytes": 3889,
+      "sha256": "78e98b329563fd481e9e73a61581391a45a46f87eaf0ae9889667351f5c97ca6"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/RULES_AND_REQUIREMENTS.md",
@@ -192,9 +207,24 @@
       "sha256": "bf6e5b7bc347dd690dc2edb36d28c867447605237824e265f345201e5f50a068"
     },
     {
+      "path": "docs/hackathon-mania/submissions/cortensor/SECURITY_REVIEW.md",
+      "bytes": 1441,
+      "sha256": "4701e7cb29c74d16a396d7151f0ea6838f6f9e691ab9f94d5c8bdd57372dc6ab"
+    },
+    {
       "path": "docs/hackathon-mania/submissions/cortensor/SUBMISSION_FORM.md",
       "bytes": 2792,
       "sha256": "e1e6b93244f62bbbb74913ed5bee87fa08ec49bfb47732f5a83f90f68cd9bcc1"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/TEST_REPORT.md",
+      "bytes": 1484,
+      "sha256": "f97e2f364b4321c8bb98b11ee5e2b4ad91c92ac54fbd3239e0fc09c844127a53"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/WORKING_EXAMPLE.md",
+      "bytes": 1241,
+      "sha256": "e25c3d1fae733c0ab80938db6cb9ec0f9cc6c89d0bcd54cfa6382a7070ba0071"
     },
     {
       "path": "docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4",
@@ -253,8 +283,8 @@
     },
     {
       "path": "scripts/verify_cortensor_package.py",
-      "bytes": 2895,
-      "sha256": "460434bfdbc49886a30e4cce8c790a1410ea4aa254da704d202fcb5b74adb78f"
+      "bytes": 2946,
+      "sha256": "44cebdea8e409fe7cfda9464dccba2ada64752cf2b4040bedcf2d373aaba6179"
     },
     {
       "path": "tests/__init__.py",
@@ -303,8 +333,8 @@
     },
     {
       "path": "tests/security/test_cortensor_package.py",
-      "bytes": 1727,
-      "sha256": "da38a4f75248e3c1cb1cee8e45b4ca17218892bdb218fa1e13d5e4393b5f5680"
+      "bytes": 2091,
+      "sha256": "b386dfb0d851182f61b0e4244ecc3cac86311e6ff73581a5f6dd9a53130b47c7"
     },
     {
       "path": "tests/security/test_cortensor_smoke_guard.py",

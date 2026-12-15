@@ -22,6 +22,12 @@ Use Python 3.13 or 3.14. The [judge guide](JUDGE_GUIDE.md) contains the clean-in
 | Prepare the two submission channels | [DoraHacks Build copy](SUBMISSION_FORM.md) · [GitHub PR draft](PR_BODY_DRAFT.md) |
 | Review historical checkpoints | [12 December status](CURRENT_CANDIDATE.md) · [November demo notes](DEMO_AND_SUBMISSION.md) |
 
+## Review by topic
+
+[Working example](WORKING_EXAMPLE.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY_REVIEW.md) · [Verification scope](TEST_REPORT.md) · [Real runs](LIVE_EVIDENCE.md) · [Video cues](DEMO_SCRIPT.md)
+
+The [judging table](RULES_AND_REQUIREMENTS.md#sdk-and-judging) maps the criteria to evidence. The [builder report](BUILDING_BLOCKS_AND_LEARNINGS.md) combines building blocks and lessons. The [PR draft](PR_BODY_DRAFT.md) is the submission text for the organizer’s eventual GitHub destination.
+
 ## Prior work and licensing
 
 DealPilotAI's Flask application, catalog and deterministic quote calculation predate this entry. The November work integrated OpenMinion, added bounded transport and tested tool execution, finalization and failure behavior. The December release adds catalog revalidation and a narrated reproduction package. DealPilotAI is MIT-licensed. OpenMinion is installed as an Apache-2.0 dependency. The real-model demonstration uses an isolated sample catalog and makes no claim of merchant adoption or financial settlement.

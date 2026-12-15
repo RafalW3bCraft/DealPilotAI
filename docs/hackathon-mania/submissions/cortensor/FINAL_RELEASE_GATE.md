@@ -27,7 +27,7 @@ PYTHON_DOTENV_DISABLED=1 CORTENSOR_LIVE=1 python -m pytest -q \
   tests/security/test_cortensor_smoke_guard.py tests/security/test_cortensor_package.py
 ```
 
-A clean source export on Python 3.13.5 passed all 198 cases in 33.98 seconds. Python 3.14.9 passed the same 198 cases in 43.09 seconds. Coverage across `ai/tools.py` and `integrations/cortensor/` was 89.97% combined lines and branches with a threshold of 85%. Four SQLite resource warnings were observed. [Isolated reproduction and upstream feedback](BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers) trace two warnings to SDK-owned compression stores. The CPU inference is a separate execution outside pytest. Older verification results remain in the [13 December record](../../evidence/cortensor_release_2026-12-13.json).
+A clean source export on Python 3.13.5 passed all 198 cases in 33.98 seconds. After independent review added the required CPU-record check, Python 3.14.9 passed 199 cases in 48.08 seconds. Coverage across `ai/tools.py` and `integrations/cortensor/` was 89.97% combined lines and branches with a threshold of 85%. Pytest reported six warnings on the final focused run, including unclosed SQLite connections. [Isolated reproduction and upstream feedback](BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers) trace two warnings to SDK-owned compression stores. The CPU inference is a separate execution outside pytest. Older verification results remain in the [13 December record](../../evidence/cortensor_release_2026-12-13.json).
 
 ## Final operator steps
 
