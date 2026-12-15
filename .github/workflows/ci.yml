@@ -295,12 +295,14 @@ jobs:
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements.txt
 
-      - name: Private procurement quote ownership and consent (no T3 requests)
+      - name: Private procurement quote ownership, consent and dispatch (no T3 requests)
         env:
           COVERAGE_FILE: .coverage-t3-procurement
         run: >-
           python -m pytest -q tests/integration/test_terminal3_procurement_postgres.py
           tests/integration/test_terminal3_consent_postgres.py
+          tests/integration/test_terminal3_dispatch_postgres.py
+          --cov=commerce.terminal3_dispatch
           --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:t3-procurement-coverage.xml
           --junitxml=t3-procurement-junit.xml

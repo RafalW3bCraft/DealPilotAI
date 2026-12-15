@@ -13,20 +13,25 @@ _MIGRATION = Path(__file__).resolve().parents[1] / 'migrations/018_terminal3_quo
 
 def migrate_consents(engine):
     """Explicit PostgreSQL-only additive migration. Never run on website startup."""
+    _migrate(engine, _MIGRATION, 18, 'terminal3_quote_consents')
+
+
+def _migrate(engine, migration, version, table):
     if engine.dialect.name != 'postgresql':
         raise ValueError('Terminal 3 consent storage requires PostgreSQL')
-    sql = _MIGRATION.read_bytes()
+    sql = migration.read_bytes()
     checksum = hashlib.sha256(sql).hexdigest()
     with engine.begin() as conn:
         conn.exec_driver_sql('SELECT pg_advisory_xact_lock(482916275)')
-        saved = conn.execute(text('SELECT checksum FROM platform_migration_checksums WHERE version=18')).scalar()
+        saved = conn.execute(text('SELECT checksum FROM platform_migration_checksums WHERE version=:version'),
+                             {'version': version}).scalar()
         if saved is None:
             # A pre-existing untracked table is an error, not an applied migration.
             conn.exec_driver_sql(sql.decode())
-            conn.execute(text('INSERT INTO platform_migration_checksums(version,checksum) VALUES(18,:checksum)'),
-                         {'checksum': checksum})
-        elif saved != checksum or not inspect(conn).has_table('terminal3_quote_consents'):
-            raise RuntimeError('Terminal 3 consent migration mismatch')
+            conn.execute(text('INSERT INTO platform_migration_checksums(version,checksum) VALUES(:version,:checksum)'),
+                         {'version': version, 'checksum': checksum})
+        elif saved != checksum or not inspect(conn).has_table(table):
+            raise RuntimeError('Terminal 3 migration mismatch')
 
 
 class QuoteConsents:
@@ -80,14 +85,18 @@ class QuoteConsents:
         """Revalidate the site consent and current quote together for local preflight."""
         actor = self.reservations._actor(actor)
         with inventory_transaction(self.reservations.engine) as conn:
-            fixed, _ = _fixed_quote(self.reservations, conn, actor, quote_id)
-            row = self._read(conn, actor, quote_id)
-            now = int(self.reservations.clock())
-            if (row['revoked_at'] is not None or row['agent_did'] != self.agent_did
-                    or row['commitment'] != fixed['quote']['commitment']
-                    or not row['consented_at'] <= now < min(row['expires_at'], fixed['valid_until_secs'])):
-                raise ValueError('Consent unavailable for this check')
-            return self._receipt(row)
+            return self._receipt(self._checked_row(conn, actor, quote_id))
+
+    def _checked_row(self, conn, actor, quote_id):
+        fixed, org = _fixed_quote(self.reservations, conn, actor, quote_id)
+        row = self._read(conn, actor, quote_id)
+        now = int(self.reservations.clock())
+        if (row['revoked_at'] is not None or row['agent_did'] != self.agent_did
+                or row['organization_id'] != org or row['commitment'] != fixed['quote']['commitment']
+                or row['expires_at'] != fixed['valid_until_secs']
+                or not row['consented_at'] <= now < row['expires_at']):
+            raise ValueError('Consent unavailable for this check')
+        return row
 
     def revoke(self, actor, quote_id):
         """Idempotent even after quote expiry, store suspension or agent rotation."""
