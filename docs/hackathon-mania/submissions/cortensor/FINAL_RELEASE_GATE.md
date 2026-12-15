@@ -1,14 +1,14 @@
 # Cortensor #5 release decision
 
-**13 December 2026 UTC · local review candidate.** The judge video, written entry, reproduction guide and local SDK verification are complete. The recording demonstrates the November source. The corrected December source has passed the local SDK suites. It still needs its own real-provider run, a judge-accessible release, entrant participation checks and a verified submission destination.
+**15 December 2026 UTC · local review candidate.** The current source passed a real CPU model run with the OpenMinion Python SDK. The narrated film preserves the earlier hosted execution. Public links and entrant checks are outstanding. No entry has been submitted from this workspace. The [organizer reminder](https://x.com/cortensor/status/2132728014001881289) sets the cutoff at **19 December 2026, 07:59 UTC**.
 
 | Requirement | Evidence and result | Release decision |
 |---|---|---|
 | Meaningful OpenMinion SDK integration | A real registered tool retrieves the sample catalog. Successful execution requires a matching tool trace, accepted SKU, known completion state and canonical quote. [Source](../../../../integrations/cortensor/advisor.py) | Implemented |
 | Procurement outcome | Two independent model runs and a third filmed run selected a $12.50 reading lamp under a $20 budget. [Filmed run evidence](../../evidence/cortensor_recording_2026-11-27.json) | Live verified on the recorded version |
-| Current source correctness | At `47a1f47012e5bbd7d89a390b6118a4f66eec1e9a`, a catalog change during inference invalidates the recommendation. Canceled or unrecognized explicit terminal reasons cannot qualify it. The loopback SDK emitted `model_final`. [Tests](../../../../tests/commerce/test_cortensor.py) | Tested locally |
-| Current real-provider acceptance | The original public diagnostic categorized an unrecognized reason as `unknown`. The original raw reason cannot be recovered from the sanitized recording. A successful paid run at the current SHA needs a new authorization. | Owner action required |
-| Reproducibility | Clean Python 3.13.5, 136 projected pins, and the maintained 3.14.9 environment each passed the 161-case verification. The 3.13 source copies for all seven changed files match the committed candidate. [Judge guide](JUDGE_GUIDE.md) | Tested locally |
+| Current code | `0576ef09b0a9addbf5281a5425efd33b43e2fc48` requires an observed lookup, valid completion, an in-budget SKU and unchanged terms. Changed price, unavailable item or version drift withhold the quote. [Tests](../../../../tests/commerce/test_cortensor.py) | Tested locally |
+| Current inference | Qwen3 0.6B Q8_0 on CPU via llama.cpp and OpenMinion 0.1.22. Two runs, one in a separate source export, each returned three responses matching the configured alias. The model supplied the SKU, and the application quoted $12.50. [Sanitized execution and model checksums](../../evidence/cortensor_local_2026-12-15.json) | Real local model verified. The hosted model was last exercised on the filmed revision. |
+| Reproduction | [Judge instructions](JUDGE_GUIDE.md) include the exact CPU server command, isolated run and hosted alternative. The model server and weights must be obtained separately. | Local verification |
 | Findings and feedback | The repository documents hybrid tool encoding, evidence for actual tool calls, completion checks, request limits and failed attempts. [Builder report](BUILDING_BLOCKS_AND_LEARNINGS.md) | Ready for review |
 | Video | Narrated 129-second MP4 with selectable English captions, full decode and Chromium playback/seek verification. [Watch locally](assets/DealPilotAI-Cortensor.mp4) · [Captions](assets/captions.en.vtt) | Media ready locally |
 | Participation | Organizer lists fork, clone, star and GitHub/X follows. The available account checks and anonymous portal could not establish completed entrant participation or an existing event Build. [Rules audit](RULES_AND_REQUIREMENTS.md) | Owner action required |
@@ -24,14 +24,13 @@ PYTHON_DOTENV_DISABLED=1 CORTENSOR_LIVE=1 python -m pytest -q \
   tests/commerce/test_ai_agent.py tests/commerce/test_cortensor.py \
   tests/commerce/test_cortensor_output.py tests/integration/test_cortensor_live.py \
   tests/integration/test_cortensor_sdk_contract.py tests/security/test_cortensor_diagnostics.py \
-  tests/security/test_cortensor_smoke_guard.py
+  tests/security/test_cortensor_smoke_guard.py tests/security/test_cortensor_package.py
 ```
 
-Python 3.13.5 passed 161 in 40.84 seconds. Python 3.14.9 passed 161 in 40.52 seconds, with six resource warnings. The latter run measured 90% combined line/branch coverage across `ai/tools.py` and `integrations/cortensor/`. The fresh-install environment used the corrected source files over a clean tracked-files export. See the [release evidence](../../evidence/cortensor_release_2026-12-13.json) for fingerprints and verification scope.
+A clean source export on Python 3.13.5 passed all 198 cases in 33.98 seconds. Python 3.14.9 passed the same 198 cases in 43.09 seconds. Coverage across `ai/tools.py` and `integrations/cortensor/` was 89.97% combined lines and branches with a threshold of 85%. Four SQLite resource warnings were observed. [Isolated reproduction and upstream feedback](BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers) trace two warnings to SDK-owned compression stores. The CPU inference is a separate execution outside pytest. Older verification results remain in the [13 December record](../../evidence/cortensor_release_2026-12-13.json).
 
 ## Final operator steps
 
-1. Review the MP4 and approve one bounded Featherless run with the synthetic catalog if exact-current-source inference is desired for release. Record the actual resulting exit status, tool observation, SKU, quote and provider request count.
-2. Confirm entrant participation and check for an existing event Build. Retrieve the official GitHub target and base branch from a signed-in organizer channel. Use the 18 December Pacific date for planning. [Organizer instructions](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5)
-3. Approve the exact public repository candidate and video destination. Open both immutable links anonymously. Insert those links into the submission materials.
-4. Review the signed-in form and any existing entry, authorize the final submission, and retain the real Build URL, PR URL where required, and confirmation. The organizer decides screening separately.
+1. Confirm the entrant’s registration, fork, clone, star and follows. Check [DoraHacks event 2418](https://dorahacks.io/hackathon/2418/detail) for an existing Build. The public portal returned a human-verification page. Use the signed-in portal or an official announcement to resolve the still-unlisted PR repository and base branch. [Participation and destinations](RULES_AND_REQUIREMENTS.md)
+2. Approve publication of the reviewed source and narrated video. Verify both immutable links anonymously, then insert them into the [Build copy](SUBMISSION_FORM.md) and [PR draft](PR_BODY_DRAFT.md).
+3. Approve the final entry after reviewing the signed-in form. Retain its Build URL, any required PR URL and the actual confirmation. Do not create a duplicate Build.

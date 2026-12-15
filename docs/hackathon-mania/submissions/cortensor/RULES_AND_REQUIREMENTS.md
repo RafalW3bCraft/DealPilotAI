@@ -1,6 +1,6 @@
 # Cortensor Hackathon #5 rules and entry checks
 
-Checked 13 December 2026 UTC. The organizer gives **18 December, Pacific Time** as the submission date. Its GitBook points entrants to DoraHacks for the exact hour. The operator’s earlier copy of the portal implies **19 December at 07:59 UTC**. Allow time to submit on 18 December Pacific before relying on that conversion. [Organizer rules and timeline](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) · [DoraHacks event 2418](https://dorahacks.io/hackathon/2418/detail)
+Checked 15 December 2026 UTC. The organizer confirms **18 December 2026 at 11:59 PM UTC−8**, equivalent to **19 December at 07:59 UTC**. The final reminder links to DoraHacks event 2418 and accepts PyClaw or OpenMinion. The GitBook also calls for a PR, with the target still unspecified. [Final reminder](https://x.com/cortensor/status/2132728014001881289) · [14 December announcement](https://x.com/cortensor/status/2132418291910213693) · [Organizer rules](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) · [DoraHacks event 2418](https://dorahacks.io/hackathon/2418/detail)
 
 ## SDK and judging
 
@@ -10,7 +10,7 @@ Keep the candidate pinned to `openminion==0.1.22`. The rules specify the OpenMin
 |---|---:|---|
 | Working functionality and useful outcome | 25% | [Procurement workflow and judge reproduction](README.md) |
 | Meaningful SDK usage | 20% | [Runtime, tool and permission findings](BUILDING_BLOCKS_AND_LEARNINGS.md) |
-| Reproducibility and demo quality | 20% | [Candidate integrity evidence](CURRENT_CANDIDATE.md) |
+| Reproducibility and demo quality | 20% | [Candidate integrity evidence](FINAL_RELEASE_GATE.md) |
 | Findings and actionable feedback | 25% | [Observed limitations and proposed improvements](BUILDING_BLOCKS_AND_LEARNINGS.md) |
 | Relevance to builder workflows | 10% | [Working example and submission narrative](PR_BODY_DRAFT.md) |
 
@@ -18,10 +18,10 @@ Core deliverables include public source, setup and run instructions, a repeatabl
 
 ## Participation and submission
 
-| Check | Evidence on 13 December | Required before release |
+| Check | Evidence through 15 December | Required before release |
 |---|---|---|
-| Registration and existing entry | Playwright Chromium reached the portal's human-verification page (HTTP 405). The shared Chrome connector reported a missing Chrome executable. Public project-name search did not identify a matching Cortensor Build. | A signed-in entrant must check their existing Builds for this event and reuse any matching entry. [Event portal](https://dorahacks.io/hackathon/2418/detail) |
-| GitHub and X participation | The entrant login `RafalW3bCraft` was absent from both pages of public direct OpenMinion forks (126 entries) and its public stars did not include OpenMinion. GitHub follow checks for both organizers returned 404. X follows, local clone history and other team members remain unverified. | Verify the entrant’s fork, clone, star and GitHub/X follows against the rules. Public account changes require approval. [Participation instructions](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) |
+| Registration and existing entry | On 15 December Playwright Chromium again reached the portal's human-verification page (HTTP 405). The shared Chrome connector reported a missing Chrome executable. Public project-name search did not identify a matching Cortensor Build. | A signed-in entrant must check their existing Builds for this event and reuse any matching entry. [Event portal](https://dorahacks.io/hackathon/2418/detail) |
+| GitHub and X participation | On 13 December the entrant login `RafalW3bCraft` was absent from both pages of public direct OpenMinion forks (126 entries) and its public stars did not include OpenMinion. GitHub follow checks for both organizers returned 404. X follows, local clone history and other team members remain unverified. | Verify the entrant’s fork, clone, star and GitHub/X follows against the rules. Public account changes require approval. [Participation instructions](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) |
 | DoraHacks Build | The organizer links actual screened entries by their Build IDs. Its 11 December announcement points to event 2418. | Prepare the event Build and record its actual URL after publication. [Final-week announcement](https://x.com/cortensor/status/2131329969674682648) |
 | GitHub submission PR | Both organizer rule pages direct entrants to a dedicated PR repository but omit its URL. Searches found no public DealPilotAI PR in Cortensor or PR from the entrant in `community-projects`. Other builders opened round-labelled PRs there; its README describes a general community hub. | Obtain the round-specific owner/repository and base branch from an organizer announcement or the signed-in portal. Prepare both channels until the organizer clarifies their relationship. [GitBook](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) · [v2 rules](https://docs-v2.cortensor.network/ecosystem/hackathon-5/) · [Community repository](https://github.com/cortensor/community-projects) · [Official Discord](https://discord.gg/cortensor) |
 

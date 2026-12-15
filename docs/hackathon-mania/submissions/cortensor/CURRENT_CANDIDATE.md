@@ -1,6 +1,6 @@
 # Cortensor current candidate — 12 December 2026
 
-**Historical checkpoint.** For the 13 December candidate, use the [release decision](FINAL_RELEASE_GATE.md), [narrated MP4](assets/DealPilotAI-Cortensor.mp4) and [judge guide](JUDGE_GUIDE.md). The account of the silent original and earlier source checks below describes its dated checkpoint.
+**Historical checkpoint.** For the 15 December candidate, use the [release decision](FINAL_RELEASE_GATE.md), [narrated MP4](assets/DealPilotAI-Cortensor.mp4) and [judge guide](JUDGE_GUIDE.md). The account of the silent original and earlier source checks below describes its dated checkpoint.
 
 
 Status: **local preparation; not submitted**. Verified runtime source

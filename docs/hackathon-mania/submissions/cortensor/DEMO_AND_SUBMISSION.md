@@ -1,6 +1,6 @@
 # Cortensor demo and submission preparation
 
-**Historical checkpoint.** For the 13 December candidate, use the [release decision](FINAL_RELEASE_GATE.md), [narrated MP4](assets/DealPilotAI-Cortensor.mp4) and [judge guide](JUDGE_GUIDE.md). The account of the silent original and earlier source checks below describes its dated checkpoint.
+**Historical checkpoint.** For the 15 December candidate, use the [release decision](FINAL_RELEASE_GATE.md), [narrated MP4](assets/DealPilotAI-Cortensor.mp4) and [judge guide](JUDGE_GUIDE.md). The account of the silent original and earlier source checks below describes its dated checkpoint.
 
 
 Status: a 110.8-second genuine local recording exists, but is not published or submitted.

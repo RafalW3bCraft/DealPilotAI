@@ -20,6 +20,8 @@ The OpenMinion 0.1.22 Python SDK runs a model-backed session with one read-only 
 
 In an isolated sample catalog, two recorded Featherless/Qwen runs and a third filmed run selected TEST-LAMP for $12.50 USD. Each successful recorded run used three provider requests. The video shows the actual third run and its result. The repository includes earlier failed attempts, the test suite and a reproduction guide. The catalog is synthetic. These runs demonstrate agent behavior and do not represent sales or customer adoption.
 
+The revised release also runs with a local Qwen3 0.6B model on a CPU. OpenMinion executed the actual lookup, the model selected the sample lamp and the application returned the same quote in three requests. We include the exact model file checksum, server settings, command and failure examples so a judge can rerun it without a paid account.
+
 **What we learned**
 
 An enabled tool does not establish that the model called it. We instrumented the registered tool and required a matching result. A limit on agent steps also left room for additional model calls during planning and finalization. An independent HTTP request limit let us bound a complete run. We documented both tool-call encodings, observed finalization behavior, and the inputs that failed validation.

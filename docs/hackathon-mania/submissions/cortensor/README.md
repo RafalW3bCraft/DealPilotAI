@@ -6,11 +6,13 @@ A buyer asks for a reading lamp under $20. OpenMinion runs the model, exposes on
 
 ## What the film demonstrates
 
-The original 27 November CLI session ran OpenMinion 0.1.22 with Featherless and `Qwen/Qwen3.8-27B`. The catalog is a synthetic fixture. Three provider requests produced an observed catalog lookup, a structured recommendation and a server-calculated quote. Two earlier successful runs and earlier failed attempts are also preserved. The 13 December edit adds English narration, selectable captions and a reproduction card. [Recording provenance](../../evidence/cortensor_recording_2026-11-27.json) · [Current media and test evidence](../../evidence/cortensor_release_2026-12-13.json)
+The original 27 November CLI session ran OpenMinion 0.1.22 with Featherless and `Qwen/Qwen3.8-27B`. The catalog is a synthetic fixture. Three provider requests produced an observed catalog lookup, a structured recommendation and a server-calculated quote. Two earlier successful runs and earlier failed attempts are also preserved. The 13 December edit adds English narration, selectable captions and a reproduction card. [Recording provenance](../../evidence/cortensor_recording_2026-11-27.json) · [13 December media verification](../../evidence/cortensor_release_2026-12-13.json)
+
+**Current model verification.** On 15 December, the same task ran twice on a local CPU with OpenMinion 0.1.22 and Qwen3 0.6B Q8_0. The second run used a separate Git export and a fresh SDK home. In each run the SDK invoked the registered lookup and the model returned the catalog SKU and a typed final answer in three local requests. DealPilotAI quoted $12.50 USD. Judges can reproduce this path without a hosted API key. [Local evidence](../../evidence/cortensor_local_2026-12-15.json)
 
 ## Judge reproduction — current candidate
 
-Use Python 3.13 or 3.14. The [judge guide](JUDGE_GUIDE.md) contains the clean-install commands, five focused test modules, expected results, the optional real-provider command and a source tour. The current application revision is `47a1f47012e5bbd7d89a390b6118a4f66eec1e9a`. It revalidates the selected catalog terms after inference and rejects contradictory or unrecognized SDK completion. The [release gate](FINAL_RELEASE_GATE.md) distinguishes current-source tests from the filmed November run.
+Use Python 3.13 or 3.14. The [judge guide](JUDGE_GUIDE.md) contains the clean-install commands, five focused test modules, expected results, the optional real-provider command and a source tour. The current application revision is `0576ef09b0a9addbf5281a5425efd33b43e2fc48`. It revalidates the selected catalog terms after inference and rejects contradictory or unrecognized SDK completion. The [release gate](FINAL_RELEASE_GATE.md) distinguishes current-source tests from the filmed November run.
 
 | Review task | Material |
 |---|---|

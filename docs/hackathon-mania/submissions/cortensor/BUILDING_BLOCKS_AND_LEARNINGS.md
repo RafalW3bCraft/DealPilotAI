@@ -1,6 +1,31 @@
 # Building blocks tested and what we learned
 
-2026-11-27; source `87dddde`; no submission or upstream issue/PR sent.
+## Local CPU findings on 15 December 2026
+
+A tiny model exposed two distinct failure modes. With native tool calling, one run stopped at the 1,024-token limit without a tool callback. With OpenMinion’s text encoding, the model reached the tool but could still invent an identifier. Both attempts produced the same $12.50 catalog fallback that an unwary reviewer might mistake for success.
+
+The local profile now requests a text tool-call envelope and asks the model to preserve case and punctuation when reading the nested catalog result. It can abstain. The model supplies the tool name, request, SKU, reason and status. The response bytes go straight to OpenMinion. The application still requires a genuine callback trace, exact SKU, typed completion and fresh catalog terms. Matching the requested model alias is a consistency check, independent of the local weight checksum.
+
+**SDK feedback.** A structured tool-result field with separate typed data would spare small models a second JSON decoding step. A documented per-turn count of provider requests, including finalization, would help builders set inference budgets. These are reproducible integration observations, without an upstream defect or bonus claim. [CPU setup](JUDGE_GUIDE.md#local-cpu-compatibility-check) · [Execution evidence](../../evidence/cortensor_local_2026-12-15.json)
+
+## Reproducible resource warning for SDK maintainers
+
+**Setup.** On Linux, install the [judge profile](JUDGE_GUIDE.md) with CPython 3.14.9 and OpenMinion 0.1.22. Use the echo test to isolate lifecycle behavior from the model server. From the checkout root run
+
+```sh
+PYTHON_DOTENV_DISABLED=1 CORTENSOR_LIVE=1 python -X tracemalloc=4 -W always::ResourceWarning \
+  -m pytest -q tests/integration/test_cortensor_live.py
+```
+
+**Expected.** The `with Agent(...)` block exits and the SDK closes its owned SQLite connections. The echo test remains a deterministic fallback check.
+
+**Observed on 15 December.** One test passed. At garbage collection two `ResourceWarning: unclosed database` diagnostics appeared. Both allocation traces ended at `openminion/modules/storage/record_store.py:324`. One came from compression telemetry through `context/compress/service.py:81`, `storage/store.py:250` and `module_store.py:68`. The other passed through `brain/adapters/context/bridges/compress.py:22`, `context/compress/compaction.py:214` and `storage/checkpoint_store.py:247`. The larger 198-test run reported four warnings. Only the isolated pair was traced.
+
+**Impact and suggested check.** Long-running callers need deterministic cleanup. Verify that runtime shutdown closes compression-owned telemetry and checkpoint stores, then repeat the test with resource warnings enabled. The judge CLI confines each run to a fresh child process and temporary SDK home. The application does not call private SDK methods or suppress the pytest warnings. No upstream report, acknowledgment, or benefit from a fix is claimed.
+
+## Hosted findings on 27 November 2026
+
+Source `87dddde`. No submission or upstream issue/PR sent.
 
 | Building block | What ran | Evidence and limitation |
 |---|---|---|
