@@ -302,3 +302,39 @@ def test_llama_catalog_schema_keeps_required_request_and_disables_optional_task_
     local_decoding(body, llama_cpp=True)
     assert schema == {'properties': {'request': {'type': 'string', 'maxLength': 96}}, 'required': ['request']}
     assert body['parallel_tool_calls'] is False and body['tool_choice'] == 'required'
+
+
+def test_llama_text_tool_decoding_is_first_call_only_and_does_not_choose_the_tool():
+    from scripts.cortensor_model_smoke import ANSWER_GRAMMAR, TOOL_GRAMMAR, local_decoding
+
+    message = {'role': 'user', 'content': 'Use lookup_catalog to retrieve the approved catalog. finalization_status'}
+    first = {'messages': [message]}
+    local_decoding(first, llama_cpp=True, initial=True)
+    assert first == {'messages': [message], 'grammar': TOOL_GRAMMAR}
+    assert all(value not in TOOL_GRAMMAR for value in ('lookup_catalog', 'TEST-LAMP', '12.50', 'final_answer'))
+    later = {'messages': [message]}
+    local_decoding(later, llama_cpp=True, initial=False)
+    assert later['grammar'] == ANSWER_GRAMMAR
+    other = {'messages': [{'role': 'user', 'content': 'Unrelated task'}]}
+    local_decoding(other, llama_cpp=True, initial=True)
+    assert 'grammar' not in other
+    plain = {'messages': [message]}
+    local_decoding(plain, llama_cpp=False, initial=True)
+    assert 'grammar' not in plain
+
+
+def test_llama_finalization_reminder_contains_no_answer_and_allows_abstention():
+    from scripts.cortensor_model_smoke import local_decoding
+
+    task = [{'role': 'system', 'content': 'Return finalization_status'},
+            {'role': 'user', 'content': 'Tool evidence already gathered: private-sample-data'}]
+    payload = {'messages': task.copy()}
+    local_decoding(payload, llama_cpp=True)
+    assert payload['messages'][:-1] == task
+    reminder = payload['messages'][-1]['content']
+    assert 'exact sku' in reminder and 'blocked' in reminder
+    assert all(value not in reminder for value in ('private-sample-data', 'TEST-LAMP', '12.50', 'final_answer'))
+    for options in ({'tools': [{'function': {'name': 'submit_output'}}]}, {}):
+        plain = {'messages': task.copy(), **options}
+        local_decoding(plain, llama_cpp=bool(options))
+        assert plain['messages'] == task and 'grammar' not in plain

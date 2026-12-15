@@ -38,9 +38,23 @@ status ::= "final_answer" | "incomplete" | "blocked"
 '''.strip()
 
 
-def local_decoding(payload, *, llama_cpp):
+TOOL_GRAMMAR = r'''
+root ::= "{\"tool_calls\":[{\"name\":\"" name "\",\"arguments\":{\"request\":\"" request "\"}}]}"
+name ::= [a-zA-Z0-9_]{1,40}
+request ::= [^"\\\x00-\x1f]{1,80}
+'''.strip()
+
+
+def local_decoding(payload, *, llama_cpp, initial=False):
     """Restrict the one catalog tool. Leave SDK evaluation tools alone."""
     tools = payload.get('tools') or []
+    messages = payload.get('messages') or []
+    if (initial and llama_cpp and not tools and messages and messages[-1].get('role') == 'user'
+            and str(messages[-1].get('content')).startswith('Use lookup_catalog to retrieve')):
+        # OpenMinion fallback encoding uses JSON text. Require its envelope,
+        # leaving the model to generate both the tool name and the request.
+        payload['grammar'] = TOOL_GRAMMAR
+        return
     if len(tools) == 1 and tools[0].get('function', {}).get('name') == 'lookup_catalog':
         if not any(message.get('role') == 'tool' for message in payload.get('messages', [])):
             payload.update(tool_choice='required', parallel_tool_calls=False)
@@ -53,6 +67,16 @@ def local_decoding(payload, *, llama_cpp):
     elif llama_cpp and not tools and any(
             'finalization_status' in str(message.get('content')) for message in payload.get('messages', [])):
         payload['grammar'] = ANSWER_GRAMMAR
+        if messages[-1].get('role') != 'user':
+            return
+        # The SDK embeds catalog data in a nested JSON string. A short local
+        # format reminder helps small models copy identifiers without guesses.
+        payload['messages'] = [*messages, {
+            'role': 'user',
+            'content': 'Read the lookup_catalog result above. Copy the exact sku field of the best matching item, '
+                       'preserving case and punctuation. Return {"sku":"...","reason":"..."} followed by '
+                       'finalization_status. If no match, use NONE and blocked. /no_think',
+        }]
 
 
 def bounded_config(config, model):
@@ -143,15 +167,16 @@ class InferenceGuard:
             if self.calls >= self.MAX_REQUESTS:
                 return 429, error
             self.calls += 1
+            initial = self.calls == 1
         # The prompt's /no_think is only a soft request. Featherless documents
-        # this transport option for Qwen3 templates. Do not alter SDK messages,
-        # tool contracts or finalization signals to manufacture an answer.
+        # this transport option for Qwen3 templates. The local profile adds
+        # formatting instructions only. Responses reach the SDK unchanged.
         if self.model.startswith('Qwen/Qwen3'):
             payload['chat_template_kwargs'] = {'enable_thinking': False}
         if self.local:
             try:
-                local_decoding(payload, llama_cpp=self.llama_cpp)
-            except (AttributeError, KeyError, TypeError):
+                local_decoding(payload, llama_cpp=self.llama_cpp, initial=initial)
+            except (AttributeError, KeyError, IndexError, TypeError):
                 return 400, error
         try:
             headers = {'Authorization': 'Bearer ' + self.key} if self.key else {}
@@ -281,6 +306,8 @@ def main():
             settings = bounded_config(json.loads(config.read_text()), model)
             if local:
                 settings['providers']['openai']['timeout_seconds'] = 245
+                if args.llama_cpp:
+                    settings['providers']['openai']['tool_call_strategy'] = 'fallback'
             settings['providers']['openai']['base_url'] = f'http://127.0.0.1:{guard.server.server_port}/v1'
             config.write_text(json.dumps(settings))
             # The real provider credential stays in the parent guard process.
