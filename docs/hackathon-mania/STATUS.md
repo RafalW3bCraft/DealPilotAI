@@ -1,5 +1,11 @@
 # Hackathon Mania status
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+**Cortensor** reached local technical acceptance at package `a9555a2`. Two [CPU model runs](evidence/cortensor_local_2026-12-15.json) at `0576ef0` completed the actual OpenMinion lookup and quoted $12.50 for the sample lamp. The [judge package](submissions/cortensor/README.md) includes the original hosted demonstration with narration. Publication, entrant checks and submission are outstanding. [Deadline and channels](submissions/cortensor/RULES_AND_REQUIREMENTS.md)
+
+**Terminal 3** completed local dispatcher, recovery and component checks. The [attestation endpoint](evidence/terminal3_public_preflight_2026-12-15.json) still returned HTTP 400. The protected workflow remains disabled. See [activation requirements](submissions/terminal3/FINAL_RELEASE_GATE.md). These decisions supersede the earlier sponsor notes below.
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 Cortensor now has a narrated 2:09 judge video. Source `47a1f47` validates quote changes and conflicting SDK completion. Current-source local tests passed on both Python versions. The filmed inference retains its November provenance. Public links, entrant checks, destination and a new authorized provider run remain open. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)

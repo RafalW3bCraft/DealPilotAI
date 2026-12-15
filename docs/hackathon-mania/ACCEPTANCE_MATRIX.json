@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13T12:07:04.683869+00:00",
+  "updated_utc": "2026-12-15T19:43:51.072707+00:00",
   "baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -257,7 +257,7 @@
         "tests/security/test_cortensor_smoke_guard.py"
       ],
       "test_command": "python scripts/cortensor_model_smoke.py --live --env-file .env",
-      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published. 29 November local packaging verified19 artifact sizes/hashes and six source pins; offline PR draft/manifest prepared without new model calls. Original model evidence/video unchanged; controlling cutoff/dedicated PR destination/publication remain unverified. 12December: preserved historical real-run evidence; current reproduction package repaired for canonical requirements;96 pre-filelock-upgrade local tests,17 current artifact hashes and private video verified. No new inference or publication. Post-filelock upgrade:121 combined Cortensor/profile tests pass; all160 canonical installed pins match and pipcheck passes. No new model call. Original official GitBook confirms18December2026 Pacific deadline day; exact UTC cutoff and dedicated PR destination remain unverified. Final common-source regression:2585pass/7skip; two native skips separately pass with pinned toolchain. No new inference or public submission.",
+      "observed_result": "Source 87dddde: two consecutive real OpenMinion 0.1.22 / Featherless Qwen runs passed, three upstream calls each. Observed read-only catalog tool, strict JSON selection, completed/final_answer and authoritative 12.50 USD quote. Isolated sample catalog only; no production product or payment. Fresh pinned installation and all 96 focused checks passed; prior failed runs preserved. A third real sample run passed while recording a 110.8-second local review video on 00dd90d; the recording is not published. 29 November local packaging verified19 artifact sizes/hashes and six source pins; offline PR draft/manifest prepared without new model calls. Original model evidence/video unchanged; controlling cutoff/dedicated PR destination/publication remain unverified. 12December: preserved historical real-run evidence; current reproduction package repaired for canonical requirements;96 pre-filelock-upgrade local tests,17 current artifact hashes and private video verified. No new inference or publication. Post-filelock upgrade:121 combined Cortensor/profile tests pass; all160 canonical installed pins match and pipcheck passes. No new model call. Original official GitBook confirms18December2026 Pacific deadline day; exact UTC cutoff and dedicated PR destination remain unverified. Final common-source regression:2585pass/7skip; two native skips separately pass with pinned toolchain. No new inference or public submission. 15 December update: organizer confirms 19 December 07:59 UTC. See CORTENSOR-CURRENT-001 for local CPU verification on revised source.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
         "docs/hackathon-mania/CORTENSOR_RUNTIME.md",
@@ -1400,7 +1400,7 @@
       "integration": "cortensor",
       "requirement": "Revalidate current quoted catalog terms after SDK selection and require accepted finalization",
       "source_url": "https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5",
-      "status": "TESTED_MOCK",
+      "status": "TESTED_LIVE",
       "implementation_files": [
         "ai/tools.py",
         "integrations/cortensor/advisor.py",
@@ -1410,14 +1410,16 @@
         "tests/commerce/test_cortensor.py",
         "tests/integration/test_cortensor_sdk_contract.py"
       ],
-      "test_command": "See submissions/cortensor/FINAL_RELEASE_GATE.md",
-      "observed_result": "161 controlled tests passed on each supported interpreter; narrated historical execution verified locally.",
+      "test_command": "PYTHON_DOTENV_DISABLED=1 python scripts/cortensor_model_smoke.py --local-port 18943 --local-model Qwen/Qwen3-0.6B --llama-cpp",
+      "observed_result": "Two real CPU runs through OpenMinion 0.1.22, including a separate source export. Each had three matched responses, an actual catalog lookup, final_answer and TEST-LAMP at 12.50 USD in an isolated sample catalog. 199 controlled checks passed on Python 3.14.9 and in the judge ZIP on 3.13.5. Selected combined coverage was 89.97%. No new hosted request.",
       "evidence_paths": [
-        "docs/hackathon-mania/evidence/cortensor_release_2026-12-13.json"
+        "docs/hackathon-mania/evidence/cortensor_release_2026-12-13.json",
+        "docs/hackathon-mania/evidence/cortensor_local_2026-12-15.json",
+        "docs/hackathon-mania/submissions/cortensor/FINAL_RELEASE_GATE.md"
       ],
-      "verified_commit": "47a1f47012e5bbd7d89a390b6118a4f66eec1e9a",
-      "blocker": "Exact current source awaits a new approved real-model call and public links.",
-      "next_action": "Run one bounded authorized verification after operator approval."
+      "verified_commit": "0576ef09b0a9addbf5281a5425efd33b43e2fc48",
+      "blocker": "Publication, entrant checks and confirmed submission route remain open.",
+      "next_action": "Review source and film for publication and confirm entrant status in DoraHacks event 2418."
     },
     {
       "id": "TERMINAL3-CONSENT-001",
@@ -1450,18 +1452,20 @@
       "implementation_files": [
         "commerce/terminal3_dispatch.py",
         "migrations/019_terminal3_dispatch.sql",
-        "commerce/terminal3_consent.py"
+        "commerce/terminal3_consent.py",
+        "migrations/020_terminal3_unsent.sql"
       ],
       "test_files": [
         "tests/integration/test_terminal3_dispatch_postgres.py"
       ],
       "test_command": "See submissions/terminal3/LOCAL_ACCEPTANCE.md",
-      "observed_result": "49 PostgreSQL passes across dispatch, consent and fixed quotes. 97.98% combined coverage with a synthetic access and receipt verifier.",
+      "observed_result": "52 real PostgreSQL tests passed with a synthetic access and receipt verifier. Unsent expiry, uncertain delivery, receipt preservation, migration replay and disposable backup/restore verified. No remote protected check.",
       "evidence_paths": [
         "docs/hackathon-mania/submissions/terminal3/LOCAL_ACCEPTANCE.md",
-        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-15.json"
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-15.json",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-15.json"
       ],
-      "verified_commit": "249acf8fde374e698d613f5c0e5d115b5de74c4e",
+      "verified_commit": "6fd1dfde850c575fdc8d4b477f91b3efed5292c1",
       "blocker": "The public testnet returned HTTP 400 during TLS attestation. The live adapter requires a verified DID, scoped delegation, credit cap and trustworthy activity receipts.",
       "next_action": "Confirm supported TLS passthrough and provider binding and receipt semantics before enabling any live adapter."
     }

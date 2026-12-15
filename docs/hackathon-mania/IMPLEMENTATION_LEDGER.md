@@ -1,5 +1,13 @@
 # Implementation ledger
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+On `hackathon-mania`, `249acf8` added a PostgreSQL dispatch journal, locked consent rechecks, bounded agent credits and lookup-only reconciliation. See [migration 019 and recovery](submissions/terminal3/LOCAL_ACCEPTANCE.md). The controlled provider tests passed. No UI or worker initiates live calls.
+
+Cortensor `d66b4df` added isolated local inference and stricter verification of response identity and deadlines. `0576ef0` uses OpenMinion text tool calls in the explicit llama.cpp profile, constrains the envelope and reminds the model to copy the identifier exactly or abstain. The hosted profile keeps its existing request and time budgets. See [current release decision](submissions/cortensor/FINAL_RELEASE_GATE.md).
+
+Independent review identified two gaps. `c217bad` makes the current CPU evidence mandatory in the manifest. `c70a76b` distinguishes expired unsent checks from attempted requests and updates audited Rust pins. `6fd1dfd` preserves completed receipts and outstanding reservations across migration 020. The clean Cortensor ZIP is built from `a9555a2`.
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 Cortensor `47a1f47` checks terms against the same catalog read used to quote, including product version if available. Unrecognized explicit termination or canceled runs lose model attribution. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)

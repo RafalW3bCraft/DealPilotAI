@@ -1,5 +1,18 @@
 # Scoped production audit
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Finding | Severity | Boundary and evidence | Action and status |
+|---|---|---|---|
+| CT-15-01 | High for evidence quality | The inference guard previously accepted a reply with a model name different from the requested one. | The [guard](../../scripts/cortensor_model_smoke.py) rejects missing or different names. The parent requires an independently counted response per call and a clean child exit. [Controlled regression](../../tests/security/test_cortensor_smoke_guard.py) passed. A local alias does not authenticate model weights. |
+| CT-15-02 | Medium | Native calls can finish without a tool trace. A plausible catalog fallback can mask agent failure. | Require the registered callback, matching SKU, fresh quote and completed SDK status. The CPU profile limits requests, rejects redirects, and stops on interrupted inference. See the [run record](evidence/cortensor_local_2026-12-15.json). |
+| T3-15-01 | High | Retrying a protected check after an interrupted request could double-charge an agent. | [Dispatcher](../../commerce/terminal3_dispatch.py) serializes claims and holds unresolved credits. [PostgreSQL tests](../../tests/integration/test_terminal3_dispatch_postgres.py) exercise concurrent calls, withdrawal, mismatched evidence and restart. The provider adapter is still unverified. |
+| T3-15-02 | Release blocker | The public TLS attestation preflight [returned HTTP 400](evidence/terminal3_public_preflight_2026-12-15.json). | Keep credential use and protected dispatch disabled. Confirm a supported attested route and verify authority, credit limits and receipt lookup before live operation. |
+
+The changes are local. No hosted migration, payment, private-data transfer, deployment, grant or publication took place. The CLI uses an isolated sample catalog. The release check covers these modules only.
+
+Re-review confirmed both corrections. A missing CPU evidence row now fails package verification. Migration 020 releases only a proven unsent claim. Attempted checks remain held after expiry. The patched [Rust and Node review](submissions/terminal3/LOCAL_ACCEPTANCE.md#build-and-dependency-review-on-15-december) found no remaining known advisories in the audited dependencies. The [SDK warning](submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers) remains open.
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 Cloud Run reports `dealpilotai-staging-00044-ber` serving 100% of traffic. HTTPS health timed out from the verification environment after seven seconds. The two new local code commits have no hosted acceptance. Site consent, the private procurement component and the narrated SDK demonstration do not enable payments. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md) · [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)

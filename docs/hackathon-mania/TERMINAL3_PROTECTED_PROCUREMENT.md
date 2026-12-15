@@ -171,11 +171,12 @@ sanitized November 29 diagnostic is HTTP 400, request ID
 4. Resolve accepted confidential transport; recheck actual identity, exact
    contract version/descriptor, member/org permissions, expiry and revocation
    before execution. Verify deployed code/ABI/map ownership independently.
-5. Finish a durable dispatcher with atomic idempotency/quota claims, explicit
-   unknown outcomes, no automatic retry after an ambiguous paid SDK call, receipt
-   provenance and restart recovery. Recheck session, quote/catalog and permissions
-   before applying a result. The current helper/component/inspector do not
-   implement this dispatcher, authorize payments or change fulfillment state.
+5. Bind the [internal dispatcher](../../commerce/terminal3_dispatch.py) to a
+   genuine attested adapter. The PostgreSQL journal now reserves the maximum cost
+   and resolves ambiguous outcomes by lookup. Verify the provider can bind a
+   receipt to the same request, contract, identity, credit cap and quote.
+   The controlled adapter exercises local behavior only.
+   [Migration, rollback and recovery](submissions/terminal3/LOCAL_ACCEPTANCE.md)
 6. Run a genuinely useful permitted agent check and recommendation using authentic
    merchant data. Retain sanitized request/response/usage and revocation/denial
    evidence, then review hosted activation, UI, operations and reproducibility.

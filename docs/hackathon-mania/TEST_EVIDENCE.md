@@ -1,5 +1,21 @@
 # Test evidence
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Check | Observed result |
+|---|---|
+| Repository regression, CPython 3.14.9 | `PYTHON_DOTENV_DISABLED=1 python -m pytest -q` with JUnit output, separate disposable PostgreSQL 17 databases, pinned Reactive library and Node configured. Exit 0. **2,673 passed, 5 skipped, 12 warnings** in 1,424.79 seconds, including 105 browser cases. The run began at `d66b4df` before final fixes. Its result is for that collection, not exact-candidate CI. |
+| Skips | Opt-in Aevum, BCH, Cortensor echo, Reactive and Telegraph checks. The isolated echo subsequently passed in the focused suite. No transaction, provider eligibility or deployment follows from these tests. |
+| Final Cortensor checks | [Reproduction command](submissions/cortensor/FINAL_RELEASE_GATE.md#reproduce-the-technical-verification) exited 0 on Python 3.14.9 with 199 passed, six warnings and 89.97% combined coverage of the advisor and tools. The clean ZIP from `a9555a2` passed 199 on Python 3.13.5 in 30.89 seconds. The first draft had omitted a smoke-test fixture dependency. The final ZIP contains it and passed Gitleaks, 115 local link checks and 65 artifact checks. The private original brings the maintainer check to 66. |
+| Actual local inference | [Two independent CLI processes](evidence/cortensor_local_2026-12-15.json) at `0576ef0` shared a loopback CPU model server. OpenMinion 0.1.22 issued three requests per successful run, executed the catalog tool and selected TEST-LAMP. Both exited 0 with an application-calculated $12.50 quote. A separate, earlier failed attempt reached the length limit with no lookup. No paid requests in this verification. |
+| Terminal 3, final source | [PostgreSQL command](submissions/terminal3/LOCAL_ACCEPTANCE.md#reproduce-the-local-consent-checks) exited 0 on `6fd1dfd` with 52 passed in 32.15 seconds and 98.10% combined coverage. Isolated dump and restore preserved all compared rows. The adapter used controlled responses. |
+| Component and SDK | [Commands](TERMINAL3_PROTECTED_PROCUREMENT.md#build-and-reproduce-locally) exited 0. Node 22.23.5 passed 54 tests, Rust 1.91.1 passed 16 native tests, formatting, Clippy, locked release build, wasm-tools 1.240.0 validation and decoded capability checks. [Patched lock and rebuild](evidence/terminal3_candidate_2026-12-15.json) · [Real HTTP 400 preflight](evidence/terminal3_public_preflight_2026-12-15.json). |
+| Consistency and advisories | `python -m pip check` passed on both interpreter profiles. `python -m pip_audit --strict --no-deps --disable-pip -r requirements.txt` found zero known vulnerabilities across 160 pins. `npm audit --prefix integrations/terminal3 --audit-level=low` reported zero. Cargo Audit 0.23.0 first flagged three serde_json advisories and three yanked serde dependencies. Locked updates and a repeat against the same database cleared all six findings. |
+
+The final compile, Ruff and whitespace checks passed. A strict Gitleaks directory scan of the 54 touched files exited 1 on seven pre-existing matches in this historical ledger. Comparison against `142cc42` found no new matches. The standalone judge archive scan exited 0.
+
+Independent review caught an unchecked model alias, a missing required manifest entry and an unattempted check that could have held credits indefinitely. Regression tests cover all three and the final review accepted the corrections. The SDK SQLite cleanup warning has a [minimal reproduction](submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers). No hosted privileges, published links or submissions were created.
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 Python 3.13.5 (fresh projected dependency installation) and Python 3.14.9 each passed 161 selected Cortensor/AI tests. The cases include loopback SDK contracts and a real local echo runtime. The real-provider evidence remains dated 27 November. Full MP4 audio/video decode and Chromium playback/seek passed. [Evidence](evidence/cortensor_release_2026-12-13.json)

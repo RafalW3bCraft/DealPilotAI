@@ -1,5 +1,10 @@
 # Current blockers
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+* **Cortensor.** Real model verification on current source now passes without a paid account. Before 19 December at 07:59 UTC, confirm signed-in registration and participation, whether an event Build already exists, and the organizer’s dedicated PR target. The anonymous browser hit human verification. Approve exact source/video publication, verify anonymous access, then approve the actual entry. [Release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+* **Terminal 3.** The credential-free 15 December preflight returned HTTP 400. Obtain a vendor-supported attested route and verify the site-to-DID binding, protected adapter, delegation, component ACLs and credit limits. Then collect authorized allow/deny and revocation evidence, pilot activity and a real video. [Release decision](submissions/terminal3/FINAL_RELEASE_GATE.md)
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 Cortensor needs a specifically approved current-source inference, judge-accessible release, entrant registration/participation checks and organizer PR destination. The organizer confirms 18 December Pacific. The anonymous portal presented a human-verification page. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)

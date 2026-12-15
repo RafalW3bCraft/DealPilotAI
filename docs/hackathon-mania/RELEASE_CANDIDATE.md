@@ -1,5 +1,14 @@
 # Release candidates and deployed staging
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Scope | Local source | Verification |
+|---|---|---|
+| Cortensor | Runtime `0576ef09b0a9addbf5281a5425efd33b43e2fc48`, package `a9555a2c4e69bc1cfa2815abee9c31bcbb3b6f4a` | [Two real CPU runs](evidence/cortensor_local_2026-12-15.json), narrated historical film and [judge guide](submissions/cortensor/JUDGE_GUIDE.md). Private ZIP `DealPilotAI-Cortensor-a9555a2c4e.zip`, SHA-256 `93e8a6fa2a69c53d198a9511c932101a23767992be278c6de57236666ba1a92a`. |
+| Terminal 3 | Component and dispatcher `c70a76b92550b5474f2fd14cd9fb676f721eb809`, receipt tests `6fd1dfde850c575fdc8d4b477f91b3efed5292c1` | [WASI, Node, PostgreSQL and restore record](evidence/terminal3_candidate_2026-12-15.json). No protected execution. |
+
+No exact-candidate remote CI, release, publication or deployment is claimed. These are independent local decisions on `hackathon-mania`.
+
 ## 13 December sponsor review
 
 Cortensor application candidate `47a1f47`. Terminal 3 consent candidate `ef29ff4` with reviewed SDK dependency fix `69e9e07`. CI definition `b4507a0`. Local checks and submitted revisions are tracked separately in the [submission dashboard](SUBMISSION_DASHBOARD.md). The hosted staging revision is still `00044-ber`; these changes have no hosted acceptance.

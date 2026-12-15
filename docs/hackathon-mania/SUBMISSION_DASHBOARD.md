@@ -1,5 +1,12 @@
 # Submission dashboard
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Entry | Timing | Code and evidence | Submission |
+|---|---|---|---|
+| [Cortensor #5](submissions/cortensor/README.md) | [19 December 07:59 UTC](https://x.com/cortensor/status/2132728014001881289) | Two genuine local Qwen runs, OpenMinion 0.1.22. Narrated 2:09 historical hosted run. Judge ZIP verified. | Local package ready. Signed-in participation, PR destination and publication approval outstanding. No submission confirmation. |
+| [Terminal 3](submissions/terminal3/README.md) | Entrant copy gives 24 December 15:59 UTC, pending portal check | Account provisioning recorded. Local component and dispatch verified. Attestation HTTP 400. | Blocked on protected invocation, adoption, visibility and video. No submission confirmation. |
+
 ## Cortensor and Terminal 3 — 13 December 2026 UTC
 
 | Entry | Source and demo | External gates | Decision |
