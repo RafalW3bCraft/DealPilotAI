@@ -302,18 +302,29 @@ def test_expiry_after_attempt_never_releases_uncertain_credits(ready):
     assert len(adapter.calls) == 1
 
 
-def test_legacy_unresolved_claim_survives_the_unsent_migration(postgres_inventory):
+def test_legacy_unresolved_claim_and_receipt_survive_the_unsent_migration(postgres_inventory):
     from pathlib import Path
     from sqlalchemy.exc import IntegrityError
     from commerce.terminal3_consent import _migrate
 
-    directory, _, service = postgres_inventory
+    directory, catalog, service = postgres_inventory
     engine = directory.engine
     migrate_consents(engine)
     migration = Path(__file__).resolve().parents[2] / 'migrations/019_terminal3_dispatch.sql'
     _migrate(engine, migration, 19, 'terminal3_dispatch')
-    quote = consent(QuoteConsents(service, agent_did=AGENT), 'sku-1')
+    catalog.create('merchant', product(sku='SECOND'))
+    gate = QuoteConsents(service, agent_did=AGENT)
+    quote = consent(gate, 'sku-1')
+    completed = consent(gate, 'second')
     with engine.begin() as conn:
+        conn.execute(text("""
+            INSERT INTO terminal3_dispatch
+                (quote_id, request_id, agent_did, commitment, binding_digest, claimed_at, expires_at, reserved,
+                 charged, recorded_at, evidence_digest, allowed)
+            SELECT quote_id, :request, agent_did, commitment, :binding, consented_at, expires_at, 3,
+                   2, consented_at, :digest, FALSE
+            FROM terminal3_quote_consents WHERE quote_id=:quote
+        """), dict(request='c' * 32, binding='b' * 64, digest='e' * 64, quote=completed))
         conn.execute(text("""
             INSERT INTO terminal3_dispatch
                 (quote_id, request_id, agent_did, commitment, binding_digest, claimed_at, expires_at, reserved)
@@ -323,9 +334,11 @@ def test_legacy_unresolved_claim_survives_the_unsent_migration(postgres_inventor
     migrate_dispatch(engine)
     migrate_dispatch(engine)
     with engine.connect() as conn:
-        assert conn.execute(text('SELECT charged, expired_unsent, reserved FROM terminal3_dispatch')).one() == (
-            None, False, 3)
+        assert conn.execute(text("""
+            SELECT charged, expired_unsent, reserved, evidence_digest, allowed
+            FROM terminal3_dispatch ORDER BY request_id
+        """)).all() == [(None, False, 3, None, None), (2, False, 3, 'e' * 64, False)]
     for invalid in ('expired_unsent=TRUE', 'charged=0, recorded_at=expires_at',
                     'expired_unsent=TRUE, charged=0, recorded_at=claimed_at'):
         with pytest.raises(IntegrityError), engine.begin() as conn:
-            conn.execute(text('UPDATE terminal3_dispatch SET ' + invalid))
+            conn.execute(text('UPDATE terminal3_dispatch SET ' + invalid + ' WHERE charged IS NULL'))
