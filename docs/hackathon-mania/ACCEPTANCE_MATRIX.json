@@ -1440,6 +1440,30 @@
       "verified_commit": "ef29ff4afc5ed74af0f1f1598ed6453d9fecbe89",
       "blocker": "Attested route, verified site-to-DID binding, scoped delegation and protected runtime outstanding.",
       "next_action": "Obtain supported attested provider route and reviewed deployment/credit scope."
+    },
+    {
+      "id": "TERMINAL3-DISPATCH-001",
+      "integration": "terminal3",
+      "requirement": "Bound private quote checks and reconcile uncertain outcomes without redispatch",
+      "source_url": "https://docs.terminal3.io/developers/adk/get-started/quickstart",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/terminal3_dispatch.py",
+        "migrations/019_terminal3_dispatch.sql",
+        "commerce/terminal3_consent.py"
+      ],
+      "test_files": [
+        "tests/integration/test_terminal3_dispatch_postgres.py"
+      ],
+      "test_command": "See submissions/terminal3/LOCAL_ACCEPTANCE.md",
+      "observed_result": "49 PostgreSQL passes across dispatch, consent and fixed quotes. 97.98% combined coverage with a synthetic access and receipt verifier.",
+      "evidence_paths": [
+        "docs/hackathon-mania/submissions/terminal3/LOCAL_ACCEPTANCE.md",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-15.json"
+      ],
+      "verified_commit": "249acf8fde374e698d613f5c0e5d115b5de74c4e",
+      "blocker": "The public testnet returned HTTP 400 during TLS attestation. The live adapter requires a verified DID, scoped delegation, credit cap and trustworthy activity receipts.",
+      "next_action": "Confirm supported TLS passthrough and provider binding and receipt semantics before enabling any live adapter."
     }
   ],
   "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c"

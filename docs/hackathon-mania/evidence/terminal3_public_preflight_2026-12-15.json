@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "2026-12-15T18:59:11Z",
+  "method": "Credential-free HTTPS GET with fresh 32-byte nonce; no redirect",
+  "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/status",
+  "http_status": 400,
+  "expected_error": "tls-attestation is answered only over TLS",
+  "request_id": "9dd15915-c16b-4ffb-9b8a-8f41fe38cc71",
+  "hardware_attestation_verified": false,
+  "protected_invocations": 0,
+  "sdk_release_reviewed": "https://registry.npmjs.org/@terminal3%2ft3n-sdk/5.48.0",
+  "release_notes": "The distributed SDK still describes TLS termination at the load balancer pending passthrough. This credential-free check used the documented public endpoint directly."
+}
