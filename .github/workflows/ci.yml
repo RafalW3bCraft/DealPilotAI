@@ -206,6 +206,9 @@ jobs:
   test:
     name: Python ${{ matrix.python-version }} checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     strategy:
       fail-fast: false
       matrix:
@@ -331,7 +334,11 @@ jobs:
           --junitxml=t3-procurement-junit.xml
 
       - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          # Authenticate owner and PR commit lookups on shared GitHub runners.
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
 
       - name: Upload test artifacts
         if: always()
