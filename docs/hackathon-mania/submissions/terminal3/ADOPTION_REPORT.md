@@ -12,4 +12,6 @@
 
 For each approved pilot, agree on purpose, access, retention, support and withdrawal first. Keep the participant mapping in a restricted system. Public evidence should show aggregate counts with a clear reporting window. Exclude staff, synthetic records, failed onboarding, duplicate requests and internal tests. Do not infer credits from a local cap. An unavailable measurement stays unavailable.
 
+The [reconciliation procedure](MEASUREMENT.md) checks private application and provider extracts against one another. No genuine matched exports have been supplied. Its test records and the two comparisons in the [film](assets/DealPilotAI-Terminal3.mp4) are excluded from every metric.
+
 [Pilot procedure](PILOT_AND_ADOPTION.md) · [Visibility plan](VISIBILITY_PLAN.md)

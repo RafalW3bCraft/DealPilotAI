@@ -1,5 +1,9 @@
 # Release candidates and deployed staging
 
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+Local source `8491b18f98c4a22ffcd6e830504fa3f89d0f8aaf` pairs the [compiled comparison tests](submissions/terminal3/TEST_REPORT.md) with a [narrated walkthrough](submissions/terminal3/DEMO_SCRIPT.md). No hosted image, protected invocation, remote CI, grant submission or release approval accompanied this candidate.
+
 ## 16 December 2026 UTC — Terminal 3 review
 
 Source `000b3b9d349de5e0b94b39006aa4c9289e8852a1` on `hackathon-mania` is a local, default-off candidate. [Evidence](evidence/terminal3_candidate_2026-12-16.json) covers PostgreSQL, browser, Node and Rust verification. An existing staging health response cannot identify the candidate. This pass created no new image, hosted revision, migration or remote CI run. On rollback disable callers and preserve the consent and dispatch journals for read-only recovery.

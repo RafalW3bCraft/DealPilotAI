@@ -6,6 +6,7 @@
 | 16 December, 05:53 UTC | The Singapore HTTPS attestation request returned HTTP 400 with “tls-attestation is answered only over TLS”. | [Public diagnostics](../../evidence/terminal3_public_preflight_2026-12-16.json) |
 | 16 December, 06:11 UTC | The signed manifest verified at version 1795750395 with three pinned peers and one allowed RTMR1 measurement. | Same diagnostic file |
 | 16 December, 06:15 UTC | The separate official SDK read exited 1 at `attested_read_failed`. Endpoint identity and cluster membership remain unverified. | [Probe source](../../../../integrations/terminal3/preflight.mjs) |
+| 16 December, 06:57 UTC | The credential-free SDK probe again loaded manifest 1795750395 and stopped at `attested_read_failed` with exit 1. | [Recorded probe](../../evidence/terminal3_local_workflow_2026-12-16.json) |
 
 The last check passed no credential, signed no transaction and made no protected invocation. A valid manifest identifies acceptable trust anchors. A connection still needs independent proof that the live server meets them.
 

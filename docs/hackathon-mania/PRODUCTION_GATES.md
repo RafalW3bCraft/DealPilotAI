@@ -1,5 +1,9 @@
 # Production and submission gates
 
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+The [local component and database checks](evidence/terminal3_local_workflow_2026-12-16.json) passed with synthetic permissions. No production or pilot gate changed. The [release checklist](submissions/terminal3/FINAL_RELEASE_GATE.md) requires real identity, enforcement, recovery and usage evidence before a public claim.
+
 ## 16 December 2026 UTC — Terminal 3 review
 
 Local consent is tested and disabled by default. A change to the review flag alone cannot invoke the provider. [Deployment gates](submissions/terminal3/FINAL_RELEASE_GATE.md) remain closed for confidential data, agent dispatch, credit spending, hosted activation, public demonstration and submission. The local backup exercise does not certify hosted recovery. No payment flow was enabled.

@@ -10,6 +10,6 @@ Unsent. Use the official developer group or the support channel linked in the [T
 > 2. For a private org-owned agent, how can we enforce a per-call credit ceiling and recover an authenticated cost and decision for one request after a timeout? Is there a supported idempotency or receipt lookup field?
 > 3. Does a member grant support exact version matching with `=0.1.0`, an explicit empty allowed-host list and a check-only validity window? How can we confirm effective organization permissions including role-derived grants?
 
-[Latest checks](../../evidence/terminal3_public_preflight_2026-12-16.json) · [15 December](../../evidence/terminal3_public_preflight_2026-12-15.json) · [13 December](../../evidence/terminal3_public_preflight_2026-12-13.json) · [12 December SDK comparison](../../evidence/terminal3_confidential_transport_research_2026-12-12.json)
+[06:57 SDK retry](../../evidence/terminal3_local_workflow_2026-12-16.json) · [Initial diagnostics](../../evidence/terminal3_public_preflight_2026-12-16.json) · [15 December](../../evidence/terminal3_public_preflight_2026-12-15.json) · [13 December](../../evidence/terminal3_public_preflight_2026-12-13.json) · [12 December SDK comparison](../../evidence/terminal3_confidential_transport_research_2026-12-12.json)
 
 Keep keys, DID lists, browser data, OAuth responses, budget values and raw application logs out of support messages. A response suggesting a different endpoint needs independent confirmation in official documentation before any credentialed use.

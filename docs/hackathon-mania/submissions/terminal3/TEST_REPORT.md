@@ -1,6 +1,16 @@
 # Terminal 3 local test report
 
-**16 December 2026 UTC · `hackathon-mania` · `000b3b9d349de5e0b94b39006aa4c9289e8852a1`**
+## 16 December 2026 · Local workflow at `8491b18`
+
+**123 passed, no skips or failures** in 66.72 seconds with Python 3.14.9, PostgreSQL 17, Chromium and Wasmtime 51.0.0. Combined line and branch coverage was 98.70% for the five modules below, above the 85% threshold. The [run record](../../evidence/terminal3_local_workflow_2026-12-16.json) includes both observed decisions and media checksums. This focused rerun overlaps the earlier scope.
+
+- The held quote, consent, database and release Wasm were real local implementations. The test host supplied identities, permissions, in-memory policy storage and synthetic receipts. For a USD 12.50 quote, the two independent limits of 1,250 and 1,249 cents yielded true and false. The test asserted withdrawal, denial, policy deletion, no order and unchanged unpaid status. A modified binary failed before loading.
+- The [adoption checker](MEASUREMENT.md) passed synthetic cases for duplication, evidence conflicts, ineligible cohorts, measurement consent and privacy. There were no independent pilot extracts.
+- A fresh export of the component at `8491b18` rebuilt byte for byte with offline locked dependencies. Wasm validation, decoded interface comparison and the import and export allowlist passed. A separate Node 22.23.5 rerun passed 79 tests with zero skips, 94.92% lines and 91.12% branches using controlled provider exchanges.
+- Python compilation, repository Ruff checks, pip consistency and staged source secret scan passed. The new CI step requires three executed component tests on Python 3.14. Remote CI has not run on this change.
+- The 91.4-second narrated edit decoded completely. Chromium loaded 30 English cues, sought to the final line and played it with captions. The edited footage does not show remote execution.
+
+## Earlier verification at `000b3b9d349de5e0b94b39006aa4c9289e8852a1`
 
 | Scope | Result | Interpretation |
 |---|---|---|
@@ -20,7 +30,7 @@ The first minimal export omitted the transport test file. With all three Node su
 
 ## Reproduce from the repository root
 
-Use the [project setup](../../../../README.md), repository development dependencies, Chromium and a **disposable** PostgreSQL database named `dealpilot_test`. Configure `TEST_POSTGRES_URL` through the test environment only. Absent storage skips database cases. Reject a run with skips as proof of these checks.
+Use the [project setup](../../../../README.md), repository development dependencies, Chromium and a **disposable** PostgreSQL database named `dealpilot_test`. Configure `TEST_POSTGRES_URL` through the test environment only. Absent storage skips database cases. Reject a run with skips as proof of these checks. For the compiled cases use Linux x86-64, Python 3.14, Rust 1.91.1 with the wasm32-wasip2 target and a clean build directory. The pinned wheel is test-only. Keep the expected component digest fixed during verification.
 
 ```sh
 python -m compileall -q ai commerce core integrations paypal_checkout scripts tests web
@@ -28,9 +38,13 @@ python -m ruff check .
 python -m pip check
 node --check static/js/platform.js
 bash -n scripts/build_terminal3_component.sh
+export CARGO_TARGET_DIR="$(mktemp -d)"
+bash scripts/build_terminal3_component.sh
+export T3_TEST_WASM="$CARGO_TARGET_DIR/wasm32-wasip2/release/dealpilot_procurement_vault.wasm"
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r tests/integration/terminal3-wasmtime.txt
 PYTHON_DOTENV_DISABLED=1 python -m pytest -q \
   tests/integration/test_terminal3*postgres.py tests/e2e/test_terminal3_review.py \
-  tests/security/test_t3_component_capabilities.py tests/commerce/test_terminal3.py \
+  tests/security/test_t3_component_capabilities.py tests/commerce/test_terminal3*.py --cov=scripts.terminal3_adoption \
   --cov=web.terminal3_review --cov=commerce.terminal3_consent \
   --cov=commerce.terminal3_procurement --cov=commerce.terminal3_dispatch \
   --cov-branch --cov-report=term-missing --cov-fail-under=85

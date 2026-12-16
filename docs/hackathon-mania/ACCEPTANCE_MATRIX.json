@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T06:28:07.201260+00:00",
+  "updated_utc": "2026-12-16T09:29:50.856413+00:00",
   "baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -300,7 +300,7 @@
         "tests/commerce/terminal3_owner.test.mjs"
       ],
       "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
-      "observed_result": "Actual org and private agent provisioning recorded separately. Local owner-session and narrow delegation controls tested. Signed manifest 1795750395 verified on 16 December. HTTPS attestation returned 400 and the SDK attested read failed. No protected decision.",
+      "observed_result": "Actual org and private agent provisioning recorded separately. Local owner-session and narrow delegation controls tested. Signed manifest 1795750395 verified on 16 December. HTTPS attestation returned 400 and the SDK attested read failed. No protected decision. The credential-free 06:57 UTC SDK read failed before authentication.",
       "evidence_paths": [
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
@@ -311,7 +311,8 @@
         "docs/hackathon-mania/evidence/terminal3_confidential_transport_research_2026-12-12.json",
         "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
         "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
-        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+        "docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json"
       ],
       "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "Attested route, verified owner link, component deployment and effective grants, authenticated cost and decision recovery, approved credits and genuine adoption.",
@@ -1497,6 +1498,52 @@
       "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "The public testnet returned HTTP 400 during TLS attestation. The live adapter requires a verified DID, scoped delegation, credit cap and trustworthy activity receipts.",
       "next_action": "Confirm supported TLS passthrough and provider binding and receipt semantics before enabling any live adapter."
+    },
+    {
+      "id": "TERMINAL3-WASM-JOURNEY-001",
+      "integration": "terminal3",
+      "requirement": "Evaluate one held quote through the compiled private component on a controlled host",
+      "source_url": "https://terminal3.io/products/agent-developer-kit",
+      "status": "TESTED_MOCK",
+      "implementation_files": [
+        "commerce/terminal3_dispatch.py",
+        "integrations/terminal3/procurement-vault/src/lib.rs",
+        "scripts/build_terminal3_component.sh"
+      ],
+      "test_files": [
+        "tests/integration/test_terminal3_component_postgres.py"
+      ],
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "Unmodified local release binary in Wasmtime. Both decisions, retry, revocation, withdrawal and deletion passed against disposable PostgreSQL. A changed binary was refused. Synthetic host only.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
+      ],
+      "verified_commit": "8491b18f98c4a22ffcd6e830504fa3f89d0f8aaf",
+      "blocker": "No protected Testnet invocation or provider receipt.",
+      "next_action": "Validate the registered component and reproduce the decisions after attestation and authorized grants."
+    },
+    {
+      "id": "TERMINAL3-ADOPTION-001",
+      "integration": "terminal3",
+      "requirement": "Reconcile external participant usage with independently authenticated activity and credit records",
+      "source_url": "https://dorahacks.io/hackathon/t3-build-scale-grant/detail",
+      "status": "BLOCKED",
+      "implementation_files": [
+        "scripts/terminal3_adoption.py"
+      ],
+      "test_files": [
+        "tests/commerce/test_terminal3_adoption.py"
+      ],
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "The offline checker passed synthetic tests. No matched external records were available. All genuine adoption metrics remain unmeasured.",
+      "evidence_paths": [
+        "docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/MEASUREMENT.md"
+      ],
+      "verified_commit": "8491b18f98c4a22ffcd6e830504fa3f89d0f8aaf",
+      "blocker": "Missing consented pilot records, attributable sponsor usage and authenticated costs.",
+      "next_action": "After protected acceptance, run an approved pilot and independently review both restricted extracts before publication."
     }
   ],
   "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c"

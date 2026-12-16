@@ -1,5 +1,9 @@
 # Hackathon Mania status
 
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+At `8491b18` the compiled component evaluated both sides of a $12.50 quote on a synthetic host. [Watch the 91-second local film](submissions/terminal3/assets/DealPilotAI-Terminal3.mp4). Protected Testnet execution remains blocked by failed TLS attestation and unverified authority and cost controls. [Adoption](submissions/terminal3/ADOPTION_REPORT.md) remains unmeasured.
+
 ## 16 December 2026 UTC — Terminal 3 review
 
 Terminal 3 source `7db58de` with inspector follow-up `000b3b9` adds buyer review and withdrawal, a scoped owner-session inspector, a guarded dispatch step and a reproducible WASI build. [Review the browser journey](submissions/terminal3/README.md). The signed manifest verified. The [public TLS check](evidence/terminal3_public_preflight_2026-12-16.json) failed before any protected operation. Hosted use and grant submission remain blocked.

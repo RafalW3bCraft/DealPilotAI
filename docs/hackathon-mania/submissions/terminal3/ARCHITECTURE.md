@@ -15,7 +15,7 @@ flowchart TD
     H -. Authenticated receipt required .-> I[Reconcile and recheck before showing answer]
 ```
 
-**Solid paths** run in the local review configuration. **Dotted paths** require provider integration. The dispatcher, grant validator and private component have separate controlled tests. The website never starts an invocation.
+**Solid paths** run in the local review configuration. **Dotted paths** require provider integration. The [compiled component test](../../../../tests/integration/test_terminal3_component_postgres.py) joins local Flask consent, PostgreSQL dispatch and the actual guest binary. It supplies synthetic host permissions and receipts. The SDK grant validator has separate controlled tests. The website never starts an invocation.
 
 | Boundary | Invariant | Code |
 |---|---|---|

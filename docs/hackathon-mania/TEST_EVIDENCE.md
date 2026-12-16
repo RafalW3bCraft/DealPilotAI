@@ -1,5 +1,9 @@
 # Test evidence
 
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+The [focused suite](submissions/terminal3/TEST_REPORT.md) at `8491b18` passed 123 tests with zero skips and 98.70% combined coverage over five modules. All 79 Node tests passed again and a clean export reproduced the same binary. The [record](evidence/terminal3_local_workflow_2026-12-16.json) includes two compiled local decisions, the failed 06:57 UTC SDK check and the verified film, captions and narration. The earlier 87 tests overlap this run.
+
 ## 16 December 2026 UTC — Terminal 3 review
 
 [Source verification](evidence/terminal3_candidate_2026-12-16.json) at `000b3b9d349de5e0b94b39006aa4c9289e8852a1` passed 87 Python cases, 79 Node cases in each of two environments and 16 native Rust cases in distinct suites. Combined line and branch coverage was 98.81% in the four selected Python modules. Two remapped builds were identical. A separate PostgreSQL 17 restore drill preserved all checked data. [Exact reproduction and preview](submissions/terminal3/TEST_REPORT.md). The [SDK preflight](evidence/terminal3_public_preflight_2026-12-16.json) failed before protected execution.
