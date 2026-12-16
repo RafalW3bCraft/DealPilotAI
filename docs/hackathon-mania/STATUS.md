@@ -1,5 +1,9 @@
 # Hackathon Mania status
 
+## 16 December 2026 UTC — Terminal 3 submitted by operator confirmation
+
+The operator reports submitting the Build after posting the [demonstration](https://www.youtube.com/watch?v=cdweoJ5uLMU) and [X announcement](https://x.com/ArtHQ369/status/2133167758171054542). The exact entry and organizer acceptance remain unverified. [CI for the reviewed source](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/49786173838) passed all eight jobs. Protected execution, pilot use and engagement counts remain unverified. [Cortensor is the next deadline](SUBMISSION_DASHBOARD.md).
+
 ## 16 December 2026 UTC — Terminal 3 public review
 
 [Public video and source](submissions/terminal3/README.md) verified for the local demonstration. [Activity review](submissions/terminal3/MEASUREMENT.md) at `90bc8cf` passed 97 Node tests. The operator confirms no pilot or social post yet and a video-host field. [Upload materials](submissions/terminal3/VIDEO_UPLOAD.md) and [form copy](submissions/terminal3/SUBMISSION_FORM.md) are available. Attested execution remains blocked.
