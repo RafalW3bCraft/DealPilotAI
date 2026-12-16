@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T19:43:51.072707+00:00",
+  "updated_utc": "2026-12-16T06:28:07.201260+00:00",
   "baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -290,13 +290,17 @@
         "scripts/terminal3_inspect.mjs",
         "commerce/terminal3_procurement.py",
         "integrations/terminal3/procurement-vault/src/lib.rs",
-        "integrations/terminal3/procurement-vault/wit/world.wit"
+        "integrations/terminal3/procurement-vault/wit/world.wit",
+        "integrations/terminal3/member_delegation.mjs",
+        "integrations/terminal3/owner_session.mjs",
+        "integrations/terminal3/preflight.mjs"
       ],
       "test_files": [
-        "tests/commerce/terminal3_sdk.test.mjs"
+        "tests/commerce/terminal3_sdk.test.mjs",
+        "tests/commerce/terminal3_owner.test.mjs"
       ],
-      "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "Genuine SDK5.44.1 Testnet authentication confirmed supplied DID as developer identity; membership initially empty. Created one DealPilotAI org and one private procurement agent, verified admin/roster/private card in fresh authenticated sessions. One-time agent credential saved privately. No credit transfer, delegation or business protected workflow/adoption. Stateless boundary34 synthetic tests and exact-source CI pass. New quote-bound private procurement Rust/WASI component and owner-only held-quote preparation pass local synthetic-host/actual-PG tests; no deployed protected agent run. Default CLI refuses ordinary TLS. 12December credential-free official attestation returns400 before verification; installed SDK/client match integrity-verified official registry sources that document ALB termination pending passthrough.51 synthetic SDK checks pass; not a protected execution.",
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "Actual org and private agent provisioning recorded separately. Local owner-session and narrow delegation controls tested. Signed manifest 1795750395 verified on 16 December. HTTPS attestation returned 400 and the SDK attested read failed. No protected decision.",
       "evidence_paths": [
         "docs/hackathon-mania/ELIGIBILITY_MATRIX.md",
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
@@ -304,11 +308,14 @@
         "docs/hackathon-mania/evidence/terminal3_public_trust_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_provisioning_2026-11-28.json",
         "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json",
-        "docs/hackathon-mania/evidence/terminal3_confidential_transport_research_2026-12-12.json"
+        "docs/hackathon-mania/evidence/terminal3_confidential_transport_research_2026-12-12.json",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
       ],
-      "verified_commit": "",
-      "blocker": "Accepted confidential transport is unavailable (fresh keyless HTTP400); exact contract deployment/ACL/ABI, website-DID consent, narrow grants/credit approval, durable dispatcher/recovery and real useful protected/adoption evidence remain.",
-      "next_action": "Finish reviewed durable execution and identity mapping; obtain accepted official attested endpoint and concrete deployment/grant/credit approvals before a genuine agent run."
+      "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
+      "blocker": "Attested route, verified owner link, component deployment and effective grants, authenticated cost and decision recovery, approved credits and genuine adoption.",
+      "next_action": "Confirm provider support for end-to-enclave TLS, exact effective grant scope and bounded recoverable execution. Keep hosted use off."
     },
     {
       "id": "REACTIVE-LOOP-001",
@@ -1102,21 +1109,25 @@
         "integrations/terminal3/confidential_transport.mjs",
         "integrations/terminal3/manifest_fetch.mjs",
         "integrations/terminal3/manifest_loader.mjs",
-        "integrations/terminal3/manifest_worker.mjs"
+        "integrations/terminal3/manifest_worker.mjs",
+        "integrations/terminal3/preflight.mjs"
       ],
       "test_files": [
         "tests/commerce/terminal3_sdk.test.mjs",
         "tests/commerce/terminal3_transport.test.mjs"
       ],
-      "test_command": "npm test --prefix integrations/terminal3",
-      "observed_result": "New default CLI requires official TLS-key attestation before relaying the agent key. Signed-manifest floor and killable credential-free worker,64KiB body cap, Node-only fixed endpoint.51 Node tests97.24%, independent review. Actual keyless endpoint attestation remains unavailable; no credentialed discovery or protected invocation.",
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "79 controlled Node tests passed in a checkout and a clean archive. Public manifest verified, SDK attested status read failed. No private credential sent.",
       "evidence_paths": [
         "docs/hackathon-mania/TERMINAL3_SDK_READS.md",
         "docs/hackathon-mania/evidence/terminal3_sdk_reads_2026-11-28.json",
         "docs/hackathon-mania/evidence/access_cleanup_2026-11-28.json",
-        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
       ],
-      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+      "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "Actual org/agent DIDs now exist; real opaque-key discovery, delegation, contract ownership and accepted attestation/protected invocation remain.",
       "next_action": "Implement a reviewed useful scoped contract and merchant-principal approval; resolve accepted confidential transport before sending the opaque agent key."
     },
@@ -1196,19 +1207,23 @@
       "implementation_files": [
         "integrations/terminal3/procurement-vault/src/lib.rs",
         "integrations/terminal3/procurement-vault/wit/world.wit",
-        "scripts/verify_t3_capabilities.py"
+        "scripts/verify_t3_capabilities.py",
+        "scripts/build_terminal3_component.sh"
       ],
       "test_files": [
         "integrations/terminal3/procurement-vault/tests/workflow.rs",
         "tests/security/test_t3_component_capabilities.py"
       ],
-      "test_command": "See docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
-      "observed_result": "16 native Rust tests and actual component build/validation;23 focused Python checks with real disposable PG and synthetic business inputs.51 Node tests. Independent review passes. No live TEE/agent result.",
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "16 native Rust tests passed. Two remapped Wasm builds matched and decoded WIT capabilities passed. No remote deployment.",
       "evidence_paths": [
         "docs/hackathon-mania/TERMINAL3_PROTECTED_PROCUREMENT.md",
-        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json"
+        "docs/hackathon-mania/evidence/terminal3_protected_2026-11-29.json",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
       ],
-      "verified_commit": "9afb5139c4e229f2f0ec0ffa9760fe212e68ca92",
+      "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "Not an enabled protected workflow: exact deployed code/ABI/ACLs, accepted transport, consent/delegation, durable dispatcher and real use remain.",
       "next_action": "Complete and review runtime activation boundaries before genuine execution; no mock-to-live promotion."
     },
@@ -1429,17 +1444,27 @@
       "status": "TESTED_MOCK",
       "implementation_files": [
         "commerce/terminal3_consent.py",
-        "migrations/018_terminal3_quote_consents.sql"
+        "migrations/018_terminal3_quote_consents.sql",
+        "web/terminal3_review.py",
+        "templates/terminal3_review.html",
+        "static/js/platform.js",
+        "static/css/terminal3_review.css",
+        "web/platform.py"
       ],
       "test_files": [
-        "tests/integration/test_terminal3_consent_postgres.py"
+        "tests/integration/test_terminal3_consent_postgres.py",
+        "tests/integration/test_terminal3_review_postgres.py",
+        "tests/e2e/test_terminal3_review.py"
       ],
-      "test_command": "See submissions/terminal3/LOCAL_ACCEPTANCE.md",
-      "observed_result": "43 tests passed with disposable PostgreSQL and controlled policy checks. No protected invocation.",
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "The 87 focused tests include real PostgreSQL and browser checks on desktop and mobile with synthetic identities. Explicit consent survives reload, cross-login reuse returns 409 and withdrawal leaves payment unchanged.",
       "evidence_paths": [
-        "docs/hackathon-mania/submissions/terminal3/LOCAL_ACCEPTANCE.md"
+        "docs/hackathon-mania/submissions/terminal3/LOCAL_ACCEPTANCE.md",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
       ],
-      "verified_commit": "ef29ff4afc5ed74af0f1f1598ed6453d9fecbe89",
+      "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "Attested route, verified site-to-DID binding, scoped delegation and protected runtime outstanding.",
       "next_action": "Obtain supported attested provider route and reviewed deployment/credit scope."
     },
@@ -1453,19 +1478,23 @@
         "commerce/terminal3_dispatch.py",
         "migrations/019_terminal3_dispatch.sql",
         "commerce/terminal3_consent.py",
-        "migrations/020_terminal3_unsent.sql"
+        "migrations/020_terminal3_unsent.sql",
+        "migrations/021_terminal3_presend.sql"
       ],
       "test_files": [
         "tests/integration/test_terminal3_dispatch_postgres.py"
       ],
-      "test_command": "See submissions/terminal3/LOCAL_ACCEPTANCE.md",
-      "observed_result": "52 real PostgreSQL tests passed with a synthetic access and receipt verifier. Unsent expiry, uncertain delivery, receipt preservation, migration replay and disposable backup/restore verified. No remote protected check.",
+      "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
+      "observed_result": "Controlled provider with real PostgreSQL. Authority rechecked between claim and send. Pending and attempted recovery, preserved legacy receipts, concurrent access, backup and restore passed. No remote check.",
       "evidence_paths": [
         "docs/hackathon-mania/submissions/terminal3/LOCAL_ACCEPTANCE.md",
         "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-15.json",
-        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-15.json"
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-15.json",
+        "docs/hackathon-mania/evidence/terminal3_candidate_2026-12-16.json",
+        "docs/hackathon-mania/evidence/terminal3_public_preflight_2026-12-16.json",
+        "docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md"
       ],
-      "verified_commit": "6fd1dfde850c575fdc8d4b477f91b3efed5292c1",
+      "verified_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
       "blocker": "The public testnet returned HTTP 400 during TLS attestation. The live adapter requires a verified DID, scoped delegation, credit cap and trustworthy activity receipts.",
       "next_action": "Confirm supported TLS passthrough and provider binding and receipt semantics before enabling any live adapter."
     }

@@ -1,5 +1,11 @@
 # Hackathon Mania status
 
+## 16 December 2026 UTC — Terminal 3 review
+
+Terminal 3 source `7db58de` with inspector follow-up `000b3b9` adds buyer review and withdrawal, a scoped owner-session inspector, a guarded dispatch step and a reproducible WASI build. [Review the browser journey](submissions/terminal3/README.md). The signed manifest verified. The [public TLS check](evidence/terminal3_public_preflight_2026-12-16.json) failed before any protected operation. Hosted use and grant submission remain blocked.
+
+Cortensor's [verified public candidate](https://github.com/RafalW3bCraft/DealPilotAI/tree/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor) and [narrated video](https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4) were already accessible anonymously. [Source comparison](evidence/cortensor_public_access_2026-12-16.json) confirms 65 of 65 public files at `1e3124e`. The later branch tip differs in two files. Preserve the pinned candidate. No competition receipt is inferred.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 **Cortensor** reached local technical acceptance at package `a9555a2`. Two [CPU model runs](evidence/cortensor_local_2026-12-15.json) at `0576ef0` completed the actual OpenMinion lookup and quoted $12.50 for the sample lamp. The [judge package](submissions/cortensor/README.md) includes the original hosted demonstration with narration. Publication, entrant checks and submission are outstanding. [Deadline and channels](submissions/cortensor/RULES_AND_REQUIREMENTS.md)

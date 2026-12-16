@@ -1,0 +1,44 @@
+# Terminal 3 local test report
+
+**16 December 2026 UTC · `hackathon-mania` · `000b3b9d349de5e0b94b39006aa4c9289e8852a1`**
+
+| Scope | Result | Interpretation |
+|---|---|---|
+| Python 3.14.9, PostgreSQL 17, Playwright Chromium | 87 passed in 110.12 seconds. Combined line and branch coverage 98.81% across the four listed modules. Threshold 85%. | Actual Flask and database behavior, simulated identities and provider replies. |
+| Node 22.23.5 | 79 passed, 0 skipped. 94.92% lines and 91.12% branches in Git. All 79 passed in a separate source export. | Pinned SDK boundary, signed-manifest controls, owner-session and grant checks with controlled exchanges. |
+| Rust 1.91.1 | 16 native tests passed. Format and Clippy passed. | Local host context. Both remapped releases had identical hashes. Decoded WIT, capability check and wasm-tools 1.240.0 validation passed. |
+| Restore and replay | A PostgreSQL custom archive was restored into a new empty disposable database. Both dispatch rows, both consents, all 11 migration records and all 10 audit rows matched before and after dispatch migration replay. | No production data or hosted restore. |
+| Dependency and code checks | Ruff, compilation, pip consistency, Node syntax, Bash syntax and Gitleaks on the staged source diff passed. npm audit reported 0 vulnerabilities. Cargo Audit 0.23.0 found 0 vulnerabilities and no warnings against 1,651 advisories. | Scoped checks. No hosted certification or exact-commit remote CI. |
+| Visual verification | Both 390 px and 1280 px flows passed. A separate Chromium recording captured review, choice, reload and withdrawal. | H.264, 1728 × 972, 30.6 seconds, 765 frames. Full decode passed. Chromium read six captions and sought to the withdrawal cue with HTTP range support. The first static server did not support seeking. |
+| Public Testnet | Manifest 1795750395 verified. HTTPS attestation request returned 400 and the separate SDK attested check exited 1. | [Blocked external gate](LIVE_EVIDENCE.md). No private input, credit operation or protected comparison. |
+
+## Scope and clean export
+
+The wider development run passed 2,700 tests, skipped five opt-in live probes and emitted 44 warnings including unclosed SQLite connections and deprecations. It started before the final login-binding fix. The 87 Python cases above verified the corrected website at `7db58de`. The subsequent commit changes only the Node inspector and its test. No remote CI result is attributed to this candidate.
+
+The first minimal export omitted the transport test file. With all three Node suites present, one test still failed because an archive lacks a Git index. The inspector now discards unrelated parent repository metadata. The tests require the real commit and tracked state in a checkout, explicit unknowns in an archive and the seven source hashes in both. A clean lockfile install followed by the final export run passed all 79 tests with 95.82% lines and 93.81% branches.
+
+## Reproduce from the repository root
+
+Use the [project setup](../../../../README.md), repository development dependencies, Chromium and a **disposable** PostgreSQL database named `dealpilot_test`. Configure `TEST_POSTGRES_URL` through the test environment only. Absent storage skips database cases. Reject a run with skips as proof of these checks.
+
+```sh
+python -m compileall -q ai commerce core integrations paypal_checkout scripts tests web
+python -m ruff check .
+python -m pip check
+node --check static/js/platform.js
+bash -n scripts/build_terminal3_component.sh
+PYTHON_DOTENV_DISABLED=1 python -m pytest -q \
+  tests/integration/test_terminal3*postgres.py tests/e2e/test_terminal3_review.py \
+  tests/security/test_t3_component_capabilities.py tests/commerce/test_terminal3.py \
+  --cov=web.terminal3_review --cov=commerce.terminal3_consent \
+  --cov=commerce.terminal3_procurement --cov=commerce.terminal3_dispatch \
+  --cov-branch --cov-report=term-missing --cov-fail-under=85
+npm ci --ignore-scripts --prefix integrations/terminal3
+npm test --prefix integrations/terminal3
+npm audit --prefix integrations/terminal3 --audit-level=low
+```
+
+Use the [locked build and validation commands](../../TERMINAL3_PROTECTED_PROCUREMENT.md#build-and-reproduce-locally), then check [the expected hashes](COMPONENT_DEPLOYMENT.md). Run `cargo audit --json` inside the component directory. The verified Rust build used cached locked dependencies in offline mode. Its advisory database revision was `e6a4960f44887d97ef7978baf51dbfcb12c89ef2`.
+
+Refer to [the candidate record](../../evidence/terminal3_candidate_2026-12-16.json) for the wider regression scope, [independent review](SECURITY_REVIEW.md) for the fixes, and [the earlier record](LOCAL_ACCEPTANCE.md) for historical runs. The test counts overlap with larger suites and do not measure adoption.

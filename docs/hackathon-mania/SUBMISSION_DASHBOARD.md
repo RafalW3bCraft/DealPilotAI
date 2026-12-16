@@ -1,5 +1,12 @@
 # Submission dashboard
 
+## 16 December 2026 UTC — Terminal 3 review
+
+| Program | Candidate and verification | Remaining steps |
+|---|---|---|
+| [Terminal 3](submissions/terminal3/README.md) | `000b3b9` tested locally. [Preview](submissions/terminal3/assets/local-consent.mp4) covers buyer consent. Provider route failed attestation. | **Blocked**. Entrant copy gives 24 December 15:59 UTC. Verify portal, protected execution, real traction and visibility, accessible source and final video. |
+| [Cortensor #5](https://github.com/RafalW3bCraft/DealPilotAI/tree/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor) | [65 public files verified](evidence/cortensor_public_access_2026-12-16.json) at `1e3124e`. [Narrated MP4](https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4) correct. Avoid the later tip `193528b` for reproduction because `ai/agent.py` and `ai/tools.py` differ. | Check the entrant's existing [Build](https://dorahacks.io/hackathon/2418/detail), registration, social prerequisites and organizer PR destination before [19 December 07:59 UTC](https://x.com/cortensor/status/2132728014001881289). No submission confirmed. |
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 | Entry | Timing | Code and evidence | Submission |

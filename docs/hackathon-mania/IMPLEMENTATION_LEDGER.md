@@ -1,5 +1,9 @@
 # Implementation ledger
 
+## 16 December 2026 UTC — Terminal 3 review
+
+Local commit `7db58def8899ef871acd18e5088fe8da2f619642` on `hackathon-mania` adds session-specific quote review and withdrawal, scoped owner-session inspection, grant validation, a public attestation diagnostic, migration 021 and a final authority check between claim and send. Multiple Cargo homes reproduced a path-independent component in this environment. [Checks](submissions/terminal3/TEST_REPORT.md) and [review findings](submissions/terminal3/SECURITY_REVIEW.md) include the stale-login regression and restored journal. Inspector follow-up `000b3b9` prevents nested source archives from claiming the parent Git revision. All 79 Node tests passed in both environments. Next work depends on the attested route and authenticated provider cost and identity contract. No production migration, provider grant, publication or deployment was made.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 On `hackathon-mania`, `249acf8` added a PostgreSQL dispatch journal, locked consent rechecks, bounded agent credits and lookup-only reconciliation. See [migration 019 and recovery](submissions/terminal3/LOCAL_ACCEPTANCE.md). The controlled provider tests passed. No UI or worker initiates live calls.

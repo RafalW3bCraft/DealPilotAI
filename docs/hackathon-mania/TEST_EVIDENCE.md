@@ -1,5 +1,13 @@
 # Test evidence
 
+## 16 December 2026 UTC — Terminal 3 review
+
+[Source verification](evidence/terminal3_candidate_2026-12-16.json) at `000b3b9d349de5e0b94b39006aa4c9289e8852a1` passed 87 Python cases, 79 Node cases in each of two environments and 16 native Rust cases in distinct suites. Combined line and branch coverage was 98.81% in the four selected Python modules. Two remapped builds were identical. A separate PostgreSQL 17 restore drill preserved all checked data. [Exact reproduction and preview](submissions/terminal3/TEST_REPORT.md). The [SDK preflight](evidence/terminal3_public_preflight_2026-12-16.json) failed before protected execution.
+
+The repository-wide run during development finished with 2,700 passed, 5 skipped, 44 warnings in 1107.36s (0:18:27). That run began before the final login-binding correction. Use the separate 87-case verification for the corrected source. The full run measured only the four named coverage modules.
+
+Cortensor package verification matched all 66 local hashes including the private original. Anonymous verification matched all 65 public artifacts at `1e3124e`. [Public comparison](evidence/cortensor_public_access_2026-12-16.json) includes the separate GitHub participation observations. The public fork and star lists did not show the entrant and both follow checks returned 404. Registration and other participants remain unverified.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 | Check | Observed result |

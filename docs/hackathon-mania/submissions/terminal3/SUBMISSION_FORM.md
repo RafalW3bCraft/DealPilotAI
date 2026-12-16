@@ -16,7 +16,7 @@ DealPilotAI prepares a commitment to a merchant-priced quote that belongs to the
 
 **Terminal 3 integration**
 
-We provisioned a developer identity, organization and private agent. We integrated the official SDK and verified the component's declared capabilities locally. As of 15 December our public Testnet attestation preflight received HTTP 400. We require successful attestation, a verified website-to-DID binding, reviewed ACLs and a narrowly scoped delegation before any remote private-budget check. [Technical evidence](LOCAL_ACCEPTANCE.md)
+We provisioned a developer identity, organization and private agent. We integrated the official SDK and verified the component's declared capabilities locally. As of 16 December our public HTTPS attestation check returned HTTP 400 and the separate SDK probe failed to establish attested transport. We require successful attestation, a verified website-to-DID binding, reviewed ACLs and a narrowly scoped delegation before any remote private-budget check. [Technical evidence](LIVE_EVIDENCE.md)
 
 **Potential users**
 
@@ -25,3 +25,11 @@ Independent retailers and small procurement teams that want to use an assistant 
 **Before submitting**
 
 Replace this progress summary with the final reviewable evidence once it exists. Supply the verified component version, redacted audit references, a demonstration of allowed and denied invocation, an accessible source revision and video, and sponsor-reconciled adoption and visibility figures. Record the signed-in Build URL and confirmation only after actual submission.
+
+**Commercial case**
+
+A small procurement team can screen supplier quotes against a purchasing rule without disclosing its negotiating ceiling to each supplier. Our pilot would measure how often buyers return, whether a comparison changes their decision and the service cost per completed check. A merchant workspace subscription with bounded checks is a hypothesis to test. We have no verified external usage or revenue figures to publish.
+
+**Reviewer materials**
+
+The [consent preview](assets/local-consent.mp4) and [local walkthrough](JUDGE_GUIDE.md) are available for technical review. The public source URL must resolve to the reviewed commit. Verify that the video can be watched while signed out and that any supplied application URL actually serves the protected workflow. Do not use the staging homepage as evidence of protected execution.

@@ -1,8 +1,5 @@
-# Terminal 3 post draft — do not publish yet
+# Progress post for review
 
-> I’m working on DealPilotAI, a governed commerce assistant, and exploring how
-> @terminal3io can help establish trusted agent identity and scoped access to
-> sensitive information. I’ll share a demo and what I learn as the integration
-> develops.
+> Can a shopping assistant check a quote without learning your budget? We’re building that in DealPilotAI with @terminal3io. Buyers can review one quote and withdraw consent in our local build. Next up is verifying the private comparison on Testnet.
 
-The actual SDK integration and adoption are not yet verified. No post has been made.
+Unpublished. Use only with approval. Add a verified public demo link after the protected workflow has run.

@@ -1,5 +1,9 @@
 # Production and submission gates
 
+## 16 December 2026 UTC — Terminal 3 review
+
+Local consent is tested and disabled by default. A change to the review flag alone cannot invoke the provider. [Deployment gates](submissions/terminal3/FINAL_RELEASE_GATE.md) remain closed for confidential data, agent dispatch, credit spending, hosted activation, public demonstration and submission. The local backup exercise does not certify hosted recovery. No payment flow was enabled.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 Cortensor is accepted for the isolated procurement example. No customer data or payment tools are involved. The SDK resource warning is open for long-lived workers. Terminal 3 is accepted for controlled component and database testing only. The protected operation, deployment, private-data upload and credits remain gated. The local restore exercise covers an isolated schema. Hosted recovery, production operations and financial release remain unverified.

@@ -1,6 +1,6 @@
-# Terminal 3 release decision · 15 December 2026
+# Terminal 3 release decision · 16 December 2026
 
-**Blocked for the grant and for hosted use.** The component and internal journal have passed controlled checks. Provisioning and [real transport diagnostics](../../evidence/terminal3_public_preflight_2026-12-15.json) do not establish a protected workflow.
+**Blocked for the grant and for hosted use.** The component and internal journal have passed controlled checks. Provisioning and [real transport diagnostics](../../evidence/terminal3_public_preflight_2026-12-16.json) do not establish a protected workflow.
 
 1. Confirm the entrant, exact deadline, accepted assets and the traction and visibility rules in the signed-in [grant portal](https://dorahacks.io/hackathon/t3-build-scale-grant/detail).
 2. Obtain the supported attested Testnet route and verify the node before sending any secret. The [support draft](PROVIDER_SUPPORT_DRAFT.md) has not been sent.
