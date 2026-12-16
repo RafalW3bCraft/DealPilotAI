@@ -22,6 +22,7 @@ def migrate_dispatch(engine):
     migration = Path(__file__).resolve().parents[1] / 'migrations/019_terminal3_dispatch.sql'
     _migrate(engine, migration, 19, 'terminal3_dispatch')
     _migrate(engine, migration.with_name('020_terminal3_unsent.sql'), 20, 'terminal3_dispatch')
+    _migrate(engine, migration.with_name('021_terminal3_presend.sql'), 21, 'terminal3_dispatch')
 
 
 @dataclass(frozen=True)
@@ -67,7 +68,7 @@ def _request(row):
 def _result(row, *, current=False):
     allowed = row['allowed'] if current else None
     state = 'completed' if allowed is not None else 'withheld'
-    if row['expired_unsent']:
+    if row['expired_unsent'] or row['send_phase'] == 'blocked':
         state = 'unsubmitted'
     elif row['charged'] is None:
         state = 'uncertain'
@@ -134,8 +135,8 @@ class BudgetChecks:
                 raise PermissionError('Credit or concurrency limit reached')
             row = conn.execute(text("""
                 INSERT INTO terminal3_dispatch
-                  (quote_id, request_id, agent_did, commitment, binding_digest, claimed_at, expires_at, reserved)
-                VALUES (:quote, :request, :agent, :commitment, :binding, :now, :expiry, :reserved)
+                  (quote_id, request_id, agent_did, commitment, binding_digest, claimed_at, expires_at, reserved, send_phase)
+                VALUES (:quote, :request, :agent, :commitment, :binding, :now, :expiry, :reserved, 'pending')
                 RETURNING *
             """), dict(quote=quote_id, request=uuid4().hex, agent=access.agent_did, commitment=access.commitment,
                        binding=access.binding_digest, now=now, expiry=expiry, reserved=self.per_check)).mappings().one()
@@ -150,28 +151,57 @@ class BudgetChecks:
             WHERE d.quote_id=:quote AND c.shopper_actor=:actor AND d.agent_did=:agent
         """), dict(quote=quote_id, actor=actor, agent=self.consents.agent_did)).mappings().first()
 
+    def _unsent(self, conn, actor, row, now, *, phase='pending'):
+        """Release only a proven unsent claim, atomically fencing a delayed sender."""
+        expired = now >= row['expires_at']
+        saved = conn.execute(text("""
+            UPDATE terminal3_dispatch
+            SET send_phase=:reason, expired_unsent=:expired, charged=0, recorded_at=:recorded
+            WHERE request_id=:request AND send_phase=:phase AND charged IS NULL
+            RETURNING *
+        """), dict(request=row['request_id'], phase=phase, expired=expired,
+                   reason='expired' if expired else 'blocked',
+                   recorded=max(row['claimed_at'], int(now)))).mappings().first()
+        if saved is None:
+            return _result(self._read(conn, actor, row['quote_id']))
+        org = self.reservations._row(conn, row['quote_id'])['organization_id']
+        self.reservations.directory._audit(conn, actor, org, 't3_check_unsent', row['request_id'])
+        return _result(saved)
+
+    def _before_send(self, actor, row):
+        """Revalidate after the claim commit. Never await a provider under these locks."""
+        with self.reservations.engine.begin() as conn:
+            try:
+                access, now, expiry = self._access(conn, actor, row['quote_id'])
+            except (ValueError, PermissionError):
+                return self._unsent(conn, actor, row, self.reservations.clock())
+            if expiry < row['expires_at'] or not self._current(row, access, now):
+                return self._unsent(conn, actor, row, now)
+            # Only this caller may invoke check(). An interrupted attempt can
+            # only be reconciled by authenticated, read-only receipt lookup.
+            started = conn.execute(text("""
+                UPDATE terminal3_dispatch SET send_phase='attempted'
+                WHERE request_id=:request AND send_phase='pending' AND charged IS NULL
+                RETURNING request_id
+            """), dict(request=row['request_id'])).scalar()
+            if started is None:
+                return _result(self._read(conn, actor, row['quote_id']))
+            return None
+
     async def dispatch(self, actor, quote_id):
         actor = self.reservations._actor(actor)
         row, previous = self._claim(actor, quote_id)
         if previous is not None:
             return previous
+        stopped = self._before_send(actor, row)
+        if stopped is not None:
+            return stopped
         now = self.reservations.clock()
         remaining = row['expires_at'] - now
-        if remaining <= 0:
-            # Only the original claimant can prove that check() has never
-            # started. Recovery and timeouts must never release by age alone.
+        if remaining <= 0 or now < row['claimed_at']:
+            # Only this original sender knows check() has not started yet.
             with self.reservations.engine.begin() as conn:
-                saved = conn.execute(text("""
-                    UPDATE terminal3_dispatch
-                    SET expired_unsent=TRUE, charged=0, recorded_at=:now
-                    WHERE request_id=:request AND charged IS NULL AND expires_at<=:now
-                    RETURNING *
-                """), dict(request=row['request_id'], now=int(now))).mappings().first()
-                if saved is None:
-                    return _result(self._read(conn, actor, quote_id))
-                org = self.reservations._row(conn, quote_id)['organization_id']
-                self.reservations.directory._audit(conn, actor, org, 't3_check_unsent', row['request_id'])
-                return _result(saved)
+                return self._unsent(conn, actor, row, now, phase='attempted')
         return await self._run(actor, row, self.adapter.check, min(remaining, self.timeout_seconds))
 
     async def reconcile(self, actor, quote_id):
@@ -182,7 +212,12 @@ class BudgetChecks:
             row = self._read(conn, actor, quote_id)
             if not row:
                 raise PermissionError('No matching check')
-        if row['expired_unsent']:
+            if row['send_phase'] == 'pending':
+                now = self.reservations.clock()
+                if now >= row['expires_at']:
+                    return self._unsent(conn, actor, row, now)
+                return _result(row)
+        if row['expired_unsent'] or row['send_phase'] == 'blocked':
             return _result(row)
         if row['charged'] is not None:
             return self._record(actor, row, None)
@@ -191,7 +226,10 @@ class BudgetChecks:
     async def _run(self, actor, row, operation, timeout):
         request = _request(row)
         try:
-            receipt = await asyncio.wait_for(operation(request), timeout=timeout)
+            # Enter the adapter in this task without an intervening scheduling
+            # yield. The adapter must still enforce authorization at execution.
+            async with asyncio.timeout(timeout):
+                receipt = await operation(request)
         except Exception:
             # Unknown delivery or malformed response. Preserve the claim and omit provider details.
             return _result(row)
@@ -223,7 +261,8 @@ class BudgetChecks:
             saved = conn.execute(text("""
                 UPDATE terminal3_dispatch SET charged=:charged, recorded_at=:now,
                     evidence_digest=:evidence, allowed=:allowed
-                WHERE request_id=:request AND charged IS NULL RETURNING *
+                WHERE request_id=:request AND charged IS NULL
+                    AND (send_phase='attempted' OR send_phase IS NULL) RETURNING *
             """), dict(request=row['request_id'], charged=receipt.credits, now=now,
                        evidence=receipt.evidence_digest,
                        allowed=receipt.allowed if current else None)).mappings().first()

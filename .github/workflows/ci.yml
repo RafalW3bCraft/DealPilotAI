@@ -302,7 +302,8 @@ jobs:
           python -m pytest -q tests/integration/test_terminal3_procurement_postgres.py
           tests/integration/test_terminal3_consent_postgres.py
           tests/integration/test_terminal3_dispatch_postgres.py
-          --cov=commerce.terminal3_dispatch
+          tests/integration/test_terminal3_review_postgres.py tests/e2e/test_terminal3_review.py
+          --cov=web.terminal3_review --cov=commerce.terminal3_dispatch
           --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:t3-procurement-coverage.xml
           --junitxml=t3-procurement-junit.xml
@@ -355,7 +356,7 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked 2>&1 | tee native-test.log
-          cargo build --locked --release --target wasm32-wasip2
+          bash ../../../scripts/build_terminal3_component.sh
       - name: Verify component capabilities and audit locked Rust dependencies
         run: |
           set -euo pipefail

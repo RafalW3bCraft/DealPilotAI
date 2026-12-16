@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Optional official Terminal 3 stateless SDK identity and delegation inspection; no execution or funds",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='**/sdk_boundary.mjs' --test-coverage-include='**/terminal3_inspect.mjs' --test-coverage-include='**/confidential_transport.mjs' --test-coverage-include='**/manifest_loader.mjs' --test-coverage-include='**/manifest_fetch.mjs' ../../tests/commerce/terminal3_sdk.test.mjs ../../tests/commerce/terminal3_transport.test.mjs"
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='**/preflight.mjs' --test-coverage-include='**/owner_session.mjs' --test-coverage-include='**/member_delegation.mjs' --test-coverage-include='**/sdk_boundary.mjs' --test-coverage-include='**/terminal3_inspect.mjs' --test-coverage-include='**/confidential_transport.mjs' --test-coverage-include='**/manifest_loader.mjs' --test-coverage-include='**/manifest_fetch.mjs' ../../tests/commerce/terminal3_sdk.test.mjs ../../tests/commerce/terminal3_transport.test.mjs ../../tests/commerce/terminal3_owner.test.mjs"
   },
   "engines": {
     "node": ">=22 <23"

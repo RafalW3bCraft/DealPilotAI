@@ -339,6 +339,115 @@ def test_legacy_unresolved_claim_and_receipt_survive_the_unsent_migration(postgr
             FROM terminal3_dispatch ORDER BY request_id
         """)).all() == [(None, False, 3, None, None), (2, False, 3, 'e' * 64, False)]
     for invalid in ('expired_unsent=TRUE', 'charged=0, recorded_at=expires_at',
-                    'expired_unsent=TRUE, charged=0, recorded_at=claimed_at'):
+                    'expired_unsent=TRUE, charged=0, recorded_at=claimed_at',
+                    "send_phase='blocked'", "send_phase='unknown'", "send_phase='expired'",
+                    "send_phase='pending', charged=1, recorded_at=claimed_at, evidence_digest=repeat('a',64)"):
         with pytest.raises(IntegrityError), engine.begin() as conn:
             conn.execute(text('UPDATE terminal3_dispatch SET ' + invalid + ' WHERE charged IS NULL'))
+
+    # A pre-021 worker may have contacted the provider. Even after expiry,
+    # only verified lookup can clear the reservation. Never call check() again.
+    adapter = SyntheticVerifier()
+    adapter.binding = 'b' * 64
+    adapter.expiry = int(service.clock()) + 120
+    checks = BudgetChecks(gate, adapter, credit_limit=5, per_check=3)
+    assert asyncio.run(checks.dispatch('buyer', quote))['state'] == 'uncertain'
+    assert asyncio.run(checks.reconcile('buyer', completed))['allowed'] is False
+    expires = gate.check('buyer', quote)['expires_at']
+    service.clock = lambda: expires
+    assert asyncio.run(checks.reconcile('buyer', quote))['state'] == 'withheld'
+    assert not adapter.calls and len(adapter.lookups) == 1
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT send_phase, charged, allowed FROM terminal3_dispatch WHERE quote_id=:id"),
+                            dict(id=quote)).one() == (None, 2, None)
+
+
+@pytest.mark.parametrize('change', ['withdraw', 'cancel', 'permission', 'binding', 'shortened', 'rollback'])
+def test_authorization_changes_between_claim_and_send_never_contact_provider(ready, monkeypatch, change):
+    checks, adapter, quote = ready
+    service = checks.reservations
+    claim = checks._claim
+    clock = service.clock
+
+    def interrupt(*args):
+        row, previous = claim(*args)
+        if change == 'withdraw':
+            checks.consents.revoke('buyer', quote)
+        elif change == 'cancel':
+            service.cancel('buyer', quote)
+        elif change == 'permission':
+            adapter.active = False
+        elif change == 'binding':
+            adapter.binding = 'c' * 64
+        elif change == 'shortened':
+            adapter.expiry -= 20
+        else:
+            service.clock = lambda: row['claimed_at'] - 1
+        return row, previous
+
+    monkeypatch.setattr(checks, '_claim', interrupt)
+    outcome = asyncio.run(checks.dispatch('buyer', quote))
+    assert not adapter.calls and not adapter.lookups
+    assert outcome['state'] == 'unsubmitted' and outcome['allowed'] is None
+    service.clock = clock
+    adapter.active = True
+    adapter.binding = 'a' * 64
+    service.engine.dispose()
+    assert asyncio.run(checks.reconcile('buyer', quote)) == outcome
+    assert not adapter.calls and not adapter.lookups
+    with service.engine.connect() as conn:
+        assert conn.execute(text("""
+            SELECT send_phase, charged, evidence_digest, allowed, expired_unsent FROM terminal3_dispatch
+        """)).one() == ('blocked', 0, None, None, False)
+        assert conn.scalar(text("SELECT count(*) FROM platform_audit_events WHERE operation='t3_check_unsent'")) == 1
+    monkeypatch.setattr(checks, '_claim', claim)
+    second = consent(checks.consents, 'second')
+    assert asyncio.run(checks.dispatch('buyer', second))['state'] == 'completed'
+
+
+@pytest.mark.parametrize('rewind', [False, True])
+def test_recovery_never_looks_up_unattempted_claim_and_fences_delayed_worker(ready, monkeypatch, rewind):
+    checks, adapter, quote = ready
+    claim = checks._claim
+
+    def pause(*args):
+        row, previous = claim(*args)
+        checks.reservations.engine.dispose()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(asyncio.run, checks.reconcile('buyer', quote)).result()
+            assert pending['state'] == 'uncertain' and pending['allowed'] is None
+            checks.reservations.clock = lambda: row['expires_at']
+            released = pool.submit(asyncio.run, checks.reconcile('buyer', quote)).result()
+            assert released['state'] == 'unsubmitted'
+            assert not adapter.calls and not adapter.lookups
+            if rewind:
+                # A delayed sender whose clock lags recovery must lose the CAS too.
+                checks.reservations.clock = lambda: row['claimed_at']
+        return row, previous
+
+    monkeypatch.setattr(checks, '_claim', pause)
+    outcome = asyncio.run(checks.dispatch('buyer', quote))
+    assert outcome['state'] == 'unsubmitted' and outcome['allowed'] is None
+    with checks.reservations.engine.connect() as conn:
+        assert conn.execute(text("""
+            SELECT send_phase, expired_unsent, charged, evidence_digest, allowed FROM terminal3_dispatch
+        """)).one() == ('expired', True, 0, None, None)
+        assert conn.scalar(text("SELECT count(*) FROM platform_audit_events WHERE operation='t3_check_unsent'")) == 1
+    assert not adapter.calls and not adapter.lookups
+
+
+def test_expiry_at_final_authorization_commit_blocks_the_original_sender(ready, monkeypatch):
+    checks, adapter, quote = ready
+    before_send = checks._before_send
+
+    def expire_during_commit(actor, row):
+        stopped = before_send(actor, row)
+        assert stopped is None
+        checks.reservations.clock = lambda: row['expires_at']
+        return stopped
+
+    monkeypatch.setattr(checks, '_before_send', expire_during_commit)
+    outcome = asyncio.run(checks.dispatch('buyer', quote))
+    assert outcome['state'] == 'unsubmitted' and outcome['allowed'] is None
+    assert asyncio.run(checks.reconcile('buyer', quote)) == outcome
+    assert not adapter.calls and not adapter.lookups
