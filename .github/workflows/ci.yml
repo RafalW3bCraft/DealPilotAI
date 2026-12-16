@@ -206,6 +206,9 @@ jobs:
   test:
     name: Python ${{ matrix.python-version }} checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     strategy:
       fail-fast: false
       matrix:
@@ -259,6 +262,15 @@ jobs:
       - name: Install Chromium for browser tests
         run: python -m playwright install --with-deps chromium
 
+      # Pytest runs the unsigned deployment planner. Jobs have separate filesystems.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/aevum/package-lock.json
+      - name: Install the offline QDay planner dependencies for pytest
+        run: npm --prefix integrations/aevum ci --ignore-scripts
+
       - name: Tests and coverage
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
@@ -295,6 +307,19 @@ jobs:
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements.txt
 
+      - name: Exercise the compiled procurement component with disposable PostgreSQL
+        if: matrix.python-version == '3.14'
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/procurement-test
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.91.1 --profile minimal --target wasm32-wasip2
+          bash scripts/build_terminal3_component.sh
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r tests/integration/terminal3-wasmtime.txt
+          export T3_TEST_WASM="$CARGO_TARGET_DIR/wasm32-wasip2/release/dealpilot_procurement_vault.wasm"
+          python -m pytest -q tests/integration/test_terminal3_component_postgres.py --junitxml=t3-component-junit.xml
+          python -c 'import xml.etree.ElementTree as ET; s = ET.parse("t3-component-junit.xml").find("testsuite"); assert int(s.get("tests")) >= 3 and s.get("skipped") == "0"'
+
       - name: Private procurement quote ownership, consent and dispatch (no T3 requests)
         env:
           COVERAGE_FILE: .coverage-t3-procurement
@@ -302,13 +327,18 @@ jobs:
           python -m pytest -q tests/integration/test_terminal3_procurement_postgres.py
           tests/integration/test_terminal3_consent_postgres.py
           tests/integration/test_terminal3_dispatch_postgres.py
-          --cov=commerce.terminal3_dispatch
+          tests/integration/test_terminal3_review_postgres.py tests/e2e/test_terminal3_review.py
+          --cov=web.terminal3_review --cov=commerce.terminal3_dispatch
           --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov-branch --cov-fail-under=85
           --cov-report=term-missing --cov-report=xml:t3-procurement-coverage.xml
           --junitxml=t3-procurement-junit.xml
 
       - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          # Authenticate owner and PR commit lookups on shared GitHub runners.
+          GITHUB_TOKEN: ${{ github.token }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
 
       - name: Upload test artifacts
         if: always()
@@ -321,6 +351,7 @@ jobs:
             access-retention-junit.xml
             access-retention-coverage.xml
             t3-procurement-junit.xml
+            t3-component-junit.xml
             t3-procurement-coverage.xml
             order-assistance-junit.xml
             order-assistance-coverage.xml
@@ -355,7 +386,7 @@ jobs:
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked 2>&1 | tee native-test.log
-          cargo build --locked --release --target wasm32-wasip2
+          bash ../../../scripts/build_terminal3_component.sh
       - name: Verify component capabilities and audit locked Rust dependencies
         run: |
           set -euo pipefail

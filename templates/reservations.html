@@ -6,6 +6,7 @@
   {% if qday_checkout_enabled %}<p><a href="{{ url_for('qday_checkout.order_list') }}">Your QDay Testnet orders and fulfillment</a></p>{% endif %}
   <p>Quotes use the merchant's recorded prices. A quote alone does not hold stock.</p>
   <p>Inventory holds expire within ten minutes of the quote. No payment is taken and no shipment is arranged.</p>
+  {% if review_history_unavailable %}<p role="status">Private consent history is temporarily unavailable. Reload to review past choices. Reservation controls remain available.</p>{% endif %}
   {% for quote in quotes %}
   <article class="dp-card goods-reservation" data-quote-id="{{ quote.id }}">
     <h2>{{ quote.title }}</h2>
@@ -13,6 +14,7 @@
     <p>Unit price: {{ quote.currency }} {{ quote.unit_price }}</p>
     <p>Total: {{ quote.currency }} {{ quote.total }}</p>
     <p>Status: <strong>{{ quote.status }}</strong> · Payment: {{ quote.payment_status }}</p>
+    {% if private_reviews and quote.id in private_reviews %}<p><a href="{{ url_for('t3_review.review', identifier=quote.id) }}">Review private budget consent</a></p>{% endif %}
     {% if quote.order_id %}<p><a href="{{ url_for('qday_checkout.order_page', identifier=quote.order_id) if qday_checkout_enabled and quote.payment_provider == 'qday_testnet' else url_for('platform.goods_order_page', identifier=quote.order_id) }}">View order and payment recovery</a></p>{% endif %}
     {% if qday_checkout_enabled and qday_quote_supported(quote) %}<p><a class="dp-btn dp-btn-secondary" href="{{ url_for('qday_checkout.quote_page', identifier=quote.id) }}">Review QDay Testnet wallet checkout</a></p>{% endif %}
     {% if payment_enabled and quote.can_prepare %}

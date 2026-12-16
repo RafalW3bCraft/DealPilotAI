@@ -1,5 +1,15 @@
 # Current blockers
 
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+The public SDK probe failed at `attested_read_failed` before sending credentials. Review the [unsent support request](submissions/terminal3/PROVIDER_SUPPORT_DRAFT.md). A working provider route alone cannot establish owner identity, authorization, deployment or authenticated credit accounting. [Local footage](submissions/terminal3/DEMO_SCRIPT.md) and [synthetic measurement tests](submissions/terminal3/MEASUREMENT.md) cannot establish external usage.
+
+## 16 December 2026 UTC — Terminal 3 review
+
+**Terminal 3.** The Singapore HTTPS endpoint returned HTTP 400 during TLS attestation. The pinned SDK could not establish the confidential channel. Obtain the [provider guidance](submissions/terminal3/PROVIDER_SUPPORT_DRAFT.md) and verify the signed-in [program portal](https://dorahacks.io/hackathon/t3-build-scale-grant/detail). Owner linkage, deployed permissions, cost enforcement and lookup, protected execution, real adoption, visibility, final recording and submission remain open. Do not substitute ordinary TLS.
+
+**Cortensor.** Source and video access are now verified at `1e3124e`. Confirm the event Build, participation steps and controlling PR destination. [Repository PR 19](https://github.com/RafalW3bCraft/DealPilotAI/pull/19) was merged within DealPilotAI. It is not evidence of an organizer submission.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 * **Cortensor.** Real model verification on current source now passes without a paid account. Before 19 December at 07:59 UTC, confirm signed-in registration and participation, whether an event Build already exists, and the organizer’s dedicated PR target. The anonymous browser hit human verification. Approve exact source/video publication, verify anonymous access, then approve the actual entry. [Release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)

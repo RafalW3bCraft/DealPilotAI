@@ -1,5 +1,17 @@
 # Implementation ledger
 
+## 16 December 2026 UTC — Publication follow-up
+
+Published source and media at `ba1d801` on `hackathon-mania`. The [CI run](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/49781912856) detected [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) in two contract-test dependencies. `f6a970d` fixes both pins. `90bc8cf` adds bounded read-only SDK activity reconciliation. No hosted deployment, grant or account change. [Remaining steps](submissions/terminal3/FINAL_RELEASE_GATE.md).
+
+## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
+
+Local source `8491b18` adds a pinned Wasmtime integration test with PostgreSQL and an [offline evidence checker](submissions/terminal3/MEASUREMENT.md). Two independent limits produced opposite results. Repeat dispatch, withdrawal, policy deletion, refusal after access removal and absence of orders were verified. [Run record and media digests](evidence/terminal3_local_workflow_2026-12-16.json). Next, verify the supported attested route and the provider’s grant and charge semantics.
+
+## 16 December 2026 UTC — Terminal 3 review
+
+Local commit `7db58def8899ef871acd18e5088fe8da2f619642` on `hackathon-mania` adds session-specific quote review and withdrawal, scoped owner-session inspection, grant validation, a public attestation diagnostic, migration 021 and a final authority check between claim and send. Multiple Cargo homes reproduced a path-independent component in this environment. [Checks](submissions/terminal3/TEST_REPORT.md) and [review findings](submissions/terminal3/SECURITY_REVIEW.md) include the stale-login regression and restored journal. Inspector follow-up `000b3b9` prevents nested source archives from claiming the parent Git revision. All 79 Node tests passed in both environments. Next work depends on the attested route and authenticated provider cost and identity contract. No production migration, provider grant, publication or deployment was made.
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 On `hackathon-mania`, `249acf8` added a PostgreSQL dispatch journal, locked consent rechecks, bounded agent credits and lookup-only reconciliation. See [migration 019 and recovery](submissions/terminal3/LOCAL_ACCEPTANCE.md). The controlled provider tests passed. No UI or worker initiates live calls.

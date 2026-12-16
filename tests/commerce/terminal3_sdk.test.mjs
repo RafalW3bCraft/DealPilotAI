@@ -2,10 +2,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp,writeFile,readFile,stat,rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
 import { ReadOnlyT3Boundary, T3BoundaryError } from '../../integrations/terminal3/sdk_boundary.mjs';
-import { main } from '../../scripts/terminal3_inspect.mjs';
+import { main,sourceHistory } from '../../scripts/terminal3_inspect.mjs';
+const root = fileURLToPath(new URL('../../', import.meta.url));
 
 const did = character => `did:t3n:${character.repeat(40)}`;
 const AGENT = did('a'), ORG = did('b'), SUBJECT = did('c');
@@ -200,6 +205,12 @@ test('financial functions, wrong endpoint, bad shape and missing credential are 
   assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'0x'+'a'.repeat(64),policy:policy()}),T3BoundaryError);
 });
 
+test('a source folder within another checkout cannot inherit the enclosing commit',()=>{
+  assert.deepEqual(sourceHistory(path.join(root,'scripts')),{
+    commit:null,tracked_changes:null,untracked_runtime_paths:null,
+  });
+});
+
 test('operator CLI requires explicit remote flag, writes new private evidence and never stores credential',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'dealpilot-t3-test-'));
   try {
@@ -215,8 +226,20 @@ test('operator CLI requires explicit remote flag, writes new private evidence an
     assert.equal(record.result.transport,'injected-fetch');
     assert.equal(record.remote_contract_executed,false);
     assert.equal(record.funds_moved,false);
-    assert.ok(Array.isArray(record.source.untracked_runtime_paths));
+    if (existsSync(path.join(root,'.git'))) {
+      assert.equal(record.source.commit,execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim());
+      assert.equal(typeof record.source.tracked_changes,'boolean');
+      assert.ok(Array.isArray(record.source.untracked_runtime_paths));
+    } else {
+      assert.equal(record.source.commit,null);
+      assert.equal(record.source.tracked_changes,null);
+      assert.equal(record.source.untracked_runtime_paths,null);
+    }
     assert.equal(record.source.source_files.length,7);
+    for (const file of record.source.source_files) {
+      const actual=await readFile(path.join(root,file.path));
+      assert.equal(file.sha256,createHash('sha256').update(actual).digest('hex'));
+    }
     assert.equal(raw.includes(KEY),false);
     assert.equal(await main([...args,'--allow-remote'],{T3N_AGENT_API_KEY:KEY},()=>client),1);
     assert.equal(calls.length,3);
@@ -260,4 +283,98 @@ test('no external profile scopes is valid for a KV-only contract',async()=>{
  const p={...policy(),scopes:[]};const replies={whoami:whoami(),'describe.function':descriptor(),'delegation.check':{...verdict(),satisfied:verdict().satisfied.map(v=>({...v,scopes:[]}))}};
  const client=new ReadOnlyT3Boundary({apiKey:KEY,policy:p},{now:()=>2000000000,fetchImpl:async(_url,opts)=>new Response(JSON.stringify(replies[JSON.parse(opts.body).method]))});
  assert.deepEqual((await client.inspect()).scopes,[]);
+});
+
+// Owner-session policy review. Use the SDK's real wire helpers with synthetic rows.
+import {reviewMemberDelegation} from '../../integrations/terminal3/member_delegation.mjs';
+import {fanOutGrant, parseMemberDelegationDoc, readOnlyScopes}
+  from '../../integrations/terminal3/node_modules/@terminal3/t3n-sdk/dist/index.esm.js';
+const START = 2000000000;
+const expectedCheck = () => ({
+  agent_did: AGENT, contract_id: 'z:'+'d'.repeat(40)+':procurement-vault', contract_version: '1.0.0',
+  valid_from_secs: START, valid_until_secs: START+600,
+});
+function ownerDocument() {
+  const expected = expectedCheck();
+  const grants = fanOutGrant({
+    grantee: expected.agent_did, contract_id: expected.contract_id,
+    version_req: '='+expected.contract_version, scopes: [], allowed_hosts: [],
+    window: {valid_from_secs: START+10, valid_until_secs: START+500},
+  }, ['check']);
+  return parseMemberDelegationDoc({grants, discover_dids: []});
+}
+const denied = (doc, policy=expectedCheck(), now=START+10) =>
+  assert.throws(() => reviewMemberDelegation(doc, policy, now),
+    error => error.message === 'Terminal 3 member delegation unavailable');
+
+test('member grant review observes only the pinned check during its narrow window', () => {
+  const doc = ownerDocument();
+  doc.grants.push({...doc.grants[0], grantee: did('e'), function: 'store'});
+  const before = JSON.stringify(doc);
+  for (const now of [START+10, START+499]) {
+    const result = reviewMemberDelegation(doc, expectedCheck(), now);
+    assert.deepEqual(result, {member_grant_observed: true, expires_at: START+500,
+      invocation_authorized: false, payment_authorized: false});
+    assert.ok(Object.isFrozen(result));
+  }
+  assert.equal(JSON.stringify(doc), before);
+  for (const now of [START+9, START+500, START+600, NaN, START+10.1, String(START+10)]) {
+    denied(doc, expectedCheck(), now);
+  }
+});
+
+test('member review refuses missing, sparse, excessive, malformed or broad policy documents', () => {
+  const doc = ownerDocument();
+  for (const document of [null, parseMemberDelegationDoc(null), verdict(), {}, {...doc, grants: {}},
+    {...doc, discover_dids: [SUBJECT]}, {...doc, discover_dids: null}, {...doc, unknown: true},
+    {...doc, grants: [null, ...doc.grants]}, {...doc, grants: [, ...doc.grants]},
+    {...doc, grants: new Array(10000)}, {...doc, grants: [Object.create(doc.grants[0])]}]) {
+    denied(document);
+  }
+  for (const field of Object.keys(doc.grants[0])) {
+    const missing = ownerDocument();
+    delete missing.grants[0][field];
+    denied(missing);
+  }
+});
+
+test('broader or ambiguous member grants are never evidence for this operation', () => {
+  for (const patch of [
+    {grantee: did('d')}, {grantee: [AGENT]}, {grantee: '*'}, {contract_id: '*'},
+    {contract_id: policy().contract_id}, {function: 'forget'}, {function: '*'},
+    {version_req: '1.0.0'}, {version_req: '=1.0.1'}, {version_req: '^1.0.0'}, {version_req: '*'},
+    {scopes: readOnlyScopes(['profile'])}, {scopes: null}, {legacy_read_scopes: []},
+    {allowed_hosts: ['https://unapproved.invalid']}, {allowed_hosts: null}, {extra: KEY},
+    {window: {}}, {window: null}, {window: {valid_until_secs: START+30}},
+    {window: {valid_from_secs: START, valid_until_secs: START+601}},
+    {window: {valid_from_secs: START-1, valid_until_secs: START+10}},
+    {window: {valid_from_secs: START, valid_until_secs: String(START+30)}},
+    {window: {valid_from_secs: START, valid_until_secs: START+30, extra: true}},
+  ]) {
+    const doc = ownerDocument();
+    Object.assign(doc.grants[0], patch);
+    denied(doc);
+  }
+});
+
+test('a second grant for this agent, including aliases and wildcards, blocks review', () => {
+  for (const patch of [{}, {function: 'store'}, {grantee: '*'}, {grantee: did('A')},
+    {contract_id: '*'}, {contract_id: policy().contract_id}, {function: '*'}]) {
+    const doc = ownerDocument();
+    doc.grants.unshift({...doc.grants[0], ...patch});
+    denied(doc);
+  }
+});
+
+test('expected grant bounds and contract pins must themselves be narrow and canonical', () => {
+  for (const patch of [{agent_did: [AGENT]}, {agent_did: did('A')}, {agent_did: '*'},
+    {contract_id: '*'}, {contract_version: '01.0.0'}, {contract_version: '*'},
+    {valid_from_secs: false}, {valid_until_secs: START+3601}, {valid_until_secs: START},
+    {valid_until_secs: Infinity}, {scopes: ['other']}]) {
+    const doc = ownerDocument(), expected = {...expectedCheck(), ...patch};
+    Object.assign(doc.grants[0], {grantee: expected.agent_did, contract_id: expected.contract_id,
+      version_req: '='+expected.contract_version});
+    denied(doc, expected);
+  }
+  denied(ownerDocument(), null);
 });

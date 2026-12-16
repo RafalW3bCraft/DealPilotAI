@@ -1,0 +1,19 @@
+.t3-review { max-width: 980px; overflow-wrap: anywhere; }
+.t3-review h1 { margin: .25rem 0 .6rem; font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.035em; }
+.t3-review > p { max-width: 68ch; }
+.t3-kicker { font-size: .8rem; color: #4939b6; text-transform: uppercase; font-weight: 750; letter-spacing: .09em; margin: 2rem 0 .6rem; }
+.t3-columns { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.25rem; margin: 1.6rem 0; align-items: start; }
+.t3-columns section { background: white; border: 1px solid #dfe1eb; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.65rem); }
+.t3-columns h2 { font-size: 1.3rem; margin: 0; }
+.t3-columns .t3-total { font-size: 1.9rem; font-weight: 750; margin: .5rem 0; letter-spacing: -.025em; }
+.t3-columns dl { border-top: 1px solid #e4e6ef; margin-bottom: 0; }
+.t3-columns dt { margin: 1rem 0 .2rem; font-weight: 600; color: #565c73; font-size: .86rem; }
+.t3-columns dd { margin: 0; font-variant-numeric: tabular-nums; }
+.t3-columns aside { background: #f3f3fe; padding: 1rem; border-radius: .7rem; color: #383756; font-size: .93rem; }
+.t3-columns aside p { margin: .4rem 0 0; }
+.t3-columns label { display: block; margin-top: 1rem; cursor: pointer; }
+.t3-columns input { height: 1.15rem; width: 1.15rem; vertical-align: middle; accent-color: #5046d8; }
+.t3-columns button { margin-top: 1.25rem; min-height: 44px; }
+.t3-columns [role=status]:empty { margin: 0; }
+.t3-review :focus-visible { outline: 3px solid #4939b6; outline-offset: 4px; }
+@media (max-width: 740px) { .t3-columns { grid-template-columns: minmax(0,1fr); } }

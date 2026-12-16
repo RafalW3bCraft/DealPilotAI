@@ -27,6 +27,8 @@ def register_platform(app, directory, config):
     if getattr(config, 'ENABLE_QDAY_TESTNET_CHECKOUT', False):
         from integrations.aevum.checkout_config import configure_qday_checkout
         configure_qday_checkout(app, reservations, config)
+    from web.terminal3_review import configure_review, review_links
+    configure_review(app, config, reservations)
     bp = Blueprint('platform', __name__)
 
     authenticated = verified_account
@@ -85,13 +87,17 @@ def register_platform(app, directory, config):
     @bp.get('/reservations')
     @authenticated
     def reservations_page():
-        return render_template('reservations.html', quotes=reservations.list_for(g.platform_actor),
+        quotes = reservations.list_for(g.platform_actor)
+        return render_template('reservations.html', quotes=quotes,
+                               **review_links(app, g.platform_actor, quotes),
                                payment_enabled=app.extensions['tenant_orders'].gateway is not None)
 
     @bp.get('/reservations/<identifier>')
     @authenticated
     def reservation_page(identifier):
-        return render_template('reservations.html', quotes=[reservations.get(g.platform_actor, identifier)],
+        quotes = [reservations.get(g.platform_actor, identifier)]
+        return render_template('reservations.html', quotes=quotes,
+                               **review_links(app, g.platform_actor, quotes),
                                payment_enabled=app.extensions['tenant_orders'].gateway is not None)
 
     @bp.get('/goods-orders')

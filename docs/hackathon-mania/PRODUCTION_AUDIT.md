@@ -1,5 +1,16 @@
 # Scoped production audit
 
+## 16 December 2026 UTC — Terminal 3 review
+
+| Finding | Severity | Remediation and regression evidence | Status |
+|---|---|---|---|
+| T3-16-01 · stale session review | High | `web/terminal3_review.py` binds displayed terms to the current session. [Second-login test](../../tests/integration/test_terminal3_review_postgres.py) now rejects an old page with 409. | Fixed locally |
+| T3-16-02 · authority change after claim | High | `commerce/terminal3_dispatch.py` rechecks before the durable attempted state. [Withdrawal, expiry and crash tests](../../tests/integration/test_terminal3_dispatch_postgres.py) cover the transition. | Fixed locally. Remote enforcement pending |
+| T3-16-03 · reservation page availability | Medium | [Optional history lookup](../../web/terminal3_review.py) no longer blocks unrelated reservation recovery during a consent query outage. | Fixed locally |
+| T3-16-04 · provider identity and costs | Release blocker | [HTTP 400 and unsuccessful SDK read](evidence/terminal3_public_preflight_2026-12-16.json). Require attested transport, effective permissions and a trustworthy per-request cost and decision lookup. | Blocked |
+| T3-16-05 · binary path disclosure | Medium | [Release builder](../../scripts/build_terminal3_component.sh) remaps local paths. Two Cargo homes produced identical bytes. | Fixed in reviewed build |
+| T3-16-06 · archive provenance | Medium | [Inspector](../../scripts/terminal3_inspect.mjs) can no longer claim a parent repository's HEAD for an unpacked source archive. The [CLI suite](../../tests/commerce/terminal3_sdk.test.mjs) verifies Git metadata and all seven digests. | Fixed locally |
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 | Finding | Severity | Boundary and evidence | Action and status |

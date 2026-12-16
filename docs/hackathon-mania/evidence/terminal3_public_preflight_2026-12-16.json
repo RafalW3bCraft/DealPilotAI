@@ -1,0 +1,37 @@
+{
+  "date_utc": "2026-12-16",
+  "environment": "Public Singapore Testnet, credential-free diagnostics only",
+  "raw_https": {
+    "timestamp_utc": "2026-12-16T05:53:25Z",
+    "request": "GET /status?tls-attestation&nonce=<fresh_32_byte_base64url_nonce>",
+    "http_status": 400,
+    "code": "bad_request",
+    "message": "tls-attestation is answered only over TLS",
+    "request_id": "c72511f2-6948-4283-b357-92a60cc11671"
+  },
+  "signed_manifest": {
+    "timestamp_utc": "2026-12-16T06:11:27.599Z",
+    "verified_version": 1795750395,
+    "minimum_version": 1795750395,
+    "pinned_peer_count": 3,
+    "rtmr1_allowlist_count": 1,
+    "unsafe_trust_server": false
+  },
+  "sdk_version": "5.44.1",
+  "stateless_client_version": "0.8.0",
+  "newest_sdk_observed": "5.48.0",
+  "run": "node integrations/terminal3/preflight.mjs --allow-public-read 1795750395",
+  "exit_code": 1,
+  "official_sdk": {
+    "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/status",
+    "timestamp_utc": "2026-12-16T06:15:19.621Z",
+    "credentials_sent": false,
+    "protected_invocations": 0,
+    "tls_key_attestation_verified": false,
+    "cluster_membership_verified": false,
+    "source": "official-sdk",
+    "manifest_version": 1795750395,
+    "stage": "attested_read_failed"
+  },
+  "interpretation": "Separate public observations. The manifest signature verified. The SDK did not verify TLS attestation. No identity login, contract, grant, data upload, payment or credit operation occurred."
+}

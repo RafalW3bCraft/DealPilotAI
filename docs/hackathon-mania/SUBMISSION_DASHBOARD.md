@@ -1,5 +1,26 @@
 # Submission dashboard
 
+## 16 December 2026 UTC — After the Terminal 3 submission
+
+This snapshot supersedes earlier submission decisions. The operator confirms three submissions. One further opportunity has a dated window, one depends on regional eligibility and four original rounds have ended without recorded submissions.
+
+| Program | Submission status | Evidence and next step |
+|---|---|---|
+| [Cortensor #5](https://dorahacks.io/hackathon/2418/detail) | **Open window · submission unconfirmed** | [Rules](https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5) give 18 December Pacific. The supplied portal time converts to 19 December 07:59 UTC. Check registration and existing Builds. Use [the verified candidate](https://github.com/RafalW3bCraft/DealPilotAI/tree/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor) and [film](https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4). Confirm participation and the required PR repository with the organizer. |
+| [AlgoBharat](https://dorahacks.io/hackathon/algobharat-regional-hack/detail) | **Hold** | The supplied listing ends 31 December 18:29 UTC. Neither a specific participating event nor this entrant’s access is confirmed. |
+| [Terminal 3](https://dorahacks.io/hackathon/t3-build-scale-grant/detail) | **Submitted · operator confirmation** | [YouTube](https://www.youtube.com/watch?v=cdweoJ5uLMU) and [X](https://x.com/ArtHQ369/status/2133167758171054542) verified. No independent receipt or confirmed submitted revision. [Protected execution and adoption](submissions/terminal3/ADOPTION_REPORT.md) remain unverified. |
+| [QDay](https://qday.io/builder-challenge) and [Flagsmith](submissions/flagsmith/) | **Submitted · operator confirmation** | Retain both packages and avoid duplicate submissions. |
+| [BCH BLAZE](https://bchblaze.com/), [Telegraph Season II](https://hackathon.telegraphprotocol.com/rules), [Reactive Omni](https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/), [CMC Round 2](https://coinmarketcap.com/api/resources/api-hackathon-2026-11/) | **Closed** | Original cutoffs passed on 22 November, 1 December, 5 December and 9 December respectively. No extension or accepted entry found for these rounds. |
+
+The public DoraHacks requests for Cortensor and AlgoBharat returned HTTP 405. GitHub searches found no matching Cortensor PR for DealPilotAI or the entrant. Other teams’ PRs in [community-projects](https://github.com/cortensor/community-projects) do not confirm the required destination. Public checks for RafalW3bCraft did not establish an OpenMinion fork, star or the two required GitHub follows. Confirm the actual entrant account, clone and X follows privately. The raw film download timed out. GitHub file metadata and a complete independent CDN download matched all 3,549,589 local bytes.
+
+## 16 December 2026 UTC — Terminal 3 review
+
+| Program | Candidate and verification | Remaining steps |
+|---|---|---|
+| [Terminal 3](submissions/terminal3/README.md) | Public [narrated video](https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4) covers consent and controlled Wasm decisions. 123 focused Python tests and 97 Node tests passed at their [respective checkpoints](submissions/terminal3/TEST_REPORT.md). Provider route failed attestation. [Adoption unmeasured](submissions/terminal3/ADOPTION_REPORT.md). | **Blocked**. Entrant copy gives 24 December 15:59 UTC. Verify portal, protected execution, real traction and visibility, [supported video hosting](submissions/terminal3/VIDEO_UPLOAD.md) and submission. |
+| [Cortensor #5](https://github.com/RafalW3bCraft/DealPilotAI/tree/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor) | [65 public files verified](evidence/cortensor_public_access_2026-12-16.json) at `1e3124e`. [Narrated MP4](https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/1e3124e4ce2718675e810aaf515df3a4370c2a39/docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4) correct. Avoid the later tip `193528b` for reproduction because `ai/agent.py` and `ai/tools.py` differ. | Check the entrant's existing [Build](https://dorahacks.io/hackathon/2418/detail), registration, social prerequisites and organizer PR destination before [19 December 07:59 UTC](https://x.com/cortensor/status/2132728014001881289). No submission confirmed. |
+
 ## 15 December 2026 UTC — Cortensor and Terminal 3
 
 | Entry | Timing | Code and evidence | Submission |

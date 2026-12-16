@@ -1,5 +1,7 @@
 # Terminal 3 private procurement gate
 
+See the [16 December candidate](submissions/terminal3/README.md) for the consent UI, remapped component build, controlled dispatch and current external gates.
+
 2026-11-29, `hackathon-mania`. **Implemented and locally tested; not deployed,
 not an enabled protected agent workflow, and not submission-ready.** Actual
 organization/private-agent provisioning is recorded separately in
@@ -61,7 +63,7 @@ cd integrations/terminal3/procurement-vault
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
-cargo build --locked --release --target wasm32-wasip2
+bash ../../../scripts/build_terminal3_component.sh
 cd ../../..
 npm ci --prefix integrations/terminal3 --ignore-scripts
 npm audit --prefix integrations/terminal3 --audit-level=low

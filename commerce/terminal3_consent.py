@@ -3,8 +3,9 @@ import hashlib
 from pathlib import Path
 import re
 
-from sqlalchemy import inspect, text
+from sqlalchemy import inspect, select, text
 
+from commerce.merchant_accounts import organizations
 from commerce.tenant_reservations import inventory_transaction
 from commerce.terminal3_procurement import _fixed_quote, _valid_agent
 
@@ -34,6 +35,15 @@ def _migrate(engine, migration, version, table):
             raise RuntimeError('Terminal 3 migration mismatch')
 
 
+def verify_consent_schema(engine):
+    """Read-only startup check. Web processes never apply migrations."""
+    with engine.connect() as conn:
+        digest = conn.scalar(text('SELECT checksum FROM platform_migration_checksums WHERE version=18'))
+        if digest != hashlib.sha256(_MIGRATION.read_bytes()).hexdigest() or not inspect(conn).has_table(
+                'terminal3_quote_consents'):
+            raise RuntimeError('Apply the approved Terminal 3 consent migration before enabling review')
+
+
 class QuoteConsents:
     """The actor comes from a verified website session; the agent from trusted configuration.
 
@@ -54,7 +64,40 @@ class QuoteConsents:
             fixed, _ = _fixed_quote(self.reservations, conn, actor, quote_id)
             return dict(operation='check', agent_did=self.agent_did, **fixed)
 
-    def confirm(self, actor, quote_id, *, commitment, expected_agent, consent):
+    def review(self, actor, quote_id):
+        """Show only the buyer's own snapshot and preserve withdrawal after any invalidation."""
+        actor = self.reservations._actor(actor)
+        with inventory_transaction(self.reservations.engine) as conn:
+            quote = self.reservations._row(conn, quote_id)
+            if quote['shopper_actor'] != actor:
+                raise PermissionError('Quote unavailable')
+            try:
+                fixed, _ = _fixed_quote(self.reservations, conn, actor, quote_id)
+            except ValueError:
+                fixed = None
+            try:
+                saved = self._read(conn, actor, quote_id)
+            except PermissionError:
+                saved = None
+            now = int(self.reservations.clock())
+            expires = saved['expires_at'] if saved else fixed['valid_until_secs'] if fixed else quote['expires_at']
+            state = 'review'
+            if saved and saved['revoked_at'] is not None:
+                state = 'withdrawn'
+            elif expires <= now:
+                state = 'expired'
+            elif not fixed or (saved and (saved['agent_did'] != self.agent_did
+                    or saved['commitment'] != fixed['quote']['commitment']
+                    or saved['expires_at'] != fixed['valid_until_secs'] or now < saved['consented_at'])):
+                state = 'invalid'
+            elif saved:
+                state = 'recorded'
+            merchant = conn.scalar(select(organizations.c.name).where(organizations.c.id == quote['organization_id']))
+            return dict(quote=dict(id=quote_id, merchant=merchant, **quote['snapshot']), state=state,
+                        terms=dict(agent_did=self.agent_did, **fixed) if state == 'review' else None,
+                        expires_at=expires, receipt=self._receipt(saved) if saved else None)
+
+    def confirm(self, actor, quote_id, *, commitment, expected_agent, consent, expected_expiry=None):
         actor = self.reservations._actor(actor)
         if (consent is not True or expected_agent != self.agent_did or not isinstance(commitment, str)
                 or re.fullmatch(r'[a-f0-9]{64}', commitment) is None):
@@ -62,7 +105,9 @@ class QuoteConsents:
         with inventory_transaction(self.reservations.engine) as conn:
             fixed, org = _fixed_quote(self.reservations, conn, actor, quote_id)
             now = int(self.reservations.clock())
-            if fixed['quote']['commitment'] != commitment or not fixed['valid_from_secs'] <= now < fixed['valid_until_secs']:
+            if (fixed['quote']['commitment'] != commitment
+                    or (expected_expiry is not None and expected_expiry != fixed['valid_until_secs'])
+                    or not fixed['valid_from_secs'] <= now < fixed['valid_until_secs']):
                 raise ValueError('Quote consent is no longer current')
             params = dict(quote=quote_id, org=org, actor=actor, commitment=commitment,
                           agent=self.agent_did, now=now, expiry=fixed['valid_until_secs'])

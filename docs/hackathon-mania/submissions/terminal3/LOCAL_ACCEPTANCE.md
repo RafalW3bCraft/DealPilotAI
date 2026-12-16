@@ -1,5 +1,7 @@
 # Private budget check release gate
 
+> Historical checkpoint. See the [16 December report](TEST_REPORT.md) for the current migration, release bytes, browser verification and test totals.
+
 **15 December 2026 UTC.** A buyer can record or withdraw site consent for one fixed quote in the local PostgreSQL domain. The integration still needs verified website-to-DID binding, scoped T3 delegation, attested transport and an actual protected decision. Migrations 018 through 020 have run only in disposable PostgreSQL tests.
 
 | Area | Verified implementation | Remaining gate |

@@ -1,47 +1,35 @@
-# Terminal 3 — submission preparation, not ready
+# DealPilotAI · Private Procurement Agent
 
-The [15 December local acceptance report](LOCAL_ACCEPTANCE.md) covers quote consent, durable credit reservations, interrupted requests, PostgreSQL concurrency tests, SDK checks and the remaining attestation and grant requirements.
+**16 December 2026 · Public demonstration · Protected Testnet execution pending**
 
-A shopper wants to check a purchase against a private spending limit. The component returns only a decision for a specific quote. The merchant does not need the shopper’s underlying budget. A local withdrawal prevents the application from releasing a late decision. The ledger retains the reserved credits until a verified lookup resolves an uncertain call.
+[Watch the narrated video](https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4) · [Judge guide](JUDGE_GUIDE.md) · [Source at `90bc8cf`](https://github.com/RafalW3bCraft/DealPilotAI/tree/90bc8cfafd98503fd7d7be3b147d2f251e683460) · [Grant copy](SUBMISSION_FORM.md)
 
-**Grant fit.** The entrant's DoraHacks text gives 24 December 2026 at 15:59 UTC. Confirm the signed-in [program page](https://dorahacks.io/hackathon/t3-build-scale-grant/detail) before scheduling submission. Traction accounts for 80% and visibility for 20% in that text. There is no measured external adoption to report. See [pilot design](PILOT_AND_ADOPTION.md), [working form copy](SUBMISSION_FORM.md) and the [unsent provider request](PROVIDER_SUPPORT_DRAFT.md).
+[![One supplier quote of $12.50, with the buyer’s spending limit hidden](assets/DealPilotAI-Terminal3-cover.jpg)](https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4)
 
+A buyer wants to know whether a supplier quote fits a confidential budget. Sharing the budget with the shopping model would expose a purchasing limit. DealPilotAI instead fixes the merchant, price, quantity and hold expiry before the buyer reviews the comparison. The private component returns one eligibility decision tied to that quote. It cannot adjust a price or pay a supplier.
 
-Selected project: trusted procurement assistant. The local Python policy and
-new [official SDK inspector](../../TERMINAL3_SDK_READS.md) implement independent
-commercial restrictions and actual stateless identity/delegation methods. The
-SDK tests use synthetic HTTP. Separately, real full SDK Testnet admin sessions
-created and verified one organization and one private agent/card; see
-[onboarding evidence](../../evidence/terminal3_provisioning_2026-11-28.json).
-No useful protected commerce workflow, agent credit transfer/delegation or
-adoption is claimed. Metered onboarding is not traction. [Evidence](../../evidence/terminal3_sdk_reads_2026-11-28.json).
+## Watch the 91-second demonstration
 
-New local implementation: the [protected procurement component and buyer-held
-quote preparation](../../TERMINAL3_PROTECTED_PROCUREMENT.md) build and pass native,
-PostgreSQL and SDK tests. Its fixed-quote boolean avoids disclosing a private
-budget. The default inspector now requires official TLS attestation and a
-persisted signed-manifest floor. The public endpoint returned HTTP 400 on 15 December, so no
-protected runtime or adoption is claimed. Rust entry/WIT reuse is Apache-2.0
-and source-pinned; the new procurement logic is separately disclosed in its NOTICE.
+[One-page review brief](assets/DealPilotAI-Terminal3-review.pdf) · [Download the film](assets/DealPilotAI-Terminal3.mp4) · [English captions](assets/DealPilotAI-Terminal3.en.vtt) · [ElevenLabs voice track](assets/DealPilotAI-Terminal3-narration.mp3) · [Transcript](DEMO_SCRIPT.md)
 
-Before submission:
+At 0:15, a buyer reviews one held quote and withdraws permission. At 0:33, the film moves from browser footage to the results of separate local tests. The compiled component accepts a $12.50 quote at the limit and rejects the same price when the limit is one cent lower. After withdrawal, the application withholds the decision. Neither comparison created an order.
 
-- Verify current program access/deadline and source/reuse requirements.
-- Org/agent identities now exist; establish the actual data subject and explicit owner-approved delegation for a reviewed useful workflow.
-- Bind the merchant principal and reviewed protected-data contract; verify
-  ownership/attestation, revocation, tenant isolation and durable runtime recovery.
-- Connect the dispatcher to an attested provider adapter that verifies the identity, consent, scoped authority and receipt. Run the permitted workflow and retain sanitized SDK
-  evidence. Discovery alone is insufficient.
-- Recruit permissioned real users and report genuine DIDs/credit use/analytics;
-  never generate artificial activity for the traction score.
-- Record a working demo, publish accessible source/setup, review privacy and
-  prepare actual form links. Review the [social draft](SOCIAL_DRAFT.md) before
-  publishing; it is not a completed visibility requirement or public post.
+The [run record](../../evidence/terminal3_local_workflow_2026-12-16.json) distinguishes the compiled component from its synthetic host. The last public SDK check failed before authentication. No protected Testnet result or participant metrics are available.
 
-No submission, video or social post has been published by this checkpoint.
+## Original browser recording
 
-## Review materials
+[Watch the local consent preview](assets/local-consent.mp4) · [English captions](assets/local-consent.en.vtt) · [Desktop](assets/consent-desktop.png) · [Mobile](assets/consent-mobile.png)
 
-[Judge walkthrough](JUDGE_GUIDE.md) · [Authority](IDENTITY_AND_DELEGATION.md) · [Component release](COMPONENT_DEPLOYMENT.md) · [Operations](OPERATIONS_GUIDE.md) · [Recording plan](DEMO_SCRIPT.md) · [Release gate](FINAL_RELEASE_GATE.md)
+The recording uses a test account and catalog in a real browser with Flask and disposable PostgreSQL. The buyer reviews one held quote, opts in, reloads the page and withdraws consent. No Terminal 3 comparison runs in this recording. The website feature is off by default.
 
-[Program and suitability](PROGRAM_REQUIREMENTS.md) · [Private data](PRIVATE_DATA_FLOW.md) · [Security review](SECURITY_REVIEW.md) · [Tests and evidence](LOCAL_ACCEPTANCE.md) · [Adoption and visibility](PILOT_AND_ADOPTION.md)
+## Review the evidence
+
+| Layer | What reviewers can verify |
+|---|---|
+| Buyer and merchant | [Judge guide](JUDGE_GUIDE.md), [architecture](ARCHITECTURE.md), [authority](IDENTITY_AND_DELEGATION.md) and [data map](PRIVATE_DATA_FLOW.md) |
+| Reproduction | [Test report](TEST_REPORT.md), [earlier acceptance record](LOCAL_ACCEPTANCE.md), [component review](COMPONENT_DEPLOYMENT.md), [security review](SECURITY_REVIEW.md) and [recovery instructions](OPERATIONS_GUIDE.md) |
+| Provider | [Live observations](LIVE_EVIDENCE.md) cover actual provisioning, a signed manifest and an unsuccessful TLS attestation. [Support request](PROVIDER_SUPPORT_DRAFT.md) is unsent. |
+| Grant | [Requirements](PROGRAM_REQUIREMENTS.md), [suitability](SUITABILITY_AUDIT.md), [pilot](PILOT_AND_ADOPTION.md), [adoption](ADOPTION_REPORT.md), [reconciliation](MEASUREMENT.md), [visibility](VISIBILITY_PLAN.md) and [social draft](SOCIAL_DRAFT.md) |
+| Submission | [Form draft](SUBMISSION_FORM.md), [protected walkthrough plan](DEMO_SCRIPT.md) and [release decision](FINAL_RELEASE_GATE.md) |
+
+A hosted private comparison still requires attested transport, authenticated owner linkage, reviewed permissions, a deployed component and verifiable cost recovery. The [public release check](../../evidence/terminal3_public_release_2026-12-16.json) covers anonymous access. The operator reports submission on 16 December. The [YouTube demo](https://www.youtube.com/watch?v=cdweoJ5uLMU) played signed out and the [X announcement](https://x.com/ArtHQ369/status/2133167758171054542) linked to it. The exact submission receipt, protected execution and external adoption remain unverified.

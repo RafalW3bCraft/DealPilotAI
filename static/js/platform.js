@@ -147,3 +147,27 @@ if (aiForm) aiForm.addEventListener('submit', async event => {
   } catch(error) {output.textContent=error.message;}
   finally {button.disabled=false;}
 });
+
+const privateChoice = document.getElementById('t3-choice');
+if (privateChoice) {
+  const button = privateChoice.querySelector('button');
+  const status = privateChoice.querySelector('[role="status"]');
+  privateChoice.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const review = privateChoice.dataset.review;
+    const body = review ? {review, consent: privateChoice.elements.consent.checked} : {};
+    button.disabled = true;
+    status.textContent = 'Saving your choice…';
+    try {
+      const result = await platformPost(privateChoice.dataset.endpoint, body);
+      if (result.consent !== (review ? 'recorded' : 'withdrawn') || result.invocation_authorized !== false) {
+        throw new Error('Unexpected response');
+      }
+      window.location.reload();
+    } catch {
+      status.textContent = 'We could not confirm the change. Reload this page to check your choice before trying again.';
+    }
+  });
+  button.disabled = false;
+}
