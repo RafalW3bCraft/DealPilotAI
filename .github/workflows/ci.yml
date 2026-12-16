@@ -259,6 +259,15 @@ jobs:
       - name: Install Chromium for browser tests
         run: python -m playwright install --with-deps chromium
 
+      # Pytest runs the unsigned deployment planner. Jobs have separate filesystems.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/aevum/package-lock.json
+      - name: Install the offline QDay planner dependencies for pytest
+        run: npm --prefix integrations/aevum ci --ignore-scripts
+
       - name: Tests and coverage
         env:
           REACTIVE_TEST_PG_CONTAINER: ${{ job.services.postgres.id }}
