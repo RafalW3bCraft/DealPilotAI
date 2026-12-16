@@ -1,7 +1,7 @@
 """Read-only merchant market references; never used by checkout conversion."""
 import os
 import threading
-from flask import Blueprint, current_app, jsonify, render_template, request
+from flask import Blueprint, current_app, render_template, request
 from web.auth import require_merchant
 from web.merchant_identity import current_identity
 from integrations.coinmarketcap.market import MarketService
@@ -9,7 +9,10 @@ from integrations.coinmarketcap.client import UrllibTransport
 from integrations.coinmarketcap.errors import MissingApiKey, QuoteUnavailable, RateLimited
 
 
-def _market_service(app, lock):
+_SERVICE_LOCK = threading.Lock()
+
+
+def _market_service(app, lock=_SERVICE_LOCK):
     # A shared service keeps caching, rate-limit backoff, and in-flight
     # deduplication effective even when the first requests arrive together.
     with lock:
@@ -20,8 +23,16 @@ def _market_service(app, lock):
         return service
 
 
+def configured_market_service(app, config):
+    if getattr(config, 'ENABLE_CMC', False):
+        try:
+            return _market_service(app)
+        except MissingApiKey:
+            pass
+    return None
+
+
 def register_market(app,config):
-    service_lock = threading.Lock()
     bp=Blueprint('market_references',__name__)
     @bp.get('/merchant/market-references')
     def panel():
@@ -38,7 +49,7 @@ def register_market(app,config):
             error='Market references are disabled until campaign API access is configured.'
         else:
             try:
-                service=_market_service(current_app._get_current_object(),service_lock)
+                service=_market_service(current_app._get_current_object())
                 quote=service.latest_usd_quote(symbol)
             except RateLimited:
                 error='CoinMarketCap is temporarily rate limited. Try again later.'

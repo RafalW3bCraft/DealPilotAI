@@ -77,6 +77,7 @@ class CatalogTools:
         limit: int = 8,
         *,
         include_version: bool = False,
+        currency: str | None = None,
     ) -> list[dict]:
         """Search active products. Returns plain dicts (JSON-safe)."""
         if limit < 1:
@@ -89,7 +90,8 @@ class CatalogTools:
             for product in self._catalog.search_products(
                 query=token, category=category, budget_max=budget_max, limit=1000
             ):
-                if getattr(product, 'available', product.active and product.stock > 0):
+                if (getattr(product, 'available', product.active and product.stock > 0)
+                        and (currency is None or product.currency == currency)):
                     products[product.sku] = product
         ranked = sorted(products.values(), key=lambda p: (
             -relevance(query, p.title, p.category, p.description), p.price, p.sku

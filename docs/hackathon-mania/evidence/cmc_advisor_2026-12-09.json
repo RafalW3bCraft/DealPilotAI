@@ -1,0 +1,89 @@
+{
+  "recorded_at_utc": "2026-12-09T07:57:46.737744+00:00",
+  "source_commit": "001367876fe89c8990e3a5457a34368669fd20a4",
+  "source_files": [
+    {
+      "file": "ai/agent.py",
+      "sha256": "2f6e2733390a21da3db2718a0f6a63218300b6014cb54af82af408c8b5c7baf7"
+    },
+    {
+      "file": "ai/market_context.py",
+      "sha256": "fd360d6801b02768b7b2e61d81e1c7ea34a619437545fd6b2585d1861b513936"
+    },
+    {
+      "file": "ai/tools.py",
+      "sha256": "7ed0dccc72616be9d184272dec06e88a5a8744652c27defb146cb8d1ffa77175"
+    },
+    {
+      "file": "integrations/coinmarketcap/client.py",
+      "sha256": "be9458efca897ca7e063da8d50f7464acead6dffc3a8dbb5b0d10241c2a14ca0"
+    },
+    {
+      "file": "integrations/coinmarketcap/market.py",
+      "sha256": "9eeb3924140d05a5ea45b8bb65c373bc88bdf5eaab7aac2e969442eb15ab55b8"
+    }
+  ],
+  "provider": "CoinMarketCap",
+  "method": "GET",
+  "endpoint": "https://pro-api.coinmarketcap.com/v3/cryptocurrency/quotes/latest",
+  "parameters": {
+    "id": 1,
+    "convert": "USD"
+  },
+  "read_only": true,
+  "checkout_rate": false,
+  "reference_only": true,
+  "eligibility_verified": false,
+  "status": "TESTED_LIVE_CMC_WITH_MODEL_DOUBLE",
+  "http_calls": 1,
+  "http_status": 200,
+  "cached_advisor_read": true,
+  "quote": {
+    "id": 1,
+    "symbol": "BTC",
+    "price": "48265.3217657661",
+    "last_updated": "2026-12-09T07:57:05.000Z",
+    "attribution": "CoinMarketCap",
+    "reference_only": true
+  },
+  "model_mode": "recording_double",
+  "query": "desk organizer under 0.00062156 BTC",
+  "model_input": {
+    "market_reference": {
+      "symbol": "BTC",
+      "currency": "USD",
+      "price": "48265.3217657661",
+      "last_updated": "2026-12-09T07:57:05+00:00",
+      "attribution": "CoinMarketCap",
+      "reference_only": true,
+      "checkout_rate": false
+    },
+    "candidate_skus": [
+      "DP-TRAY-002",
+      "DP-PLANT-008",
+      "DP-LAMP-001",
+      "DP-CABLE-004"
+    ]
+  },
+  "grounded_output": {
+    "items": [
+      {
+        "sku": "DP-TRAY-002",
+        "price": "18.50",
+        "currency": "USD"
+      }
+    ],
+    "cart_proposal": [
+      {
+        "sku": "DP-TRAY-002",
+        "quantity": 2
+      }
+    ],
+    "cart_total_usd": "37.00"
+  },
+  "limitations": [
+    "Catalog items are local demo fixtures.",
+    "A recording provider captured prompt delivery. No external inference was performed.",
+    "API access does not establish campaign entitlement or originality."
+  ]
+}

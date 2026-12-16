@@ -269,6 +269,7 @@ def register_platform(app, directory, config):
     def recommend(slug):
         from ai.agent import AIShoppingService
         from web.auth import current_actor_id
+        from web.market_references import configured_market_service
         if not any(s['slug'] == slug for s in directory.stores()):
             return jsonify(error='Store unavailable'), 404
         data = request.get_json()
@@ -285,7 +286,8 @@ def register_platform(app, directory, config):
         published = PublishedCatalog(directory, slug)
         if not published.list_products():
             return jsonify(error='This merchant has not published any offerings yet'), 409
-        result = AIShoppingService(config, published).recommend(query.strip(), actor_id=actor)
+        market = configured_market_service(current_app._get_current_object(), config)
+        result = AIShoppingService(config, published, market_service=market).recommend(query.strip(), actor_id=actor)
         if result.fallback:
             return jsonify(error='AI assistance is temporarily unavailable'), 503
         return jsonify(result.model_dump(mode='json'))
