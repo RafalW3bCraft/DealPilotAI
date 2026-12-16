@@ -1,0 +1,221 @@
+{
+  "run_type": "Real CPU model through the installed OpenMinion SDK. Isolated, synthetic input. No hosted inference, payments or writes to a merchant catalog.",
+  "source_commit": "0576ef09b0a9addbf5281a5425efd33b43e2fc48",
+  "python": "3.13.5",
+  "openminion": "0.1.22",
+  "tool_call_strategy": "fallback (OpenMinion text tool protocol)",
+  "decoding": "Local grammar limits response syntax. Model writes tool name, request, SKU, reason and final status. The application checks the observed callback and unchanged terms. A failed run can include a valid fallback price.",
+  "server": {
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
+    "archive": "llama-b13171-bin-ubuntu-x64.tar.gz",
+    "sha256": "9dfd06783e12d2d03db426fa77497f380acea847b8b3ce1c24b9d6b11b401e9b",
+    "command": "llama-server --host 127.0.0.1 --port 18943 -m Qwen3-0.6B-Q8_0.gguf --alias Qwen/Qwen3-0.6B --ctx-size 16384 --parallel 1 --threads 3 --threads-batch 3 --n-gpu-layers 0 --jinja --temp 0 --seed 7"
+  },
+  "model": {
+    "source": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a",
+    "weights": "Qwen3-0.6B-Q8_0.gguf",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+  },
+  "command": "PYTHON_DOTENV_DISABLED=1 python scripts/cortensor_model_smoke.py --local-port 18943 --local-model Qwen/Qwen3-0.6B --llama-cpp",
+  "runs": [
+    {
+      "scope": "committed checkout",
+      "started_utc": "2026-12-15T19:29:10Z",
+      "ended_utc": "2026-12-15T19:31:45Z",
+      "exit_code": 0,
+      "result": {
+        "verified": true,
+        "sdk": "openminion",
+        "sdk_version": "0.1.22",
+        "provider": "local-openai-compatible",
+        "model_backed": true,
+        "selected_sku": "TEST-LAMP",
+        "quote_total": "12.50",
+        "runtime_note": "openminion turn completed",
+        "catalog_tool_observed": true,
+        "output_format": "json-object",
+        "output_characters": 67,
+        "sdk_diagnostics": {
+          "run_state": "completed",
+          "termination_reason": "model_final",
+          "finalization_status": "final_answer"
+        },
+        "environment": "synthetic isolated catalog; no production writes or payments",
+        "model": "Qwen/Qwen3-0.6B",
+        "llama_cpp_grammar": true,
+        "provider_requests": 3,
+        "maximum_provider_requests": 6,
+        "provider_response_shapes": [
+          {
+            "content_format": "json-object",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          },
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          },
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          }
+        ],
+        "response_model_checks": [
+          "matched",
+          "matched",
+          "matched"
+        ]
+      }
+    },
+    {
+      "scope": "separate source export with fresh HOME and sanitized environment, same CPU server",
+      "started_utc": "2026-12-15T19:31:53Z",
+      "ended_utc": "2026-12-15T19:34:12Z",
+      "exit_code": 0,
+      "result": {
+        "verified": true,
+        "sdk": "openminion",
+        "sdk_version": "0.1.22",
+        "provider": "local-openai-compatible",
+        "model_backed": true,
+        "selected_sku": "TEST-LAMP",
+        "quote_total": "12.50",
+        "runtime_note": "openminion turn completed",
+        "catalog_tool_observed": true,
+        "output_format": "json-object",
+        "output_characters": 67,
+        "sdk_diagnostics": {
+          "run_state": "completed",
+          "termination_reason": "model_final",
+          "finalization_status": "final_answer"
+        },
+        "environment": "synthetic isolated catalog; no production writes or payments",
+        "model": "Qwen/Qwen3-0.6B",
+        "llama_cpp_grammar": true,
+        "provider_requests": 3,
+        "maximum_provider_requests": 6,
+        "provider_response_shapes": [
+          {
+            "content_format": "json-object",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          },
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          },
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          }
+        ],
+        "response_model_checks": [
+          "matched",
+          "matched",
+          "matched"
+        ]
+      }
+    }
+  ],
+  "earlier_diagnostic_attempts": [
+    {
+      "stage": "Local trial before the final text protocol, no observed tool",
+      "result": {
+        "verified": false,
+        "sdk": "openminion",
+        "sdk_version": "0.1.22",
+        "provider": "local-openai-compatible",
+        "model_backed": false,
+        "selected_sku": "TEST-LAMP",
+        "quote_total": "12.50",
+        "runtime_note": "openminion turn completed",
+        "catalog_tool_observed": false,
+        "output_format": "empty",
+        "output_characters": 0,
+        "sdk_diagnostics": {
+          "run_state": "completed",
+          "termination_reason": "model_final",
+          "finalization_status": "unknown"
+        },
+        "environment": "synthetic isolated catalog; no production writes or payments",
+        "model": "Qwen/Qwen3-0.6B",
+        "provider_requests": 1,
+        "maximum_provider_requests": 6,
+        "provider_response_shapes": [
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "stop"
+          }
+        ],
+        "response_model_checks": [
+          "matched"
+        ]
+      }
+    },
+    {
+      "stage": "Native tool trial, timeout",
+      "result": {
+        "verified": false,
+        "sdk": "openminion",
+        "sdk_version": "0.1.22",
+        "provider": "local-openai-compatible",
+        "model_backed": false,
+        "selected_sku": "TEST-LAMP",
+        "quote_total": "12.50",
+        "runtime_note": "openminion failed: ProviderError",
+        "catalog_tool_observed": false,
+        "output_format": "empty",
+        "output_characters": 0,
+        "sdk_diagnostics": {},
+        "environment": "synthetic isolated catalog; no production writes or payments",
+        "model": "Qwen/Qwen3-0.6B",
+        "provider_requests": 1,
+        "maximum_provider_requests": 6,
+        "provider_response_shapes": [],
+        "response_model_checks": [],
+        "error": "Inference interrupted or timed out"
+      }
+    },
+    {
+      "stage": "Native tool trial at d66b4df, token limit reached",
+      "result": {
+        "verified": false,
+        "sdk": "openminion",
+        "sdk_version": "0.1.22",
+        "provider": "local-openai-compatible",
+        "model_backed": false,
+        "selected_sku": "TEST-LAMP",
+        "quote_total": "12.50",
+        "runtime_note": "openminion turn completed",
+        "catalog_tool_observed": false,
+        "output_format": "empty",
+        "output_characters": 0,
+        "sdk_diagnostics": {
+          "run_state": "completed",
+          "termination_reason": "model_final",
+          "finalization_status": "unknown"
+        },
+        "environment": "synthetic isolated catalog; no production writes or payments",
+        "model": "Qwen/Qwen3-0.6B",
+        "llama_cpp_grammar": true,
+        "provider_requests": 1,
+        "maximum_provider_requests": 6,
+        "provider_response_shapes": [
+          {
+            "content_format": "contains-json",
+            "native_tool_calls": 0,
+            "finish_reason": "length"
+          }
+        ],
+        "response_model_checks": [
+          "matched"
+        ]
+      }
+    }
+  ]
+}

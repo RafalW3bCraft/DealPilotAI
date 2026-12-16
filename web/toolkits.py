@@ -22,6 +22,14 @@ _KITS = (
      'Track manual delivery and stock observations with editable worksheets and an exception runbook.',
      'dealpilot-merchant-operations.zip',
      'e4ca5c5a1ac523116fc601ac132509a3347e3805afb5b8e1cead2194aa2d04c7'),
+    ('support-request-organizer', 'Support Request Organizer',
+     'Prepare an order support request with a checklist and editable worksheet. Requests still require merchant review; this resource does not execute returns or refunds.',
+     'dealpilot-support-request-organizer.zip',
+     'f42df1a33a54fa4cc0d77a04799bf97cf1bea5a845596221096c4e4ae9e74836'),
+    ('service-requirements', 'Service Requirements Workbook',
+     'Describe a service scope, delivery expectations and acceptance criteria before requesting a merchant quote.',
+     'dealpilot-service-requirements.zip',
+     '68fd5f49cfc7cd6c8594da3ed9f00f63cade1307fb6460770342c6c8fe4bb026'),
 )
 
 

@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>{% block title %}DealPilot{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dealpilot.css') }}">
+  {% if order_assistant_available %}<link rel="stylesheet" href="{{ url_for('static', filename='css/order_assistance.css') }}">{% endif %}
   {% block head %}{% endblock %}
 </head>
 <body class="dp-body">
@@ -26,7 +27,9 @@
         <a href="{{ url_for('community.messenger') }}">Messenger</a>
         <details class="dp-nav-more"><summary>Your workspace</summary><div class="dp-nav-menu">
           <a href="/shopper/account">Account & sign in</a>
+          {% if order_assistant_available %}<a href="/assistant">Account & order help</a>{% endif %}
           <a href="{{ url_for('platform.workspace') }}">Merchant workspace</a>
+          {% if reactive_workspace_available %}<a href="{{ url_for('reactive_workspace.index') }}">PriceGuard history</a>{% endif %}
           <a href="{{ url_for('platform.requests_page') }}">Service requests</a>
           <a href="{{ url_for('platform.reservations_page') }}">Stock holds</a>
           <a href="{{ url_for('platform.goods_orders_page') }}">Goods orders</a>
@@ -35,6 +38,8 @@
         <a href="/offers">Amazon offers</a>
         {% if merchant_accounts_enabled %}
         <a class="dp-nav-merchant" href="{{ url_for('merchant_identity.sign_in_page') }}">Merchant sign in</a>
+        {% elif reactive_sample_profile %}
+        <a class="dp-nav-merchant" href="/workspace/reactive">PriceGuard workspace</a>
         {% elif demo_mode %}
         <a class="dp-nav-merchant" href="{{ url_for('commerce.merchant') }}">Merchant</a>
         {% endif %}
@@ -42,7 +47,9 @@
       <span class="dp-header-note"><span class="dp-dot" aria-hidden="true"></span>Buyer approval first</span>
     </div>
   </header>
-  {% if demo_mode %}
+  {% if reactive_sample_profile %}
+  <div class="dp-global-demo" role="note">Isolated Reactive evaluation · No orders or payments · Public inference disabled</div>
+  {% elif demo_mode %}
   <div class="dp-global-demo" role="note">Demo mode · PayPal sandbox only · No real charges</div>
   {% endif %}
   <div class="dp-site-content">
@@ -51,11 +58,13 @@
   <footer class="dp-footer">
     <div class="dp-footer-inner">
       <span>DealPilot · Conversational shopping, with you in control.</span>
-      <span>Merchant checkout is sandbox-only. Amazon referrals are separate.</span>
+      <span>{% if reactive_sample_profile %}Verified events, bounded AI advice, merchant-owned prices.{% else %}Merchant checkout is sandbox-only. Amazon referrals are separate.{% endif %}</span>
       <a href="/privacy">Privacy & account data</a>
       <a href="/tools">Free buyer & merchant tools</a>
     </div>
   </footer>
+  {% if order_assistant_available and request.path not in ['/shop', '/assistant'] %}{% include '_order_assistance_widget.html' %}{% endif %}
+  {% if order_assistant_available %}<script src="{{ url_for('static', filename='js/order_assistance.js') }}" defer></script>{% endif %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

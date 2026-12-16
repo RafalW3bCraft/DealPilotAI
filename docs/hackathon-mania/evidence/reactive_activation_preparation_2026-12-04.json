@@ -1,0 +1,551 @@
+{
+  "recorded_utc": "2026-12-04T08:13:36.284922+00:00",
+  "branch": "hackathon-mania",
+  "runtime_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "8e9b44ae614b01da855c50745a2c0ded159020de71f8f293dfef5474229fb99a",
+    "commerce/reactive_sample.py": "817409c4f40b0a984c384a0846f4fed67daa59595dcc88a81f14c3a0c618e7d7",
+    "docs/hackathon-mania/REACTIVE_LOCAL_OPERATOR.md": "c1cf1298c8fd352ba612730fc8a26d2709f5f94de660afd895fe9aaa4a49d82e",
+    "integrations/reactive/plan_preflight.py": "571b9c1d2d40e9699d95e2eed7b2ddf6f8aa3c19f57635d59c65cafa42eb8307",
+    "requirements.txt": "db333d8863463481a7cf5095afa621995dadd5cacdafc25b74d0fa9366968762",
+    "scripts/inspect_reactive_plan.py": "9cfc24115ccd2dd4068588403352c99504af5fd49af64361aa59394475b5a735",
+    "scripts/plan_reactive.py": "dd5154d8fcf13b751b42df269cc9e81f8988bc1ab3425c2267a967df5a340ce7",
+    "scripts/run_reactive_profile.py": "fc6a31289d039e76aac62dcd2f272b104d0a4af52f5e49b2e8abea706a7ffced",
+    "templates/commerce_base.html": "63e02407e876d11b889ad69c93465d03cd6e23ca6d36f42ec6fd5931427801bb",
+    "templates/shop.html": "56dbd92d4f08b11d80d88c55b51e010f44c392f49dc91480b06cbba590fa9343",
+    "tests/commerce/test_reactive_plan_preflight.py": "38a1d2531bdb555fbe5e1be702dd1adaab39764474fb28d1d6eec9256474c3f5",
+    "tests/commerce/test_reactive_sample_storefront.py": "b740098c1d083d2ff95a91cd361dbdb05c17e90a533214454afcfb9d2ba28e3d",
+    "tests/security/test_html_cleaner_patch.py": "6c7cec11302d98f3adcfaeefe811e458e329a12ee5e305284cf6abb0b40de6d3",
+    "tests/security/test_reactive_inspect_cli.py": "51f5e4d649c348ba7f5ada75dd2695fc3095bff7896658d0b391ddc26c615066",
+    "tests/security/test_reactive_plan_read_rpc.py": "744a4eb1ca2f679a6c2e59be51411aa0952ee6ed95958dcb0054b47fc399682b",
+    "tests/security/test_reactive_sample_profile.py": "8eb93fdf99f225bbae8764b33d48773bbf952a0e402ef42b230e5b0773e09e6d",
+    "tests/security/test_requirements_profiles.py": "dadbfb1be3d6b3349e985be925561fc844c5c5c79a77999179279e80b4a4190a",
+    "web/commerce_routes.py": "55ae70422abf07cd2eee8afa4894dac7966cf4635c925a9cf6beb029e291791a",
+    "web/views.py": "6a11d3479ac1d9622a18d7384987c38b652e5d63c2ecbe4046146f67fd086b08"
+  },
+  "implementation": [
+    "Recompile retained plan before bounded public-chain inspection; exact next-intent estimates, plan-bound official debt/reserves and exact pricing getters only",
+    "Fresh prior receipt verification, nonce/balance/EOA/debt/runtime observations and reorganization/deadline checks; observation schema cannot authorize signing",
+    "Fix browser-blocked SIP port5061: default5080; reject known Chromium restricted ports",
+    "Represent service availability separately from physical stock; explicit read-only Reactive storefront and event-worker guidance; no public assistant or payment controls in the isolated profile",
+    "Patch lxml-html-clean0.4.6 to0.4.7 after reproducing CVE-2026-141555; retain original dependency-profile goldens with one explicit reviewed security exception"
+  ],
+  "red_and_debug": [
+    {
+      "command": "python -m pytest tests/security/test_reactive_sample_profile.py -k browser_blocked_sip -q --tb=short",
+      "failed": 2,
+      "deselected": 40,
+      "seconds": 0.6,
+      "reason": "Configuration accepted browser-blocked5060/5061; reproduced actual Chromium net::ERR_UNSAFE_PORT on5061"
+    },
+    {
+      "command": "python -m pytest tests/commerce/test_reactive_sample_storefront.py -q --tb=short",
+      "failed": 3,
+      "seconds": 0.93,
+      "reason": "Two assertions expose missing service fields/availability; initial HTTP fixture also disabled commerce registration and returned404. Fixture subsequently reuses the existing valid platform fixture; no release controls weakened"
+    },
+    {
+      "initial_focused": "1 failed,41 passed,1 offline-compiler skip",
+      "reason": "Test mutation mistakenly reused unchanged maxPriorityFeePerGas0x1; corrected test to change every field to another valid value. No runtime allowlist weakened"
+    },
+    {
+      "initial_http_probes": "/health and /ready returned404; inspected source and used actual /api/health and /api/ready, which return200"
+    },
+    {
+      "browser_tool": "ECC Chrome connector could not find /opt/google/chrome/chrome; used existing Playwright Chromium. No unsafe port flags installed"
+    },
+    {
+      "initial_full_regression": "Interrupted deliberately to correct FLAGSMITH_TEST_POSTGRES_URL test fixture environment; raw log retained, not a passing run",
+      "log_sha256": "5e683063fbaab927cafd3e337ddaa442231c7965d85e7fda17bbe743bf276f66",
+      "pytest_teardown": "KeyboardInterrupt produced a pytest internal stash KeyError; no application defect inferred"
+    },
+    {
+      "dependency_audit": "Initial audit found lxml-html-clean0.4.6 CVE-2026-141555; fixed0.4.7 with RED/GREEN browser regression. Fresh cache eliminated unrelated cache-deserialization warnings; no advisory suppression."
+    },
+    {
+      "metadata_diagnostic": "Initial literal comparison misclassified soupsieve4.0 vs4.0.0; corrected to semantic PEP440 Version comparison. All160 installed pins match, no dependency changed for this diagnostic."
+    }
+  ],
+  "focused_tests": {
+    "command": "REACTIVE_LIB=<pinned checkout> REACTIVE_NODE=<Node22 executable> python -m pytest tests/commerce/test_reactive_plan_preflight.py tests/security/test_reactive_plan_read_rpc.py tests/security/test_reactive_inspect_cli.py tests/security/test_reactive_plan_cli.py -q --tb=short --cov=integrations.reactive.plan_preflight --cov=scripts.inspect_reactive_plan --cov=scripts.plan_reactive --cov-branch --cov-fail-under=85 --cov-report=term-missing",
+    "passed": 54,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 13.39,
+    "selected_line_and_branch_coverage_percent": 92.33,
+    "exit_code": 0
+  },
+  "storefront_and_port_tests": {
+    "command": "python -m pytest tests/commerce/test_reactive_sample_storefront.py tests/security/test_reactive_sample_profile.py tests/commerce/test_web_routes.py -q --tb=short",
+    "passed": 68,
+    "warnings": 2,
+    "seconds": 6.71,
+    "exit_code": 0,
+    "scope": "Real local test storage, injected identity; no external inference or financial actions"
+  },
+  "independent_review": {
+    "status": "SCOPED_ACCEPTANCE",
+    "runtime_commit": "cd9d62d8dd639f78b124ec2dd304a458ca8623d3",
+    "material_findings": 0,
+    "tests_passed": 40,
+    "overlap_note": "35passed/2deselected in0.86s and5passed in0.84s; overlap parent tests, do not sum as distinct coverage",
+    "commands": [],
+    "excluded": "SQLite-journal creation and actual compiler reproduction from independent test command; parent scope exercises both",
+    "external_calls": false,
+    "shared_edits": false,
+    "scope": "Changed read-only RPC/provenance, observation non-authority, port/profile, service presentation and financial/Flagsmith boundaries; not whole-platform production or live deployment acceptance",
+    "execution_method": "Initial reviewer invoked pytest.main with the following argv; these are recorded arguments, not a fabricated shell command",
+    "pytest_argv": [
+      [
+        "-q",
+        "-o",
+        "cache_dir=<reviewer-private-cache>",
+        "tests/commerce/test_reactive_plan_preflight.py",
+        "tests/security/test_reactive_inspect_cli.py",
+        "tests/security/test_reactive_plan_read_rpc.py",
+        "-k",
+        "not actual_recompilation and not observed_chain_state_never_becomes_wallet_approval"
+      ],
+      [
+        "-q",
+        "-o",
+        "cache_dir=<reviewer-private-cache>",
+        "tests/commerce/test_reactive_sample_storefront.py::test_service_card_does_not_invent_physical_stock_or_paypal_checkout",
+        "tests/commerce/test_reactive_sample_storefront.py::test_service_availability_respects_closure_and_goods_keep_stock_rules",
+        "tests/security/test_reactive_sample_profile.py::test_browser_blocked_sip_ports_cannot_be_advertised_for_operator_signin",
+        "tests/security/test_reactive_sample_profile.py::test_profile_closes_financial_and_external_paths_without_fake_auth"
+      ]
+    ]
+  },
+  "actual_isolated_profile": {
+    "generation": "source-kit-20261204",
+    "old_private_configuration_preserved": true,
+    "historical_old_database_recovered": false,
+    "existing_uid_verified_enabled_email_verified": true,
+    "new_account_created": false,
+    "organization_id": "2dc802e7-758c-4d07-ba32-f958521f0ba7",
+    "sku": "DP-WEB-SOURCE-001",
+    "stock": 0,
+    "public_url": "http://127.0.0.1:5080/shop",
+    "private_workspace_url": "http://127.0.0.1:5080/workspace/reactive",
+    "health": 200,
+    "readiness": 200,
+    "no_store": true,
+    "unsigned_workspace_redirect": 302,
+    "unsigned_session": 401,
+    "public_inference": 503,
+    "browser_checks": {
+      "widths": [
+        320,
+        1280
+      ],
+      "source_kit_visible": true,
+      "event_worker_explained": true,
+      "public_ai_forms": 0,
+      "goods_selectors": 0,
+      "horizontal_overflow": false,
+      "page_errors": 0,
+      "account_form_visible": true,
+      "keyboard_service_details_expand": true
+    },
+    "operator_confirmation": "Dashboard loads; authenticated is true",
+    "confirmation_scope": "Operator-reported manual check; no password/cookie accessed and no independent private-session inspection claimed",
+    "payments_enabled": false,
+    "public_inference_enabled": false,
+    "active_python": "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+    "patched_runtime_health_recheck": "After switching only the task-owned server to the fresh patched environment, health/readiness/account/shop return200 and catalog reports service available:true,stock:0; same private database/secret retained."
+  },
+  "actual_local_backup_restore": {
+    "backup_exit_code": 0,
+    "restore_exit_code": 0,
+    "source_and_restore_match": true,
+    "catalog_products": 1,
+    "catalog_sha256": "72d22c5ce7ec3c578f36bfde133f0d7d55bd930c99c31838d49c5b44318a0a4c",
+    "backup_sha256": "7077f7da42657b6089b184772ad54d5a0ee9fbd8d2d94f29e7ca728d552cf5cc",
+    "scope": "Task-owned loopback sample database only; independent restored database retained; no hosted data",
+    "backup_file_mode": "0o600"
+  },
+  "actual_public_preflight": {
+    "kind": "Live fixed-RPC reads of an explicitly UNAPPROVED diagnostic proposal",
+    "plan_sha256": "acbc999d31df7f80985b139eae402c211c8ac3c0d7debacf9c9adbf7ef791dfb",
+    "status": "BLOCKED",
+    "observed_at": 1796371006,
+    "read_count": 39,
+    "blockers": [
+      {
+        "chain_id": "84532",
+        "code": "insufficient-native-execution-budget"
+      },
+      {
+        "chain_id": "5318007",
+        "code": "insufficient-native-execution-budget"
+      },
+      {
+        "chain_id": "1301",
+        "code": "insufficient-native-execution-budget"
+      }
+    ],
+    "native_wei": {
+      "1301": "0",
+      "5318007": "0",
+      "84532": "0"
+    },
+    "network_ids": [
+      1301,
+      5318007,
+      84532
+    ],
+    "signing_enabled": false,
+    "proposal_approved": false,
+    "proposal_imported_to_wallet_journal": false,
+    "complete_fee_or_service_trust_preflight": false,
+    "execution_gas_estimated": false,
+    "receipt_prefix": "empty; no deployed transaction proof claimed",
+    "public_observation_sha256": "520ec7b0e95390a7b0a70f8d2c910c5807fbfade272e7a517c0a707cd9515472",
+    "networks": {
+      "1301": {
+        "block_hash": "0xc7a3ec7f9574b27bddd130070282b693834173a8bf7b27d095c88b962e715183",
+        "block_number": 69518592,
+        "chain_id": 1301,
+        "debt_wei": "0",
+        "empty_eoa": true,
+        "expected_nonce": "0",
+        "latest_nonce": "0",
+        "native_wei": "0",
+        "observed_service_runtime_hash": "0xe9180319ff981b2d5933544a0ae074e451a6e82a7e1da45c1452539e15338f52",
+        "pending_nonce": "0",
+        "pricing": {
+          "extra_gas": "80000",
+          "gas_price_coefficient_per_1000": "1100",
+          "max_charge_gas": "50000"
+        },
+        "prior_spent_wei": "0",
+        "remaining_execution_max_wei": "7000000000000000",
+        "reserves_wei": "0",
+        "service_address": "0x775c9b990ade401060b78d0e98684eef8d2466c1"
+      },
+      "5318007": {
+        "block_hash": "0x5386814d17a8b81dedf10b4e7d0bb5f7e2c332547eda5deda45465c61a050dc8",
+        "block_number": 9918263,
+        "chain_id": 5318007,
+        "debt_wei": "0",
+        "empty_eoa": true,
+        "expected_nonce": "0",
+        "latest_nonce": "0",
+        "native_wei": "0",
+        "observed_service_runtime_hash": "0xcd91126ed666997bcf1522fd3f502aea129c440b353b8a8f3aa73636938010ad",
+        "pending_nonce": "0",
+        "pricing": {
+          "extra_gas": "100000",
+          "gas_price_coefficient_per_1000": "1000",
+          "max_charge_gas": "50000"
+        },
+        "prior_spent_wei": "0",
+        "remaining_execution_max_wei": "19000000000000000",
+        "reserves_wei": "0",
+        "service_address": "0x8888888888888888888888888888888888888888"
+      },
+      "84532": {
+        "block_hash": "0x95ff3a5c7a57e68ab23659089eb260009d26b5dc0cc631d20aa010dac6982542",
+        "block_number": 67245693,
+        "chain_id": 84532,
+        "empty_eoa": true,
+        "expected_nonce": "0",
+        "latest_nonce": "0",
+        "native_wei": "0",
+        "pending_nonce": "0",
+        "prior_spent_wei": "0",
+        "remaining_execution_max_wei": "3000000000000000"
+      }
+    },
+    "proposal_note": "UNAPPROVED diagnostic, not a current actionable plan. Funding transfers can change nonces/predicted addresses. Reproduce from fresh state after all funding."
+  },
+  "full_regression": {
+    "status": "PASS",
+    "runtime_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+    "command": [
+      "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--maxfail=1",
+      "--cov=ai",
+      "--cov=commerce",
+      "--cov=paypal_checkout",
+      "--cov=web",
+      "--cov=integrations",
+      "--cov-fail-under=80",
+      "--cov-report=term-missing",
+      "--junitxml=/tmp/reactive-secure-final-20261204.xml"
+    ],
+    "exit_code": 0,
+    "passed": 2491,
+    "skipped": 5,
+    "failed": 0,
+    "seconds": 668.67,
+    "coverage_percent": 89.54,
+    "coverage_scope": "ai,commerce,paypal_checkout,web,integrations lines, threshold80",
+    "junit_sha256": "029639076e06fc4a2eb4a00643f41243f7cb19273cb1bbd9d59443227b14f4f1",
+    "log_sha256": "d3fb7e11e742f4e5a6a2aff6052030f3f341d0808fbbb95a1808b8bf7f5e95a9",
+    "log_path": "/tmp/reactive-secure-final-20261204.log",
+    "junit_path": "/tmp/reactive-secure-final-20261204.xml",
+    "environment": "Fresh canonical Python3.14.9, task-owned loopback PostgreSQL17.12, pinned Node22/Omni; TEST_POSTGRES_URL and EVIDENCE_TEST_POSTGRES_URL plus separate FLAGSMITH_TEST_POSTGRES_URL using fake SDK. No submitted Flagsmith traffic. Private database URLs excluded.",
+    "warnings": 44,
+    "e2e_tests": 94,
+    "live_opt_in_skips": [
+      "Aevum chain ID",
+      "BCH tip",
+      "Cortensor echo",
+      "Reactive chain ID",
+      "Telegraph unpaid discovery/ask"
+    ]
+  },
+  "prepared_ci": {
+    "status": "PASS",
+    "runtime_commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+    "command": [
+      "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+      "-m",
+      "pytest",
+      "tests/commerce/test_reactive_verified_loop.py",
+      "tests/integration/test_reactive_advice_postgres.py",
+      "tests/security/test_reactive_runtime.py",
+      "tests/commerce/test_reactive_advisor.py",
+      "tests/commerce/test_reactive_discovery.py",
+      "tests/commerce/test_ai_completion_observation.py",
+      "tests/integration/test_reactive_operations_postgres.py",
+      "tests/integration/test_reactive_operating_advice.py",
+      "tests/integration/test_reactive_services.py",
+      "tests/integration/test_reactive_post_inference.py",
+      "tests/integration/test_reactive_foreground.py",
+      "tests/integration/test_reactive_foreground_store.py",
+      "tests/integration/test_reactive_workspace.py",
+      "tests/security/test_reactive_foreground_cli.py",
+      "tests/security/test_reactive_sample_profile.py",
+      "tests/security/test_reactive_plan_cli.py",
+      "tests/security/test_reactive_plan_read_rpc.py",
+      "tests/security/test_reactive_inspect_cli.py",
+      "tests/commerce/test_reactive_plan_preflight.py",
+      "tests/commerce/test_reactive_sample_storefront.py",
+      "tests/integration/test_reactive_sample_catalog.py",
+      "tests/security/test_reactive_wallet_rpc.py",
+      "tests/commerce/test_reactive_wallet.py",
+      "tests/commerce/test_reactive_wallet_routes.py",
+      "tests/e2e/test_reactive_wallet_ui.py",
+      "tests/e2e/test_reactive_workspace_browser.py",
+      "--cov=integrations.reactive.verified_loop",
+      "--cov=integrations.reactive.runtime",
+      "--cov=integrations.reactive.advisor",
+      "--cov=commerce.reactive_advice",
+      "--cov=integrations.reactive.discovery",
+      "--cov=commerce.reactive_operations",
+      "--cov=commerce.reactive_foreground",
+      "--cov=commerce.reactive_foreground_store",
+      "--cov=integrations.reactive.wallet_journal",
+      "--cov=integrations.reactive.wallet_rpc",
+      "--cov=web.reactive_workspace",
+      "--cov=web.reactive_wallet",
+      "--cov=scripts.reactive_advice",
+      "--cov=scripts.reactive_foreground",
+      "--cov=integrations.reactive.plan_preflight",
+      "--cov=scripts.inspect_reactive_plan",
+      "--cov=scripts.plan_reactive",
+      "--cov-branch",
+      "--cov-fail-under=85",
+      "--cov-report=term-missing",
+      "--cov-report=xml:/tmp/reactive-secure-scope-20261204-coverage.xml",
+      "--junitxml=/tmp/reactive-secure-scope-20261204.xml",
+      "-q"
+    ],
+    "exit_code": 0,
+    "passed": 568,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 216.57,
+    "coverage_percent": 90.2,
+    "coverage_scope": "selected lines+branches, threshold85",
+    "junit_sha256": "fc1de8cc98d361b15c8c905c1ced4e9e3ffd51d747389b64dcf953b912630585",
+    "log_sha256": "c655b225c7accd39c21250f7e225f6b01612709ec843feb101aa4f29595ccd23",
+    "log_path": "/tmp/reactive-secure-scope-20261204.log",
+    "junit_path": "/tmp/reactive-secure-scope-20261204.xml",
+    "environment": "Fresh canonical Python3.14.9, task-owned loopback PostgreSQL17.12, pinned Node22/Omni; TEST_POSTGRES_URL and EVIDENCE_TEST_POSTGRES_URL plus separate FLAGSMITH_TEST_POSTGRES_URL using fake SDK. No submitted Flagsmith traffic. Private database URLs excluded.",
+    "e2e_tests": 8,
+    "coverage_xml_sha256": "8275f994dac2987fb7cb066e95e4b90def623301eb9ecc6efc1661cbf5cbd9b8",
+    "remote_ci": false
+  },
+  "static": {
+    "configured_ruff": "passed",
+    "pip_check": "No broken requirements found",
+    "changed_python_compilation": "passed",
+    "diff_check": "passed",
+    "gitleaks": {
+      "version": "8.30.1",
+      "installer_sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+      "command": [
+        "gitleaks",
+        "git",
+        "--no-banner",
+        "--redact=100",
+        "--no-color",
+        "--timeout",
+        "60",
+        "--report-format",
+        "json",
+        "--report-path",
+        "<private-report>",
+        "--log-opts",
+        "origin/hackathon-mania..HEAD",
+        "."
+      ],
+      "commits": 8,
+      "bytes": 134110,
+      "leaks": 0,
+      "exit_code": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "scope": "Eight local source commits before this documentation checkpoint; historical credential rotation is a separate open gate"
+    },
+    "type_checks": "No project-wide configured type checker; not claimed",
+    "staged_document_secret_scan": {
+      "version": "8.30.1",
+      "command": [
+        "gitleaks",
+        "git",
+        "--pre-commit",
+        "--staged",
+        "--no-banner",
+        "--redact=100",
+        "--no-color",
+        "--timeout",
+        "60",
+        "--report-format",
+        "json",
+        "--report-path",
+        "<private-report>",
+        "."
+      ],
+      "exit_code": 0,
+      "leaks": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "scope": "Staged documentation/evidence;0commits is expected for a staged diff scan"
+    }
+  },
+  "official_sources": [
+    "https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/",
+    "https://raw.githubusercontent.com/chromium/chromium/main/net/base/port_util.cc",
+    "https://docs.optimism.io/app-developers/guides/transactions/estimates",
+    "https://docs.optimism.io/stack/transactions/fees",
+    "https://dev.reactive.network/reactive-mainnet",
+    "https://dev.reactive.network/economy",
+    "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj"
+  ],
+  "no_financial_actions": true,
+  "hosted_deployment_changed": false,
+  "pushed": false,
+  "model_calls": 0,
+  "chain_writes": 0,
+  "flagsmith_submission_untouched": true,
+  "submission_ready": false,
+  "production_ready": false,
+  "remaining": [
+    "Correct-network test gas",
+    "Fresh final plan after all funding: faucet sends can change deployer nonce/predicted addresses",
+    "Trustworthy full fees/service configuration review and explicit transaction/provider approvals",
+    "Actual deployments, origin/reactive/callback hashes and a useful linked real model result",
+    "Public candidate/CI and under3minute actual recording; registration/submission confirmation",
+    "Hosted/production financial and operational acceptance remain separate"
+  ],
+  "independent_followup_reviews": [
+    {
+      "commit": "164436a",
+      "scope": "Dependency patch and narrow profile-golden exception; real browser vulnerability regression",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "cache_dir=/tmp/dealpilot-html-cleaner-independent-review-pytest",
+        "tests/security/test_requirements_profiles.py",
+        "tests/security/test_html_cleaner_patch.py"
+      ],
+      "passed": 24,
+      "seconds": 1.91,
+      "material_findings": 0,
+      "status": "SCOPED_ACCEPTANCE"
+    },
+    {
+      "commit": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+      "scope": "Exact official pricing/reserve/debt selectors, no defaults/overrides/broadcast and non-authorizing observation",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-o",
+        "cache_dir=/tmp/dealpilot-protocol-observer-independent-review-pytest",
+        "tests/commerce/test_reactive_plan_preflight.py",
+        "tests/security/test_reactive_plan_read_rpc.py",
+        "-k",
+        "not observed_chain_state_never_becomes_wallet_approval"
+      ],
+      "passed": 30,
+      "deselected": 1,
+      "seconds": 0.96,
+      "material_findings": 0,
+      "status": "SCOPED_ACCEPTANCE"
+    }
+  ],
+  "review_count_note": "Review/focused/full test counts overlap; no independent whole-platform or genuine deployment certification",
+  "focused_final": {
+    "passed": 83,
+    "seconds": 9.95,
+    "junit_sha256": "de4467893065aa3e5598a875a53ad063b95d31b49178047cb04fbe4df08ac5eb",
+    "scope": "Overlapping focused helper/security checks; not extra distinct tests"
+  },
+  "security_patch": {
+    "advisory": "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj",
+    "cve": "CVE-2026-141555",
+    "old": "0.4.6",
+    "patched": "0.4.7",
+    "red": {
+      "failed": 10,
+      "passed": 14,
+      "seconds": 2.2,
+      "scope": "1 actual offline Chromium execution probe +9 dependency-profile assertions; no external script requests"
+    },
+    "green": {
+      "passed": 24,
+      "seconds": 1.89
+    },
+    "profile_baseline": "Original count/hash goldens retained; require exactly0.4.7 and normalize only that line for historical comparison. Other pins unchanged. Independent review accepted.",
+    "fresh_install": {
+      "canonical_pins": 160,
+      "installed_distributions": 160,
+      "extras": 0,
+      "missing": 0,
+      "semantic_version_mismatches": 0,
+      "python": "3.14.9",
+      "only_binary": true,
+      "log_sha256": "8fbdf95f0dfa6a5f0093d5052858434f4287fd1ccdca8275e24f4a6e78037439"
+    },
+    "audit": {
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pip_audit",
+        "-r",
+        "requirements.txt",
+        "--cache-dir",
+        "/home/watcher/.cache/dealpilot-tools/pip-audit-20261204",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "dependencies_reported": 159,
+      "known_vulnerabilities": 0,
+      "json_sha256": "3b93973cb7d369828f18cba69fa77705549426a7e6a3c9a7d34c999971874a72",
+      "scope": "Canonical requirements audit at recorded time; not a guarantee against undisclosed defects",
+      "command_scope": "Reproduction argv; sanitized audit JSON and observed exit/result retained separately"
+    }
+  }
+}

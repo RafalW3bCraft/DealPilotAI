@@ -1,0 +1,224 @@
+1
+00:00:00,000 --> 00:00:04,552
+Buying from an independent merchant should
+not require guessing whether a
+
+2
+00:00:04,552 --> 00:00:06,621
+wallet transfer matches an order.
+
+3
+00:00:06,621 --> 00:00:10,759
+DealPilotAI connects the shopping
+decision, the invoice and the verification
+
+4
+00:00:10,759 --> 00:00:13,655
+record, while keeping the buyer in
+control.
+
+5
+00:00:13,655 --> 00:00:18,621
+This is Verified Merchant Invoices, built
+for the QDay Invoice Payments track.
+
+6
+00:00:18,621 --> 00:00:22,345
+The application combines a merchant
+catalog, immutable quotes, stock
+
+7
+00:00:22,345 --> 00:00:24,828
+reservations and a buyer-controlled wallet
+journey.
+
+8
+00:00:24,828 --> 00:00:30,207
+Commercial facts come from the server, and
+AI assistance has no authority to
+
+9
+00:00:30,207 --> 00:00:32,276
+change prices or send payments.
+
+10
+00:00:32,276 --> 00:00:37,241
+Our prepared TestNet scenario uses Cedar
+Lane Desk Company, a clearly labeled
+
+11
+00:00:37,241 --> 00:00:40,138
+sample merchant, and a Faux Desk Plant.
+
+12
+00:00:40,138 --> 00:00:44,690
+The catalog display price and the agreed
+test-token price are separate.
+
+13
+00:00:44,690 --> 00:00:50,483
+The agreed sample amount is one tUSD8 test
+token, or one million atomic units
+
+14
+00:00:50,483 --> 00:00:52,483
+of tUSD8.
+
+15
+00:00:52,483 --> 00:00:57,034
+The sample stock is simulated, and test
+tokens are not revenue.
+
+16
+00:00:57,034 --> 00:01:01,172
+The journey starts with a published item
+and a quote.
+
+17
+00:01:01,172 --> 00:01:03,241
+A temporary reservation protects
+availability.
+
+18
+00:01:03,241 --> 00:01:09,034
+The buyer then proves control of a wallet
+through a readable challenge tied to
+
+19
+00:01:09,034 --> 00:01:11,103
+that quote and browser session.
+
+20
+00:01:11,103 --> 00:01:15,241
+This proves wallet control; it does not
+authorize a transfer.
+
+21
+00:01:15,241 --> 00:01:19,793
+Next, the invoice makes the network,
+asset, recipient, amount and expiry
+
+22
+00:01:19,793 --> 00:01:21,793
+explicit.
+
+23
+00:01:21,793 --> 00:01:26,345
+The buyer reviews those terms and gives
+consent before the application
+
+24
+00:01:26,345 --> 00:01:28,345
+releases unsigned instructions.
+
+25
+00:01:28,345 --> 00:01:32,483
+Exact allowance approval and invoice
+payment remain separate wallet decisions.
+
+26
+00:01:32,483 --> 00:01:35,793
+The server never asks for a private key.
+
+27
+00:01:35,793 --> 00:01:40,759
+The invoice router binds the buyer,
+merchant, amount and deadline into a
+
+28
+00:01:40,759 --> 00:01:42,759
+unique commitment on Aevum.
+
+29
+00:01:42,759 --> 00:01:47,310
+Its payment logic rejects repeated
+commitments and checks exact token balance
+
+30
+00:01:47,310 --> 00:01:49,310
+changes.
+
+31
+00:01:49,310 --> 00:01:53,862
+On the application side, a transaction
+hash alone never means paid.
+
+32
+00:01:53,862 --> 00:01:57,172
+Independent verification checks the
+transaction, receipt, events, runtime
+
+33
+00:01:57,172 --> 00:01:59,241
+fingerprints and canonical block
+confirmations.
+
+34
+00:01:59,241 --> 00:02:02,966
+Successful verification records the
+receipt and stock change together.
+
+35
+00:02:02,966 --> 00:02:07,103
+Uncertain outcomes stay available for
+reconciliation instead of freeing stock
+
+36
+00:02:07,103 --> 00:02:09,103
+for another sale.
+
+37
+00:02:09,103 --> 00:02:13,241
+Merchant processing and delivery remain
+separate from payment, and completion
+
+38
+00:02:13,241 --> 00:02:15,241
+requires the appropriate participant.
+
+39
+00:02:15,241 --> 00:02:18,966
+The local demonstration exercises these
+controls with real database
+
+40
+00:02:18,966 --> 00:02:22,276
+transactions, cryptographic signatures and
+browser checks, using synthetic
+
+41
+00:02:22,276 --> 00:02:24,345
+identity, wallet and chain responses.
+
+42
+00:02:24,345 --> 00:02:28,897
+The architecture diagram explains the
+intended Aevum flow; it is not
+
+43
+00:02:28,897 --> 00:02:30,897
+transaction evidence.
+
+44
+00:02:30,897 --> 00:02:35,034
+Operator deployment, activation review and
+a genuine TestNet invoice payment
+
+45
+00:02:35,034 --> 00:02:37,103
+remain the next verification steps.
+
+46
+00:02:37,103 --> 00:02:41,241
+DealPilotAI brings a practical commerce
+boundary to stablecoin invoices: clear
+
+47
+00:02:41,241 --> 00:02:44,966
+terms before approval, independent
+evidence before settlement, and
+fulfillment
+
+48
+00:02:44,966 --> 00:02:47,034
+tracked on its own merits.

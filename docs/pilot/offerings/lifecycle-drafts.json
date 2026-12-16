@@ -1,0 +1,36 @@
+[
+  {
+    "sku": "DP-KIT-SUPPORT-001",
+    "title": "Support Request Organizer",
+    "description": "Editable private request worksheet and case tracker for organizing merchant status, cancellation, return or refund questions. No merchant representation or financial action is included.",
+    "price": "5.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Buyer and merchant resources",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "DRAFT: original project Markdown/CSV templates in docs/pilot/offerings/kits/support-request-organizer; project MIT notice included. These public source materials are not exclusive. Merchant publication and commercial terms remain unapproved.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One ZIP containing a Markdown request worksheet, case-tracker CSV, use guide and MIT notice. Blank manual resources only; no request submission, policy decision, staffed support or refund processing.",
+    "delivery_terms": "Unpublished local draft. No booking or delivery commitment is offered. Any later manual digital service requires merchant acceptance and separately confirmed scope, capacity, date, channel and customer terms. No automated download entitlement, shipping or financial settlement is included.",
+    "accepting_orders": false
+  },
+  {
+    "sku": "DP-KIT-SERVICE-BRIEF-001",
+    "title": "Service Requirements Workbook",
+    "description": "Editable service brief and deliverables table for describing inputs, scope boundaries and observable review checks. No provider booking, work performance or payment service is included.",
+    "price": "7.00",
+    "currency": "USD",
+    "stock": 0,
+    "category": "Buyer and merchant resources",
+    "version": 1,
+    "source": "MERCHANT",
+    "rights_evidence": "DRAFT: original project Markdown/CSV templates in docs/pilot/offerings/kits/service-requirements; project MIT notice included. These public source materials are not exclusive. Merchant publication and commercial terms remain unapproved.",
+    "active": false,
+    "offering_type": "service",
+    "service_scope": "One ZIP containing a Markdown service brief, deliverables CSV, use guide and MIT notice. Blank manual resources only; no custom work, contract review, provider scheduling, integration or managed delivery.",
+    "delivery_terms": "Unpublished local draft. No booking or delivery commitment is offered. Any later manual digital service requires merchant acceptance and separately confirmed scope, capacity, date, channel and customer terms. No automated download entitlement, shipping or financial settlement is included.",
+    "accepting_orders": false
+  }
+]

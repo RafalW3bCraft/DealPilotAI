@@ -73,16 +73,25 @@ def _get(obj, name, default=None):
 
 
 def product_card(p):
+    offering_type = 'service' if _get(p, 'offering_type', 'physical') == 'service' else 'physical'
+    active = bool(_get(p, 'active', True))
+    stock = int(_get(p, 'stock', 0) or 0)
+    available = _get(p, 'available', active and (
+        _get(p, 'accepting_orders', False) is True if offering_type == 'service' else stock > 0)) is True
     return {
         'sku': str(_get(p, 'sku', '')),
         'title': str(_get(p, 'title', '')),
         'description': str(_get(p, 'description', '')),
         'price': money_str(_get(p, 'price', '0')),
         'currency': str(_get(p, 'currency', 'USD')),
-        'stock': int(_get(p, 'stock', 0) or 0),
+        'stock': stock,
         'category': str(_get(p, 'category', '')),
-        'active': bool(_get(p, 'active', True)),
-        'lane': 'MERCHANT - PayPal checkout',
+        'active': active,
+        'offering_type': offering_type,
+        'available': available,
+        'service_scope': str(_get(p, 'service_scope', '')),
+        'delivery_terms': str(_get(p, 'delivery_terms', '')),
+        'lane': 'MERCHANT - service inquiry' if offering_type == 'service' else 'MERCHANT - PayPal checkout',
     }
 
 

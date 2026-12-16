@@ -40,8 +40,8 @@ class CatalogProtocol(Protocol):
     def get_product(self, sku: str) -> Any | None: ...
 
 
-def _product_to_dict(product: Any) -> dict:
-    return {
+def _product_to_dict(product: Any, *, include_version: bool = False) -> dict:
+    row = {
         "sku": str(product.sku),
         "title": str(product.title),
         "description": str(product.description),
@@ -55,6 +55,9 @@ def _product_to_dict(product: Any) -> dict:
         "delivery_terms": str(getattr(product, 'delivery_terms', '')),
         "accepting_orders": bool(getattr(product, 'accepting_orders', True)),
     }
+    if include_version and hasattr(product, 'version'):
+        row['version'] = product.version
+    return row
 
 
 class CatalogTools:
@@ -73,6 +76,7 @@ class CatalogTools:
         budget_max: Decimal | None = None,
         limit: int = 8,
         *,
+        include_version: bool = False,
         currency: str | None = None,
     ) -> list[dict]:
         """Search active products. Returns plain dicts (JSON-safe)."""
@@ -92,7 +96,7 @@ class CatalogTools:
         ranked = sorted(products.values(), key=lambda p: (
             -relevance(query, p.title, p.category, p.description), p.price, p.sku
         ))
-        return [_product_to_dict(p) for p in ranked[:limit]]
+        return [_product_to_dict(p, include_version=include_version) for p in ranked[:limit]]
 
     def get_product(self, sku: str) -> dict | None:
         """Fetch one product by SKU. None if not found."""
@@ -114,11 +118,13 @@ class CatalogTools:
             out.append(_product_to_dict(product))
         return out
 
-    def calculate_quote(self, items: list[dict]) -> dict:
+    def calculate_quote(self, items: list[dict], *, expected_products: dict[str, dict] | None = None) -> dict:
         """Quote a set of {sku, quantity} lines using exact Decimal math.
 
         Returns {"lines": [...], "total": str(Decimal), "currency": str}.
-        Raises ToolError on unknown SKU, bad quantity, or mixed currencies.
+        If expected_products is supplied, every line must match its versioned
+        catalog-search snapshot on the same product read used for pricing.
+        Raises ToolError on missing or changed items, bad quantity, or mixed currencies.
         """
         lines: list[dict] = []
         total = Decimal(0)
@@ -133,6 +139,8 @@ class CatalogTools:
             product = self._catalog.get_product(sku)
             if product is None:
                 raise ToolError(f"unknown sku: {sku}")
+            if expected_products is not None and _product_to_dict(product, include_version=True) != expected_products.get(sku):
+                raise ToolError(f"changed product: {sku}")
             if not product.active or product.stock < quantity:
                 raise ToolError(f"unavailable product: {sku}")
             if any(line["sku"] == sku for line in lines):

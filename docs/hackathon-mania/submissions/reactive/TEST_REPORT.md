@@ -1,5 +1,64 @@
 # Verification scope
 
+## Current runtime9fcea60 — 4 December 2026
+
+Fresh canonical Python3.14.9 full regression: **2515passed,5live opt-in skips,
+41warnings in600.28s;89.57% overall line coverage**, including94 E2E cases.
+Prepared Reactive: **592passed in214.27s;90.22% selected lines+branches**, threshold85.
+Root focus84passes includes actual PostgreSQL role/namespace and browser checks;
+independent22non-PG passes accept the scoped integration. Counts overlap.
+
+The initial full attempt failed because the test wrapper mutated a database
+username while choosing a separate Flagsmith test DB. Structured URL selection
+and2focused recovery cases precede the successful full rerun. Its exposed task-only
+credential was revoked and traces redacted; no hosted/operator credential changed.
+377tracked Python files compile; Ruff/pipcheck/code Gitleaks pass. Source inventory
+and coverage do not certify every function or any missing sponsor execution.
+Current local navigation at320/1280px has no overflow/page errors. Public hosting
+remains the older00044-ber image; no remote CI/deploy/provider transaction follows.
+[Commands, hashes and observations](../../evidence/reactive_platform_integration_2026-12-04.json).
+
+## Current candidate01845af — 4 December 2026
+
+Fresh canonical Python3.14.9 full regression: **2,491passed /5live opt-in skips /
+44warnings in668.67s;89.54% overall lines**, including94 E2E cases. Prepared
+Reactive scope: **568passed in216.57s;90.20% selected lines+branches**, threshold85,
+including8 browser cases. Scopes overlap. Real PostgreSQL/compiler/browser
+infrastructure; chain/model/wallet inputs remain synthetic in these tests.
+Independent scoped reviews accept the plan/UI, dependency security fix and pricing
+extension with zero material findings. Fresh160-pin install, pipcheck, Ruff and
+known-vulnerability audit pass; eight local commits have no Gitleaks findings.
+
+Actual local profile/restore passes; operator confirms fresh dashboard/session.
+39read-only real RPC calls find gas0 on3chains and observe official pricing and
+reserve/debt views; this does not qualify as execution. No genuine transaction/model
+loop, hosted or remote-CI result follows. [Exact commands, failures, hashes and
+limits](../../evidence/reactive_activation_preparation_2026-12-04.json).
+Earlier reports below remain historical for their named source.
+
+## Operator preparation97422f2 — 4 December 2026
+
+Prepared Reactive scope: **521 passed in206.10s,89.86% selected lines+branches**,
+including eight Chromium cases. Profile/planner focus: **63 passed in8.53s,92.44%**.
+Both scopes exceed their85% gate; counts overlap. Node build/deployment22 cases
+pass, and contract authorization/deduplication passes on the isolated local EVM.
+These use real PostgreSQL/compiler/browser infrastructure and synthetic
+identity/chain/model/wallet data. No new full-codebase, hosted or remote-CI result,
+real model call, genuine chain loop or independent review is claimed. The initial
+direct contract-test command's missing module path and its corrected rerun are
+recorded with all exact commands in the [evidence](../../evidence/reactive_operator_preparation_2026-12-04.json).
+
+## Service correction — 4 December 2026
+
+Runtime `4a5a6b4` fixes zero-stock service availability without relaxing goods
+stock, closed-service, tenant/grant/provider, pricing, replay or quota controls.
+79 focused cases pass at85.98% selected lines+branches; independent64 overlapping
+cases pass with scoped acceptance. Full actual Python3.14.9 regression:
+**2,411 passed /5 live opt-in skips /43 warnings in1,059.29s**, **89.05% overall
+line coverage**, including **94 browser cases**. PostgreSQL is task-owned and
+isolated; chain/model responses are synthetic. No sponsor execution follows.
+[Exact commands and limits](../../evidence/reactive_services_2026-12-04.json).
+
 ## Current foreground/private candidate — cf21614
 
 Prepared Reactive CI command on actual Python 3.14.9: **474 passed in 228.33s**,

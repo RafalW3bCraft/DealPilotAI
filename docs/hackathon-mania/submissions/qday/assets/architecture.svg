@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">DealPilotAI invoice architecture</title><desc id="desc">Implemented local commerce boundaries; Aevum deployment and genuine settlement remain pending.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#75dbc9"/></marker></defs>
+<rect width="1600" height="900" fill="#0b1528"/>
+<g font-family="Arial, sans-serif"><text x="70" y="65" fill="#75dbc9" font-size="22" letter-spacing="3">DEALPILOTAI / INVOICE PAYMENTS</text><text x="70" y="120" fill="#f4f8ff" font-size="42" font-weight="700">Clear authority. Verifiable invoices.</text><text x="70" y="162" fill="#b6c5dc" font-size="22">Implemented local boundaries • Aevum chain 44005 • official tUSD8, 6 decimals</text>
+<rect x="70" y="220" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="91" y="269" fill="#f4f8ff" font-size="22" font-weight="700">01  Merchant catalog</text><text x="91" y="312" fill="#bacce4" font-size="16">Tenant-owned prices and versions</text>
+<rect x="450" y="220" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="471" y="269" fill="#f4f8ff" font-size="22" font-weight="700">02  Quote + stock hold</text><text x="471" y="312" fill="#bacce4" font-size="16">Immutable terms; bounded reservation</text>
+<rect x="830" y="220" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="851" y="269" fill="#f4f8ff" font-size="22" font-weight="700">03  Wallet proof + consent</text><text x="851" y="312" fill="#bacce4" font-size="16">Control is not transfer authorization</text>
+<rect x="1210" y="220" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="1231" y="269" fill="#f4f8ff" font-size="22" font-weight="700">04  Unsigned instructions</text><text x="1231" y="312" fill="#bacce4" font-size="16">Exact allowance and pay calldata</text>
+<rect x="1210" y="450" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="1231" y="499" fill="#f4f8ff" font-size="22" font-weight="700">05  Buyer wallet</text><text x="1231" y="542" fill="#bacce4" font-size="16">Buyer reviews and signs separately</text>
+<rect x="830" y="450" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="851" y="499" fill="#f4f8ff" font-size="22" font-weight="700">06  Aevum invoice router</text><text x="851" y="542" fill="#bacce4" font-size="16">Network deployment pending</text>
+<rect x="450" y="450" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="471" y="499" fill="#f4f8ff" font-size="22" font-weight="700">07  Independent verifier</text><text x="471" y="542" fill="#bacce4" font-size="16">Receipt, events, runtime and block</text>
+<rect x="70" y="450" width="320" height="145" rx="18" fill="#15243d" stroke="#304765"/><text x="91" y="499" fill="#f4f8ff" font-size="22" font-weight="700">08  Receipt + stock ledger</text><text x="91" y="542" fill="#bacce4" font-size="16">Atomic once; uncertainty retained</text>
+<path d="M390 292L442 292" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M770 292L822 292" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1150 292L1202 292" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1370 365L1370 442" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1210 522L1158 522" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 7"/>
+<path d="M830 522L778 522" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="9 7"/>
+<path d="M450 522L398 522" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M230 595L230 674" fill="none" stroke="#75dbc9" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="70" y="685" width="1460" height="100" rx="18" fill="#143831" stroke="#75dbc9"/><text x="98" y="728" fill="#f4f8ff" font-size="24" font-weight="700">09  Merchant fulfillment stays separate</text><text x="98" y="761" fill="#c4ddd8" font-size="20">Processing → ready → delivered → buyer completion. Payment is not a shipment claim.</text>
+<text x="70" y="840" fill="#f1d998" font-size="20">EXPLANATORY DIAGRAM • dashed links require genuine Aevum execution • no transaction evidence</text></g></svg>

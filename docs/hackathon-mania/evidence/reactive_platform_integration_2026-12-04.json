@@ -1,0 +1,597 @@
+{
+  "recorded_utc": "2026-12-04T12:32:42.199212+00:00",
+  "branch": "hackathon-mania",
+  "runtime_commit": "9fcea60b2e20ed987d5904f311609b4e194b047d",
+  "implementation_files_sha256": {
+    ".env.example": "a05c5d8195bb3bf9b963ff580b38760b1d14106d0642e58427a5717c63cd5d63",
+    ".github/workflows/ci.yml": "82dff6a19708ce8d9a2c0313eb5aa876647f3b76d85da20d9d24b358b9ab7632",
+    "commerce/reactive_sample.py": "a9852814758c5539c43e94daa2f09a51aa84e5072d857502ff5c3c001ad987d0",
+    "config.py": "c21cd9631f5f23ff965e8061cfacec8db7d5c21584548990b3854d49067cd883",
+    "templates/commerce_base.html": "c294eabc250b5a704589ab5666c1addbd4b95cf226b56dddfceb1e26d034cfed",
+    "templates/integrations.html": "794836939072b441133873db14fd9405349a2e0a744090b536820c0f552198d6",
+    "tests/commerce/test_reactive_project_navigation.py": "e4e1fb2053fa984887ca447b6b92369882a39dd71bb9201eb368ac505cf94713",
+    "tests/integration/test_reactive_main_registration.py": "de7f3b06941b1675dd07ceafd8a94684e69bf7466ef654a7e178a2906c7e848f",
+    "tests/security/test_reactive_platform_activation.py": "b461aaf938f44a818af0128af8b28273604620a6b37c384d408959dd1a0f4209",
+    "web/capabilities.py": "86726f4876c8596c1ef203a69295d4157e347148c3f5737d7b2e2b6f9fccb7c4",
+    "web/commerce_routes.py": "20e74adae712940f6e25f0d558547348ffb62ab63c70a92bb128c0be2cfaca3a",
+    "web/reactive_workspace.py": "89c37aff51cd542f9d8fd464645af39fea43f22dbfae1e7d5882f715f1813419",
+    "web_dashboard_clean.py": "de26f4956610381adcfb05010054533236f2e87a53642d95bc5641a0e16acadb"
+  },
+  "implementation": [
+    "Explicit default-off main-app PriceGuard history registration before background startup",
+    "Separate direct restricted PostgreSQL LOGIN bound to same explicit host and actual database/schema/server, with schema014/016/017 verification and failure cleanup",
+    "Existing verified-session/current-merchant authorization; no credential fallback, repeat replacement, migrations, grants, worker, wallet or payment activation",
+    "Server-installed availability/navigation and truthful inactive states; local profile disables ambient history activation",
+    "Consolidate identical mapping getter through compatibility alias, without financial/storage refactors"
+  ],
+  "red": {
+    "command": "python -m pytest tests/security/test_reactive_platform_activation.py tests/commerce/test_reactive_project_navigation.py -q --tb=short",
+    "failed": 13,
+    "seconds": 1.88,
+    "reason": "Missing explicit main-app configuration/registration and truthful navigation; no test removed"
+  },
+  "focused_postgres_browser": {
+    "command": [
+      "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+      "-m",
+      "pytest",
+      "tests/security/test_reactive_platform_activation.py",
+      "tests/commerce/test_reactive_project_navigation.py",
+      "tests/integration/test_reactive_main_registration.py",
+      "tests/integration/test_reactive_workspace.py",
+      "tests/security/test_reactive_sample_profile.py",
+      "tests/e2e/test_platform_navigation.py",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/reactive-project-integration-20261204.xml"
+    ],
+    "passed": 84,
+    "seconds": 41.06,
+    "exit_code": 0,
+    "scope": "Actual disposable PostgreSQL role/schema and Chromium; injected Firebase/actor/model/chain data; overlaps final tests"
+  },
+  "focused_units": {
+    "passed": 54,
+    "warnings": 2,
+    "seconds": 5.29,
+    "junit_sha256": "80b6bced4ec2166d1d266a759e9ec3b4f697d1c1ff427b3fc5c2bbffc036158b",
+    "scope": "Activation, navigation, existing web routes/service cards/config; overlaps other scopes"
+  },
+  "full_regression": {
+    "runtime_commit": "9fcea60b2e20ed987d5904f311609b4e194b047d",
+    "command": [
+      "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--maxfail=1",
+      "--cov=ai",
+      "--cov=commerce",
+      "--cov=paypal_checkout",
+      "--cov=web",
+      "--cov=integrations",
+      "--cov-fail-under=80",
+      "--cov-report=term-missing",
+      "--cov-report=json:/tmp/reactive-main-final-coverage-20261204.json",
+      "--junitxml=/tmp/reactive-main-final-rerun-20261204.xml"
+    ],
+    "exit_code": 0,
+    "passed": 2515,
+    "skipped": 5,
+    "failed": 0,
+    "warnings": 41,
+    "seconds": 600.28,
+    "coverage_percent": 89.57,
+    "coverage_kind": "Configured five-package line coverage, threshold80; not all repository source",
+    "junit_sha256": "515b67f0e32f01179f08cf8829dfd110ad5055ee05000968ec1643a4004ba6e0",
+    "log_sha256": "85692b618f27d9c5c277fa4e8ad83448d06d01d3b704bf54726748b2ae15cb3f",
+    "e2e_cases": 94
+  },
+  "prepared_reactive_ci": {
+    "command": [
+      "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+      "-m",
+      "pytest",
+      "tests/commerce/test_reactive_verified_loop.py",
+      "tests/integration/test_reactive_advice_postgres.py",
+      "tests/security/test_reactive_runtime.py",
+      "tests/commerce/test_reactive_advisor.py",
+      "tests/commerce/test_reactive_discovery.py",
+      "tests/commerce/test_ai_completion_observation.py",
+      "tests/integration/test_reactive_operations_postgres.py",
+      "tests/integration/test_reactive_operating_advice.py",
+      "tests/integration/test_reactive_services.py",
+      "tests/integration/test_reactive_post_inference.py",
+      "tests/integration/test_reactive_foreground.py",
+      "tests/integration/test_reactive_foreground_store.py",
+      "tests/integration/test_reactive_workspace.py",
+      "tests/integration/test_reactive_main_registration.py",
+      "tests/security/test_reactive_platform_activation.py",
+      "tests/commerce/test_reactive_project_navigation.py",
+      "tests/security/test_reactive_foreground_cli.py",
+      "tests/security/test_reactive_sample_profile.py",
+      "tests/security/test_reactive_plan_cli.py",
+      "tests/security/test_reactive_plan_read_rpc.py",
+      "tests/security/test_reactive_inspect_cli.py",
+      "tests/commerce/test_reactive_plan_preflight.py",
+      "tests/commerce/test_reactive_sample_storefront.py",
+      "tests/integration/test_reactive_sample_catalog.py",
+      "tests/security/test_reactive_wallet_rpc.py",
+      "tests/commerce/test_reactive_wallet.py",
+      "tests/commerce/test_reactive_wallet_routes.py",
+      "tests/e2e/test_reactive_wallet_ui.py",
+      "tests/e2e/test_reactive_workspace_browser.py",
+      "--cov=integrations.reactive.verified_loop",
+      "--cov=integrations.reactive.runtime",
+      "--cov=integrations.reactive.advisor",
+      "--cov=commerce.reactive_advice",
+      "--cov=integrations.reactive.discovery",
+      "--cov=commerce.reactive_operations",
+      "--cov=commerce.reactive_foreground",
+      "--cov=commerce.reactive_foreground_store",
+      "--cov=integrations.reactive.wallet_journal",
+      "--cov=integrations.reactive.wallet_rpc",
+      "--cov=web.reactive_workspace",
+      "--cov=web.reactive_wallet",
+      "--cov=scripts.reactive_advice",
+      "--cov=scripts.reactive_foreground",
+      "--cov=integrations.reactive.plan_preflight",
+      "--cov=scripts.inspect_reactive_plan",
+      "--cov=scripts.plan_reactive",
+      "--cov-branch",
+      "--cov-fail-under=85",
+      "--cov-report=term-missing",
+      "--cov-report=xml:/tmp/reactive-main-scope-coverage-20261204.xml",
+      "--junitxml=/tmp/reactive-main-scope-20261204.xml",
+      "-q"
+    ],
+    "exit_code": 0,
+    "runtime_commit": "9fcea60b2e20ed987d5904f311609b4e194b047d",
+    "passed": 592,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 214.27,
+    "selected_line_branch_coverage_percent": 90.22,
+    "threshold_percent": 85,
+    "junit_sha256": "39725f261dc5f2911d5ef21e40dd939d948be2b0b807b6f9220975369c9683ac",
+    "log_sha256": "f6f2c255c1552e572da046e94d095e59bab5a0b66044977714e525ed4378dddd",
+    "coverage_xml_sha256": "d05f6fce6909e9799cd74c5f9f5ac1f3d01e0d67868b6eee54fde08844e67778",
+    "remote_ci": false
+  },
+  "independent_review": {
+    "status": "SCOPED_ACCEPTANCE",
+    "material_findings": 0,
+    "passed": 22,
+    "seconds": 1.03,
+    "pytest_argv": [
+      "-q",
+      "-o",
+      "cache_dir=<unique private reviewer cache>",
+      "tests/security/test_reactive_platform_activation.py",
+      "tests/commerce/test_reactive_project_navigation.py"
+    ],
+    "execution": "pytest.main with unique COVERAGE_FILE in the fresh canonical3.14 environment",
+    "scope": "Config/factory, separate DB/role binding, cleanup, auth/tenancy, no payment/Flagsmith activation, navigation and getter alias; reviewer did not rerun PostgreSQL cases; root did",
+    "external_calls": false,
+    "edits": false
+  },
+  "inventory": {
+    "path": "docs/hackathon-mania/evidence/project_code_inventory_2026-12-04.json",
+    "sha256": "e6024c0b38bfd5592c3f0c5369e6275cd945f7a8175d41097b06e96b5fbf183e",
+    "tracked_files": 957,
+    "production_python_files": 175,
+    "function_definitions": 1353,
+    "declared_route_candidates": 122,
+    "class_definitions": 261,
+    "parse_errors": 0,
+    "modules_with_line_coverage": 133,
+    "source_span_functions_not_measured": 276,
+    "exact_nonempty_duplicate_file_groups": 2,
+    "remaining_function_AST_candidate_groups": 11,
+    "limitation": "Inventory and source-span coverage do not establish every function is invoked, individually reviewed or live. Static non-reference does not establish dead code."
+  },
+  "actual_local_browser": {
+    "recorded_utc": "2026-12-04T12:22:06.540406+00:00",
+    "source_commit": "9fcea60",
+    "environment": "existing isolated loopback profile, explicit history registration; not hosted main-role activation",
+    "checks": [
+      {
+        "width": 320,
+        "http_status": 200,
+        "priceguard_heading_visible": true,
+        "installed_history_link_correct": true,
+        "workspace_menu_history_link_visible": true,
+        "horizontal_overflow": false,
+        "page_errors": [],
+        "screenshot_kind": "Actual anonymous local UI; not chain/model evidence"
+      },
+      {
+        "width": 1280,
+        "http_status": 200,
+        "priceguard_heading_visible": true,
+        "installed_history_link_correct": true,
+        "workspace_menu_history_link_visible": true,
+        "horizontal_overflow": false,
+        "page_errors": [],
+        "screenshot_kind": "Actual anonymous local UI; not chain/model evidence"
+      }
+    ],
+    "sign_in_attempted": false,
+    "model_calls": 0,
+    "chain_writes": 0
+  },
+  "actual_public_hosted_http": {
+    "recorded_utc": "2026-12-04T12:06:54.183553+00:00",
+    "scope": "Anonymous read-only HTTPS; no credentials, mutation, inference or payment",
+    "host": "https://ifdeal.tech",
+    "checks": {
+      "/api/health": {
+        "status": 200,
+        "bounded": true,
+        "no_store": true
+      },
+      "/api/ready": {
+        "status": 200,
+        "bounded": true,
+        "no_store": true,
+        "ready": true
+      },
+      "/api/catalog": {
+        "status": 200,
+        "bounded": true,
+        "no_store": true,
+        "products": 0
+      },
+      "/integrations": {
+        "status": 200,
+        "bounded": true,
+        "no_store": true,
+        "priceguard_heading_present": false
+      }
+    }
+  },
+  "actual_hosted_artifact_metadata": {
+    "recorded_utc": "2026-12-04T12:24:33.459652+00:00",
+    "scope": "Read-only exact existing Cloud Run service; no deploy, update or traffic change",
+    "project": "dealpilotai-hackathon-261126",
+    "region": "us-central1",
+    "service": "dealpilotai-staging",
+    "status": "OBSERVED",
+    "exit_code": 0,
+    "latest_ready_revision": "dealpilotai-staging-00044-ber",
+    "latest_created_revision": "dealpilotai-staging-00044-ber",
+    "images": [
+      "us-central1-docker.pkg.dev/dealpilotai-hackathon-261126/dealpilot-staging-images/dealpilotai@sha256:8bc7314bb2e6eba1fd62960dbfb4a44e72de121c0595109b7fa58d8a4f6d2ff1"
+    ],
+    "source_labels": {
+      "app-git-sha": "c9117cc95a24d58dc66a3fb304e94cb2cf32ac62"
+    },
+    "traffic": [
+      {
+        "revisionName": "dealpilotai-staging-00044-ber",
+        "percent": 100,
+        "latestRevision": null
+      }
+    ],
+    "matches_historical_immutable_image": true,
+    "historical_image_source_commit": "4d943dc3166588c59f129b15154b906f41ecfb80",
+    "source_label_is_not_source_attestation": true
+  },
+  "actual_public_wallet_reads": {
+    "recorded_utc": "2026-12-04T12:17:16.016737+00:00",
+    "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "reads_only": true,
+    "networks": {
+      "84532": {
+        "native_wei": "0",
+        "pending_nonce": "0",
+        "verified_chain_id": 84532
+      },
+      "5318007": {
+        "native_wei": "0",
+        "pending_nonce": "0",
+        "verified_chain_id": 5318007
+      },
+      "1301": {
+        "native_wei": "0",
+        "pending_nonce": "0",
+        "verified_chain_id": 1301
+      }
+    },
+    "chain_writes": 0
+  },
+  "cortensor_preserved_artifact_recheck": {
+    "historical_manifest_preserved": true,
+    "checks": [
+      {
+        "path": "integrations/cortensor/advisor.py",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "integrations/cortensor/output.py",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "scripts/cortensor_model_smoke.py",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "requirements-cortensor.txt",
+        "exists": false,
+        "matches_historical_sha256": false
+      },
+      {
+        "path": "requirements.lock",
+        "exists": false,
+        "matches_historical_sha256": false
+      },
+      {
+        "path": "requirements-dev.txt",
+        "exists": false,
+        "matches_historical_sha256": false
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/cortensor/README.md",
+        "exists": true,
+        "matches_historical_sha256": false
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/cortensor/DEMO_AND_SUBMISSION.md",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
+        "exists": true,
+        "matches_historical_sha256": true
+      },
+      {
+        "path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
+        "exists": true,
+        "matches_historical_sha256": true
+      }
+    ]
+  },
+  "debug_and_recovery": {
+    "initial_full_run": {
+      "passed": 1690,
+      "skipped": 3,
+      "errors": 1,
+      "seconds": 297.83,
+      "result": "FAIL, not a passing release",
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--maxfail=1",
+        "--cov=ai",
+        "--cov=commerce",
+        "--cov=paypal_checkout",
+        "--cov=web",
+        "--cov=integrations",
+        "--cov-fail-under=80",
+        "--cov-report=term-missing",
+        "--cov-report=json:/tmp/reactive-main-final-coverage-20261204.json",
+        "--junitxml=/tmp/reactive-main-final-20261204.xml"
+      ],
+      "cause": "Test wrapper used string replacement on a URL, changing the PostgreSQL username along with the database. Not an application defect. Replaced by structured SQLAlchemy URL.set(database=...) before retry."
+    },
+    "credential_recovery": {
+      "role": "task-owned loopback disposable PostgreSQL administrator only",
+      "reason": "Test URL mutation changed username; failure trace exposed task credential, now revoked; retained failed log/XML sanitized",
+      "new_connection_verified": true,
+      "old_credential_rejected": true,
+      "private_configuration_files_updated": 2,
+      "prior_task_server_pid_stale": true,
+      "no_existing_process_stopped": true,
+      "new_task_owned_local_server_started": true,
+      "server_ready": true,
+      "existing_session_database_and_cookie_secret_preserved": true,
+      "hosted_or_operator_credentials_changed": false
+    },
+    "failed_run_log_sha256_after_redaction": "de09bf06899aa11cbc8fb7c8fff5987fbde33aa9b153da94cd423e62ac70dcd5",
+    "failed_run_junit_sha256_after_redaction": "17f2cd6bc84b922646460be57448489955e318045431e20dc9c9700340ad05bc",
+    "focused_recovery": {
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pytest",
+        "tests/integration/test_flagsmith_postgres.py",
+        "-q",
+        "--tb=short",
+        "--junitxml=/tmp/reactive-main-flagsmith-testdb-recovery-20261204.xml"
+      ],
+      "passed": 2,
+      "seconds": 1.11,
+      "exit_code": 0,
+      "scope": "Separate expendable Flagsmith fake-SDK database; no submitted experiment traffic/data changed"
+    }
+  },
+  "static": {
+    "tracked_python_compilation_files": 377,
+    "compilation": "PASS",
+    "configured_ruff": "PASS",
+    "pip_check": "No broken requirements found",
+    "project_wide_type_check": "Not configured; not claimed",
+    "dependency_changes": false,
+    "staged_code_gitleaks": {
+      "version": "8.30.1",
+      "exit_code": 0,
+      "leaks": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "diff_check": "PASS",
+    "staged_document_gitleaks": {
+      "version": "8.30.1",
+      "exit_code": 0,
+      "leaks": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "scope": "Only current staged audit/docs/evidence; pre-existing narration files excluded"
+    }
+  },
+  "preserved_user_work": {
+    "narration_paths": [
+      "docs/hackathon-mania/submissions/reactive/DEMO_SCRIPT.md",
+      "docs/hackathon-mania/submissions/reactive/NARRATION_FINAL_AFTER_LIVE.md",
+      "docs/hackathon-mania/submissions/reactive/NARRATION_PREVIEW.md"
+    ],
+    "content_hashes_unchanged": true,
+    "not_staged_or_committed": true,
+    "limitation": "The separate live foreground CLI requires a clean entire checkout; pending user files must be reviewed/checkpointed before an authorized run."
+  },
+  "official_refresh": {
+    "date": "2026-12-04",
+    "reactive_cutoff": "2026-12-05T20:00:00Z",
+    "cmc_cutoff": "2026-12-09T23:59:00Z",
+    "qday_cutoff": "2026-12-11T08:00:00Z",
+    "cortensor": "Technical docs still list deadline and dedicated PR destination TBD; actual recorded model/video evidence retained",
+    "terminal3": "DoraHacks fetch unavailable; supplied cutoff not independently refreshed; technical/adoption gates unchanged",
+    "algobharat": "DoraHacks fetch unavailable; host sponsorship URL redirects to generic landing; no event eligibility inferred",
+    "telegraph": "SeasonII CLOSED2026-12-01T23:59Z; separate December challenges do not extend it",
+    "bch": "CLOSED; official hacking end2026-11-22T14:00Z",
+    "flagsmith": "SUBMITTED by operator report; receipt unverified, artifacts frozen"
+  },
+  "financial_actions": false,
+  "external_model_calls": 0,
+  "chain_writes": 0,
+  "pushed": false,
+  "deployed": false,
+  "new_hosted_flag_or_secret": false,
+  "flagsmith_submission_untouched": true,
+  "submission_ready": false,
+  "unrestricted_production_ready": false,
+  "readiness_scope": "Local integration accepted; hosted activation, actual sponsor evidence, authentic merchant offerings and operational acceptance remain separate gates",
+  "native_component_checks": {
+    "node_version": "v22.23.5",
+    "checks": [
+      {
+        "command": [
+          "npm",
+          "--prefix",
+          "integrations/reactive",
+          "test"
+        ],
+        "exit_code": 0,
+        "seconds": 1.92,
+        "log": "/tmp/dealpilot-native-audit-20261204-0.log",
+        "log_sha256": "d90a87d7d1b9c12458eddf968e9f1e92bd6df4ff7ec567d6009316f62ba9b0b5",
+        "evidence_kind": "Local EVM or SDK doubles, not actual sponsor network execution"
+      },
+      {
+        "command": [
+          "npm",
+          "--prefix",
+          "integrations/reactive",
+          "run",
+          "test:build"
+        ],
+        "exit_code": 0,
+        "seconds": 3.13,
+        "log": "/tmp/dealpilot-native-audit-20261204-1.log",
+        "log_sha256": "28f83e57f0159357e7129f96438b88977a09458b29514f17780b94de0981e9ff",
+        "tests": 6,
+        "evidence_kind": "Local EVM or SDK doubles, not actual sponsor network execution"
+      },
+      {
+        "command": [
+          "npm",
+          "--prefix",
+          "integrations/reactive",
+          "run",
+          "test:deployment"
+        ],
+        "exit_code": 0,
+        "seconds": 3.38,
+        "log": "/tmp/dealpilot-native-audit-20261204-2.log",
+        "log_sha256": "e6d5dbf6f65644e09ed4431278288ce61efa219e0d77d37c86926dd4d91e8eae",
+        "tests": 16,
+        "evidence_kind": "Local EVM or SDK doubles, not actual sponsor network execution"
+      },
+      {
+        "command": [
+          "npm",
+          "--prefix",
+          "integrations/aevum",
+          "test"
+        ],
+        "exit_code": 0,
+        "seconds": 4.34,
+        "log": "/tmp/dealpilot-native-audit-20261204-3.log",
+        "log_sha256": "5a7c063a67b4711cd3efa68c129804d105da979483bf7b36ec2ba05f346c6e62",
+        "evidence_kind": "Local EVM or SDK doubles, not actual sponsor network execution"
+      },
+      {
+        "command": [
+          "npm",
+          "--prefix",
+          "integrations/terminal3",
+          "test"
+        ],
+        "exit_code": 0,
+        "seconds": 1.42,
+        "log": "/tmp/dealpilot-native-audit-20261204-4.log",
+        "log_sha256": "9e6a7c22bc27d4678804a84b4453e3b0f3438568e580db7eb9d17bcb32c1fe0f",
+        "tests": 51,
+        "evidence_kind": "Local EVM or SDK doubles, not actual sponsor network execution"
+      }
+    ],
+    "scope": "Pinned installed toolchain; local EVM/SDK doubles only; provider keys stripped, no installs or network transactions"
+  },
+  "fresh_git_state": {
+    "recorded_utc": "2026-12-04T12:36:07.253440+00:00",
+    "fetch_exit_code": 0,
+    "local_head": "9fcea60b2e20ed987d5904f311609b4e194b047d",
+    "origin_hackathon_head": "ce102c31c0b239fb55cac8a8c74d9af7665d57a6",
+    "branch": "hackathon-mania",
+    "local_head_contains_public_baseline": true
+  }
+}

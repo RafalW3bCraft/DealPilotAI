@@ -1,4 +1,195 @@
-# Current blockers — 30 November 2026 UTC
+# Current blockers
+
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+* **Cortensor.** Real model verification on current source now passes without a paid account. Before 19 December at 07:59 UTC, confirm signed-in registration and participation, whether an event Build already exists, and the organizer’s dedicated PR target. The anonymous browser hit human verification. Approve exact source/video publication, verify anonymous access, then approve the actual entry. [Release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+* **Terminal 3.** The credential-free 15 December preflight returned HTTP 400. Obtain a vendor-supported attested route and verify the site-to-DID binding, protected adapter, delegation, component ACLs and credit limits. Then collect authorized allow/deny and revocation evidence, pilot activity and a real video. [Release decision](submissions/terminal3/FINAL_RELEASE_GATE.md)
+
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cortensor needs a specifically approved current-source inference, judge-accessible release, entrant registration/participation checks and organizer PR destination. The organizer confirms 18 December Pacific. The anonymous portal presented a human-verification page. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md)
+
+Terminal 3 returned HTTP 400 on its credential-free attestation preflight again on 13 December. The [support request draft](submissions/terminal3/PROVIDER_SUPPORT_DRAFT.md) contains the request ID. Explicit component, credit and invocation approvals follow a supported confidential route. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
+## Superseding blockers — 12 December 2026 UTC
+
+1. **Cortensor:** real model runs and private footage exist; current setup is
+   repaired. Obtain controlling cutoff, dedicated PR destination and entrant
+   participation confirmation, then approve public source/video and actual
+   submission. [Current candidate](submissions/cortensor/CURRENT_CANDIDATE.md).
+2. **Terminal3:** official credential-free attestation request still returns400.
+   Installed SDK artifacts match official registry integrity; supported SDK
+   source notes public-DNS ALB termination pending passthrough. Do not remove
+   attestation. Provider endpoint resolution plus protected ABI/ACL/consent,
+   narrow grants, credit approval, bounded dispatcher/recovery and genuine
+   execution/adoption remain. [Research](evidence/terminal3_confidential_transport_research_2026-12-12.json).
+3. **AlgoBharat:** actual participant-event access/rules/deadline and official
+   x402 endpoint/settlement implementation remain unresolved. Sponsorship or an
+   aggregate December31 listing does not establish eligibility.
+4. **Expired rounds:** QDay11Dec08:00UTC, CMC9Dec23:59UTC, Reactive5Dec20:00UTC,
+   Telegraph1Dec23:59UTC and BCH22Nov14:00UTC. QDay is now operator-confirmed
+   submitted before cutoff; exact receipt/candidate and organizer acceptance are
+   unverified. No accepted entry/extension is verified for the other four rounds.
+   Preserve QDay artifacts; no new chain spend is implied.
+5. **Merchant and accounts:** two new original free resources and unpublished
+   service drafts are not commercial stock/delivery acceptance. Four personas
+   are synthetic fixtures; genuine users must register/verify themselves and
+   receive explicit scoped membership. No fake accounts/adoption were created.
+6. **Financial operations:** account tools can request review, not execute a
+   refund or declare settlement. Authentic merchant terms, genuine provider/
+   wallet transactions, reconciliation, returns/refunds operations and explicit
+   activation approval remain. Public payment flags are unchanged.
+7. **Target operations/security:** anonymous hosted requests timed out here;
+   Cloud Run readiness00044-ber does not verify the new source. Approved image
+   rollout, current HTTP/session/catalog/AI checks, hosted restart/restore,
+   restricted permissions/monitoring and historical credential revocation remain.
+
+Flagsmith is frozen and operator-confirmed submitted; receipt/public-revision
+reconciliation is bookkeeping. The QDay MP4/audio now exist with Edge TTS provenance;
+older missing-audio notes below are superseded, not deleted.
+
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay Invoice Payments — 10 December 2026 UTC
+
+Deadline **11 December 2026, 08:00 UTC** is still open. Offering path is now
+**physical** via in-repo SKU `DP-PLANT-008` with demo org / 1 tUSD8 terms
+documented. Still **not** a genuine Aevum payment or submission.
+
+Ordered remaining gates:
+
+1. Operator confirms DoraHacks registration/form access.
+2. ~~Offering path / demo org / tUSD8 price / fulfillment terms~~ — draft recorded
+   in [OFFERING_TERMS.md](submissions/qday/OFFERING_TERMS.md).
+3. ~~Merchant recipient~~ — `0xacA92E438df0B2401fF60dA7E4337B687a2435DA`
+   (≠ buyer; must ≠ router).
+4. **Next:** operator-approved MetaMask deploy of `QDayInvoicePayments`
+   ([METAMASK_DEPLOY.md](submissions/qday/METAMASK_DEPLOY.md)); report tx hash +
+   deployed address + block + deployer; independent runtime verification.
+   ≈0.00076 tQDAY create bound; no auto-broadcast.
+5. Complete activation manifest; migrations/roles/restore review; keep public
+   checkout off until activation approval.
+6. Genuine buyer allowance/pay, authoritative reconciliation, fulfillment and
+   negative-case evidence.
+7. Reviewed public artifacts and DoraHacks submission only after gates pass.
+
+Buyer funding still observes **1 tQDAY / 5 tUSD8** (read-only). Funding ≠ consent.
+[Draft manifest](submissions/qday/checkout_manifest.draft.json) ·
+[Prep evidence](evidence/qday_aevum_prep_2026-12-10.json).
+
+## Current code versus external gates — 4 December 2026
+
+The main-app history registration/role separation, availability/navigation and
+safe getter consolidation are implemented at9fcea60 and independently reviewed.
+Full2515pass/5live skips/89.57% lines; Reactive592pass/90.22% selected lines+branches.
+Structural inventory does not certify all1353functions or all external workflows.
+
+Reactive native gas remains0 on Base, Lasna and Unichain at12:17UTC. Fund first,
+rebuild the nonce-bound plan, review exact fees/service trust/wallet and model
+approval, then retain genuine loop/model/replay evidence. Main hosted history
+additionally needs explicit restricted credentials, schema and operational review;
+its flag is still off. The public image remains00044-ber/recorded4d943dc. Source
+labels are stale; target dependency/security rollout is not accepted by local tests.
+
+Other gates are concrete: CMC originality and meaningful data-to-model workflow;
+QDay actual merchant token terms/deployment/buyer-approved settlement; Cortensor
+controlling deadline/PR destination and approved source/video publication; T3
+accepted transport, protected execution/dispatcher and genuine adoption; Algo
+registered event/protocol evidence. Telegraph SeasonII and BCH are closed.
+[Current nine-target queue](SUBMISSION_DASHBOARD.md).
+
+User DEMO_SCRIPT.md and two untracked narration files were preserved. The live
+foreground CLI requires a clean entire checkout: review/checkpoint those files
+before an authorized run, or use an explicitly prepared clean release checkout.
+No history/journal reset, payment activation, push or deployment occurred.
+[Evidence](evidence/reactive_platform_integration_2026-12-04.json).
+
+## Current Reactive gates — 4 December 2026
+
+Local profile provisioning, browser-compatible port5080, operator-confirmed fresh
+sign-in, service rendering, local restore, read-only plan inspection and scoped
+independent review are complete for runtime01845af. The older runtime/sign-in and
+agent-credit blockers below are historical. Final local regression:2,491pass/5live
+skips/89.54% lines; Reactive568pass/90.20% selected lines+branches.
+
+Remaining activation dependencies, in order:
+
+1. Fund the confirmed wallet on Base Sepolia, Lasna and Unichain Sepolia. The
+   latest actual inspection observes native0 on all3; Aevum funding is unrelated.
+2. Finish funding before regenerating predicted addresses/nonces. Review full L2
+   fees/aggregate caps, system/proxy trust and each exact wallet/model approval.
+   The new inspector never approves the journal or enables signing.
+3. Deploy, retain canonical receipts and verify the origin→reactive→callback loop;
+   obtain the linked useful nonfallback model result and restart/replay proof.
+4. Approve publication of the verified candidate, CI, actual under3minute recording
+   and the submission. The local-only publication choice remains in effect.
+
+Commercial catalog commitments, hosted recovery/restricted-role operations,
+historical credential revocation and financial acceptance remain separate product
+gates. Public payments remain off; no transaction, model call, push or deployment
+occurred at this checkpoint. [Evidence](evidence/reactive_activation_preparation_2026-12-04.json).
+
+## Latest operator-code checkpoint — 4 December 2026
+
+97422f2 closes the explicit source-kit profile selection and standalone offline
+planning gaps:63 focused passes/92.44% selected combined coverage,521 prepared
+Reactive passes/89.86%,22 Node build/deployment passes and local contract checks.
+It does **not** close trusted live aggregate preflight, recovered private runtime
+and fresh sign-in, correct-network gas, specific wallet/model approvals, actual
+origin→Lasna→callback→model proof or publication/video/submission. At06:44UTC the
+confirmed wallet still has zero native gas on all three selected networks.
+New independent review is pending because the agent workspace ran out of credits;
+the earlier service-fix review does not transfer to this increment. No funds,
+provider call, hosted migration, push or deployment occurred. Public payments off.
+[Verified scope and next gates](evidence/reactive_operator_preparation_2026-12-04.json).
+
+## 4 December 2026 — current gates and service correction
+
+The confirmed wallet has **1tQDAY and5tUSD8 on Aevum44005**, matching the earlier
+QDay faucet report. Independent bounded RPC reads verify that chain, current token
+contract code and6decimals. These are balances, not payment or settlement evidence.
+Base Sepolia, Unichain Sepolia and Lasna native balances remain0.
+[Fresh diagnostic](evidence/reactive_recheck_2026-12-04.json).
+
+Service availability is now fixed locally at `4a5a6b4`:79 focused passes,
+85.98% selected lines+branches; independent64 overlapping passes and scoped
+acceptance. Final actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases. No hosted rollout. Next gates are
+correct-network gas, isolated runtime recovery, authentic preflight and exact
+wallet/model scope approvals, genuine chain→model execution, video and submission.
+The organizer now confirms **5December2026 at20:00UTC**. Gas alone cannot close
+the remaining engineering and evidence gates. Public payments remain disabled.
 
 ## Current interactive gates — 2 December 2026
 

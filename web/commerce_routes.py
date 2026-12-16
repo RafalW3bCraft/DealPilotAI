@@ -7,7 +7,6 @@ inside the service factory with per-module try/except so this blueprint
 imports cleanly while sibling packages are still being built; a missing lane
 returns 503 on its endpoints, never a fake success.
 """
-import collections.abc as _abc
 import hashlib
 import hmac
 import json
@@ -99,11 +98,9 @@ def _cart_errors():
         return (ValueError,)
 
 
-def _get(obj, name, default=None):
-    """Attribute/key access that never resolves dict methods (e.g. 'items')."""
-    if isinstance(obj, _abc.Mapping):
-        return obj[name] if name in obj else default
-    return getattr(obj, name, default)
+# Preserve this module's private compatibility name while using the same safe
+# mapping/attribute lookup as the template projections.
+_get = vm._get
 
 
 def _storage_supports(storage, style):
@@ -613,6 +610,7 @@ def create_commerce_blueprint(config):
         return {
             'csrf_token': csrf_token(),
             'demo_mode': bool(getattr(config, 'DEMO_MODE', False)),
+            'reactive_sample_profile': bool(getattr(config, 'REACTIVE_SAMPLE_PROFILE', False)),
             'merchant_name': MERCHANT_NAME,
             'merchant_demo_open': bool(getattr(config, 'DEMO_MODE', False) and not getattr(config, 'DASHBOARD_TOKEN', '')),
             'merchant_accounts_enabled': bool(getattr(config, 'ENABLE_MERCHANT_ACCOUNTS', False)),

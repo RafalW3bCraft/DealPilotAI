@@ -1,4 +1,260 @@
+# Test evidence
+
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Check | Observed result |
+|---|---|
+| Repository regression, CPython 3.14.9 | `PYTHON_DOTENV_DISABLED=1 python -m pytest -q` with JUnit output, separate disposable PostgreSQL 17 databases, pinned Reactive library and Node configured. Exit 0. **2,673 passed, 5 skipped, 12 warnings** in 1,424.79 seconds, including 105 browser cases. The run began at `d66b4df` before final fixes. Its result is for that collection, not exact-candidate CI. |
+| Skips | Opt-in Aevum, BCH, Cortensor echo, Reactive and Telegraph checks. The isolated echo subsequently passed in the focused suite. No transaction, provider eligibility or deployment follows from these tests. |
+| Final Cortensor checks | [Reproduction command](submissions/cortensor/FINAL_RELEASE_GATE.md#reproduce-the-technical-verification) exited 0 on Python 3.14.9 with 199 passed, six warnings and 89.97% combined coverage of the advisor and tools. The clean ZIP from `a9555a2` passed 199 on Python 3.13.5 in 30.89 seconds. The first draft had omitted a smoke-test fixture dependency. The final ZIP contains it and passed Gitleaks, 115 local link checks and 65 artifact checks. The private original brings the maintainer check to 66. |
+| Actual local inference | [Two independent CLI processes](evidence/cortensor_local_2026-12-15.json) at `0576ef0` shared a loopback CPU model server. OpenMinion 0.1.22 issued three requests per successful run, executed the catalog tool and selected TEST-LAMP. Both exited 0 with an application-calculated $12.50 quote. A separate, earlier failed attempt reached the length limit with no lookup. No paid requests in this verification. |
+| Terminal 3, final source | [PostgreSQL command](submissions/terminal3/LOCAL_ACCEPTANCE.md#reproduce-the-local-consent-checks) exited 0 on `6fd1dfd` with 52 passed in 32.15 seconds and 98.10% combined coverage. Isolated dump and restore preserved all compared rows. The adapter used controlled responses. |
+| Component and SDK | [Commands](TERMINAL3_PROTECTED_PROCUREMENT.md#build-and-reproduce-locally) exited 0. Node 22.23.5 passed 54 tests, Rust 1.91.1 passed 16 native tests, formatting, Clippy, locked release build, wasm-tools 1.240.0 validation and decoded capability checks. [Patched lock and rebuild](evidence/terminal3_candidate_2026-12-15.json) · [Real HTTP 400 preflight](evidence/terminal3_public_preflight_2026-12-15.json). |
+| Consistency and advisories | `python -m pip check` passed on both interpreter profiles. `python -m pip_audit --strict --no-deps --disable-pip -r requirements.txt` found zero known vulnerabilities across 160 pins. `npm audit --prefix integrations/terminal3 --audit-level=low` reported zero. Cargo Audit 0.23.0 first flagged three serde_json advisories and three yanked serde dependencies. Locked updates and a repeat against the same database cleared all six findings. |
+
+The final compile, Ruff and whitespace checks passed. A strict Gitleaks directory scan of the 54 touched files exited 1 on seven pre-existing matches in this historical ledger. Comparison against `142cc42` found no new matches. The standalone judge archive scan exited 0.
+
+Independent review caught an unchecked model alias, a missing required manifest entry and an unattempted check that could have held credits indefinitely. Regression tests cover all three and the final review accepted the corrections. The SDK SQLite cleanup warning has a [minimal reproduction](submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers). No hosted privileges, published links or submissions were created.
+
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Python 3.13.5 (fresh projected dependency installation) and Python 3.14.9 each passed 161 selected Cortensor/AI tests. The cases include loopback SDK contracts and a real local echo runtime. The real-provider evidence remains dated 27 November. Full MP4 audio/video decode and Chromium playback/seek passed. [Evidence](evidence/cortensor_release_2026-12-13.json)
+
+Terminal 3 passed 43 selected Python tests (two procurement modules at 100% combined coverage), 54 controlled Node tests and 16 native Rust tests. The locked WASI release artifact passed decoded capability checks. Ruff, compilation, pip check and CI YAML parsing passed. [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
+## Final local verification — 12 December 2026 UTC
+
+Verified runtime source `79db183051d9e2c57423d97e44b29a4dce1e207c` on `hackathon-mania`. Full Python3.14.9
+regression: **2,585 passed /7 skipped /0 failed /12 warnings in764.77s**, including
+105 browser cases. The two offline-compiler skips subsequently **pass separately
+in7.32s** with actual pinned Reactive library3ade0dcf and Node22.23.5. Five live
+opt-in cases remain unexecuted; these results do not establish real chain payments.
+
+Focused account:44passed/94.59% combined line+branch coverage; fresh3.13.5
+feature/resource/profile/browser scope83passed; Cortensor/profile post-upgrade
+121passed. Counts overlap. Whole configured Ruff, compileall, JS syntax, pipcheck
+and diffcheck pass. All160 canonical installed pins match; dependency audit reports
+0known vulnerabilities after the reviewed filelock4.3.0 fix. A strict full-file
+secret scan found seven empty API environment-assignment identifier false positives
+in historical examples, not credentials; raw scanner exit1 is retained, with no
+suppression added. This does not close historical credential-revocation gates.
+
+[Exact commands, hashes, scopes and recovery](evidence/smart_assistance_2026-12-12.json).
+No new remote CI, deployment, account provisioning, inference, financial activation
+or sponsor submission occurred. Public payment configuration is unchanged.
+
+## Smart account assistance verification — 12 December 2026 UTC
+
+Starting source `fcb09dd` on `hackathon-mania`; current runtime/test fingerprints
+are in [the evidence record](evidence/smart_assistance_2026-12-12.json). User work,
+QDay's separate branch and Flagsmith's frozen submission are preserved.
+
+| Check | Observed result and scope |
+|---|---|
+| Account help RED | Missing `commerce.order_assistance` import failed before implementation. |
+| Toolkit RED/GREEN | New-title/download assertion failed before two allowlist entries;16 toolkit cases pass after implementation. |
+| Focused account run, Python3.14.9 |44 passed in67.70s; actual local PostgreSQL and Chromium, synthetic identities/provider/wallet boundaries. Combined line/branch coverage94.59% (164/170 lines,46/52 branches). Threshold85 unchanged. |
+| Independent account review |31 overlapping checks; ownership, rail separation, explicit cancellation, retries, error redaction and UI lifecycle reviewed.16 concurrent requests/8threads create one conversation/message, unchanged order. No remaining high/critical finding in this increment's reviewed scope. |
+| Resource/draft review |18 overlapping cases; exact ZIP/source/MIT match, fixed hashes, no commercial publication or real accounts. |
+| Fresh Python3.13.5 environment | Canonical dev projection installed in a new isolated venv; upgraded reviewed wheel. Final changed-scope83 cases pass in73.29s. User's original venv is unchanged; its initial missing Firebase Admin setup errors were environmental. |
+| Cortensor + profile security, post-upgrade3.14.9 |121 passed in45.69s, including96 Cortensor cases. Controlled HTTP/model doubles, not new paid inference. |
+| Dependency audit | Initial canonical audit:30 advisories in filelock4.2.5. Verified minimal common patched4.3.0 wheel; canonical160-package rescan reports0known vulnerabilities. All160 installed pins match under PEP440; pipcheck passes. |
+| Dependency guard RED/GREEN | Nine original profile-golden checks rejected the intentional pin change. Original seven count/hash goldens remain intact; only exact reviewed security pins normalize for comparison. Three negative cases reject older/intermediate/unreviewed filelock versions. |
+| Compilation / lint / JS | compileall of application/tests/integrations, whole configured Ruff, JS syntax and CI YAML parsing pass; no separate type checker is configured. |
+| Secret scan | Initial thin-scope scan exit0. Final strict complete-file scan reports7 reviewed empty-assignment identifier false positives in historical command examples; no credential values or suppression. Private configuration/workspaces were not copied or printed. |
+| Broad-run recovery | Initial output-pipe interruption was not a test pass. The subsequent run reported2571pass/10fail/7skip: nine stale loaded dependency guards during the pin update, plus a browser predicate rejected by CSP. Changed the test to a function predicate; application CSP remains strict. Fresh focused tests pass. Reordered full run then exposed a collection-time future-claim fixture after747s; deferred its construction to execution, preserving the production policy and no-cookie assertion.25 related checks plus11 independent checks pass. Frozen-source final regression is recorded separately. |
+
+Exact local-safe selectors:
+
+```sh
+PYTHON_DOTENV_DISABLED=1 python -m compileall -q ai commerce paypal_checkout web core scripts tests integrations
+python -m ruff check .
+python -m pip check
+node --check static/js/order_assistance.js
+PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/commerce/test_order_assistance.py tests/commerce/test_order_assistance_routes.py tests/integration/test_order_assistance_postgres.py tests/e2e/test_order_assistance.py tests/commerce/test_pilot_draft_assets.py --cov=commerce.order_assistance --cov=web.order_assistance --cov-branch --cov-fail-under=85
+python -m pip_audit -r requirements.txt --progress-spinner off
+git diff --check
+```
+
+PostgreSQL selectors require explicitly configured disposable loopback test URLs,
+not production. The task runner removes provider credentials and prevents commerce
+`.env` loading. The full suite uses its separate Flagsmith test database and unique
+evidence schemas. Native/SDK/provider opt-in skips are recorded, never counted as
+genuine sponsor or payment success. No current remote CI or hosted rollout is claimed.
+
+Anonymous `ifdeal.tech` checks timed out from this environment; read-only Cloud Run
+configuration still reports00044-ber ready/100%traffic. Cloud SQL metadata confirms
+automated backups, seven retained and deletion protection; three latest backup jobs
+report SUCCESSFUL. PITR remains false. No hosted restore, data/schema/grant change,
+model inference, user provisioning, payment, push, deployment or submission occurred.
+
+QDay is operator-confirmed submitted; operator requested no further receipt checks.
+Cortensor's original official GitBook now confirms18December2026 Pacific; exact
+cutoff and dedicated PR repository remain unverified. The Chromium DoraHacks check
+stopped at HTTP405 human verification; the older v2 timeline is still TBD.
+
+## QDay documentation/media checkpoint — 10 December 2026 UTC
+
+Invoice Payments package now includes judge overview, official-rules mapping,
+architecture, implementation/new-work disclosure, scoped security notes,
+paste-ready current-candidate form copy, judge reproduction steps and a2–4minute
+recording script. Eight actual visual captures (five labeled local app pages and
+three authored cards/diagram renders), SVG,385word narration and estimated subtitles
+are prepared. No audio file is claimed: ElevenLabs connection/scopes are confirmed
+but speech-generation tools are absent despite reattachment. Operator requests
+plugin-only generation; no API fallback or generation charge occurred.
+
+Fresh Python3.14.9 focused checks: **463passed,0failed,0skipped,2warnings in333.56s**,
+including21browser cases, real disposable PostgreSQL and cryptographic signatures.
+Wallet/RPC/identity boundaries remain synthetic. Local EDR contract/ABI/replay
+checks, unsigned planner, compilation, configured Ruff and pipcheck pass.
+Gitleaks flags two occurrences of one reviewed public token-runtime SHA256, no
+unresolved credential; no suppression added. Diffcheck passes after whitespace fix.
+A capture-helper profile leak was corrected without changing application assertions.
+
+Four fresh read-only RPC calls confirm chain44005, tUSD8 code1496bytes/6decimals
+and the recorded runtime digest. They do not prove a deployment or invoice payment.
+Sample plant stock100and generated merchant UUID remain simulated/unmapped; no
+commercial goods or delivery claim is made. Actual fixture screenshots use SKU-1 /
+2tUSD8with a fixed2023clock, not the prepared plant/1tUSD8invoice.
+
+**Package preparation is improved; the entry is not SUBMISSION READY.** Operator
+form access is reported, not submitted. Deployment/runtime verification, candidate
+organization/policy/operations and activation approval, genuine wallet settlement/
+recovery, audio/final video, approved public artifacts and form confirmation remain.
+Public checkout is not changed. No source push, hosted change, chain write, test-token
+spend, real model inference or unrelated submission modification occurred.
+[Package](submissions/qday/README.md) · [exact evidence](evidence/qday_submission_packaging_2026-12-10.json).
+
+## QDay offering terms draft — 10 December 2026
+
+Physical demo SKU `DP-PLANT-008` + 1 tUSD8 terms wired into
+`docs/hackathon-mania/submissions/qday/`. Merchant recipient set to
+`0xacA92E438df0B2401fF60dA7E4337B687a2435DA` (≠ buyer). Router placeholder remains;
+draft still rejected by `read_checkout_manifest` until router is filled.
+Focused draft tests: `tests/commerce/test_qday_offering_terms_draft.py`.
+No deploy, payment or public checkout. See OFFERING_TERMS.md / METAMASK_DEPLOY.md.
+
+## QDay Aevum preparation — 10 December 2026
+
+Branch `hackathon-mania` at `35b0d3f` (docs checkpoint); no commit/push for this
+prep. Official deadline still **11 December 2026, 08:00 UTC**.
+
+Read-only RPC (`https://rpc-test.qday.info`): chain `0xabe5`/44005, block
+5339950, buyer `0x8C885F09623149d94771F79a9bc3E316a8b5889C` holds **1 tQDAY** and
+**5 tUSD8**, token decimals 6 / code present, gas 1 gwei, nonce 0.
+Live tUSD8 runtime SHA256 `631d41fff4e5478a8f19ecdbbb60bd8bf3ed344ba21c85a1f1ee539cfcb8b3b8`.
+
+Unsigned planner `node scripts/plan_qday_deploy.cjs`:
+runtime SHA256 `d3bcfebeeb9925c263cb4b24da742513113bc0caa10e3cfe84c92599a5efa864`
+(matches historical local pin), estimated create gas 635737, recommended limit
+762884, bounded fee ≈ **0.00076288 tQDAY** at 1 gwei. `--broadcast` refused.
+
+Focused acceptance: **17 passed**
+(`tests/commerce/test_qday_deployment_plan.py`,
+`tests/commerce/test_qday_offering_gates.py`). Combined with invoice protocol +
+checkout config: **103 passed**. Local EVM
+`npm --prefix integrations/aevum test` passed with
+`public_deployment=false`. `.venv` Ruff clean on new Python; compileall ok.
+No genuine payment, hosted activation or submission.
+[Exact evidence](evidence/qday_aevum_prep_2026-12-10.json).
+
+## Main-platform increment9fcea60 — 4 December 2026
+
+Canonical Python3.14.9, actual expendable PostgreSQL17.12, pinned Node22/Omni and
+Chromium. Full **2515passed,5live opt-in skips,41warnings in600.28s;89.57% overall
+line coverage**, including94 E2E cases. Prepared Reactive **592passed in214.27s;
+90.22% selected lines+branches**, threshold85. Scopes overlap. Root focus84passes
+uses actual role/schema/browser infrastructure; independent22passes/no material
+findings cover activation/navigation without rerunning PostgreSQL. Compile377
+tracked Python files, configured Ruff, pipcheck, staged code Gitleaks and diffcheck
+pass. No project-wide type checker is configured.
+
+Native pinned Node22 checks also pass: Reactive local EVM authorization/callback
+checks,6compiler and16deployment tests; QDay local EVM ABI/receipt/replay atomicity;
+Terminal3 SDK/transport51tests at97.24% selected JS lines. Provider keys were
+stripped and no installation or external chain/provider operation occurred.
+
+Initial full run:1690pass/3skips/1setup error in297.83s. A test-wrapper URL string
+replacement mutated the test username. No application/test assertion was weakened.
+Structured database selection passed2focused cases, followed by the complete
+successful rerun. Trace-exposed task-only loopback credentials were revoked and
+private failure logs/XML redacted; no hosted/operator credential changed.
+
+The inventory covers175primary Python modules/1353functions/261classes/122route
+candidates.133modules have configured line-coverage data;276function spans fall
+outside it. These are measurement limits, not proof of unused code or exhaustive
+functional correctness. Duplicate candidates retain domain context; only one
+identical mapping getter was safely consolidated. Actual local navigation at320
+and1280px has no overflow/page errors. No private sign-in was attempted by root.
+
+Fresh read-only hosted health/readiness200,catalog0; Cloud Run00044-ber image matches
+the historical4d943dc artifact and has a stale source label. New code was not
+deployed. Native balances remain0 on all3Reactive chains; no real model call,
+transaction, public posting or Flagsmith experiment traffic. [Commands, hashes,
+recovery and proof boundaries](evidence/reactive_platform_integration_2026-12-04.json).
+
+## Final activation-preparation verification — 4 December 2026
+
+Runtime01845af; fresh canonical Python3.14.9, PostgreSQL17.12 on task-owned
+loopback databases, pinned Node22/Omni, real Chromium:
+
+- Full: **2,491passed,5live opt-in skips,44warnings in668.67s;89.54% overall lines**,
+  including94 E2E cases. All3 explicit disposable database fixtures configured.
+- Prepared Reactive: **568passed in216.57s;90.20% selected lines+branches**, threshold85;
+  includes8 browser cases. Counts overlap the full suite; local prepared CI only.
+- Independent scoped reviews:40 plan/UI,24 security-patch and30 pricing cases,
+  with zero remaining material findings; counts overlap, no whole-platform certificate.
+- Dependency RED10fail/14pass includes a harmless real browser exploit control;
+  GREEN24pass. Fresh160 installed pins match exactly, pipcheck clean. Fresh
+  pip-audit reports0known vulnerabilities across159 audited dependencies.
+- Configured Ruff/changed-file compilation/diffcheck pass; Gitleaks8.30.1 scans
+  eight local commits/134110bytes,0leaks. No project-wide type check is configured.
+- Actual local profile health/readiness, mobile/desktop rendering, owner UID lookup
+  and separate backup/restore pass. Operator reports the dashboard loads and
+  authentication is true; no private cookie inspection is claimed.
+
+Tests use synthetic chain/model/wallet/identity data except explicitly identified
+local infrastructure, Firebase lookup and39 actual read-only public RPC observations.
+Five opt-ins remain unrun, not sponsor success. Live observation is BLOCKED by gas0
+on3chains. No real transaction/model execution, hosted acceptance, remote CI,
+push/deployment or submitted Flagsmith traffic. [Exact commands, hashes, RED/debug
+history and scope](evidence/reactive_activation_preparation_2026-12-04.json).
+
+## 4 December 2026 — operator preparation97422f2
+
+Actual Python3.14.9, Node22.23.5, pinned Omni3ade0dcf, task-owned PostgreSQL17.12:
+
+- Focused profiles/offline planner: **63 passed in8.53s,92.44% selected line+branch
+  coverage**, threshold85. Real disposable schemas; injected Firebase identity.
+- Prepared Reactive CI command: **521 passed in206.10s,89.86% selected line+branch
+  coverage**, threshold85; eight browser cases. This is local, not remote CI.
+- Final historical-manifest pin/CI YAML follow-up:41passed in1.14s (overlapping).
+- Node build/deployment:22passed in5.209s; compiler and isolated local EVM only.
+- Contract authorization/deduplication:pass with documented NODE_PATH. Initial
+  direct invocation failed MODULE_NOT_FOUND solc because that path was omitted.
+- Configured repository Ruff, changed-file compilation, pipcheck and diffcheck pass.
+
+No full-codebase rerun on this source; prior2,411-pass report remains specific to
+4a5a6b4. No live model/transaction evidence or new independent review follows from
+these checks. Root diff/security review completed; independent agent credit failure
+is retained as a review gate. No full new Gitleaks/type-check claim.
+[Commands, hashes, scope and failures](evidence/reactive_operator_preparation_2026-12-04.json).
+
 ## Reactive operating checkpoint — 30 November 2026
+
+## 4 December 2026 — service availability regression
+
+RED `93fd62e`:6failed16passed in10.03s. GREEN `4a5a6b4`:79passed in71.65s,
+85.98% selected line/branch coverage. Independent advisor/service/existing PG suite:
+64passed in38.30s; scopes overlap and must not be added. Actual PostgreSQL17.12
+uses only fresh task-owned loopback test schemas; all chain/model data are synthetic.
+CI YAML regression1pass, changed-module compilation/Ruff/pipcheck pass. Dedicated
+Gitleaks is unavailable, not claimed. Final full actual3.14.9 regression passes
+**2,411 tests /5 live opt-in skips /43 warnings in1,059.29s**,
+**89.05% overall lines**, including **94 browser cases**.
+No hosted change, provider call, funds/signature, deployment or submission occurred.
+[Exact evidence](evidence/reactive_services_2026-12-04.json).
 
 ## 30 November 2026 — Reactive foreground acceptance checkpoint
 

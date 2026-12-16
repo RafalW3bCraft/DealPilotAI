@@ -1,5 +1,98 @@
 # Scoped production audit
 
+## 15 December 2026 UTC — Cortensor and Terminal 3
+
+| Finding | Severity | Boundary and evidence | Action and status |
+|---|---|---|---|
+| CT-15-01 | High for evidence quality | The inference guard previously accepted a reply with a model name different from the requested one. | The [guard](../../scripts/cortensor_model_smoke.py) rejects missing or different names. The parent requires an independently counted response per call and a clean child exit. [Controlled regression](../../tests/security/test_cortensor_smoke_guard.py) passed. A local alias does not authenticate model weights. |
+| CT-15-02 | Medium | Native calls can finish without a tool trace. A plausible catalog fallback can mask agent failure. | Require the registered callback, matching SKU, fresh quote and completed SDK status. The CPU profile limits requests, rejects redirects, and stops on interrupted inference. See the [run record](evidence/cortensor_local_2026-12-15.json). |
+| T3-15-01 | High | Retrying a protected check after an interrupted request could double-charge an agent. | [Dispatcher](../../commerce/terminal3_dispatch.py) serializes claims and holds unresolved credits. [PostgreSQL tests](../../tests/integration/test_terminal3_dispatch_postgres.py) exercise concurrent calls, withdrawal, mismatched evidence and restart. The provider adapter is still unverified. |
+| T3-15-02 | Release blocker | The public TLS attestation preflight [returned HTTP 400](evidence/terminal3_public_preflight_2026-12-15.json). | Keep credential use and protected dispatch disabled. Confirm a supported attested route and verify authority, credit limits and receipt lookup before live operation. |
+
+The changes are local. No hosted migration, payment, private-data transfer, deployment, grant or publication took place. The CLI uses an isolated sample catalog. The release check covers these modules only.
+
+Re-review confirmed both corrections. A missing CPU evidence row now fails package verification. Migration 020 releases only a proven unsent claim. Attempted checks remain held after expiry. The patched [Rust and Node review](submissions/terminal3/LOCAL_ACCEPTANCE.md#build-and-dependency-review-on-15-december) found no remaining known advisories in the audited dependencies. The [SDK warning](submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md#reproducible-resource-warning-for-sdk-maintainers) remains open.
+
+## Cortensor and Terminal 3 — 13 December 2026 UTC
+
+Cloud Run reports `dealpilotai-staging-00044-ber` serving 100% of traffic. HTTPS health timed out from the verification environment after seven seconds. The two new local code commits have no hosted acceptance. Site consent, the private procurement component and the narrated SDK demonstration do not enable payments. [Cortensor release decision](submissions/cortensor/FINAL_RELEASE_GATE.md) · [Terminal 3 local acceptance](submissions/terminal3/LOCAL_ACCEPTANCE.md)
+
+## Account assistance and remaining-entry audit — 12 December 2026
+
+Scope: buyer-owned account tools, their UI, resource downloads and sponsor-package
+verification. This is not an exhaustive security certification of every function.
+
+| Finding ID | Severity | File/function | Evidence / correction | Regression and status |
+|---|---|---|---|---|
+| ASST-OWN-001 | High boundary | `commerce/order_assistance.py::_owned` | Actor and rail are derived from verified server identity and fixed allowlists; merchant/platform privilege grants no buyer ownership. | Wrong buyer/staff/rail and forged field rejection; fixed locally. |
+| ASST-CANCEL-001 | High boundary | `cancel`, existing lifecycle methods | Explicit confirmation/current state/version; canonical locked methods recheck eligibility after a racing wallet authorization. Uncertain/dispatched stock is retained. | Real disposable PostgreSQL race plus unit checks; fixed locally with synthetic wallet evidence. |
+| ASST-REQUEST-001 | High boundary | `request_support` | Return/refund is durable merchant correspondence only. Existing uniqueness/conflict rules prevent duplicate messages on same-key retry. | Repeat/conflict/unauthorized checks; independent16-request/8-thread probe yields one conversation/message, unchanged order. No funds executed. |
+| ASST-ERROR-001 | Medium | `web/order_assistance.py` | Independent review found unavailable merchant support and ambiguous QDay evidence needed explicit handling. Added safe503 fallback and sanitized409 review response. | Regression tests pass; no upstream diagnostics or false success. |
+| ASST-UI-001 | Medium | `static/js/order_assistance.js` | Text-only rendering, same-origin links, explicit actions, stable retry key,15s deadline, abort/epoch guards and restored-page reload. No private browser storage. | Browser injection, keyboard/mobile, timeout and stale-response cases pass locally. |
+| VERIFY-CLOCK-001 | Medium test reliability | `tests/commerce/test_firebase_shopper_session.py` | Reordered full run took747s before a claim generated as collection-time now+600; it was correctly accepted as recent. Compute the future claim at case execution. Production age check and denied-cookie assertion are unchanged. |25 related root checks and11 independent fixture checks pass; frozen full regression recorded separately. |
+| ASST-RESOURCE-001 | Low | `web/toolkits.py` | Two original MIT worksheets added to exact-hash allowlist; fixed filenames, bounded reads, symlink/corruption rejection preserved. |16 toolkit tests; independent18 toolkit/draft checks, hashes/licenses verified. Commercial drafts remain unpublished. |
+| DEP-FILELOCK-001 | High release gate until patched | `requirements.txt`, canonical profile guards | Audit reported30 advisories on4.2.5. Verified official4.3.0 wheel and compatible dependent constraint; upgraded only this pin. Historical profile hashes/counts stay intact with an exact reviewed exception and three negative version cases. | Canonical160-package audit now0 known vulnerabilities; fresh3.13 and3.14 targeted checks pass. Hosted dependency rollout remains unperformed. |
+| CT-PACKAGE-001 | Medium | Cortensor current README/setup | Canonical dependency consolidation had invalidated historical install references. Current candidate now has exact setup and a separate manifest; historical real evidence is not rewritten. |96 focused tests;17 current hashes valid; destination/deadline/publication still gated. |
+| T3-TRANSPORT-001 | High release gate | Official attested transport | Credential-free official endpoint still returns400 before attestation verification. Installed SDK matches integrity-verified registry artifacts; official SDK notes ALB termination pending passthrough. |51 synthetic SDK tests pass; no supported local bypass/fix established. Protected workflow remains blocked. |
+| HOSTED-ACCEPT-001 | High release gate | Target `ifdeal.tech` | Anonymous requests timed out in this environment; Cloud Run control plane reports00044-ber ready. Neither proves the current application workflow. | New local code is not deployed. Approved exact-image rollout, HTTP/session/catalog/AI and operational acceptance remain. |
+
+Independent scoped review found no remaining high/critical issue in the assistant
+increment after the two error-handling fixes. Existing payment, hosted restore,
+restricted-role, historical credential-revocation and sponsor-runtime gates remain
+open. [Verification evidence](evidence/smart_assistance_2026-12-12.json).
+
+## Main-platform integration and duplicate-code audit — 4 December 2026
+
+**Unrestricted production and remaining hackathon releases remain BLOCKED.**
+This increment integrates existing PriceGuard history into the main Flask factory,
+behind explicit default-off configuration, without starting inference or financial
+operations. It also inventories tracked primary Python source and exact duplicate
+files/functions; inventory and line coverage do not establish that every feature
+has executed live or that every function received individual human review.
+
+| Finding ID | Severity | File/function | Evidence and fix | Status |
+|---|---|---|---|---|
+| RX-MAIN-001 | Medium | `create_app`, private workspace registration | Previously registered only by the isolated launcher. Add explicit main-app activation, shared session/tenant controls and truthful availability/navigation;13 new RED failures preceded implementation. | Fixed locally; hosted activation unperformed |
+| RX-MAIN-002 | High activation risk | `configure_reactive_workspace`, `_database_scope` | Avoid coupling broader merchant writes to the restricted Reactive role. Dedicated direct LOGIN, same explicit host/actual database/schema/server, verified014/016/017, failure cleanup, no credential fallback or repeated replacement. Actual disposable PostgreSQL and non-owner-role rejection checks pass. | Guarded locally; target role/monitoring acceptance required |
+| CLEANUP-001 | Low | `web/commerce_routes._get`, `web/views._get` | Identical mapping getter consolidated as a compatibility alias to the view helper; keep dictionary method/key safety and existing callers. | Fixed locally; regression scope retained |
+| CLEANUP-002 | Informational | Repeated licenses and Flagsmith screenshots | Exact duplicate licenses belong to separately distributable kits. Identical screenshots belong to a frozen submitted package. | Intentionally retained; not unused runtime files |
+| VERIFY-001 | High release gate | Sponsor runtime evidence | Reactive receipts/model loop, QDay settlement, accepted T3 protected invocation/adoption and Algorand event/protocol evidence remain incomplete. Existing CMC API and Cortensor real-model records must not be downgraded to mocks or mistaken for complete entries. | Blocked; see submission dashboard |
+| OPERATIONS-001 | High release gate | Hosted catalog and operations | Fresh anonymous HTTPS health/readiness200, catalog0; hosted PriceGuard heading absent. New local source is not the deployed runtime. Authentic offerings, financial acceptance, restricted hosted roles, restore/monitoring and historical revocation remain separate gates. | Blocked/unverified for affected target |
+| OP-PROV-001 | Medium | Hosted revision provenance | Read-only Cloud Run query confirms00044-ber and the immutable8bc7314b image, matching the recorded4d943dc build evidence. The service's app-git-sha label still saysc9117cc, so labels alone are not exact-source proof. The hosted artifact predates the local0.4.7 cleaner patch. | Keep target dependency verification/approved rollout open; align labels and actual image/source on the next reviewed release |
+
+Independent review accepted the new registration, role binding, cleanup,
+authorization, navigation and compatibility alias without material findings;
+22 overlapping non-PG cases passed independently. Root checks include actual
+PostgreSQL and browser infrastructure. Source, commands, final regression and
+inventory are recorded in the current evidence/ledgers. No provider call, wallet
+signature, public deployment, push, payment activation or Flagsmith traffic is
+authorized or performed by this code audit.
+
+The [machine-readable inventory](evidence/project_code_inventory_2026-12-04.json)
+records175primary Python files,1353function declarations,261classes and122declared
+route candidates, with parameter/binding/import and source-span coverage metadata.
+There are no parse errors or identical nonempty production Python files.276function
+spans are outside configured coverage; these are not automatically untested or dead.
+Final full2515pass/5live skips/89.57% lines; prepared Reactive592pass/90.22% selected
+lines+branches. [Commands, target observations and recovery](evidence/reactive_platform_integration_2026-12-04.json).
+
+Static incoming-reference analysis cannot identify all CLI/framework/dynamic
+consumers. Similar financial journal, receipt, schema-verifier and row-lock helpers
+are not safe deletion candidates merely because their AST is alike. No broad
+financial/storage refactor or source-file deletion is accepted by this scan.
+
+## RX-SERVICE-001 — 4 December 2026
+
+Medium correctness finding: `advise_callback`, `_operating_authority` and
+`_catalog_binding` required physical stock for every offering, excluding available
+zero-stock services. RED6fail16pass; GREEN `4a5a6b4` adopts `CatalogProduct.available`
+with legacy fixture fallback.79 focused passes at85.98% selected lines+branches;
+independent64 cases/scoped acceptance. Closed/inactive services, exhausted goods,
+post-model closure, tenant/grant/provider/version, pricing and replay/quota tests
+remain enforced. Full actual3.14.9 regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases; target activation is not accepted.
+[Exact commands and limits](evidence/reactive_services_2026-12-04.json).
+
 ## Reactive foreground scope — 30 November 2026
 
 Runtime `cf21614` received ECC security/verification guidance and independent

@@ -33,6 +33,41 @@ def test_three_sample_products_are_labelled_and_not_claimed_as_real_offerings():
     assert all(isinstance(item.price, Decimal) for item in items)
 
 
+def test_source_kit_is_an_explicit_zero_stock_read_only_evaluation():
+    item, = sample_products('source-kit')
+    assert item.sku == 'DP-WEB-SOURCE-001'
+    assert item.offering_type == 'service' and item.stock == 0 and item.available
+    assert item.title.startswith('SAMPLE · ') and 'not for sale' in item.description
+    assert 'MIT' in item.rights_evidence and 'no delivery commitment' in item.delivery_terms
+    values = profile_environment(configured(), port=5080, catalog_kind='source-kit')
+    assert values['PRIMARY_STORE_SLUG'] == 'reactive-sample-source-kit'
+    assert values['ENABLE_MERCHANT_CHECKOUT'] == 'false'
+    assert sample_request_policy('POST', '/api/services/requests')[0] == 403
+
+
+@pytest.mark.parametrize('kind', ['', None, [], 'hosted', '../source-kit'])
+def test_unknown_catalog_never_contacts_firebase(kind):
+    with pytest.raises(ValueError):
+        initialize_sample(configured()['COMMERCE_DATABASE_URL'], 'operator-uid',
+            verify_identity=lambda _: pytest.fail('Unexpected Firebase request'), catalog_kind=kind)
+
+
+def test_old_cable_manifest_digest_is_preserved():
+    from commerce.reactive_sample import _manifest_digest
+    # Captured from the actual efa1f6e implementation, before source-kit changes.
+    assert _manifest_digest() == 'a8e6357ac0f7668716179a77ee28b0dfec0450dd14457d0ae76cb22c6091b769'
+    assert _manifest_digest() != _manifest_digest('source-kit')
+
+
+def test_serve_cannot_override_a_retained_catalog(monkeypatch):
+    from scripts import run_reactive_profile as cli
+    monkeypatch.setattr('commerce.reactive_sample.profile_environment',
+        lambda *a, **k: pytest.fail('Must reject option before opening profile'))
+    with pytest.raises(SystemExit) as error:
+        cli.main(['serve', '--catalog', 'source-kit'])
+    assert error.value.code == 2
+
+
 def configured():
     return {'COMMERCE_DATABASE_URL':'postgresql+psycopg://operator:hidden@127.0.0.1:52749/dealpilot_reactive_sample',
         'FLASK_SECRET_KEY':'private-cookie-secret-32-characters',
@@ -43,13 +78,19 @@ def configured():
         'FLAGSMITH_EXPERIMENT_ENABLED':'true'}
 
 
+@pytest.mark.parametrize('port', [5060, 5061])
+def test_browser_blocked_sip_ports_cannot_be_advertised_for_operator_signin(port):
+    with pytest.raises(ValueError, match='browser'):
+        profile_environment(configured(), port=port)
+
+
 def test_profile_closes_financial_and_external_paths_without_fake_auth():
-    values = profile_environment(configured(), port=5061)
+    values = profile_environment(configured(), port=5080)
     assert values['COMMERCE_DATABASE_URL'] == configured()['COMMERCE_DATABASE_URL']
     assert values['ENABLE_PLATFORM'] == 'true' and values['ENABLE_SHOPPER_ACCOUNTS'] == 'true'
     assert values['ENABLE_MERCHANT_CHECKOUT'] == 'false'
     assert values['PLATFORM_SCHEMA_MANAGED'] == 'true' and values['PYTHON_DOTENV_DISABLED'] == '1'
-    assert values['APP_BASE_URL'] == 'http://127.0.0.1:5061'
+    assert values['APP_BASE_URL'] == 'http://127.0.0.1:5080'
     for field in ('OPENAI_API_KEY','FEATHERLESS_API_KEY','PAYPAL_CLIENT_ID','PAYPAL_CLIENT_SECRET','TELEGRAM_BOT_TOKEN'):
         assert values[field] == ''
     for field in ('ENABLE_TELEGRAPH','ENABLE_CMC','ENABLE_QDAY_TESTNET_CHECKOUT','ENABLE_TENANT_PAYPAL_SANDBOX','FLAGSMITH_EXPERIMENT_ENABLED'):
@@ -60,7 +101,7 @@ def test_profile_closes_financial_and_external_paths_without_fake_auth():
 @pytest.mark.parametrize('field', ['FLASK_SECRET_KEY','FIREBASE_PROJECT_ID','FIREBASE_API_KEY','FIREBASE_AUTH_DOMAIN','FIREBASE_APP_ID'])
 def test_profile_requires_explicit_real_session_configuration(field):
     values = configured(); values.pop(field)
-    with pytest.raises(ValueError):profile_environment(values, port=5061)
+    with pytest.raises(ValueError):profile_environment(values, port=5080)
 
 
 def test_initialization_verifies_uid_before_any_database_mutation(monkeypatch):

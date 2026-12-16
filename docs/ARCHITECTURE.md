@@ -2,7 +2,52 @@
 
 ## Mission and current system
 
-Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The deployed image at source `5347144` includes the optional tenant platform but publicly serves only the gated anonymous storefront. The optional platform profile on this branch adds Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
+Help shoppers find relevant merchant products while keeping product facts, cart arithmetic, ownership and payment authorization under deterministic server control. The platform includes Firebase-backed identities, approved merchant organizations, a database catalog shared by the storefront and AI, manual service requests, community and private support. Deployed source and enabled features are a separate release observation; consult the current [release ledger](hackathon-mania/RELEASE_CANDIDATE.md) rather than treating a historical image as the current checkout. See [platform operation](PLATFORM_GUIDE.md) for activation and verification.
+
+## Private account assistance
+
+The protected platform registers `web/order_assistance.py` after the catalog,
+orders, services and support dependencies. It resolves the verified shopper actor
+server-side and delegates to `commerce/order_assistance.py`. The module projects
+only buyer-owned, rail-specific records and reuses existing locked cancellation
+and durable support methods. Merchant or platform roles do not make another
+shopper's order their purchase.
+
+The `/assistant` page and commerce help icon use these deterministic tools.
+Explicitly confirmed return/refund requests create merchant correspondence;
+they cannot execute refunds, authorize transfers or change payment/fulfillment.
+Stored status is distinct from fresh provider reconciliation. QDay views separate
+catalog reference prices from exact atomic invoice units and chain metadata.
+Shopping recommendations continue through the existing real-provider AI boundary;
+private order records are not included in its prompts.
+
+No new schema, worker, payment activation or implicit role grant is introduced.
+CSRF, current verified identity, shared quotas and no-store responses are reused.
+Browser state stays in memory; deadline/abort/lifecycle guards prevent stale
+responses from reappearing after navigation. See [usage and API](SMART_ASSISTANCE.md).
+
+## Optional Reactive history in the main application
+
+`create_app` can explicitly register the existing private PriceGuard workspace.
+`ENABLE_REACTIVE_WORKSPACE` defaults to false. Enabling it requires managed
+platform accounts and a separately configured `REACTIVE_HISTORY_DATABASE_URL`.
+The history connection authenticates directly as a restricted PostgreSQL LOGIN;
+its explicit host, actual server, database and schema must match the platform
+directory. The merchant web role keeps its own connection and permissions.
+
+Startup verifies the existing014/016/017 schema and role restrictions without
+applying migrations or issuing grants. Failure prevents route registration.
+The workspace reuses verified server sessions and current merchant membership;
+responses are private, bounded and no-store. Only read routes are installed.
+Navigation and the integration page reflect installed routes, not a request's
+claimed availability. Nothing starts the foreground model worker or wallet UI.
+
+The separate loopback evaluation launcher retains its explicit registration and
+sample restrictions; it disables ambient main-app activation settings. Neither
+profile makes a genuine on-chain execution claim from configuration alone.
+[Operator and activation guide](hackathon-mania/REACTIVE_LOCAL_OPERATOR.md).
+
+## Core commerce flow
 
 ```mermaid
 flowchart LR

@@ -1,0 +1,151 @@
+{
+  "recorded_at_utc": "2026-12-12T17:12:26.672089+00:00",
+  "scope": "Read-only T3 confidential transport source and current official guidance research. No credential access, protected call, SDK update or additional endpoint probe.",
+  "conclusion": {
+    "classification": "PROVIDER_TLS_TERMINATION_PREREQUISITE_STRONGLY_SUPPORTED",
+    "local_repair_identified": false,
+    "reason": "The current official public hostname returns the documented TLS-only error before quote validation. Both pinned and latest SDK declarations explicitly describe public DNS terminating TLS at an ALB until a passthrough rollout. App invokes the official attested transport using the correct origin, without custom CA or unsafe fallback.",
+    "certainty_limit": "Node server source/release API returned404 through GitHub read tools. This does not independently prove the exact live load-balancer/backend route. No independent DNS/TLS route capture or additional endpoint probe was performed in this follow-up."
+  },
+  "preceding_same_day_public_observation": {
+    "utc": "2026-12-12T17:03:11.293068+00:00",
+    "origin": "https://cn-api.sg.testnet.t3n.terminal3.io",
+    "path": "/status?tls-attestation&nonce=<fresh32bytebase64urlnonce>",
+    "http_status": 400,
+    "error": "tls-attestation is answered only over TLS",
+    "request_id": "947209a0-f173-4f26-bc5e-0b611060a907",
+    "credentials_sent": false,
+    "note": "Earlier credential-free urllib diagnostic; not a genuine SDK attestation success. Reused as observation here; not repeated."
+  },
+  "installed_source_review": {
+    "sdk": "@terminal3/t3n-sdk5.44.1",
+    "stateless_client": "@terminal3/t3n-client0.8.0",
+    "node": "22.23.5",
+    "openssl": "3.5.9",
+    "app_path": "confidential_transport.mjs:29 calls sdk.createAttestedTlsFetch({trustAnchor:anchor,timeoutMs:5000}); exact Testnet discovery route only, no custom CA; errors sanitized.",
+    "sdk_attestation_path": "Client0.8.0 index.esm.js:2329 builds origin/status?tls-attestation&nonce; node:https request on443; status other than200 raises AttestationUnavailableError before JSON/quote parsing; checks certificate SPKI, nonce and trusted hardware quote only after success.",
+    "proxy_and_alpn": "App supplies no proxy/ALPN options. Official client uses its own node:https.Agent/request; no HTTP(S)_PROXY/proxyEnv plumbing or ALPNProtocols override in the reviewed code. Both pinned and latest transport use HTTP/1.1. No supported header, alternate scheme/port or ALPN change identified.",
+    "archive_comparison": {
+      "method": "Read npm registry metadata and tarballs into memory; verify archive SHA512 equals registry dist.integrity; compare installed dist/index.esm.js,dist/index.d.ts,README.md,package.json to archive bytes. No extraction or install.",
+      "pinned_sdk_files_match": true,
+      "pinned_client_files_match": true,
+      "sdk_gitHead": "be8374c38dc10965ba400b396bf640b3fd436854",
+      "client_gitHead": "298257ac3af353b76e4b0c11be0872f0a04bca95"
+    },
+    "sdk_rollout_note": {
+      "path": "integrations/terminal3/node_modules/@terminal3/t3n-sdk/dist/index.d.ts",
+      "lines": [
+        936,
+        937,
+        938
+      ],
+      "paraphrase": "attestedTls defaults false while public DNS still reaches an ALB; the vendor intends to flip default at rollout step3 of TLS into enclave. This documents transport rollout, not permission to weaken the application boundary."
+    }
+  },
+  "current_vendor_packages_observed": {
+    "source": "Public npm registry version metadata and in-memory integrity-verified package archives, checked2026-12-12. No latest package executed.",
+    "sdk": {
+      "version": "5.47.1",
+      "published_utc": "2026-12-11T14:08:06.473Z",
+      "gitHead": "91f12e8b5807833dd0b3d36972ce2d0895626661",
+      "client_dependency": "^0.11.0",
+      "same_alb_rollout_note": true
+    },
+    "client": {
+      "version": "0.11.0",
+      "published_utc": "2026-12-10T09:41:53.678Z",
+      "gitHead": "f5a855ac7610846328e1d5b0f88528cbdf11ed0e",
+      "changes_relevant_to_activation": [
+        "Attests each TLS connection before handing it to credentialed requests.",
+        "Requires OpenSSL3.5+, TLS1.3 and X25519MLKEM768 hybrid key exchange.",
+        "Binds t3n-tls-v2 message to certificate SPKI, fresh nonce and RFC9266 TLS exporter; refuses old unbound t3n-tls-v1.",
+        "Retains same official Testnet hostname and same status nonce URL; rejects any non200 before quote decode."
+      ]
+    },
+    "runtime_offline_check": {
+      "command": "node tls.createSecureContext({minVersion:TLSv1.3,ecdhCurve:X25519MLKEM768})",
+      "constructed": true,
+      "network_calls": 0
+    },
+    "upgrade_conclusion": "Paired SDK/client review needed before confidential activation; no evidence that updating dependencies alone fixes the observed provider400. Never mix client versions across SDK imports."
+  },
+  "verification": {
+    "command": "npm test --prefix integrations/terminal3",
+    "tests": 51,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 1086.888997,
+    "line_coverage_percent": 97.24,
+    "branch_coverage_percent": 89.05,
+    "scope": "Existing boundary/manifest/transport tests using syntheticSDK/HTTP; no hardware quote or real protected acceptance."
+  },
+  "proposed_followup_tests_and_fix": {
+    "runtime_change_performed": false,
+    "local_supported_repair": "None identified for current HTTP400. Preserve fail-closed path.",
+    "separate_upgrade_review": [
+      "Review exact paired SDK5.47.1/client0.11.0 (or then-reviewed versions), lockfile integrity and single-copy client resolution.",
+      "Add isolated localTLS fixtures that exercise actual transport0.11.0: correct nonce/SPKI/exporter succeeds with explicitly synthetic quote verifier; wrong exporter/nonce/SPKI and oldv1 reject before synthetic credential headers are sent.",
+      "Test new connections and key rotation, hybridTLS/runtime support, timeout/cancel behavior and app error sanitization. Localfixture evidence must remain synthetic."
+    ],
+    "next_provider_diagnostic_after_external_change": "Obtain/verify vendor-published passthrough rollout or official enclave-terminating Testnet endpoint and expected t3n-tls-v2 support. Then perform one credential-free official attested SDK GET/status with trusted signed manifest and persisted minimum version; require valid quote, same-connection SPKI/nonce/exporter and hybridTLS before considering discovery. Do not substitute ALB headers, browser/rawfetch, unsafe_trust_server or a guessed directnode/IP.",
+    "no_support_message_sent": true
+  },
+  "sources": [
+    {
+      "url": "https://docs.terminal3.io/developers/adk/reference",
+      "observation": "Standalone client is official for stateless discover/invoke, fullSDK provides session/manifest verification."
+    },
+    {
+      "url": "https://docs.terminal3.io/developers/adk/tips/verify-trust-anchor",
+      "observation": "Required pinned manifest signature/measurements, no hosted unsafe fallback, persist minVersion across restarts."
+    },
+    {
+      "url": "https://docs.terminal3.io/developers/adk/changelog",
+      "observation": "Current readable public changelog describes confirmed SDK5.44.0/nodev1.0.14 and admits history incomplete; no TLS rollout fix found."
+    },
+    {
+      "url": "https://registry.npmjs.org/@terminal3%2ft3n-sdk/5.44.1"
+    },
+    {
+      "url": "https://registry.npmjs.org/@terminal3%2ft3n-sdk/5.47.1"
+    },
+    {
+      "url": "https://registry.npmjs.org/@terminal3%2ft3n-client/0.8.0"
+    },
+    {
+      "url": "https://registry.npmjs.org/@terminal3%2ft3n-client/0.11.0"
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "path": "integrations/terminal3/confidential_transport.mjs",
+      "sha256": "328b2b2df7321d400b2de62b452f0dc446bd0797d406fd4652b8a802bad7482c"
+    },
+    {
+      "path": "integrations/terminal3/sdk_boundary.mjs",
+      "sha256": "d72a15f10d052973e839ebc3fb429f06915544bfaf00c0946a12d5084425d27b"
+    },
+    {
+      "path": "integrations/terminal3/manifest_loader.mjs",
+      "sha256": "60336f7cea7745e187a8d7cf01169f141761cfe822a7e7c6f365b98058344fb7"
+    },
+    {
+      "path": "integrations/terminal3/package.json",
+      "sha256": "d9c41e5428ec9ddb1b1f8a8a23da119e427b936d1b7da27699ae3ea20daf4e03"
+    },
+    {
+      "path": "integrations/terminal3/package-lock.json",
+      "sha256": "f73ac9cba9ae589282b67d2ca5f566c5c7f37f30514c64f678dfb30c99f77fff"
+    },
+    {
+      "path": "tests/commerce/terminal3_transport.test.mjs",
+      "sha256": "a7f17a1b491b346c63a4e3a97c1a024e23e4c91d194dae7aeef479e581a66375"
+    }
+  ],
+  "actions_not_performed": [
+    "No private credentials or configuration files accessed.",
+    "No further request to failing attestation endpoint, authenticated discovery, protected invocation, delegation write, credit movement, attestation bypass or SDK installation.",
+    "No runtime/source/ledger edits; only this dedicated research evidence created."
+  ]
+}

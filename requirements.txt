@@ -7,6 +7,7 @@
 # Additional profiles: dev, reactive, qday, cortensor, flagsmith; all selects every pin.
 # No version changes were made when consolidating the 160 existing package pins.
 # Reviewed security maintenance: lxml-html-clean0.4.7 fixes CVE-2026-141555.
+# Reviewed security maintenance: filelock4.3.0 addresses the December 12 audit findings.
 
 aiofiles==25.1.0 # profiles: core
 aiogram==3.31.0 # profiles: core
@@ -46,7 +47,7 @@ eth-keys==0.8.0 # profiles: qday
 eth-rlp==3.0.0 # profiles: qday
 eth-typing==6.0.0 # profiles: qday
 eth-utils==6.0.0 # profiles: qday
-filelock==4.2.5 # profiles: core
+filelock==4.3.0 # profiles: core
 firebase-admin==7.8.0 # profiles: core
 flagsmith==6.3.0 # profiles: flagsmith
 flagsmith-flag-engine==11.1.2 # profiles: flagsmith

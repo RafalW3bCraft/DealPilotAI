@@ -19,7 +19,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=('initialize','serve'))
     parser.add_argument('--owner-uid', help='Public verified Firebase UID, not an email address')
-    parser.add_argument('--port', type=int, default=5061)
+    parser.add_argument('--port', type=int, default=5080)
+    parser.add_argument('--catalog', choices=('cables', 'source-kit'),
+        help='Initialize only: select the isolated evaluation catalog; existing profiles cannot be switched')
     parser.add_argument('--wallet-journal', help='Optional explicit private local journal path; never a key')
     parser.add_argument('--wallet-id', help='Optional reviewed plan identifier for the private dashboard link')
     args = parser.parse_args(argv)
@@ -27,6 +29,8 @@ def main(argv=None):
         parser.error('--wallet-id requires --wallet-journal')
     if args.command == 'initialize' and (args.wallet_id or args.wallet_journal):
         parser.error('Wallet journal options belong to serve, not sample initialization')
+    if args.command == 'serve' and args.catalog:
+        parser.error('serve derives its catalog from the retained profile; --catalog belongs to initialize')
     app = None
     try:
         from commerce.reactive_sample import initialize_sample, profile_environment, verify_sample_directory, sample_request_policy
@@ -43,7 +47,7 @@ def main(argv=None):
                 name='reactive-sample-bootstrap-' + uuid.uuid4().hex)
             try:
                 initialize_sample(values['COMMERCE_DATABASE_URL'], args.owner_uid,
-                    verify_identity=lambda uid:auth.get_user(uid, app=firebase))
+                    verify_identity=lambda uid:auth.get_user(uid, app=firebase), catalog_kind=args.catalog or 'cables')
             finally:
                 firebase_admin.delete_app(firebase)
             print('Isolated labelled sample profile initialized. No transaction or model call occurred.')
@@ -51,9 +55,12 @@ def main(argv=None):
         from commerce.merchant_directory import MerchantDirectory
         directory = MerchantDirectory(values['COMMERCE_DATABASE_URL'], create_schema=False)
         try:
-            verify_sample_directory(directory)
+            profile = verify_sample_directory(directory)
         finally:
             directory.close()
+        # Derive the store from the retained marker, never a caller override.
+        values = profile_environment(os.environ, port=args.port, catalog_kind=profile['catalog_kind'])
+        os.environ.update(values)
         from config import Config
         from web_dashboard_clean import create_app
         from commerce.reactive_operations import ReactiveOperations

@@ -1,0 +1,70 @@
+{
+  "audio_duration_seconds": 168.96,
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "fps": 30,
+  "resolution": "1920x1080",
+  "slides": [
+    {
+      "start": 0.0,
+      "end": 13.34,
+      "asset": "title",
+      "zoom_end": 1.04
+    },
+    {
+      "start": 13.34,
+      "end": 32.37,
+      "asset": "storefront",
+      "zoom_end": 1.06
+    },
+    {
+      "start": 32.37,
+      "end": 55.25,
+      "asset": "storefront2",
+      "zoom_end": 1.07
+    },
+    {
+      "start": 55.25,
+      "end": 71.31,
+      "asset": "wallet",
+      "zoom_end": 1.05
+    },
+    {
+      "start": 71.31,
+      "end": 83.67,
+      "asset": "invoice",
+      "zoom_end": 1.05
+    },
+    {
+      "start": 83.67,
+      "end": 91.0,
+      "asset": "unsigned",
+      "zoom_end": 1.04
+    },
+    {
+      "start": 91.0,
+      "end": 115.16,
+      "asset": "architecture",
+      "zoom_end": 1.05
+    },
+    {
+      "start": 115.16,
+      "end": 132.13,
+      "asset": "orders",
+      "zoom_end": 1.05
+    },
+    {
+      "start": 132.13,
+      "end": 157.12,
+      "asset": "scope",
+      "zoom_end": 1.04
+    },
+    {
+      "start": 157.12,
+      "end": 168.96,
+      "asset": "title",
+      "zoom_end": 1.03
+    }
+  ],
+  "scope_note": "Local demonstration / prepared package only. Operator deployment, activation review, and a genuine TestNet invoice payment remain next verification steps."
+}
