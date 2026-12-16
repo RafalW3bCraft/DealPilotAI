@@ -1,5 +1,7 @@
 # What Terminal 3 verified
 
+On 16 December at 11:08 UTC the [credential-free preflight](../../evidence/terminal3_public_release_2026-12-16.json) again stopped at `attested_read_failed`. The newer [official SDK 5.49.0 distribution](https://registry.npmjs.org/@terminal3/t3n-sdk/5.49.0) still describes public load-balancer TLS termination pending passthrough. The app retains 5.44.1. No private call was made.
+
 | Observation | Scope | Evidence |
 |---|---|---|
 | 28 November | Actual Testnet organization and private agent provisioning, including SDK identity reads. No end-user activity inferred. | [Provisioning](../../evidence/terminal3_provisioning_2026-11-28.json) · [SDK observations](../../evidence/terminal3_sdk_reads_2026-11-28.json) |

@@ -1,5 +1,9 @@
 # Implementation ledger
 
+## 16 December 2026 UTC — Publication follow-up
+
+Published source and media at `ba1d801` on `hackathon-mania`. The [CI run](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/49781912856) detected [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) in two contract-test dependencies. `f6a970d` fixes both pins. `90bc8cf` adds bounded read-only SDK activity reconciliation. No hosted deployment, grant or account change. [Remaining steps](submissions/terminal3/FINAL_RELEASE_GATE.md).
+
 ## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
 
 Local source `8491b18` adds a pinned Wasmtime integration test with PostgreSQL and an [offline evidence checker](submissions/terminal3/MEASUREMENT.md). Two independent limits produced opposite results. Repeat dispatch, withdrawal, policy deletion, refusal after access removal and absence of orders were verified. [Run record and media digests](evidence/terminal3_local_workflow_2026-12-16.json). Next, verify the supported attested route and the provider’s grant and charge semantics.

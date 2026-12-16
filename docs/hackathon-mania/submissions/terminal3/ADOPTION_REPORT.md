@@ -1,5 +1,7 @@
 # Grant evidence as of 16 December 2026
 
+On 16 December the operator confirmed no pilot or campaign post had launched. Public access to the code and film proves availability only. No analytic figures can be attributed to external users.
+
 **No verified external adoption figures are available.** The website and synthetic tests have no reportable grant activity. Testnet provisioning identifies infrastructure. It cannot establish user demand.
 
 | Metric | Acceptable evidence | Current result |

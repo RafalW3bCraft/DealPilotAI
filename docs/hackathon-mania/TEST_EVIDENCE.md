@@ -1,5 +1,9 @@
 # Test evidence
 
+## 16 December 2026 UTC — Public media
+
+[Anonymous playback evidence](evidence/terminal3_public_release_2026-12-16.json) includes the verified source objects, video byte comparison and signed-out seek. The new SDK activity reader uses controlled records. [Verification scope](submissions/terminal3/TEST_REPORT.md).
+
 ## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
 
 The [focused suite](submissions/terminal3/TEST_REPORT.md) at `8491b18` passed 123 tests with zero skips and 98.70% combined coverage over five modules. All 79 Node tests passed again and a clean export reproduced the same binary. The [record](evidence/terminal3_local_workflow_2026-12-16.json) includes two compiled local decisions, the failed 06:57 UTC SDK check and the verified film, captions and narration. The earlier 87 tests overlap this run.

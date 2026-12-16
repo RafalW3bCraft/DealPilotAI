@@ -6,7 +6,7 @@
 |---|---|---|
 | Is there a useful product? | A buyer can inspect the precise merchant terms, save or revoke consent and leave the payment untouched. [Browser review](JUDGE_GUIDE.md) | Demonstrated locally |
 | Does the sponsor protect a real decision? | Provisioned agent, SDK integration and locally validated component. [Attestation evidence](LIVE_EVIDENCE.md) | Blocked before protected execution |
-| Can a judge reproduce it? | [Local tests](TEST_REPORT.md) cover UI, authorization, recovery and component capabilities. | Local reproduction available. Deployed operation and public release pending. |
+| Can a judge reproduce it? | [Local tests](TEST_REPORT.md) cover UI, authorization, recovery and component capabilities. | Public source and a local demonstration are available. Hosted protected execution is pending. |
 | Traction, 80% in entrant copy | [Adoption report](ADOPTION_REPORT.md) lacks a reconciled participant cohort and eligible credit figures. | No supportable score |
 | Visibility, 20% in entrant copy | [Proposed outreach](VISIBILITY_PLAN.md) has no published results. | No supportable score |
 

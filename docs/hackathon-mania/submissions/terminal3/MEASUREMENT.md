@@ -1,5 +1,18 @@
 # Reconcile permissioned pilot activity
 
+## Independently match SDK activity
+
+Use [the SDK reader](../../../../integrations/terminal3/activity_review.mjs) only in a restricted operator process with a previously authenticated, attested reviewer session. It has no login, credential loading or public route. The operator must verify reviewer authority, deployment version, consent and the grant window before a read. The current release has no connected reviewer session.
+
+```js
+const result = await reviewActivity(client, {actor, org, reviewer, contract, start, end},
+                                    pilotKey, approvedProviderRows)
+```
+
+Use the approved agent, organization and reviewer DIDs, the exact deployed contract identifier, integer Unix seconds and a 32-byte Buffer for the HMAC key. Supply only authorized candidate references in memory. Use SHA-256 of the lowercase 64-character SDK entry hash as ASCII for `activity_digest`, HMAC-SHA256 of the canonical `on_behalf_of` DID as UTF-8 for `subject_hmac`, and the integer floor of `timestamp_ms / 1000` for `executed_at`. Keep the input key private and clear it afterward.
+
+The [activity API](https://docs.terminal3.io/developers/adk/tips/get-activity-log) can return partial pages and substring matches. The reader resends filters on each inclusive cursor, checks exact identity, operation, subject, time and outcome, and requires the final null cursor. A timeout, ambiguous result or incomplete scan yields no totals. Use a shorter elapsed window if the 50-page bound is reached. The result only confirms matches in the supplied session. Activity logs cannot establish billing, consent, the component version or an independent customer. Continue with the two-source review below before reporting any figure.
+
 **No participant data was used to develop this check.** The [offline reconciler](../../../../scripts/terminal3_adoption.py) accepts two independently prepared extracts. It compares them without connecting to a provider or database. A match alone cannot establish authenticity, applied grants, adoption or grant eligibility. The [adoption report](ADOPTION_REPORT.md) stays unmeasured until an authorized reviewer checks the underlying records.
 
 ## Before running

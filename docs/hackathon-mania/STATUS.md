@@ -1,5 +1,9 @@
 # Hackathon Mania status
 
+## 16 December 2026 UTC — Terminal 3 public review
+
+[Public video and source](submissions/terminal3/README.md) verified for the local demonstration. [Activity review](submissions/terminal3/MEASUREMENT.md) at `90bc8cf` passed 97 Node tests. The operator confirms no pilot or social post yet and a video-host field. [Upload materials](submissions/terminal3/VIDEO_UPLOAD.md) and [form copy](submissions/terminal3/SUBMISSION_FORM.md) are available. Attested execution remains blocked.
+
 ## 16 December 2026 UTC — Terminal 3 compiled comparison and narrated film
 
 At `8491b18` the compiled component evaluated both sides of a $12.50 quote on a synthetic host. [Watch the 91-second local film](submissions/terminal3/assets/DealPilotAI-Terminal3.mp4). Protected Testnet execution remains blocked by failed TLS attestation and unverified authority and cost controls. [Adoption](submissions/terminal3/ADOPTION_REPORT.md) remains unmeasured.

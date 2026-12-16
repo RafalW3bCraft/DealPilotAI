@@ -1,5 +1,9 @@
 # Terminal 3 local test report
 
+## Activity review at `90bc8cf`
+
+`npm test --prefix integrations/terminal3` passed 97 tests, zero skipped. Node coverage reached 95.59% lines and 92.19% branches. This supersedes the Node count for the earlier build. The new suite exercises exact actor and operation matching, filtered pagination including empty pages, duplicate proofs, session loss, timeout and error redaction. It uses controlled activity pages. [Playback, access and transport evidence](../../evidence/terminal3_public_release_2026-12-16.json).
+
 ## 16 December 2026 · Local workflow at `8491b18`
 
 **123 passed, no skips or failures** in 66.72 seconds with Python 3.14.9, PostgreSQL 17, Chromium and Wasmtime 51.0.0. Combined line and branch coverage was 98.70% for the five modules below, above the 85% threshold. The [run record](../../evidence/terminal3_local_workflow_2026-12-16.json) includes both observed decisions and media checksums. This focused rerun overlaps the earlier scope.
@@ -7,7 +11,7 @@
 - The held quote, consent, database and release Wasm were real local implementations. The test host supplied identities, permissions, in-memory policy storage and synthetic receipts. For a USD 12.50 quote, the two independent limits of 1,250 and 1,249 cents yielded true and false. The test asserted withdrawal, denial, policy deletion, no order and unchanged unpaid status. A modified binary failed before loading.
 - The [adoption checker](MEASUREMENT.md) passed synthetic cases for duplication, evidence conflicts, ineligible cohorts, measurement consent and privacy. There were no independent pilot extracts.
 - A fresh export of the component at `8491b18` rebuilt byte for byte with offline locked dependencies. Wasm validation, decoded interface comparison and the import and export allowlist passed. A separate Node 22.23.5 rerun passed 79 tests with zero skips, 94.92% lines and 91.12% branches using controlled provider exchanges.
-- Python compilation, repository Ruff checks, pip consistency and staged source secret scan passed. The new CI step requires three executed component tests on Python 3.14. Remote CI has not run on this change.
+- Python compilation, repository Ruff checks, pip consistency and staged source secret scan passed. The new CI step requires three executed component tests on Python 3.14. The [first public workflow](https://github.com/RafalW3bCraft/DealPilotAI/actions/runs/49781912856) passed its Terminal 3 SDK job. Two other jobs flagged an outdated ws dependency. Follow-up `f6a970d` pins 8.23.0 in both test environments. Local npm audits and EVM checks passed, including 16 Reactive deployment cases.
 - The 91.4-second narrated edit decoded completely. Chromium loaded 30 English cues, sought to the final line and played it with captions. The edited footage does not show remote execution.
 
 ## Earlier verification at `000b3b9d349de5e0b94b39006aa4c9289e8852a1`

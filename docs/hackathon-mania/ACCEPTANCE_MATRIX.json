@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T09:29:50.856413+00:00",
+  "updated_utc": "2026-12-16T11:14:51.546561+00:00",
   "baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
   "scope_note": "Tracked sponsor and platform gates; not an exhaustive denominator for submission completion. Local tests, real provider calls, deployed workflows and eligibility remain separate. See per-criterion limitations.",
   "criteria": [
@@ -1530,18 +1530,21 @@
       "source_url": "https://dorahacks.io/hackathon/t3-build-scale-grant/detail",
       "status": "BLOCKED",
       "implementation_files": [
-        "scripts/terminal3_adoption.py"
+        "scripts/terminal3_adoption.py",
+        "integrations/terminal3/activity_review.mjs"
       ],
       "test_files": [
-        "tests/commerce/test_terminal3_adoption.py"
+        "tests/commerce/test_terminal3_adoption.py",
+        "tests/commerce/terminal3_activity.test.mjs"
       ],
       "test_command": "See docs/hackathon-mania/submissions/terminal3/TEST_REPORT.md",
-      "observed_result": "The offline checker passed synthetic tests. No matched external records were available. All genuine adoption metrics remain unmeasured.",
+      "observed_result": "The entrant confirmed no external pilot or post yet. Controlled SDK pagination and evidence matching passed. Public source and playback do not measure adoption.",
       "evidence_paths": [
         "docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json",
-        "docs/hackathon-mania/submissions/terminal3/MEASUREMENT.md"
+        "docs/hackathon-mania/submissions/terminal3/MEASUREMENT.md",
+        "docs/hackathon-mania/evidence/terminal3_public_release_2026-12-16.json"
       ],
-      "verified_commit": "8491b18f98c4a22ffcd6e830504fa3f89d0f8aaf",
+      "verified_commit": "90bc8cfafd98503fd7d7be3b147d2f251e683460",
       "blocker": "Missing consented pilot records, attributable sponsor usage and authenticated costs.",
       "next_action": "After protected acceptance, run an approved pilot and independently review both restricted extracts before publication."
     }

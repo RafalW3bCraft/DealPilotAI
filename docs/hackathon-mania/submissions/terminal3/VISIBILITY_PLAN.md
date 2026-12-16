@@ -7,4 +7,4 @@ The entrant’s copy weights visibility at 20%. Verify the current terms in [Dor
 3. After protected execution passes, demonstrate one merchant quote and one withdrawn permission. Invite a procurement team to opt in through an approved contact. Never ask for a private budget in a social channel.
 4. Save the post URL, timestamp, source account, measurement interval, impressions and engagement from the platform. Keep screenshots free of account credentials and private identifiers. Separate social engagement from product usage.
 
-No publication, follow, invitation or social metric is asserted by this plan.
+The source and walkthrough are public. No social post, follow, invitation or platform metric is asserted by this plan.
