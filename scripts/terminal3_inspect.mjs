@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Explicit internal read-only T3 SDK command; no automatic .env loading. */
 import { readFile,open } from 'node:fs/promises';
+import { existsSync,realpathSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath,pathToFileURL } from 'node:url';
@@ -10,6 +11,27 @@ import { createConfidentialTransport } from '../integrations/terminal3/confident
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+// A downloaded archive may itself be inside an unrelated checkout. Never
+// attribute those source bytes to the parent repository or an inherited index.
+export function sourceHistory(root=ROOT) {
+  const unknown={commit:null,tracked_changes:null,untracked_runtime_paths:null};
+  if (!existsSync(path.join(root,'.git'))) return unknown;
+  const git=(...args)=>execFileSync('git',args,{
+    cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore'],
+    env:{PATH:process.env.PATH,GIT_TERMINAL_PROMPT:'0'},
+  });
+  try {
+    if (realpathSync(git('rev-parse','--show-toplevel').trim())!==realpathSync(root)) return unknown;
+    const commit=git('rev-parse','--verify','HEAD').trim();
+    const tracked_changes=!!git('diff','--no-ext-diff','--name-only',commit,'--').trim();
+    const untracked_runtime_paths=git('ls-files','-z','--others','--exclude-standard','--',
+      'integrations/terminal3','scripts/terminal3_inspect.mjs').split('\0').filter(Boolean);
+    return {commit,tracked_changes,untracked_runtime_paths};
+  } catch {
+    return unknown;
+  }
+}
 
 export async function main(argv=process.argv.slice(2), env=process.env, factory=null) {
   if(argv.length===1 && argv[0]==='--help') {
@@ -44,21 +66,14 @@ export async function main(argv=process.argv.slice(2), env=process.env, factory=
       fetchImpl:await createConfidentialTransport({minimumManifestVersion:Number(env.T3N_MIN_MANIFEST_VERSION)})});
     // Fail before any credentialed read if the output cannot be reserved privately.
     output=await open(values['--output'],'wx',0o600);
-    let commit=null,tracked_changes=null,untracked_runtime_paths=null;
-    try {
-      commit=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
-      tracked_changes=!!execFileSync('git',['diff','--name-only','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
-      untracked_runtime_paths=execFileSync('git',['ls-files','--others','--exclude-standard','--',
-        'integrations/terminal3','scripts/terminal3_inspect.mjs'],{cwd:ROOT,encoding:'utf8'})
-        .trim().split('\n').filter(Boolean);
-    } catch { /* Unknown source is reported explicitly, never replaced with a fake SHA. */ }
+    const history=sourceHistory();
     const source_files=[];
     for(const file of ['integrations/terminal3/sdk_boundary.mjs','integrations/terminal3/confidential_transport.mjs','integrations/terminal3/manifest_fetch.mjs','integrations/terminal3/manifest_loader.mjs','integrations/terminal3/manifest_worker.mjs','integrations/terminal3/package-lock.json','scripts/terminal3_inspect.mjs']) {
       source_files.push({path:file,sha256:sha(await readFile(path.join(ROOT,file)))});
     }
     const result=await client[command==='identity'?'identity':'inspect']();
     const record={command,timestamp_utc:new Date().toISOString(),
-      source:{commit,tracked_changes,untracked_runtime_paths,source_files},
+      source:{...history,source_files},
       policy_file_sha256:sha(bytes),result,remote_contract_executed:false,funds_moved:false};
     await output.writeFile(JSON.stringify(record,null,2)+'\n');
     return 0;

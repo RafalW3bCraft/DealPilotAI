@@ -2,10 +2,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp,writeFile,readFile,stat,rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
 import { ReadOnlyT3Boundary, T3BoundaryError } from '../../integrations/terminal3/sdk_boundary.mjs';
-import { main } from '../../scripts/terminal3_inspect.mjs';
+import { main,sourceHistory } from '../../scripts/terminal3_inspect.mjs';
+const root = fileURLToPath(new URL('../../', import.meta.url));
 
 const did = character => `did:t3n:${character.repeat(40)}`;
 const AGENT = did('a'), ORG = did('b'), SUBJECT = did('c');
@@ -200,6 +205,12 @@ test('financial functions, wrong endpoint, bad shape and missing credential are 
   assert.throws(()=>new ReadOnlyT3Boundary({apiKey:'0x'+'a'.repeat(64),policy:policy()}),T3BoundaryError);
 });
 
+test('a source folder within another checkout cannot inherit the enclosing commit',()=>{
+  assert.deepEqual(sourceHistory(path.join(root,'scripts')),{
+    commit:null,tracked_changes:null,untracked_runtime_paths:null,
+  });
+});
+
 test('operator CLI requires explicit remote flag, writes new private evidence and never stores credential',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'dealpilot-t3-test-'));
   try {
@@ -215,8 +226,20 @@ test('operator CLI requires explicit remote flag, writes new private evidence an
     assert.equal(record.result.transport,'injected-fetch');
     assert.equal(record.remote_contract_executed,false);
     assert.equal(record.funds_moved,false);
-    assert.ok(Array.isArray(record.source.untracked_runtime_paths));
+    if (existsSync(path.join(root,'.git'))) {
+      assert.equal(record.source.commit,execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim());
+      assert.equal(typeof record.source.tracked_changes,'boolean');
+      assert.ok(Array.isArray(record.source.untracked_runtime_paths));
+    } else {
+      assert.equal(record.source.commit,null);
+      assert.equal(record.source.tracked_changes,null);
+      assert.equal(record.source.untracked_runtime_paths,null);
+    }
     assert.equal(record.source.source_files.length,7);
+    for (const file of record.source.source_files) {
+      const actual=await readFile(path.join(root,file.path));
+      assert.equal(file.sha256,createHash('sha256').update(actual).digest('hex'));
+    }
     assert.equal(raw.includes(KEY),false);
     assert.equal(await main([...args,'--allow-remote'],{T3N_AGENT_API_KEY:KEY},()=>client),1);
     assert.equal(calls.length,3);
