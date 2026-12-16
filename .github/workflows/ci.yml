@@ -295,6 +295,19 @@ jobs:
       - name: Dependency vulnerability audit
         run: python -m pip_audit -r requirements.txt
 
+      - name: Exercise the compiled procurement component with disposable PostgreSQL
+        if: matrix.python-version == '3.14'
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/procurement-test
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.91.1 --profile minimal --target wasm32-wasip2
+          bash scripts/build_terminal3_component.sh
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r tests/integration/terminal3-wasmtime.txt
+          export T3_TEST_WASM="$CARGO_TARGET_DIR/wasm32-wasip2/release/dealpilot_procurement_vault.wasm"
+          python -m pytest -q tests/integration/test_terminal3_component_postgres.py --junitxml=t3-component-junit.xml
+          python -c 'import xml.etree.ElementTree as ET; s = ET.parse("t3-component-junit.xml").find("testsuite"); assert int(s.get("tests")) >= 3 and s.get("skipped") == "0"'
+
       - name: Private procurement quote ownership, consent and dispatch (no T3 requests)
         env:
           COVERAGE_FILE: .coverage-t3-procurement
@@ -322,6 +335,7 @@ jobs:
             access-retention-junit.xml
             access-retention-coverage.xml
             t3-procurement-junit.xml
+            t3-component-junit.xml
             t3-procurement-coverage.xml
             order-assistance-junit.xml
             order-assistance-coverage.xml
