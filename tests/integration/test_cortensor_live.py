@@ -1,10 +1,8 @@
 """Opt-in OpenMinion echo turn. Echo is not a model-backed recommendation."""
 
-import json
 import os
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 
@@ -15,11 +13,11 @@ from tests.commerce.test_cortensor import _catalog
 pytestmark = pytest.mark.skipif(os.getenv("CORTENSOR_LIVE") != "1", reason="set CORTENSOR_LIVE=1")
 
 
-def test_openminion_echo_turn_stays_catalog_priced(tmp_path):
+def test_openminion_echo_turn_stays_catalog_priced(tmp_path, monkeypatch):
     home = tmp_path / "openminion-home"
     home.mkdir()
-    env = os.environ.copy()
-    env["OPENMINION_HOME"] = str(home)
+    monkeypatch.setenv("OPENMINION_HOME", str(home))
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     completed = subprocess.run(
         [
             sys.executable,
@@ -36,7 +34,7 @@ def test_openminion_echo_turn_stays_catalog_priced(tmp_path):
         check=True,
         capture_output=True,
         text=True,
-        env=env,
+        cwd=tmp_path,
     )
     config = home / ".openminion" / "agents.json"
     assert config.is_file(), completed.stderr
@@ -48,21 +46,9 @@ def test_openminion_echo_turn_stays_catalog_priced(tmp_path):
     assert advice["model_backed"] is False
     assert advice["selected"]["sku"] == "HP-2"
     assert advice["quote"]["total"] == "25.00"
-    assert advice["sdk_text"]
-    evidence = Path("docs/hackathon-mania/evidence")
-    evidence.mkdir(parents=True, exist_ok=True)
-    (evidence / "cortensor_echo.json").write_text(
-        json.dumps(
-            {
-                "sdk": "openminion",
-                "version": "0.1.20",
-                "provider": "echo",
-                "model_backed": False,
-                "selected_sku": advice["selected"]["sku"],
-                "quote_total": advice["quote"]["total"],
-                "runtime_note": advice["runtime_note"],
-            },
-            indent=2,
-        )
-        + "\n"
-    )
+    assert advice["runtime_note"] == "openminion turn completed"
+    assert advice["sdk_diagnostics"]["run_state"] == "completed"
+    # The echo provider cannot deliver the typed final answer required to
+    # expose SDK text. Its independently calculated catalog fallback still works.
+    assert advice["sdk_diagnostics"]["finalization_status"] != "final_answer"
+    assert advice["sdk_text"] == ""

@@ -1,0 +1,142 @@
+{
+  "branch": "hackathon-mania",
+  "source_commit": "000b3b9d349de5e0b94b39006aa4c9289e8852a1",
+  "observed_utc": "2026-12-16T06:31:07.749226+00:00",
+  "status": "BLOCKED",
+  "scope": "Local website consent, controlled owner grants, authorization changes and credit reservation recovery. Real PostgreSQL 17 and Chromium, no real provider comparison.",
+  "runtimes": {
+    "python": "3.14.9",
+    "node": "22.23.5",
+    "rust": "1.91.1",
+    "wasm_tools": "1.240.0",
+    "postgresql": "17"
+  },
+  "checks": [
+    {
+      "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/integration/test_terminal3*postgres.py tests/e2e/test_terminal3_review.py tests/security/test_t3_component_capabilities.py tests/commerce/test_terminal3.py --cov=web.terminal3_review --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov=commerce.terminal3_dispatch --cov-branch --cov-report=term-missing --cov-fail-under=85",
+      "exit_code": 0,
+      "coverage_combined_percent": 98.81,
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 87,
+      "skip_names": []
+    },
+    {
+      "command": "npm test --prefix integrations/terminal3",
+      "exit_code": 0,
+      "passed": 79,
+      "skipped": 0,
+      "failed": 0,
+      "line_coverage_percent": 94.92,
+      "branch_coverage_percent": 91.12,
+      "clean_export": {
+        "passed": 79,
+        "failed": 0,
+        "skipped": 0,
+        "line_coverage_percent": 95.82,
+        "branch_coverage_percent": 93.81
+      },
+      "reproduction": "Initial partial source export omitted the transport test suite. After including it, 77 passed and 1 failed because Git metadata was required. Inspector and tests now distinguish an archive from a checkout, reject parent attribution, and verify each source hash."
+    },
+    {
+      "directory": "integrations/terminal3/procurement-vault",
+      "command": "cargo test --offline --locked",
+      "exit_code": 0,
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "command": "bash scripts/build_terminal3_component.sh",
+      "exit_code": 0,
+      "independent_cargo_home_builds": 2,
+      "wasm_sha256": "d79e6355b7ee4afe8416a531565f1c57851b73d46cc90b3355fb852626db112c",
+      "wit_sha256": "c3bc3410a3bc5fd219ce2473d101f4369fffb1046a6268c86289b3b61d4441ab",
+      "capability_verification": "passed"
+    },
+    {
+      "command": "npm audit --prefix integrations/terminal3 --audit-level=low",
+      "exit_code": 0,
+      "vulnerabilities": 0
+    },
+    {
+      "command": "cargo audit --json",
+      "directory": "integrations/terminal3/procurement-vault",
+      "exit_code": 0,
+      "vulnerabilities": 0,
+      "advisory_db": {
+        "advisory-count": 1651,
+        "last-commit": "e6a4960f44887d97ef7978baf51dbfcb12c89ef2",
+        "last-updated": "2026-12-15T20:07:30+01:00"
+      }
+    },
+    {
+      "commands": [
+        "python -m compileall -q ai commerce core integrations paypal_checkout scripts tests web",
+        "python -m pip check",
+        "python -m ruff check .",
+        "bash -n scripts/build_terminal3_component.sh",
+        "node --check static/js/platform.js",
+        "node --check integrations/terminal3/preflight.mjs",
+        "node --check integrations/terminal3/owner_session.mjs",
+        "node --check integrations/terminal3/member_delegation.mjs",
+        "cargo fmt --check",
+        "cargo clippy --locked --offline --all-targets -- -D warnings",
+        "git diff --cached --check",
+        "git diff --cached --no-ext-diff --no-color | gitleaks stdin --redact --no-banner"
+      ],
+      "scope": "Source checkpoint with Rust checks in the procurement-vault directory.",
+      "exit_code_each": 0
+    }
+  ],
+  "recovery": {
+    "scope": "Isolated schema custom pg_dump and pg_restore to a fresh disposable database. All rows compared before and after migration replay.",
+    "identical": true,
+    "dispatch": 2,
+    "consent": 2,
+    "migration_checksums": 11,
+    "audit": 10
+  },
+  "review": "Independent checks identified a claim-to-send authorization race, missing merchant identification, availability risk and owner session continuity. A second login replay was separately reproduced and fixed. See submissions/terminal3/SECURITY_REVIEW.md.",
+  "browser_preview": {
+    "test_data": true,
+    "duration_seconds": 30.6,
+    "frames": 765,
+    "resolution": "1728x972",
+    "narration": false,
+    "captions": 6,
+    "playback": "Decoded in FFmpeg. Chromium seek timed out on simple HTTP 200 static server, then passed with HTTP 206 range support.",
+    "assets": {
+      "consent-desktop.png": "2c660ffde125de0a9e6ef9b8f163ee227470a9a6c310972d0a836998ac7f88f9",
+      "consent-mobile.png": "a3924c99966f126194343185984dc1a233ed9b0e5f6054e8ee9387959dd3496a",
+      "local-consent.en.vtt": "229d4239046d88ddc010678ef4e9ec174633d6a84c94874d641586d87b4cd019",
+      "local-consent.mp4": "4cf788edab522c501f140c90d3310ca524ade2065dafb129599fdc60a9e7c9f2"
+    }
+  },
+  "public_diagnostics": "terminal3_public_preflight_2026-12-16.json",
+  "protected_checks": 0,
+  "grant_submission_verified": false,
+  "hosted_candidate_verified": false,
+  "remote_ci_verified": false,
+  "regression": {
+    "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q --cov=commerce.terminal3_dispatch --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov=web.terminal3_review --cov-branch --cov-fail-under=85 --cov-report=term-missing",
+    "scope": "In-progress tree before the final session binding correction. Separate focused suite verified final source. Coverage limited to the named modules.",
+    "result": "2700 passed, 5 skipped, 44 warnings in 1107.36s (0:18:27)",
+    "tests": 2705,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 2700,
+    "skip_names": [
+      "test_aevum_chain_id_is_44005",
+      "test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+      "test_openminion_echo_turn_stays_catalog_priced",
+      "test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+      "test_live_discovery_and_unpaid_ask_returns_402"
+    ],
+    "exit_code": 0
+  },
+  "site_and_dispatch_commit": "7db58def8899ef871acd18e5088fe8da2f619642"
+}

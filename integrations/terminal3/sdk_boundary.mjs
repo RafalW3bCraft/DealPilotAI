@@ -69,7 +69,8 @@ export class ReadOnlyT3Boundary {
 
   #active() {
     const now=this.#now();
-    if(!Number.isSafeInteger(now) || now>=this.#policy.expires_at) throw new T3BoundaryError('POLICY_EXPIRED');
+    if(!Number.isSafeInteger(now) || now<0 || now>=this.#policy.expires_at) throw new T3BoundaryError('POLICY_EXPIRED');
+    return now;
   }
 
   #reader() {
@@ -119,10 +120,10 @@ export class ReadOnlyT3Boundary {
   }
 
   #metadata() {
-    this.#active();
+    const observedAt=this.#active();
     const transport=transportEvidence(this.#fetch);
     return {sdk_called:true,sdk_package:'@terminal3/t3n-client',sdk_version:'0.8.0',
-      transport:this.#transport,environment:'testnet',observed_at_seconds:this.#now(),
+      transport:this.#transport,environment:'testnet',observed_at_seconds:observedAt,
       hardware_attestation_verified:transport.tls_key_attestation_verified,
       tls_key_attestation_verified:transport.tls_key_attestation_verified,
       cluster_membership_verified:false,manifest_version:transport.manifest_version,
@@ -161,8 +162,10 @@ export class ReadOnlyT3Boundary {
           || !['member_delegation','org_delegation'].every(kind=>{
             const matches=verdict.satisfied.filter(entry=>entry && entry.grant===kind);
             return matches.length===1 && matches[0].contract===p.contract_id
-              && Array.isArray(matches[0].functions) && matches[0].functions.includes(p.function_name)
-              && Array.isArray(matches[0].scopes) && p.scopes.every(scope=>matches[0].scopes.includes(scope));
+              && Array.isArray(matches[0].functions) && matches[0].functions.length===1
+              && matches[0].functions[0]===p.function_name
+              && Array.isArray(matches[0].scopes) && matches[0].scopes.length===p.scopes.length
+              && p.scopes.every(scope=>matches[0].scopes.includes(scope));
           })) throw new T3BoundaryError('DELEGATION_DENIED');
       // This is an observation, never a reusable authorization token for a later call.
       return {...identity,...this.#metadata(),contract_id:p.contract_id,

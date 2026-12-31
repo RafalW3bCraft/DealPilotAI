@@ -85,7 +85,37 @@
     "issue": "Positive physical-stock guards reject zero-stock service offerings; must use authoritative offering availability and preserve service-close/post-model/permission checks before service-based demonstration",
     "status": "PLANNED_NOT_IMPLEMENTED"
   },
-  "not_performed": [
+  "operator_account_verification": {
+    "reported_utc_date": "2026-12-02",
+    "account": "New account created by operator; email and UID not collected",
+    "website_session_authenticated": true,
+    "account_page_message": "Signed in. You can return to shopping.",
+    "evidence_kind": "operator-confirmed actual hosted browser session; not independently inspected by assistant",
+    "merchant_application": "Operator confirmed successful merchant application; approval and organization ID not yet verified",
+    "platform_owner_role": "Not granted or inferred from email/sign-in"
+  },
+  "operator_merchant_progress": {
+    "reported_utc_date": "2026-12-02",
+    "store_name": "DealPilot Web Studio (Temporary)",
+    "requested_slug": "dealpilot-web-studio",
+    "application_submitted": "operator-confirmed",
+    "approval": "operator-confirmed approved",
+    "product_import": "not yet performed/confirmed",
+    "publication": "not authorized by these confirmations",
+    "product_configuration": "operator reported configured; private draft state not independently inspected",
+    "latest_public_check": {
+      "url": "https://ifdeal.tech/stores/dealpilot-web-studio",
+      "http_status": 404
+    },
+    "observed_approved_store": {
+      "url": "https://ifdeal.tech/stores/art-hq",
+      "http_status": 200,
+      "public_heading": "Art",
+      "source_kit_title_visible": false,
+      "operator_ownership_confirmation": "not yet obtained; public store existence is not proof of account ownership"
+    }
+  },
+  "not_performed_by_assistant": [
     "Hosted merchant or product write",
     "New account creation",
     "Faucet request or transaction",
@@ -93,5 +123,44 @@
     "Provider/model call",
     "Source push or hosted rollout",
     "Actual competition submission"
+  ],
+  "latest_manual_progress_recorded_utc": "2026-12-02T07:31:36.546733+00:00",
+  "operator_faucet_report": {
+    "network_inferred_from_current_step": "Base Sepolia; independently check actual chain balance",
+    "method": "Operator reports claiming test gas through Discord",
+    "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "faucet_transaction_hash": "not supplied"
+  },
+  "latest_wallet_observations": [
+    {
+      "chain_id": 84532,
+      "network": "Base Sepolia",
+      "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+      "observed_utc": "2026-12-02T07:44:48.138640+00:00",
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "native_balance_units": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "chain_id": 1301,
+      "network": "Unichain Sepolia",
+      "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+      "observed_utc": "2026-12-02T07:44:49.273615+00:00",
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "native_balance_units": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "chain_id": 5318007,
+      "network": "Lasna",
+      "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+      "observed_utc": "2026-12-02T07:44:52.001254+00:00",
+      "chain_verified": true,
+      "native_balance_wei": "0",
+      "native_balance_units": "0",
+      "pending_nonce": "0"
+    }
   ]
 }

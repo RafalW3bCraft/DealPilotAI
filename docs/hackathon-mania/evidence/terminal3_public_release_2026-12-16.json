@@ -1,0 +1,166 @@
+{
+  "media_commit": "ba1d8010b2a6383a9249b3e68f3225d510c39c9d",
+  "activity_review_source": "90bc8cfafd98503fd7d7be3b147d2f251e683460",
+  "anonymous_github": {
+    "commit": "ba1d8010b2a6383a9249b3e68f3225d510c39c9d",
+    "checked_utc": "2026-12-16T11:11:13.184121+00:00",
+    "assets": [
+      {
+        "name": "DealPilotAI-Terminal3-narration.mp3",
+        "blob": "1573a163124f99c52700a66b73b52d92fd6a8de0",
+        "bytes": 1446589,
+        "sha256": "70233fbe30bb993b4865d0207bafdd0e4d05b4ef59aa571142c14ba9a35e88f8"
+      },
+      {
+        "name": "DealPilotAI-Terminal3-review.pdf",
+        "blob": "86beba3cfefab1c4853397c0ab54c6cf056dd9a6",
+        "bytes": 53604,
+        "sha256": "ba0cb7205d7ff7a40ea1602e4ba4024b6e16150e8324586bc1321e113898c7d5"
+      },
+      {
+        "name": "DealPilotAI-Terminal3.en.vtt",
+        "blob": "f486b4cd56027c7836414ac0ddbb1156ed48dbce",
+        "bytes": 2390,
+        "sha256": "46345e7ca13d5398cdba952003cf180540f87289fea151fc528810109489c27b"
+      },
+      {
+        "name": "DealPilotAI-Terminal3.mp4",
+        "blob": "811a48a68f8ffe66a0f1623a29067b4844e496ef",
+        "bytes": 14142162,
+        "sha256": "f39c08a629a13b3919c07b290139e74190a4316045cb22a42c98758ec0f80012"
+      },
+      {
+        "name": "consent-desktop.png",
+        "blob": "28b137435273a01949a4a3163eb4b07c8c1a3770",
+        "bytes": 135136,
+        "sha256": "2c660ffde125de0a9e6ef9b8f163ee227470a9a6c310972d0a836998ac7f88f9"
+      },
+      {
+        "name": "consent-mobile.png",
+        "blob": "91693b8911da7a6f4e75864eb481c5f1173a20b1",
+        "bytes": 118080,
+        "sha256": "a3924c99966f126194343185984dc1a233ed9b0e5f6054e8ee9387959dd3496a"
+      },
+      {
+        "name": "local-consent.en.vtt",
+        "blob": "cefc44a87920b35e28640ee622b60378aa519986",
+        "bytes": 743,
+        "sha256": "229d4239046d88ddc010678ef4e9ec174633d6a84c94874d641586d87b4cd019"
+      },
+      {
+        "name": "local-consent.mp4",
+        "blob": "3ed9beab4a0b647458724aebb796159608e03a26",
+        "bytes": 782615,
+        "sha256": "4cf788edab522c501f140c90d3310ca524ade2065dafb129599fdc60a9e7c9f2"
+      }
+    ],
+    "anonymous_metadata": "https://api.github.com/repos/RafalW3bCraft/DealPilotAI/contents/docs/hackathon-mania/submissions/terminal3/assets?ref=ba1d8010b2a6383a9249b3e68f3225d510c39c9d"
+  },
+  "browser": {
+    "url": "https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4",
+    "anonymous": true,
+    "checked_utc": "2026-12-16T11:09:08.014497+00:00",
+    "http": 200,
+    "content_type": "video/mp4",
+    "browser": "Chromium",
+    "started": {
+      "width": 1920,
+      "height": 1080,
+      "duration": 91.4,
+      "time": 0.256013,
+      "ready": 3,
+      "network": 2,
+      "error": null
+    },
+    "after_seek": {
+      "width": 1920,
+      "height": 1080,
+      "duration": 91.4,
+      "time": 52.162144,
+      "ready": 3,
+      "network": 2,
+      "error": null
+    }
+  },
+  "download": {
+    "checked_utc": "2026-12-16T11:13:13.884535+00:00",
+    "url": "https://cdn.jsdelivr.net/gh/RafalW3bCraft/DealPilotAI@ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4",
+    "bytes": 14142162,
+    "sha256": "f39c08a629a13b3919c07b290139e74190a4316045cb22a42c98758ec0f80012",
+    "method": "The single transfer timed out after 240 seconds. Verified the prefix and resumed with six HTTP 206 byte ranges. Combined bytes compared to the original MP4."
+  },
+  "public_source_downloads": [
+    {
+      "path": "docs/hackathon-mania/submissions/terminal3/README.md",
+      "url": "https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/submissions/terminal3/README.md",
+      "http": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 3294,
+      "sha256": "84e76ef0ddffb38b89ac19167a872b9d5662399f384a4a13de5b457cf8a62e24",
+      "matched": true
+    },
+    {
+      "path": "integrations/terminal3/procurement-vault/src/lib.rs",
+      "url": "https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/ba1d8010b2a6383a9249b3e68f3225d510c39c9d/integrations/terminal3/procurement-vault/src/lib.rs",
+      "http": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 8100,
+      "sha256": "75fa446f992597d5832aff9f7763da78deca1d5a36607eb99529b7fa9b4e2fc7",
+      "matched": true
+    },
+    {
+      "path": "commerce/terminal3_dispatch.py",
+      "url": "https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/ba1d8010b2a6383a9249b3e68f3225d510c39c9d/commerce/terminal3_dispatch.py",
+      "http": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 13568,
+      "sha256": "e9a771b91e870d68b918b25fb2a7c21b8aacb832f1038780dd0f34e56478474a",
+      "matched": true
+    },
+    {
+      "path": "scripts/terminal3_adoption.py",
+      "url": "https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/ba1d8010b2a6383a9249b3e68f3225d510c39c9d/scripts/terminal3_adoption.py",
+      "http": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 6117,
+      "sha256": "1669aefca5a44cada47e258cb4e9fdca80a0f6a9943bc5d34e8b16e52ee6fbc7",
+      "matched": true
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json",
+      "url": "https://raw.githubusercontent.com/RafalW3bCraft/DealPilotAI/ba1d8010b2a6383a9249b3e68f3225d510c39c9d/docs/hackathon-mania/evidence/terminal3_local_workflow_2026-12-16.json",
+      "http": 200,
+      "mime": "text/plain; charset=utf-8",
+      "bytes": 4996,
+      "sha256": "6d051d0074dd1d8381ccb92945ecb2f523fdb011a103be86daaacaa2943bda3e",
+      "matched": true
+    }
+  ],
+  "preflight": {
+    "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/status",
+    "timestamp_utc": "2026-12-16T11:08:42.907Z",
+    "credentials_sent": false,
+    "protected_invocations": 0,
+    "tls_key_attestation_verified": false,
+    "cluster_membership_verified": false,
+    "source": "official-sdk",
+    "manifest_version": 1795750395,
+    "stage": "attested_read_failed"
+  },
+  "preflight_exit": 1,
+  "reviewed_sdk": "5.49.0 declarations, not installed. The public attestedTls option still notes TLS termination at the load balancer pending passthrough.",
+  "node_tests": {
+    "command": "npm test --prefix integrations/terminal3",
+    "passed": 97,
+    "skipped": 0,
+    "failed": 0,
+    "exit_code": 0,
+    "lines": 95.59,
+    "branches": 92.19,
+    "scope": "Local SDK interface, synthetic log pages and controlled exchanges. No participant records."
+  },
+  "adoption": null,
+  "social_metrics": null,
+  "video_host_confirmation": null,
+  "submitted": false
+}

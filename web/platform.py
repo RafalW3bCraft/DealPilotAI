@@ -27,6 +27,8 @@ def register_platform(app, directory, config):
     if getattr(config, 'ENABLE_QDAY_TESTNET_CHECKOUT', False):
         from integrations.aevum.checkout_config import configure_qday_checkout
         configure_qday_checkout(app, reservations, config)
+    from web.terminal3_review import configure_review, review_links
+    configure_review(app, config, reservations)
     bp = Blueprint('platform', __name__)
 
     authenticated = verified_account
@@ -85,13 +87,17 @@ def register_platform(app, directory, config):
     @bp.get('/reservations')
     @authenticated
     def reservations_page():
-        return render_template('reservations.html', quotes=reservations.list_for(g.platform_actor),
+        quotes = reservations.list_for(g.platform_actor)
+        return render_template('reservations.html', quotes=quotes,
+                               **review_links(app, g.platform_actor, quotes),
                                payment_enabled=app.extensions['tenant_orders'].gateway is not None)
 
     @bp.get('/reservations/<identifier>')
     @authenticated
     def reservation_page(identifier):
-        return render_template('reservations.html', quotes=[reservations.get(g.platform_actor, identifier)],
+        quotes = [reservations.get(g.platform_actor, identifier)]
+        return render_template('reservations.html', quotes=quotes,
+                               **review_links(app, g.platform_actor, quotes),
                                payment_enabled=app.extensions['tenant_orders'].gateway is not None)
 
     @bp.get('/goods-orders')
@@ -269,6 +275,7 @@ def register_platform(app, directory, config):
     def recommend(slug):
         from ai.agent import AIShoppingService
         from web.auth import current_actor_id
+        from web.market_references import configured_market_service
         if not any(s['slug'] == slug for s in directory.stores()):
             return jsonify(error='Store unavailable'), 404
         data = request.get_json()
@@ -285,7 +292,8 @@ def register_platform(app, directory, config):
         published = PublishedCatalog(directory, slug)
         if not published.list_products():
             return jsonify(error='This merchant has not published any offerings yet'), 409
-        result = AIShoppingService(config, published).recommend(query.strip(), actor_id=actor)
+        market = configured_market_service(current_app._get_current_object(), config)
+        result = AIShoppingService(config, published, market_service=market).recommend(query.strip(), actor_id=actor)
         if result.fallback:
             return jsonify(error='AI assistance is temporarily unavailable'), 503
         return jsonify(result.model_dump(mode='json'))
@@ -293,3 +301,6 @@ def register_platform(app, directory, config):
     app.register_blueprint(bp)
     from web.community_routes import register_community
     register_community(app, directory)
+    if not getattr(config, 'REACTIVE_SAMPLE_PROFILE', False):
+        from web.order_assistance import register_order_assistance
+        register_order_assistance(app)

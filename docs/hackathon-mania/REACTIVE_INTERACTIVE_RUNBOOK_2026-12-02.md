@@ -63,6 +63,13 @@ Manual actions will be recorded only after the operator confirms their result.
 
 ## 2. Required code/profile work before using this offering in Reactive
 
+Update4December: the availability correction is implemented locally at `4a5a6b4`,
+with79 focused passes/85.98% selected lines+branches and independent64-test scoped
+acceptance. Final actual3.14.9 full regression passes2,411 tests/5 live opt-in skips,
+89.05% overall lines and94 browser cases. Actual runtime activation remains separate.
+[Evidence](evidence/reactive_services_2026-12-04.json). The original problem and
+required behavior below explain the change; isolated profile recovery is still open.
+
 The present Reactive advisor checks positive physical stock at both the adapter
 and operating/publication boundaries. Consequently it rejects legitimate
 zero-stock services. Do not work around this with invented physical inventory.
@@ -81,6 +88,14 @@ test generation, retaining the old configuration and any recoverable history.
 Do not overwrite the old cable manifest or commercial records at startup.
 
 ## 3. Fund and independently inspect the test wallet
+
+Update4December: the wallet has1tQDAY and5tUSD8 on **Aevum44005**. Base Sepolia,
+Unichain Sepolia and Lasna still show0native gas. The earlier QDay Discord faucet
+claim therefore matches Aevum funding, not the selected Reactive networks. The
+organizer links this [official Reactive community](https://discord.com/invite/SaZAfkgZhj)
+for support; no Discord Base-gas faucet command has been independently verified.
+The same organizer now confirms **5December20:00UTC** as the actual cutoff:
+[final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/).
 
 Use the confirmed public address only. First request free Base Sepolia ETH from
 an [officially listed faucet](https://docs.base.org/get-started/get-funds) and

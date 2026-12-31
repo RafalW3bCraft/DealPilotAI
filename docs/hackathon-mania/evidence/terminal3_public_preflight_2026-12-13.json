@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-13T07:58:54.697309+00:00",
+  "method": "Credential-free HTTPS GET with fresh 32-byte nonce; no redirect",
+  "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/status",
+  "http_status": 400,
+  "expected_error": "tls-attestation is answered only over TLS",
+  "request_id": "60b3328b-948e-4a7b-b97f-09f9cea86c09",
+  "hardware_attestation_verified": false,
+  "protected_invocations": 0
+}

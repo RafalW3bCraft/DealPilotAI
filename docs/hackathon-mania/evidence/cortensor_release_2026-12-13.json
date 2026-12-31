@@ -1,0 +1,90 @@
+{
+  "checked_utc": "2026-12-13",
+  "code_commit": "47a1f47012e5bbd7d89a390b6118a4f66eec1e9a",
+  "recorded_sdk_source": "87dddde9f0818355182ecaa12f9cdcda48c42ebc",
+  "recording_checkout": "00dd90de4f88143c3d50ce38634e1c341d213aa0",
+  "new_live_provider_requests": 0,
+  "new_provider_acceptance": "Pending specific authorization for revised code. Preserved November evidence records three successful historical runs.",
+  "changed_source": [
+    {
+      "path": "ai/tools.py",
+      "sha256": "627aa56557fe61b37155dc694146a5231616d9b7e4bfc9ef450fc153420bf429",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "integrations/cortensor/advisor.py",
+      "sha256": "9b38d4565af8710e01272ab8749c772d08b6a8eb3e72b630c9e50a393e3711a3",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "scripts/cortensor_model_smoke.py",
+      "sha256": "2f2c0a000c64855909a8d44f15ed0a60aa4e54a26fafd33818184dfa66edac96",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "tests/commerce/test_cortensor.py",
+      "sha256": "6d0764128c10d08e9d68b377622eefcded06185cbc0834766024dbd6daa3878f",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "tests/integration/test_cortensor_live.py",
+      "sha256": "7e5b359c36531e7ac94e921b18ababf72c44e877b733b63844aa77a89523b430",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "tests/security/test_cortensor_diagnostics.py",
+      "sha256": "2987ffae685729e9874e693fb64136014d06accf42576594f8afd7e8e4d9246c",
+      "matches_fresh_test_tree": true
+    },
+    {
+      "path": "tests/security/test_cortensor_smoke_guard.py",
+      "sha256": "24772bf1f16bfcc325e48b5c57ccbb7bf9eab9d6a41a2710c6e99c57d7bd7fa8",
+      "matches_fresh_test_tree": true
+    }
+  ],
+  "regressions": {
+    "clean_python_3_13_5": {
+      "tests": "161",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "40.841"
+    },
+    "python_3_14_9": {
+      "tests": "161",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "40.522"
+    },
+    "controlled": true,
+    "selected_coverage_percent_rounded": 90,
+    "coverage_scope": [
+      "ai/tools.py",
+      "integrations/cortensor"
+    ],
+    "sdk": "openminion==0.1.22",
+    "test_command": "See FINAL_RELEASE_GATE.md; CORTENSOR_LIVE=1 in this suite opts into a local echo SDK test."
+  },
+  "media": {
+    "path": "docs/hackathon-mania/submissions/cortensor/assets/DealPilotAI-Cortensor.mp4",
+    "sha256": "036e7196759ceefd09afe7822bdea5d316001f2106fe0e802ec343006bf5a8cb",
+    "bytes": 3549589,
+    "seconds": 129,
+    "video": "H.264, 1280x720, 25 fps",
+    "audio": "English AAC mono narration generated offline with Piper 1.3.0, en_US-ljspeech-high",
+    "voice_model_card": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD",
+    "captions": "Embedded English mov_text and external WebVTT",
+    "captions_sha256": "54ed5e8819392da8cf8b618a1f454287a9353abc0a89a42c3ed1193cd61a97ef",
+    "original_sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+    "edit": "Original 110.8 s of CLI footage followed by 18.2 s reproduction card; post-recorded narration.",
+    "checks": [
+      "FFmpeg 7.0.2 -v error -xerror -i <film> -map 0:v -map 0:a -f null - exited 0",
+      "Playwright Chromium local playback and seeks at 2, 38, 91, 116 s. duration 129; media.error null."
+    ],
+    "posted": false
+  },
+  "protected_transport_evidence": "terminal3_public_preflight_2026-12-13.json",
+  "submission_confirmed": false,
+  "local_publication_only": true
+}

@@ -1,0 +1,124 @@
+{
+  "recorded_utc": "2026-12-04T06:47:23.549882+00:00",
+  "branch": "hackathon-mania",
+  "verified_runtime_commit": "97422f218bac53efff1bc9c9873023a7d8707e7c",
+  "parent_checkpoint": "efa1f6e",
+  "changes": [
+    "Explicit opt-in isolated source-kit service profile, stock0, checkout off; original cable manifest pinned unchanged; retained catalog/owner cannot switch",
+    "Serve derives store slug from retained marker, not an override",
+    "Bounded offline plan CLI recompiles pinned artifact, produces exact six intents, validates Python journal schema, strips child preloads/credentials and writes new private output; signing remains off",
+    "CI and judge/operator guides include new regressions and independently confirmed deadline"
+  ],
+  "files_sha256": {
+    "commerce/reactive_sample.py": "a23c1eec4f9e681a12fbf27ef6a70231354e85d5707681433fd644fab4d3386b",
+    "scripts/run_reactive_profile.py": "49035016bc90f5de1876842d0bcfc453c7915e89eda10709bddcb25f2a839ee1",
+    "scripts/plan_reactive.py": "2e1a838b51df2a536760c2a7d3d04790ddd080f75fecbcd80490e7ec9ddbc063",
+    "tests/security/test_reactive_sample_profile.py": "df516f84388627274abe5680a617a85a57b825141cd1840f3d1f639d995593ac",
+    "tests/security/test_reactive_plan_cli.py": "8e9b53fc42e10543f685d30222ca70ecbae7bdda979943ea47b92abea3de36d3",
+    "tests/integration/test_reactive_sample_catalog.py": "8c329e281a1032a60f8b015c876f70c5250ae3714aee39bac63ce1772deed87b",
+    ".github/workflows/ci.yml": "9430ead8af077d9ffc7176bea4a8d5c86efb014f72471d076bf42ec6b0d27997"
+  },
+  "focused": {
+    "command": "python -m pytest tests/security/test_reactive_sample_profile.py tests/security/test_reactive_plan_cli.py tests/integration/test_reactive_sample_catalog.py --cov=commerce.reactive_sample --cov=scripts.plan_reactive --cov-branch --cov-fail-under=85 --cov-report=term-missing --junitxml=<private output> -q",
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 8.53,
+    "selected_line_and_branch_coverage_percent": 92.44,
+    "junit_sha256": "fbe927bbc05b4af9dc51832ea28053c1a14d0f0d4fd42f637b14c57709821543",
+    "exit_code": 0
+  },
+  "prepared_ci": {
+    "command": "python -m pytest tests/commerce/test_reactive_verified_loop.py tests/integration/test_reactive_advice_postgres.py tests/security/test_reactive_runtime.py tests/commerce/test_reactive_advisor.py tests/commerce/test_reactive_discovery.py tests/commerce/test_ai_completion_observation.py tests/integration/test_reactive_operations_postgres.py tests/integration/test_reactive_operating_advice.py tests/integration/test_reactive_services.py tests/integration/test_reactive_post_inference.py tests/integration/test_reactive_foreground.py tests/integration/test_reactive_foreground_store.py tests/integration/test_reactive_workspace.py tests/security/test_reactive_foreground_cli.py tests/security/test_reactive_sample_profile.py tests/security/test_reactive_plan_cli.py tests/integration/test_reactive_sample_catalog.py tests/security/test_reactive_wallet_rpc.py tests/commerce/test_reactive_wallet.py tests/commerce/test_reactive_wallet_routes.py tests/e2e/test_reactive_wallet_ui.py tests/e2e/test_reactive_workspace_browser.py --cov=integrations.reactive.verified_loop --cov=integrations.reactive.runtime --cov=integrations.reactive.advisor --cov=commerce.reactive_advice --cov=integrations.reactive.discovery --cov=commerce.reactive_operations --cov=commerce.reactive_foreground --cov=commerce.reactive_foreground_store --cov=integrations.reactive.wallet_journal --cov=integrations.reactive.wallet_rpc --cov=web.reactive_workspace --cov=web.reactive_wallet --cov=scripts.reactive_advice --cov=scripts.reactive_foreground --cov-branch --cov-fail-under=85 --cov-report=term-missing --cov-report=xml:reactive-workflow-coverage.xml --junitxml=reactive-workflow-junit.xml -q",
+    "environment": "Explicit task-owned loopback dealpilot_test with isolated generated schemas; pinned REACTIVE_LIB; Node22 REACTIVE_NODE; no production URL; output and coverage files redirected privately",
+    "passed": 521,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 206.1,
+    "selected_line_and_branch_coverage_percent": 89.86,
+    "browser_cases_passed": 8,
+    "junit_sha256": "91108b07ab5a697f49256359fdc69d0ed581fb1e6853f11c72785fa6d2d8c32c",
+    "log_sha256": "1839d53c69d8b19d409848dfc90f4ca95333c21886c6dc0b011c8afc93a8767c",
+    "exit_code": 0,
+    "remote_ci": false
+  },
+  "final_test_only_followup": {
+    "command": "python -m pytest tests/security/test_reactive_sample_profile.py tests/security/test_ci_workflow.py -q",
+    "passed": 41,
+    "seconds": 1.14,
+    "exit_code": 0,
+    "reason": "Replace formula-mirroring assertion with cable manifest SHA captured from actual efa1f6e; no runtime change"
+  },
+  "node_build_deployment": {
+    "command": "REACTIVE_LIB=<pinned checkout> node --test tests/commerce/reactive_build.cjs tests/commerce/reactive_deployment.cjs",
+    "passed": 22,
+    "failed": 0,
+    "seconds": 5.209,
+    "exit_code": 0,
+    "scope": "Genuine pinned compilation and isolated local EVM only"
+  },
+  "node_contracts": {
+    "initial_command": "REACTIVE_LIB=<pinned checkout> node tests/commerce/reactive_contracts.cjs",
+    "initial_exit_code": 1,
+    "initial_error": "Error: Cannot find module 'solc'",
+    "root_cause": "Direct invocation omitted NODE_PATH set by existing npm test script; dependencies were present",
+    "corrected_command": "REACTIVE_LIB=<pinned checkout> NODE_PATH=integrations/reactive/node_modules node tests/commerce/reactive_contracts.cjs",
+    "exit_code": 0,
+    "observed": "Reactive contracts: owner, authenticated caller, event identity and callback deduplication passed on local EVM"
+  },
+  "static": {
+    "configured_ruff": "passed repository-wide",
+    "compilation": "passed changed Python modules/tests",
+    "pip_check": "No broken requirements found",
+    "diff_check": "passed",
+    "secrets": "Manual staged diff/secret boundary review; no new full Gitleaks scan claimed",
+    "types": "No configured project-wide type checker; not claimed"
+  },
+  "environment": {
+    "python": "3.14.9",
+    "node": "22.23.5",
+    "postgres": "17.12 isolated test schemas; identity injected only in tests",
+    "library_revision": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+    "solc": "0.8.39+commit.ce47f2c8.Emscripten.clang"
+  },
+  "funding_observation": {
+    "observed_utc": "2026-12-04T06:44:21.010644+00:00",
+    "address": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "kind": "read-only-funding-observation",
+    "networks": [
+      {
+        "chain_id": 84532,
+        "native_wei": "0",
+        "pending_nonce": "0"
+      },
+      {
+        "chain_id": 5318007,
+        "native_wei": "0",
+        "pending_nonce": "0"
+      },
+      {
+        "chain_id": 1301,
+        "native_wei": "0",
+        "pending_nonce": "0"
+      }
+    ],
+    "signing_enabled": false
+  },
+  "review": {
+    "root_diff_security_review": "completed",
+    "new_independent_review": "NOT PERFORMED: independent-agent workspace credit failure; prior 4a5a6b4 review does not accept these new changes",
+    "scope": "No wallet activation, new remote authority, payment, chain transaction, hosted data change or real provider dispatch"
+  },
+  "limitations": [
+    "No genuine origin/reactive/callback hashes or useful real model result",
+    "Trusted live aggregate preflight and concrete operator wallet/model approvals remain required; offline plan does not supply them",
+    "Old isolated runtime is not recovered; retained historical configuration untouched; no profile was provisioned outside disposable tests",
+    "Fresh browser activation for recovered profile remains unverified",
+    "No full-codebase rerun on this source; previous 2411-pass regression belongs to 4a5a6b4",
+    "No push, hosted deployment, video or competition submission; public payments remain off; Flagsmith frozen"
+  ],
+  "submission_ready": false,
+  "production_ready": false,
+  "official_deadline_utc": "2026-12-05T20:00:00Z",
+  "official_source": "https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/"
+}

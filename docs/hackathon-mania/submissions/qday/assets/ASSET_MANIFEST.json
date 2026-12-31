@@ -1,0 +1,130 @@
+{
+  "recorded_utc": "2026-12-10T13:52:17.910233+00:00",
+  "files": [
+    {
+      "file": "DealPilotAI-QDay-demo.mp4",
+      "bytes": 28101932,
+      "sha256": "7de3e1b49b8eb9a83ba1cbd77f220fa63d10884028b971d7931b83bed5fd8ade"
+    },
+    {
+      "file": "ELEVENLABS_HANDOFF.md",
+      "bytes": 1908,
+      "sha256": "1baf8a42ee3b107aaeab8965b6c5a8baa84507a1a915b2c065f1d1b3b3f2304e"
+    },
+    {
+      "file": "NARRATION.txt",
+      "bytes": 2699,
+      "sha256": "3f2a2fb93f769cbb5f124db3ca1f8f1f942c6b46dc8a472c6b8156abfeafc9b7"
+    },
+    {
+      "file": "README.md",
+      "bytes": 6195,
+      "sha256": "a65cf6b225ca17e112fb4b52be287c21c7cf8b863e79ed9420a690ed1a933bd7"
+    },
+    {
+      "file": "architecture.png",
+      "bytes": 140739,
+      "sha256": "747fba5a47645a5ead987ec4acd2c099619a2aad18f118862819172fabd533ae"
+    },
+    {
+      "file": "architecture.svg",
+      "bytes": 4547,
+      "sha256": "51970625b56ac54b66269af33e7054774198362710a5d7eba2ebaab69d0f75ee"
+    },
+    {
+      "file": "capture-provenance.json",
+      "bytes": 1570,
+      "sha256": "953a808b6c2c0aa4a5d8ec02e300c9ddd6aeeba1513d26610eaacbc67ed764a5"
+    },
+    {
+      "file": "demo-timeline.json",
+      "bytes": 1371,
+      "sha256": "86c73ecf3dc9990a43d00f22920ed8ab172e2ed7b6eb761aa87df6a32f5af0b9"
+    },
+    {
+      "file": "local-invoice-consent.png",
+      "bytes": 161304,
+      "sha256": "73f7da788f8352a9ed395dd919c85b65ced8c18416ed638c74eb968de3bccc64"
+    },
+    {
+      "file": "local-merchant-orders.png",
+      "bytes": 75350,
+      "sha256": "25d4baae8ddfa02c814a82642c6c1dd4720bd23123d7dd30a95822739cdd98a2"
+    },
+    {
+      "file": "local-storefront.png",
+      "bytes": 898736,
+      "sha256": "e2837af05973d546b2d4f5506666631a2168a1fccbe7d2f7090b107c8b76bdd2"
+    },
+    {
+      "file": "local-unsigned-instructions.png",
+      "bytes": 199451,
+      "sha256": "c741e9be0c7ba8d76b36daba9dd64511e89d64ba9d554754278a35dd844151a4"
+    },
+    {
+      "file": "local-wallet-control.png",
+      "bytes": 101322,
+      "sha256": "9f50b636c34f5ab20ae85bcad961f7a5222f4af3ad1af3f822dbc40700065de4"
+    },
+    {
+      "file": "narration-aligned.srt",
+      "bytes": 3634,
+      "sha256": "6014318b39f2573e52e0c133648435ea364054dee675b31f00e7cb3785ecc87e"
+    },
+    {
+      "file": "narration-draft.srt",
+      "bytes": 4313,
+      "sha256": "60050abc957ed54b8e53b114cf39b451de34d34fabbb7093674df5c816225d9f"
+    },
+    {
+      "file": "narration-generation.json",
+      "bytes": 1105,
+      "sha256": "5d393bf1848ad0c02594a6c624b6fe08364ca13172f769530bc4e935e849f792"
+    },
+    {
+      "file": "narration.mp3",
+      "bytes": 1013760,
+      "sha256": "00a74717862fc295107950a699ab7d8e4132ac27ff924146983e247d5cbf5367"
+    },
+    {
+      "file": "narration.srt",
+      "bytes": 3634,
+      "sha256": "6014318b39f2573e52e0c133648435ea364054dee675b31f00e7cb3785ecc87e"
+    },
+    {
+      "file": "narration.vtt",
+      "bytes": 3567,
+      "sha256": "ff6e3a09fce075cd7e1f88f475dcd9bbd25c62771ba67e415f0b1c75615489f7"
+    },
+    {
+      "file": "narration.wav",
+      "bytes": 8110158,
+      "sha256": "ec5a73bd7718c99316e9583033a6f1e78d5de5931d1b527a66ed9b52042696a3"
+    },
+    {
+      "file": "presentation.html",
+      "bytes": 3903,
+      "sha256": "2504b59db6b8b9620a698ea857c6b32769dadd9165524d3b87c379555b9d4154"
+    },
+    {
+      "file": "scope.png",
+      "bytes": 159068,
+      "sha256": "7242d8a3100474f3b06517b8d02835089b60e8254139acf29bbfb5cce6a15699"
+    },
+    {
+      "file": "title.png",
+      "bytes": 82692,
+      "sha256": "031eb0fe39a62b0fe41ce213711748e1d6348e0a75d5e0eca4056a983c4c8339"
+    }
+  ],
+  "frames_directory": "frames/",
+  "audio_generated": true,
+  "video_assembled": true,
+  "tts_provider": "edge-tts",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "video_file": "DealPilotAI-QDay-demo.mp4",
+  "video_duration_seconds": 168.96,
+  "publication_authorized": false,
+  "scope": "local-test visuals, edge-tts narration, Ken Burns slideshow with burned-in captions; prepared package only \u2014 no live TestNet payment settled"
+}

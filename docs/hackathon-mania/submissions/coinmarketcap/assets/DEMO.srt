@@ -1,0 +1,71 @@
+1
+00:00:00,080 --> 00:00:03,810
+This is DealPilot AI, an entry
+for Build with CoinMarketCap.
+
+2
+00:00:04,270 --> 00:00:07,790
+A shopper can describe what they need
+and set a budget in Bitcoin.
+
+3
+00:00:08,690 --> 00:00:11,960
+The advisor reads a fresh Bitcoin
+reference from CoinMarketCap.
+
+4
+00:00:12,440 --> 00:00:15,030
+The market panel shows the source
+and quote time.
+
+5
+00:00:15,510 --> 00:00:18,630
+The shopping advisor can reuse
+that same quote from its cache.
+
+6
+00:00:19,240 --> 00:00:21,480
+Here, the shopper asks
+for a desk organizer.
+
+7
+00:00:22,020 --> 00:00:25,980
+The app uses the reference to screen
+individual U.S. dollar catalog items,
+
+8
+00:00:26,470 --> 00:00:30,930
+then sends the shortlist and the attributed
+market data to the shopping model.
+
+9
+00:00:31,600 --> 00:00:34,810
+The server checks the model's suggestions
+against the merchant catalog.
+
+10
+00:00:35,430 --> 00:00:37,280
+The merchant sets the item price.
+
+11
+00:00:37,820 --> 00:00:41,310
+A cart proposal contains product IDs
+and quantities.
+
+12
+00:00:41,760 --> 00:00:43,400
+Its total comes from the catalog.
+
+13
+00:00:43,730 --> 00:00:46,730
+The first CoinMarketCap client
+predates this round.
+
+14
+00:00:47,480 --> 00:00:49,630
+The new work is the asset budget filter
+
+15
+00:00:49,970 --> 00:00:52,700
+and the path from the market reference
+to the shopping model.

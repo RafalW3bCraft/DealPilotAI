@@ -1,0 +1,49 @@
+{
+  "captures": [
+    {
+      "file": "local-wallet-control.png",
+      "scope": "SYNTHETIC IDENTITY / WALLET / CATALOG",
+      "origin": "local fixture app",
+      "public_chain_writes": false
+    },
+    {
+      "file": "local-invoice-consent.png",
+      "scope": "SYNTHETIC INVOICE \u2022 SKU-1 / 2 tUSD8",
+      "origin": "local fixture app",
+      "public_chain_writes": false
+    },
+    {
+      "file": "local-unsigned-instructions.png",
+      "scope": "UNSIGNED INSTRUCTIONS \u2022 NO PAYMENT SENT",
+      "origin": "local fixture app",
+      "public_chain_writes": false
+    },
+    {
+      "file": "local-merchant-orders.png",
+      "scope": "SYNTHETIC MERCHANT \u2022 PAYMENT PENDING",
+      "origin": "local fixture app",
+      "public_chain_writes": false
+    },
+    {
+      "file": "title.png",
+      "scope": "authored explanatory artwork; not an application or transaction screenshot"
+    },
+    {
+      "file": "scope.png",
+      "scope": "authored explanatory artwork; not an application or transaction screenshot"
+    },
+    {
+      "file": "architecture.png",
+      "scope": "authored explanatory artwork; not an application or transaction screenshot"
+    },
+    {
+      "file": "local-storefront.png",
+      "scope": "SAMPLE CATALOG / OFFLINE MODE",
+      "origin": "local fixture app",
+      "public_chain_writes": false
+    }
+  ],
+  "actual_aevum_settlement": false,
+  "production_data_accessed": false,
+  "note": "Local Flask/Chromium/PG fixtures and authored presentation captures only. No wallet payment send method exists in capture provider."
+}

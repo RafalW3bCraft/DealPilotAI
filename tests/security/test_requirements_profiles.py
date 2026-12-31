@@ -21,13 +21,35 @@ BASELINE = {
 }
 
 
+def reviewed_baseline_bytes(projected):
+    """Retain every historical golden, allowing only reviewed security fixes.
+
+    GHSA-vfhw-gfwp-vxfj / CVE-2026-141555 fixes the former0.4.6 pin in0.4.7.
+    All profiles include core. Reject missing, older or unreviewed newer pins;
+    GHSA-v72p-9mx4-gh3c and related local lock advisories require filelock4.3.0.
+    Normalize exactly these two reviewed lines, preserving all other goldens.
+    """
+    assert projected.splitlines().count('lxml-html-clean==0.4.7') == 1
+    assert 'lxml-html-clean==0.4.6\n' not in projected
+    assert projected.splitlines().count('filelock==4.3.0') == 1
+    assert 'filelock==4.2.5\n' not in projected
+    return projected.replace('lxml-html-clean==0.4.7\n', 'lxml-html-clean==0.4.6\n').replace(
+        'filelock==4.3.0\n', 'filelock==4.2.5\n').encode()
+
+
+@pytest.mark.parametrize('version', ['4.2.5', '4.2.12', '4.5.1'])
+def test_baseline_rejects_vulnerable_or_unreviewed_filelock_versions(version):
+    with pytest.raises(AssertionError):
+        reviewed_baseline_bytes(f'filelock=={version}\nlxml-html-clean==0.4.7\n')
+
+
 @pytest.mark.parametrize("profiles,expected", list(BASELINE.items()))
-def test_projection_preserves_every_existing_pin_without_security_downgrades(profiles, expected):
+def test_projection_preserves_existing_pins_except_reviewed_security_fix(profiles, expected):
     projector = importlib.import_module("scripts.project_requirements")
     manifest = projector.parse_manifest((ROOT / "requirements.txt").read_text())
     projected = projector.project(manifest, profiles)
     assert len(projected.splitlines()) == expected[0]
-    assert hashlib.sha256(projected.encode()).hexdigest() == expected[1]
+    assert hashlib.sha256(reviewed_baseline_bytes(projected)).hexdigest() == expected[1]
 
 
 @pytest.mark.parametrize("line", [
@@ -75,7 +97,7 @@ def test_projector_cli_runs_from_other_directory_and_emits_only_pins(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert result.stderr == ""
-    assert hashlib.sha256(result.stdout.encode()).hexdigest() == BASELINE[("runtime", "qday")][1]
+    assert hashlib.sha256(reviewed_baseline_bytes(result.stdout)).hexdigest() == BASELINE[("runtime", "qday")][1]
 
 
 def test_cli_defaults_to_the_existing_runtime_profile(capsys):
@@ -83,7 +105,7 @@ def test_cli_defaults_to_the_existing_runtime_profile(capsys):
     assert projector.main([]) == 0
     output = capsys.readouterr()
     assert output.err == ""
-    assert hashlib.sha256(output.out.encode()).hexdigest() == BASELINE[("runtime",)][1]
+    assert hashlib.sha256(reviewed_baseline_bytes(output.out)).hexdigest() == BASELINE[("runtime",)][1]
 
 
 def test_cli_manifest_failure_emits_no_partial_dependency_output(monkeypatch, capsys):

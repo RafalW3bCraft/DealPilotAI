@@ -1,0 +1,128 @@
+{
+  "source_commit": "8491b18f98c4a22ffcd6e830504fa3f89d0f8aaf",
+  "branch": "hackathon-mania",
+  "scope": "Local test host only. Synthetic identities, KV, grants and receipts. No protected network call or external participants.",
+  "verification": {
+    "started_at": "2026-12-16T07:01:33.842332+00:00",
+    "python": "3.14.9",
+    "postgresql": "17, disposable",
+    "wasmtime": "51.0.0",
+    "wasm_sha256": "d79e6355b7ee4afe8416a531565f1c57851b73d46cc90b3355fb852626db112c",
+    "setup": "TEST_POSTGRES_URL and T3_TEST_WASM required. See submissions/terminal3/TEST_REPORT.md.",
+    "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/integration/test_terminal3*postgres.py tests/e2e/test_terminal3_review.py tests/security/test_t3_component_capabilities.py tests/commerce/test_terminal3*.py --cov=scripts.terminal3_adoption --cov=commerce.terminal3_dispatch --cov=commerce.terminal3_consent --cov=commerce.terminal3_procurement --cov=web.terminal3_review --cov-branch --cov-fail-under=85 --cov-report=term-missing",
+    "exit_code": 0,
+    "passed": 123,
+    "failed": 0,
+    "skipped": 0,
+    "combined_line_branch_percent": 98.7,
+    "threshold": 85,
+    "seconds": 66.728,
+    "local_comparisons": [
+      {
+        "runtime": "local-wasmtime",
+        "host": "synthetic",
+        "quote_usd": "12.50",
+        "allowed": true,
+        "sends": 1,
+        "after_withdrawal": "withheld",
+        "revoked": "Caller denied",
+        "policy_deleted": true,
+        "payment": "UNPAID"
+      },
+      {
+        "runtime": "local-wasmtime",
+        "host": "synthetic",
+        "quote_usd": "12.50",
+        "allowed": false,
+        "sends": 1,
+        "after_withdrawal": "withheld",
+        "revoked": "Caller denied",
+        "policy_deleted": true,
+        "payment": "UNPAID"
+      }
+    ],
+    "control": "The changed binary was rejected. The two comparison tests also assert no order exists. These three tests are included in 123.",
+    "ci": "Local checks only",
+    "export": {
+      "command": "bash scripts/build_terminal3_component.sh",
+      "source": "git archive 8491b18, fresh target, offline locked Rust 1.91.1 build",
+      "exit_code": 0,
+      "byte_identical": true,
+      "wasm_tools_validate": true,
+      "decoded_interface_matched": true,
+      "allowlist_passed": true
+    },
+    "sdk": {
+      "command": "npm test --prefix integrations/terminal3",
+      "runtime": "Node 22.23.5",
+      "exit_code": 0,
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "lines_percent": 94.92,
+      "branches_percent": 91.12,
+      "scope": "Controlled provider exchanges only."
+    }
+  },
+  "preflight": {
+    "command": "node integrations/terminal3/preflight.mjs --allow-public-read 1795750395",
+    "exit_code": 1,
+    "result": {
+      "endpoint": "https://cn-api.sg.testnet.t3n.terminal3.io/status",
+      "timestamp_utc": "2026-12-16T06:57:37.893Z",
+      "credentials_sent": false,
+      "protected_invocations": 0,
+      "tls_key_attestation_verified": false,
+      "cluster_membership_verified": false,
+      "source": "official-sdk",
+      "manifest_version": 1795750395,
+      "stage": "attested_read_failed"
+    }
+  },
+  "adoption": {
+    "status": "unmeasured",
+    "aggregate": null,
+    "reason": "No authorized external usage and matching provider activity and credit records supplied. All reconciliation tests used fabricated fixtures."
+  },
+  "media": {
+    "scope": "Edited local browser capture and illustrated results of separate component tests. No protected Testnet demonstration.",
+    "narration": "ElevenLabs",
+    "voice": "Mentor - Warm eLearning Narrator",
+    "model": "eleven_v4",
+    "duration_seconds": 91.4,
+    "video": "1920x1080 H.264 25 fps",
+    "audio": "AAC 48 kHz",
+    "english_cues": 30,
+    "integrated_lufs": -17.9,
+    "true_peak_dbfs": -1.3,
+    "checks": [
+      "Full FFmpeg decode of all 2285 frames and sound",
+      "Chromium playback, HTTP range seek and closing WebVTT cue",
+      "Scene contact sheet reviewed"
+    ],
+    "artifacts": [
+      {
+        "path": "docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3-narration.mp3",
+        "bytes": 1446589,
+        "sha256": "70233fbe30bb993b4865d0207bafdd0e4d05b4ef59aa571142c14ba9a35e88f8"
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.en.vtt",
+        "bytes": 2390,
+        "sha256": "46345e7ca13d5398cdba952003cf180540f87289fea151fc528810109489c27b"
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3.mp4",
+        "bytes": 14142162,
+        "sha256": "f39c08a629a13b3919c07b290139e74190a4316045cb22a42c98758ec0f80012"
+      },
+      {
+        "path": "docs/hackathon-mania/submissions/terminal3/assets/DealPilotAI-Terminal3-review.pdf",
+        "bytes": 53604,
+        "sha256": "ba0cb7205d7ff7a40ea1602e4ba4024b6e16150e8324586bc1321e113898c7d5"
+      }
+    ]
+  },
+  "hosted": false,
+  "submitted": false
+}

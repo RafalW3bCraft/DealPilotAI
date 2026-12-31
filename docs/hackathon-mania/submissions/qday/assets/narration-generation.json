@@ -1,0 +1,26 @@
+{
+  "provider": "edge-tts",
+  "status": "GENERATED",
+  "script": "NARRATION.txt",
+  "audio_file": "narration.mp3",
+  "audio_wav": "narration.wav",
+  "voice": "en-US-AndrewNeural",
+  "rate": "-5%",
+  "subtitles_vtt": "narration.vtt",
+  "subtitles_srt": "narration.srt",
+  "subtitles_srt_aligned": "narration-aligned.srt",
+  "generation_id": null,
+  "elevenlabs": {
+    "status": "BLOCKED_TOOL_AVAILABILITY",
+    "note": "Connected plugin exposed no generation tools; edge-tts used instead. No ElevenLabs credits consumed."
+  },
+  "script_sha256": "3f2a2fb93f769cbb5f124db3ca1f8f1f942c6b46dc8a472c6b8156abfeafc9b7",
+  "script_words": 385,
+  "estimated_duration_seconds_at_145wpm": 159,
+  "measured_audio_duration_seconds": 168.96,
+  "video_file": "DealPilotAI-QDay-demo.mp4",
+  "video_assembled": true,
+  "video_duration_seconds": 168.96,
+  "captions": "burned-in from narration-aligned.srt",
+  "scope_note": "Local demonstration / prepared package media only. Operator deployment, activation review, and a genuine TestNet invoice payment remain next verification steps. No live TestNet payment settled."
+}

@@ -1,0 +1,54 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Private budget consent · DealPilotAI{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/terminal3_review.css') }}">{% endblock %}
+{% block content %}
+<main id="main-content" class="dp-page t3-review">
+  <a href="{{ url_for('platform.reservation_page', identifier=quote.id) }}">← Back to your reservation</a>
+  <p class="t3-kicker">Terminal 3 · Buyer controls</p>
+  <h1>Private budget consent</h1>
+  <p>Review one merchant quote for a private yes-or-no budget comparison. Your spending limit stays out of the storefront and the shopping assistant.</p>
+  <div class="t3-columns">
+    <section aria-labelledby="quote-title">
+      <h2 id="quote-title">{{ quote.title }}</h2>
+      <p>{{ quote.merchant }} · {{ quote.sku }}</p>
+      <p> {{ quote.quantity }} × {{ quote.currency }} {{ quote.unit_price }}</p>
+      <p class="t3-total">{{ quote.currency }} {{ quote.total }}</p>
+      <dl>
+        <dt>Quote reference</dt><dd><code>{{ quote.id }}</code></dd>
+        <dt>Agent fingerprint</dt><dd><code>{{ agent }}</code></dd>
+        <dt>Expires</dt><dd>{{ expires }}</dd>
+        {% if recorded %}<dt>Recorded</dt><dd>{{ recorded }}</dd>{% endif %}
+        {% if withdrawn %}<dt>Withdrawn</dt><dd>{{ withdrawn }}</dd>{% endif %}
+      </dl>
+    </section>
+    <section aria-labelledby="consent-title">
+      <h2 id="consent-title">{{ {'review':'Your choice', 'recorded':'Consent recorded', 'withdrawn':'Consent withdrawn', 'invalid':'Quote or agent changed', 'expired':'Review expired'}[state] }}</h2>
+      {% if state == 'review' %}
+      <p>This saves your choice in DealPilotAI. It cannot grant the agent access, spend credits or place an order.</p>
+      {% elif state == 'recorded' %}
+      <p>Only this quote is covered. You can withdraw your choice below.</p>
+      {% elif state == 'withdrawn' %}
+      <p>This choice is closed. To start again, request a new quote and approve its stock hold.</p>
+      {% else %}
+      <p>This quote cannot be used for a new check. Return to the store for a fresh quote and stock hold.</p>
+      {% endif %}
+      <aside aria-label="Connection status">
+        <strong>Protected comparison unavailable</strong>
+        <p>DealPilotAI has verified your sign-in. Terminal 3 identity and agent permissions are unverified. This page sends no request to Terminal 3 and shows no budget decision.</p>
+      </aside>
+      {% if review_key or (recorded and not withdrawn) %}
+      <form id="t3-choice" data-endpoint="{{ url_for('t3_review.confirm' if review_key else 't3_review.withdraw', identifier=quote.id) }}"
+            {% if review_key %}data-review="{{ review_key }}"{% endif %}>
+        {% if review_key %}
+        <label><input type="checkbox" required name="consent"> I consent to one budget comparison for this quote and agent, subject to separate Terminal 3 authorization.</label>
+        {% endif %}
+        <button type="submit" disabled class="dp-btn {{ 'dp-btn-primary' if review_key else 'dp-btn-secondary' }}">{{ 'Save consent' if review_key else 'Withdraw consent' }}</button>
+        <p role="status" aria-live="polite"></p>
+        <noscript>Enable JavaScript to change consent.</noscript>
+      </form>
+      {% endif %}
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/platform.js') }}" defer></script>{% endblock %}

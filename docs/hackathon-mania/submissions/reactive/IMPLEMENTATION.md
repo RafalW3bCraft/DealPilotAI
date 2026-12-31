@@ -1,5 +1,51 @@
 # Implemented scope
 
+## Main-app integration9fcea60 — 4 December 2026
+
+Existing PriceGuard history can now be registered by the normal Flask factory
+through explicit default-off configuration and a dedicated restricted PostgreSQL
+LOGIN. Actual host/database/schema/server binding, verified schema and cleanup
+precede routes; ordinary merchant permissions remain separate. No migrations,
+grants, inference, wallet or payments are enabled. The sample launcher disables
+ambient main activation. Integration page/menu availability follows installed
+routes, and the identical view/route mapping getter is consolidated safely.
+
+Actual PostgreSQL/browser and independent scoped review pass; full2515pass/5live
+skips/89.57% lines, Reactive592pass/90.22% selected lines+branches. Hosted activation
+and genuine sponsor execution remain unperformed. [Exact evidence](../../evidence/reactive_platform_integration_2026-12-04.json).
+
+## Current local runtime01845af — 4 December 2026
+
+Adds bounded whole-plan recompilation and fixed-RPC inspection, exact official
+debt/reserves/pricing views, browser-compatible5080 configuration and correct
+zero-stock service presentation. The independently reviewed0.4.7 HTML-cleaner
+patch is included. Fresh canonical regression:2,491pass/5live opt-in skips;
+Reactive568overlapping passes,90.20% selected lines+branches. Actual local restore
+and operator-reported sign-in pass. No actual contract loop or linked model run
+follows. [Evidence](../../evidence/reactive_activation_preparation_2026-12-04.json)
+and [ordered delivery steps](DELIVERY.md) supersede older pending local-review and
+sign-in statements below; those descriptions remain historical.
+
+## Operator preparation — 4 December 2026
+
+97422f2 adds the explicit original source-kit evaluation service and CLI for
+recompiling/validating unsigned deployment plans. Retained profile identity fixes
+the selected store; existing cable profiles cannot be overwritten. The service
+uses zero physical stock and no commercial delivery promise. Planner inputs,
+paths, bytecode provenance, caps and private outputs are checked; signing remains
+disabled. Prepared Reactive521pass; focused63pass; no actual execution or new
+independent release acceptance. See [operator guide](../../REACTIVE_LOCAL_OPERATOR.md)
+and [evidence](../../evidence/reactive_operator_preparation_2026-12-04.json).
+
+## Latest local correction — 4 December 2026
+
+`4a5a6b4` uses authoritative catalog availability for zero-stock services at the
+adapter, operating authority and publication recheck. Closed/draft services and
+out-of-stock goods remain unavailable. Independent review and full actual3.14.9
+regression pass (2,411 tests, five live opt-in skips). No hosted rollout, genuine
+chain/model loop or completed submission is claimed.
+[Evidence](../../evidence/reactive_services_2026-12-04.json).
+
 ## Foreground/private workflow candidate — cf21614
 
 Implemented bounded foreground scheduling, durable correlation progress and worker

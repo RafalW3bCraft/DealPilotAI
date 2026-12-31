@@ -1,0 +1,93 @@
+{
+  "checked_utc": "2026-12-04T05:53:49.311530+00:00",
+  "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+  "read_only": true,
+  "networks": [
+    {
+      "network": "Base Sepolia",
+      "chain_id": 84532,
+      "symbol": "ETH",
+      "chain_verified": true,
+      "balance_wei": "0",
+      "balance": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "network": "Unichain Sepolia",
+      "chain_id": 1301,
+      "symbol": "ETH",
+      "chain_verified": true,
+      "balance_wei": "0",
+      "balance": "0",
+      "pending_nonce": "0"
+    },
+    {
+      "network": "Lasna",
+      "chain_id": 5318007,
+      "symbol": "lREACT",
+      "chain_verified": true,
+      "balance_wei": "0",
+      "balance": "0",
+      "pending_nonce": "0"
+    }
+  ],
+  "hosted": [
+    {
+      "path": "/api/health",
+      "http_status": 200
+    },
+    {
+      "path": "/api/ready",
+      "http_status": 200
+    },
+    {
+      "path": "/api/catalog",
+      "http_status": 200,
+      "published_product_count": 0
+    },
+    {
+      "path": "/stores/art-hq",
+      "http_status": 200,
+      "source_kit_title_visible": false
+    }
+  ],
+  "scope": "Read-only reanalysis; no new unit/full test run, funding, signing, model inference or deployment",
+  "official_deadline": {
+    "utc": "2026-12-05T20:00:00Z",
+    "verified_utc_date": "2026-12-04",
+    "source_url": "https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/",
+    "source_published_date": "2026-12-02"
+  },
+  "remaining": [
+    "Discord faucet network/transaction hash unprovided; native gas zero on all selected chains",
+    "Service availability fixed locally at4a5a6b4; final full regression and target runtime acceptance pending",
+    "Local isolated runtime recovery and service-case regression review",
+    "Reviewed actual aggregate fee/reserve preflight and specific wallet/model approval",
+    "Actual deployed contracts and correlated origin/reactive/callback receipts",
+    "Actual useful nonfallback model result tied to the loop",
+    "Final tests/review, source/evidence candidate, under3min video and actual submission"
+  ],
+  "observed_start_commit": "ce102c3",
+  "service_fix_evidence": "docs/hackathon-mania/evidence/reactive_services_2026-12-04.json",
+  "alternative_faucet_network_diagnostic": {
+    "chain": "Aevum Testnet",
+    "expected_chain_id": 44005,
+    "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+    "checked_utc": "2026-12-04T06:02:18.155009+00:00",
+    "read_only": true,
+    "chain_verified": true,
+    "native_balance_wei": "1000000000000000000",
+    "tQDAY_balance": "1",
+    "test_token": {
+      "asset": "tUSD8",
+      "contract": "0x456569838f1d43009A91ebA4263147Afd7233483",
+      "official_source": "https://qday.io/builder-challenge",
+      "read_only": true,
+      "chain_verified": true,
+      "contract_code_present": true,
+      "decimals": 6,
+      "raw_units": "5000000",
+      "balance": "5"
+    }
+  }
+}

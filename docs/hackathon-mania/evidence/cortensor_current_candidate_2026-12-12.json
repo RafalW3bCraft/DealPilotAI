@@ -1,0 +1,327 @@
+{
+  "recorded_at_utc": "2026-12-12T17:03:57.601472+00:00",
+  "scope": "Current Cortensor submission package setup and local verification; no inference or publication.",
+  "application_baseline_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
+  "source_files_match_recorded_revision": true,
+  "verification": {
+    "python": "3.14.9",
+    "sdk": "openminion0.1.22",
+    "html_cleaner": "lxml-html-clean0.4.7",
+    "environment": "Existing reactive-secure-314-dec04 virtual environment; no fresh installation.",
+    "focused_test_command": "PYTHON_DOTENV_DISABLED=1 python -m pytest tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py -q",
+    "focused_tests_passed": 96,
+    "focused_tests_seconds": 33.41,
+    "focused_tests_exit_code": 0,
+    "provider_calls": "Local HTTP doubles only; no paid inference.",
+    "pip_check": "No broken requirements found.",
+    "canonical_profile_command": "python scripts/project_requirements.py --profile dev --profile cortensor",
+    "projected_pins": 136,
+    "installed_version_mismatches_under_pep440": [],
+    "new_provider_inference_calls": 0,
+    "fresh_clone_install_executed": false,
+    "full_suite_rerun": false,
+    "phase": "BEFORE_FILELOCK_4_3_0_SECURITY_UPDATE",
+    "scope_note": "The96-case run,pipcheck and136-pin comparison were completed before filelock4.2.5 was changed to4.3.0. They are not post-upgrade acceptance."
+  },
+  "historical_artifact_checks": [
+    {
+      "path": "integrations/cortensor/advisor.py",
+      "expected_sha256": "c73d1f703dfea8192b5c4ecf5079ee88f0bc2f1d6c84dfcd19909a71e8b25277",
+      "actual_sha256": "c73d1f703dfea8192b5c4ecf5079ee88f0bc2f1d6c84dfcd19909a71e8b25277",
+      "matches": true,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "integrations/cortensor/output.py",
+      "expected_sha256": "f41eecf363b5e990fa3f58095fcc7b80862fe15b0492b2021f2468ae00b46550",
+      "actual_sha256": "f41eecf363b5e990fa3f58095fcc7b80862fe15b0492b2021f2468ae00b46550",
+      "matches": true,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "scripts/cortensor_model_smoke.py",
+      "expected_sha256": "346c87325503b5f0cbdc7813fc0c4bdd882130778489b62944cee31d8e8ece4b",
+      "actual_sha256": "346c87325503b5f0cbdc7813fc0c4bdd882130778489b62944cee31d8e8ece4b",
+      "matches": true,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "requirements-cortensor.txt",
+      "expected_sha256": "376e5e94c72914ebdaca5c0eabf700212601a530a60cb876639fc481018f8c71",
+      "actual_sha256": null,
+      "matches": false,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "requirements.lock",
+      "expected_sha256": "5e15f1fd3a146ffaa8df99f180b0a0b1fff5568b77dcb34f0fb49d6b83eea732",
+      "actual_sha256": null,
+      "matches": false,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "expected_sha256": "42a76c37f5c661de2da9268f080d7365c89b94a950f66785fe4991f4fab2d1f3",
+      "actual_sha256": null,
+      "matches": false,
+      "kind": "pinned_application_or_requirements"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_checkpoint_2026-11-27.json",
+      "expected_sha256": "6ce36c77955fe0a3501bc108b6f2f16abb1dec0378bf856599d6e29463444aeb",
+      "actual_sha256": "6ce36c77955fe0a3501bc108b6f2f16abb1dec0378bf856599d6e29463444aeb",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_explicit_task_2026-11-27.json",
+      "expected_sha256": "90d9509334dd712104a16e02e7b2fc83f59dc1249709b1a93c49a0bf0b06cfeb",
+      "actual_sha256": "90d9509334dd712104a16e02e7b2fc83f59dc1249709b1a93c49a0bf0b06cfeb",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_finalization_2026-11-27.json",
+      "expected_sha256": "a6f59df9fce1dd3f9639d391aed1620bfcd79ab8a6c29a0a856b78b3329a1d2b",
+      "actual_sha256": "a6f59df9fce1dd3f9639d391aed1620bfcd79ab8a6c29a0a856b78b3329a1d2b",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_2026-11-27.json",
+      "expected_sha256": "7c55d74deaa5dbf90f483730b49ef19210faa9bc191328a8e135cf5265e6c868",
+      "actual_sha256": "7c55d74deaa5dbf90f483730b49ef19210faa9bc191328a8e135cf5265e6c868",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_hybrid_repeat_2026-11-27.json",
+      "expected_sha256": "e32d76e769904b9868127c5ad757d04752049f50d863a6dc11f3203252e3b514",
+      "actual_sha256": "e32d76e769904b9868127c5ad757d04752049f50d863a6dc11f3203252e3b514",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_model_2026-11-27.json",
+      "expected_sha256": "32b72136ff36823efc5801a1164684b64962daee983a622a00201908a2e50afd",
+      "actual_sha256": "32b72136ff36823efc5801a1164684b64962daee983a622a00201908a2e50afd",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_recording_2026-11-27.json",
+      "expected_sha256": "59b80c488316dbc18135eb5c49a0ae18236f8e155d99396afbb7ed33421d8a94",
+      "actual_sha256": "59b80c488316dbc18135eb5c49a0ae18236f8e155d99396afbb7ed33421d8a94",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/evidence/cortensor_transport_2026-11-27.json",
+      "expected_sha256": "2958defae2f7e5b883b68ed759290d5d3e1f921a6c16537a3db459d2398f0c15",
+      "actual_sha256": "2958defae2f7e5b883b68ed759290d5d3e1f921a6c16537a3db459d2398f0c15",
+      "matches": true,
+      "kind": "preserved_sanitized_historical_evidence"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/README.md",
+      "expected_sha256": "383d4d3d7d64d1eb05759105098e7a58a748f79fdbfb45a400b9ed67625f4594",
+      "actual_sha256": "221bb1d957ef6c35d61054d48d76909c0479c021e22fdb10ea3f5a417f621abd",
+      "matches": false,
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/BUILDING_BLOCKS_AND_LEARNINGS.md",
+      "expected_sha256": "b91eb6bfa6926ceb78aad8f75c700be8292db397855d13e888748573b1e683d3",
+      "actual_sha256": "b91eb6bfa6926ceb78aad8f75c700be8292db397855d13e888748573b1e683d3",
+      "matches": true,
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/DEMO_AND_SUBMISSION.md",
+      "expected_sha256": "b0dd0caba69f5711584ac3f8ec614a6dd040ab77456da3e0c392bf79449ba376",
+      "actual_sha256": "9999f523221d0bea9593a26b52aaa4f7180d5222c429d46cd9f457be735f3d83",
+      "matches": false,
+      "kind": "local_submission_document"
+    },
+    {
+      "path": "docs/hackathon-mania/submissions/cortensor/PR_BODY_DRAFT.md",
+      "expected_sha256": "7715603d78a81bd04264748497e860cb7743cfc6a648bc4fa4a132b42332c172",
+      "actual_sha256": "d50068d3546861023bb545951197cdedcb3272be75a3a794f94dd13d9ba63efa",
+      "matches": false,
+      "kind": "local_submission_document"
+    },
+    {
+      "path": ".local-evidence/cortensor-2026-11-27-yqe7wuqk/dealpilotai-cortensor-real-run.webm",
+      "expected_sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+      "actual_sha256": "89260a4fe439633eebb38422ebbf9e1a830bd7f79abba9effd68b3b668f26b41",
+      "matches": true,
+      "kind": "private_local_review_video"
+    }
+  ],
+  "current_manifest": "docs/hackathon-mania/submissions/cortensor/CURRENT_CANDIDATE_MANIFEST.json",
+  "current_manifest_sha256": "b57ceeb15e562eb8744ab524c4b2983dbf036c227007fc2969560e831d148062",
+  "official_research": {
+    "checked_date_utc": "2026-12-12",
+    "requirements_url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+    "observation": "Official docs still list deadline and dedicated PR repository TBD; Portal/Gemma4 optional.",
+    "dorahacks_url": "https://dorahacks.io/hackathon/2418/detail",
+    "dorahacks_access": "Web reader inaccessible; Chrome browser fallback unavailable. Exact current portal cutoff not verified.",
+    "github_candidate": "https://github.com/cortensor/community-projects/pull/143",
+    "github_observation": "Many open H5-labeled PRs exist in community-projects; PR143 has no comments/maintainer acceptance. Generic README does not designate H5 destination. Candidate lead only.",
+    "public_source_verified_by_github_read": "https://github.com/RafalW3bCraft/DealPilotAI/blob/fcb09dd7d0843fa261ea541e394a7d323f28869d/requirements.txt"
+  },
+  "actions_not_performed": [
+    "No new model call, media generation or private credential read.",
+    "No upload, push, account action, PR or submission.",
+    "No application runtime code or historical evidence changes; only the reviewed canonical dependency pin was updated."
+  ],
+  "updated_at_utc": "2026-12-12T18:07:13.746527+00:00",
+  "dependency_security_update": {
+    "package": "filelock",
+    "previous_version": "4.2.5",
+    "canonical_version": "4.3.0",
+    "original_audit_sha256": "c5ae4a24f11560e918d73ab4439f606dd45c74d3dfad23da5fbae3418205177d",
+    "original_reported_advisories": 30,
+    "minimum_common_fixed_version": "4.3.0",
+    "primary_advisory": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c",
+    "release_notes": "https://github.com/tox-dev/filelock/releases/tag/4.3.0",
+    "pypi_metadata": "https://pypi.org/pypi/filelock/4.3.0/json",
+    "wheel": "filelock-4.3.0-py3-none-any.whl",
+    "wheel_sha256": "f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979",
+    "wheel_download_sha256_verified": true,
+    "requires_python": ">=3.11",
+    "license": "MIT",
+    "runtime_dependencies": [],
+    "yanked": false,
+    "dependent_constraints_review": [
+      {
+        "dependent": "CacheControl0.14.4",
+        "requirement": "filelock>=3.8.0 ; extra == filecache",
+        "accepts_4_3_0": true
+      }
+    ],
+    "direct_tracked_application_imports_found": false,
+    "isolated_compatibility": {
+      "environment": "/tmp/dealpilot-filelock-review-20261212/venv; Python3.14.9; onlyfilelock4.3 installed from verified wheel; CacheControl0.14.4 and its deps read from existing site-packages via sys.path append.",
+      "reentrant_context": "PASS",
+      "cross_process_contention_refused": "PASS",
+      "cross_process_acquire_after_release": "PASS",
+      "cachecontrol_set_get_delete": "PASS",
+      "isolated_pip_check": "PASS",
+      "existing_environments_mutated": false
+    },
+    "scoped_audit": {
+      "command": "python -m pip_audit --no-deps --disable-pip --cache-dir <isolatedtemporarycache> --format json -r <filelock-onlyrequirements>",
+      "result": {
+        "dependencies": [
+          {
+            "name": "filelock",
+            "version": "4.3.0",
+            "vulns": []
+          }
+        ],
+        "fixes": []
+      },
+      "exit_code": 0,
+      "scope": "Onlyfilelock4.3.0; does not establish wholemanifest audit or application acceptance."
+    },
+    "root_post_upgrade_regression": {
+      "command": "PYTHON_DOTENV_DISABLED=1 python -m pytest -q tests/security/test_requirements_profiles.py tests/commerce/test_cortensor.py tests/commerce/test_cortensor_output.py tests/security/test_cortensor_diagnostics.py tests/security/test_cortensor_smoke_guard.py tests/integration/test_cortensor_sdk_contract.py",
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 45.69,
+      "python": "3.14.9",
+      "canonical_installed_pins_matched": 160,
+      "pip_check": "PASS",
+      "inference_calls": 0,
+      "full_suite_acceptance": "Separate root evidence; not inferred from this focused run."
+    },
+    "publication_commit": "PENDING; applicationbaselinefcb09dd retains oldpin.",
+    "requirements_guard_review": {
+      "path": "tests/security/test_requirements_profiles.py",
+      "result": "ACCEPTED_NARROW_REVIEWED_SECURITY_EXCEPTION",
+      "reason": "Allseven historical profile counts/hashes retained. Exact4.3.0 presence required, only that reviewed line normalized to4.2.5 for historical hash comparison, with negative old/intermediate/unreviewedversion cases. Otherpin/profile drift stillfails originalgoldens.",
+      "tests_executed_by_this_review": false
+    },
+    "root_canonical_audit": {
+      "source": "/tmp/dealpilot-dec12-verification/dependency-audit-patched.json",
+      "sha256": "cbfcb9624b9c21157c14f9e9fe3486e8dd65799c4fab6f18fdb655b81f1b5b4e",
+      "dependencies": 160,
+      "vulnerable_dependencies": 0,
+      "filelock": {
+        "name": "filelock",
+        "version": "4.3.0",
+        "vulns": []
+      },
+      "exit_code_reported_by_root": 0,
+      "json_independently_inspected": true
+    }
+  },
+  "browser_verification": {
+    "recorded_at_utc": "2026-12-12T17:33:10.082206+00:00",
+    "ecc_browser_connector_error": "Could not find Google Chrome executable for stable at /opt/google/chrome/chrome.",
+    "fallback": "Installed Playwright Chromium, new anonymous context; no login, writes or CAPTCHA bypass.",
+    "dorahacks": {
+      "url": "https://dorahacks.io/hackathon/2418/detail",
+      "http_status": 405,
+      "title": "Let's confirm you are human",
+      "result": "Human verification challenge; controlling cutoff/destination not readable."
+    },
+    "official_docs": {
+      "url": "https://docs-v2.cortensor.network/ecosystem/hackathon-5/",
+      "http_status": 200,
+      "deadline": "TBD",
+      "dedicated_submission_repository": "TBD",
+      "body_sha256": "ac902cb32cae97f2ac6c592cc77666d6cac9d568b377245606416f8048e49f76"
+    }
+  },
+  "superseding_official_timeline": {
+    "source_url": "https://docs.cortensor.network/community-and-ecosystem/hackathon/hackathon-5",
+    "kickoff": "2026-10-16",
+    "build_period": "2026-10-16 through 2026-12-18",
+    "submission_deadline_day": "2026-12-18",
+    "timezone": "Pacific Time",
+    "exact_cutoff_utc": null,
+    "exact_cutoff_authority": "https://dorahacks.io/hackathon/2418/detail",
+    "dedicated_pr_repository": null,
+    "older_v2_timeline": "StillTBD; superseded for deadline day by original official GitBook.",
+    "community_repository_check": "83 H5-labeled open PRs inspected via connected GitHub reads; no human-maintainer confirmation/approved H5 entry established. Copilot review is not organizer authorization.",
+    "bugfix_bonus": "Requires acknowledged in-scope report and substantive fix PR; no bonus claim."
+  },
+  "public_participation_observation": {
+    "checked_at_utc": "2026-12-12T17:51:33.578710+00:00",
+    "entrant": "RafalW3bCraft",
+    "scope": "Public read-only metadata; no account actions or X checks.",
+    "following_openminion": {
+      "url": "https://api.github.com/users/RafalW3bCraft/following/openminion",
+      "http_status": 404,
+      "verified": false
+    },
+    "following_cortensor": {
+      "url": "https://api.github.com/users/RafalW3bCraft/following/cortensor",
+      "http_status": 404,
+      "verified": false
+    },
+    "openminion_star": {
+      "found_publicly": false,
+      "pages_read": 1,
+      "pagination_complete": true
+    },
+    "connected_github_login_verified": "RafalW3bCraft",
+    "connector_fork_search": "No OpenMinion match returned; not an exhaustive fork/clone audit.",
+    "interpretation": "Does not confirm completion for this account; not proof of entire-team ineligibility. Organization follow semantics/X/clone and entrant participation require confirmation. No account action performed."
+  },
+  "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c",
+  "historical_artifact_checks_recorded_at_utc": "2026-12-12T17:03:57.601472+00:00",
+  "historical_artifact_checks_note": "Comparisons were observed before later documentation maintenance. Eight actual real-run evidence files/video and advisor/runtime source remain preserved; current package-document hashes are in the separate refreshed current manifest.",
+  "root_common_source_verification": {
+    "tests": 2592,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 2585,
+    "seconds": 764.729,
+    "new_real_model_runs": 0
+  }
+}

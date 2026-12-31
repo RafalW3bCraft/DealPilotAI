@@ -1,5 +1,32 @@
 # DealPilotAI business foundation
 
+## Product increment — 12 December 2026
+
+The local account assistant now connects a shopping decision to after-order
+support: buyer-owned records, checkout guidance, eligible cancellation and
+merchant-reviewed return/refund requests. The speech icon opens the same verified
+account workflow. Shopping recommendations use catalog-grounded AI; private
+account actions remain deterministic and explicitly confirmed. This improves
+continuity for buyers while preserving merchant and payment authority.
+
+| User | Useful workflow | Validation still required |
+|---|---|---|
+| Shopper | Compare offerings, inspect an owned order, cancel eligible unsent work, request merchant review | Real catalog/provider journey, usability with consenting users, actual merchant response |
+| Merchant | Publish authentic goods/services, inspect fulfillment and respond privately | Rights, capacity, delivery/returns terms, staffing and operating acceptance |
+| Platform owner | Approve merchants and retain explicit identity/tenant boundaries | Restricted production roles, monitoring, restore/incident and moderation acceptance |
+
+Two additional original worksheets extend the free local resource library to
+five downloads. Any paid service drafts are separate, unpublished hypotheses.
+Four synthetic evaluation personas improve boundary tests; they are not users
+or traction. No new subscriptions, real accounts or hosting changes were made.
+
+The most credible near-term submission narrative is the existing reproducible
+OpenMinion catalog advisor, with its real model evidence and useful building-block
+feedback. Confirm its organizer destination and cutoff first. Account-tool polish
+helps the common product but does not supply missing T3 protected execution or
+Algorand settlement. Track eligibility and mandatory sponsor proof take precedence
+over breadth. [Usage](../SMART_ASSISTANCE.md) · [Current entries](SUBMISSION_DASHBOARD.md).
+
 ## Product and intended customer
 
 Governed AI commerce for independent merchants and service providers: an

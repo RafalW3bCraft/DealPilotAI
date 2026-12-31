@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.320
+A supplier quotes you twelve dollars and
+fifty cents.
+
+00:00:03.320 --> 00:00:04.880
+Does that fit your budget?
+
+00:00:04.880 --> 00:00:08.820
+And why should a shopping assistant have to
+know how much you can spend?
+
+00:00:08.820 --> 00:00:12.030
+DealPilotAI asks a smaller question.
+
+00:00:12.030 --> 00:00:15.380
+Does this exact quote fit the buyer’s
+private limit?
+
+00:00:15.380 --> 00:00:16.970
+Here’s the buyer’s side.
+
+00:00:16.970 --> 00:00:19.720
+The store sets the price and holds the item.
+
+00:00:19.720 --> 00:00:22.700
+Before giving consent, I can check the
+merchant,
+
+00:00:22.700 --> 00:00:26.120
+the quantity, the agent, and when the quote
+expires.
+
+00:00:26.120 --> 00:00:28.050
+I choose one comparison.
+
+00:00:28.050 --> 00:00:30.750
+When I come back, my choice is still there.
+
+00:00:30.750 --> 00:00:33.200
+I can withdraw it without placing an order.
+
+00:00:33.200 --> 00:00:35.850
+Now, let’s look inside the comparison.
+
+00:00:35.850 --> 00:00:38.600
+We built a Rust component for Terminal 3
+
+00:00:38.600 --> 00:00:42.850
+and ran the compiled WebAssembly locally,
+with test identities and storage.
+
+00:00:42.850 --> 00:00:46.580
+The component checks the authorized agent
+and the exact quote.
+
+00:00:46.580 --> 00:00:49.800
+It returns a yes or a no, tied to that
+quote.
+
+00:00:49.800 --> 00:00:52.340
+The spending limit stays out of the answer.
+
+00:00:52.340 --> 00:00:54.500
+In the first run, the quote fits.
+
+00:00:54.500 --> 00:00:59.540
+In a separate run, the same price exceeds
+the test budget by just one cent.
+
+00:00:59.540 --> 00:01:01.680
+This time, the answer is no.
+
+00:01:01.680 --> 00:01:03.480
+What if permission changes?
+
+00:01:03.480 --> 00:01:07.300
+After withdrawal, the application withholds
+the earlier result.
+
+00:01:07.300 --> 00:01:11.540
+When we revoke the test agent’s access, the
+component refuses the call.
+
+00:01:11.540 --> 00:01:13.480
+Neither run takes a payment.
+
+00:01:13.480 --> 00:01:16.400
+We’ve provisioned a private agent on
+Terminal 3.
+
+00:01:16.400 --> 00:01:21.020
+The test network hasn’t passed our
+connection checks, so these are local
+results.
+
+00:01:21.020 --> 00:01:23.650
+We’re keeping private data off that
+connection.
+
+00:01:23.650 --> 00:01:25.720
+That’s the control buyers get.
+
+00:01:25.720 --> 00:01:29.250
+One quote, one decision, and the freedom to
+walk away.

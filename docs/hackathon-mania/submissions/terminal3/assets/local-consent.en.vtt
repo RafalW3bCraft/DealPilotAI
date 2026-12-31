@@ -1,0 +1,21 @@
+WEBVTT
+
+NOTE Local consent only. Test data. No provider invocation.
+
+00:00:00.000 --> 00:00:05.361
+A buyer has a stock hold for one merchant quote. The price comes from the store.
+
+00:00:05.361 --> 00:00:11.432
+Check the merchant, amount, agent fingerprint and expiration before giving consent.
+
+00:00:11.432 --> 00:00:15.986
+The choice starts empty. Only the buyer can save it for this quote from this signed-in session.
+
+00:00:15.986 --> 00:00:20.226
+The consent survives a reload. It grants no provider access and spends no credits.
+
+00:00:20.226 --> 00:00:24.598
+The buyer can withdraw their choice from the same reservation.
+
+00:00:24.598 --> 00:00:30.600
+Consent is withdrawn. The order stays unpaid. A new comparison needs a new quote.

@@ -1,5 +1,6 @@
 """Opt-in verified-member Reactive history. No inference, wallet or write routes."""
 from datetime import datetime, timezone
+import atexit
 import hashlib
 import json
 import re
@@ -10,6 +11,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from commerce.reactive_advice import ReactiveAdvice
+from commerce.merchant_directory import MerchantDirectory
 from commerce.reactive_operations import ReactiveOperations, _id
 from web.platform_auth import verified_account
 from web.security_headers import platform_headers
@@ -17,6 +19,61 @@ from web.security_headers import platform_headers
 _EXPLORERS = {84532: 'https://sepolia.basescan.org/tx/',
               5318007: 'https://lasna.reactscan.net/tx/',
               1301: 'https://sepolia.uniscan.xyz/tx/'}
+
+
+def _database_scope(directory):
+    """Compare actual database/schema and explicit host, without credentials."""
+    engine = directory.engine
+    host = engine.url.query.get('host', engine.url.host)
+    if engine.dialect.name != 'postgresql' or not isinstance(host, str) or not host or ',' in host:
+        raise ValueError('Reactive workspace requires an explicit single PostgreSQL host')
+    with engine.connect() as conn:
+        scope = tuple(conn.execute(text('SELECT current_database(), current_schema(), '
+            "inet_server_addr()::text, current_setting('port')")).one())
+    if not scope[0] or not scope[1]:
+        raise ValueError('Reactive workspace database namespace unavailable')
+    return host, scope
+
+
+def configure_reactive_workspace(app, config):
+    """Opt-in main-app history only; no migrations, grants, RPC or worker start.
+
+    Keep the ordinary web role separate from the directly authenticated restricted
+    history role. Both must address the same actual database/schema/server. The
+    isolated loopback launcher retains its separate explicit registration path.
+    """
+    if not getattr(config, 'ENABLE_REACTIVE_WORKSPACE', False):
+        return
+    if 'reactive_workspace' in app.blueprints or 'reactive_history_directory' in app.extensions:
+        raise ValueError('Reactive workspace is already registered')
+    if (getattr(config, 'ENABLE_REACTIVE_WORKSPACE', None) is not True
+            or any(getattr(config, key, None) is not True for key in
+                ('ENABLE_PLATFORM', 'ENABLE_SHOPPER_ACCOUNTS', 'PLATFORM_SCHEMA_MANAGED'))
+            or getattr(config, 'DEMO_MODE', True) is not False
+            or 'shopper_sessions' not in app.extensions
+            or 'merchant_directory' not in app.extensions):
+        raise ValueError('Reactive workspace requires managed verified platform accounts')
+    url = getattr(config, 'REACTIVE_HISTORY_DATABASE_URL', '')
+    if not isinstance(url, str) or not url.startswith(('postgresql://', 'postgresql+')):
+        raise ValueError('Reactive workspace requires an explicit PostgreSQL history connection')
+    history = None
+    try:
+        history = MerchantDirectory(url, create_schema=False)
+        if _database_scope(app.extensions['merchant_directory']) != _database_scope(history):
+            raise ValueError('Reactive workspace history must use the same database and schema')
+        operations = ReactiveOperations(history, require_restricted_role=True)
+        from commerce.reactive_foreground_store import ForegroundStore
+        ForegroundStore(operations)
+        app.extensions['reactive_history_directory'] = history
+        register_reactive_workspace(app, operations, config)
+    except Exception as error:
+        app.extensions.pop('reactive_history_directory', None)
+        if history is not None:
+            history.close()
+        if isinstance(error, SQLAlchemyError):
+            raise RuntimeError('Reactive workspace storage unavailable') from None
+        raise
+    atexit.register(history.close)
 
 
 def _label(value, maximum=500):
@@ -76,7 +133,9 @@ def register_reactive_workspace(app, operations, config):
     opaque server session; current organization membership is checked on each read.
     """
     if (not isinstance(operations, ReactiveOperations)
-            or app.extensions.get('merchant_directory') is not operations.directory
+            or app.extensions.get('merchant_directory') is None
+            or not any(value is operations.directory for value in
+                (app.extensions.get('merchant_directory'), app.extensions.get('reactive_history_directory')))
             or 'shopper_sessions' not in app.extensions):
         raise ValueError('Reactive workspace requires its verified platform directory')
     directory = operations.directory
@@ -299,3 +358,7 @@ def register_reactive_workspace(app, operations, config):
 
     app.register_blueprint(bp)
     app.extensions['reactive_workspace'] = operations
+
+    @app.context_processor
+    def reactive_navigation():
+        return {'reactive_workspace_available': True}

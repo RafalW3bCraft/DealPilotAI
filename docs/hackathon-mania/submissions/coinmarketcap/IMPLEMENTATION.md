@@ -1,0 +1,9 @@
+# Implementation
+
+1. With `ENABLE_CMC=true` and a configured `CMC_API_KEY`, the two shopping routes and merchant reference panel use the same app-local `MarketService`.
+2. For a single explicit supported asset budget such as `desk organizer under 0.0006 BTC`, the advisor fetches one validated USD reference when a model call is available. The adapter multiplies exact Decimals and uses the result as a per-item `catalog_search` cap for USD rows. A tighter explicit USD budget remains binding.
+3. The model receives merchant-priced candidates and an untrusted `<market_reference_data>` JSON block with symbol, USD price as a string, quote timestamp, attribution, and two purpose flags. The shopper sees source and timestamp when the filter is applied.
+4. Grounding accepts only screened SKUs with matching current catalog prices and currencies for a market-filtered request. Model prose and amounts are replaced with server-authored facts. Strict SKU-and-quantity cart entries drive a separate merchant-price calculation.
+5. With disabled, missing, stale, throttled, or ambiguous reference input, the advisor omits the unresolved asset amount from the model request and explains when the requested asset budget was skipped.
+
+The parser accepts one explicit budget with a phrase such as `under`, `up to`, or `budget of`, followed by an ordinary decimal and a supported ticker. It accepts up to 12 integer and 18 fractional digits. The optional numeric budget field follows the existing catalog currency behavior. A market-based item filter can admit a SKU whose requested multiple costs more than the filter threshold. Cart proposals display that total at the catalog price. [Advisor](../../../../ai/agent.py) · [Budget and quote adapter](../../../../ai/market_context.py) · [Catalog search](../../../../ai/tools.py)

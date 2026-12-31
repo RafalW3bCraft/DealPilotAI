@@ -7,8 +7,11 @@ before the other equally weighted execution/integration/usefulness/craft criteri
 are evaluated. Public open-source code, deployment addresses, correlated full-loop
 transaction hashes and a video under three minutes are required.
 
-The event runs through December5. The supplied DoraHacks UTC−5 cutoff converts to
-2026-12-05 20:00UTC; its exact cutoff remains a separate page/operator check.
+The organizer's [2 December final checklist](https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/),
+independently rechecked on4December, confirms **2026-12-05 20:00UTC**. It explicitly
+requires public source, deployed addresses on Reactive mainnet or Lasna, full-loop
+transaction hashes and a video under three minutes. Addresses and hashes are
+checked on-chain before scoring; nonexistent execution evidence does not qualify.
 The organizer permits prior work as a dependency, not as the submission itself;
 qualifying new work must have been created during the event. Lasna is allowed for
 this track. See [reuse disclosure](NEW_WORK.md).

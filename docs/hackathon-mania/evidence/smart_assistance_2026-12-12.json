@@ -1,0 +1,484 @@
+{
+  "recorded_at_utc": "2026-12-12T18:04:02.652489+00:00",
+  "branch": "hackathon-mania",
+  "starting_commit": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
+  "scope": "Local private account assistance, original resources, dependency security maintenance and remaining-submission triage.",
+  "source_snapshot": [
+    {
+      "path": "commerce/order_assistance.py",
+      "bytes": 8552,
+      "sha256": "9f1e30319ec83a8574aabb6ddfb2a0b7fe4818260f39de300e3e4eaddfa4acf6"
+    },
+    {
+      "path": "web/order_assistance.py",
+      "bytes": 5061,
+      "sha256": "6326f580b0d132676f53490d16b3490f601cdbd0cd1dd002fe57d3132c73a513"
+    },
+    {
+      "path": "web/platform.py",
+      "bytes": 14116,
+      "sha256": "6d8ae3aa483b5933b431042b37fbaaf1affb560c65e62469629806451b5fc396"
+    },
+    {
+      "path": "web/toolkits.py",
+      "bytes": 3580,
+      "sha256": "98f04b9571a2382e344a64cfa923e2dc686b9fc5ea84ea56df07840f07639908"
+    },
+    {
+      "path": "static/js/order_assistance.js",
+      "bytes": 14495,
+      "sha256": "ac86ec8c85d8fe1deac26c6654a35d36095812d4c94db5f23e01a122f902f3ff"
+    },
+    {
+      "path": "static/css/order_assistance.css",
+      "bytes": 2647,
+      "sha256": "ec2f1e817847b808eddb049f115f91c47a1abac112a6648e99d29413a7fa4d1d"
+    },
+    {
+      "path": "templates/commerce_base.html",
+      "bytes": 4018,
+      "sha256": "4be8a4a79260ea3d189c2916d1dd40cad2fabbf0bd543ccabce21fb9e5fd8099"
+    },
+    {
+      "path": "templates/shop.html",
+      "bytes": 12733,
+      "sha256": "d19ce6010b06be0682d080f6574af78381c3c7b4e85869182782b37082544913"
+    },
+    {
+      "path": "templates/order_assistance.html",
+      "bytes": 3558,
+      "sha256": "2e98706d105241d5fb8bf628ce527d2ecc599a9b3991aa7f3b49559f50511055"
+    },
+    {
+      "path": "templates/_order_assistance_widget.html",
+      "bytes": 1255,
+      "sha256": "91effcfe3c5aaf0057c76dbe1a50f58118550001a62e191bfe6b4ee35f447711"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 6817,
+      "sha256": "ff38d1a0f31e55aa8cfe7009d978d06a1ffce4f8843f5083a001c1bab566cfb1"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 20843,
+      "sha256": "32ebf1b8335fcf33aa190deab54f67179a3840b1d5acabb7848f7fa26d6fdaa5"
+    },
+    {
+      "path": "tests/commerce/test_order_assistance.py",
+      "bytes": 7778,
+      "sha256": "b9776d449a322d4fd9d3ce2fb5f17f0e00cc35467e43347c129cf6a40ca47c64"
+    },
+    {
+      "path": "tests/commerce/test_order_assistance_routes.py",
+      "bytes": 6862,
+      "sha256": "82d93f87761fd7f30d4dd8603868f9087fb1dc8e23a9234f15885ebcf92c4970"
+    },
+    {
+      "path": "tests/commerce/test_toolkits.py",
+      "bytes": 4295,
+      "sha256": "42dcfa41b5b4666472098ce7af521750920b7f034888d9fd3b428ba22844d52d"
+    },
+    {
+      "path": "tests/commerce/test_pilot_draft_assets.py",
+      "bytes": 3244,
+      "sha256": "f86f516daf2b1c3f04a4d13eb28265a75cfe54c6b4ef1eec01e27bd8d17fd2be"
+    },
+    {
+      "path": "tests/security/test_requirements_profiles.py",
+      "bytes": 6434,
+      "sha256": "0b98b3e4246e58b68560663c4a8780d9defb985c58c803c13a20f738a47e4975"
+    },
+    {
+      "path": "tests/commerce/test_firebase_shopper_session.py",
+      "bytes": 4129,
+      "sha256": "8c4c659a96c9185d0a9daf712bb21380f4c05a5e07f1406465fb7767e690aa58"
+    },
+    {
+      "path": "tests/e2e/test_order_assistance.py",
+      "bytes": 22075,
+      "sha256": "5bb1a4328cd5dac59e4812027964f81ff1b10a8cd3bbda511d4be48a80e0f431"
+    },
+    {
+      "path": "tests/integration/test_order_assistance_postgres.py",
+      "bytes": 3476,
+      "sha256": "a8b6ac2dba73ced2aad295c2af9cc335e957b8c5182b086971651754d27d39d8"
+    }
+  ],
+  "verification": {
+    "assistant": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 44,
+      "seconds": 67.693
+    },
+    "fresh_python313": {
+      "tests": 83,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 83,
+      "seconds": 73.331
+    },
+    "full_regression": {
+      "tests": 2592,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7,
+      "passed": 2585,
+      "seconds": 764.729
+    },
+    "selected_coverage": {
+      "covered_lines": 164,
+      "num_statements": 170,
+      "percent_covered": 94.5945945945946,
+      "percent_covered_display": "95",
+      "missing_lines": 6,
+      "excluded_lines": 0,
+      "percent_statements_covered": 96.47058823529412,
+      "percent_statements_covered_display": "96",
+      "num_branches": 52,
+      "num_partial_branches": 6,
+      "covered_branches": 46,
+      "missing_branches": 6,
+      "percent_branches_covered": 88.46153846153847,
+      "percent_branches_covered_display": "88"
+    },
+    "dependency-audit": {
+      "packages": 160,
+      "vulnerable_dependencies": 1,
+      "advisories": 30,
+      "report_sha256": "c5ae4a24f11560e918d73ab4439f606dd45c74d3dfad23da5fbae3418205177d"
+    },
+    "dependency-audit-patched": {
+      "packages": 160,
+      "vulnerable_dependencies": 0,
+      "advisories": 0,
+      "report_sha256": "cbfcb9624b9c21157c14f9e9fe3486e8dd65799c4fab6f18fdb655b81f1b5b4e"
+    },
+    "dependency_fix": {
+      "package": "filelock",
+      "previous": "4.2.5",
+      "current": "4.3.0",
+      "primary_source": "https://github.com/tox-dev/filelock/security/advisories/GHSA-v72p-9mx4-gh3c",
+      "wheel_sha256": "f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979",
+      "historical_profile_goldens": "Original seven hash/count pairs preserved; exact reviewed pin normalized only for baseline comparison; three negative cases reject older/intermediate/unreviewed versions."
+    },
+    "full_command": {
+      "command": [
+        "/home/watcher/.cache/dealpilot-verification/reactive-secure-314-dec04/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--nf",
+        "-x",
+        "--junitxml=/tmp/dealpilot-dec12-verification/full.xml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 771.63,
+      "python": "3.14.9",
+      "disposable_postgres": true,
+      "provider_credentials_removed": true
+    },
+    "full_warnings": 12,
+    "browser_cases": 105,
+    "skipped_cases": [
+      {
+        "suite": "tests.security.test_reactive_inspect_cli",
+        "name": "test_actual_recompilation_rejects_forged_artifact_pin_even_with_updated_digest",
+        "reason": "Pinned REACTIVE_LIB and Node22 required for offline compiler"
+      },
+      {
+        "suite": "tests.security.test_reactive_plan_cli",
+        "name": "test_actual_offline_plan_recompiles_validates_and_never_overwrites",
+        "reason": "Explicit pinned REACTIVE_LIB and Node22 required for offline compiler"
+      },
+      {
+        "suite": "tests.integration.test_telegraph_live",
+        "name": "test_live_discovery_and_unpaid_ask_returns_402",
+        "reason": "set TELEGRAPH_LIVE=1 to contact the Telegraph dev node"
+      },
+      {
+        "suite": "tests.integration.test_reactive_live",
+        "name": "test_lasna_chain_id_is_5318007_and_no_hash_is_observed",
+        "reason": "set REACTIVE_LIVE=1"
+      },
+      {
+        "suite": "tests.integration.test_aevum_live",
+        "name": "test_aevum_chain_id_is_44005",
+        "reason": "set AEVUM_LIVE=1"
+      },
+      {
+        "suite": "tests.integration.test_bch_live",
+        "name": "test_bch_chain_tip_is_readable_and_no_payment_is_complete",
+        "reason": "set BCH_LIVE=1"
+      },
+      {
+        "suite": "tests.integration.test_cortensor_live",
+        "name": "test_openminion_echo_turn_stays_catalog_priced",
+        "reason": "set CORTENSOR_LIVE=1"
+      }
+    ],
+    "compileall": "PASS: ai commerce paypal_checkout web core scripts tests integrations",
+    "ruff": "PASS: configured whole repository",
+    "javascript_syntax": "PASS: node --check static/js/order_assistance.js",
+    "type_check": "Not configured in pyproject/CI; not claimed.",
+    "pip_check": "PASS,160canonical pins match under PEP440",
+    "cortensor_and_profiles": {
+      "passed": 121,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 45.69,
+      "new_inference_calls": 0
+    },
+    "relative_document_links": {
+      "documents": 12,
+      "checked": 95,
+      "missing": 0
+    },
+    "recovered_failures": [
+      {
+        "condition": "Initial full runner lost output pipe",
+        "classification": "Test-environment transport",
+        "correction": "Write private output directly, then redact result; no pass inferred."
+      },
+      {
+        "condition": "Nine golden pin failures after reviewed4.3.0 change during an already loaded run",
+        "classification": "Test-candidate drift",
+        "correction": "Preserve original goldens with exact reviewed security exception/negative cases; rerun frozen source."
+      },
+      {
+        "condition": "Browser wait bare expression violated strict CSP",
+        "classification": "Test-harness defect",
+        "correction": "Function predicate; production CSP unchanged."
+      },
+      {
+        "condition": "Collection-time now+600 claim ran after747seconds and was correctly accepted as recent",
+        "classification": "Test-harness timing defect",
+        "correction": "Construct future claim at test execution; production policy and no-cookie assertion unchanged;25related/11independent checks pass."
+      }
+    ],
+    "native_reactive_followup": {
+      "command": "PYTHON_DOTENV_DISABLED=1 REACTIVE_LIB=<verified pinned checkout> REACTIVE_NODE=<Node22.23.5> python -m pytest -q tests/security/test_reactive_inspect_cli.py::test_actual_recompilation_rejects_forged_artifact_pin_even_with_updated_digest tests/security/test_reactive_plan_cli.py::test_actual_offline_plan_recompiles_validates_and_never_overwrites",
+      "library_commit": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+      "node": "22.23.5",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 7.319,
+      "network_broadcasts": 0,
+      "note": "These are the two native-toolchain skips from the full run; counts are not silently added to that command result."
+    },
+    "secret_scan": {
+      "tool": "Gitleaks8.30.1",
+      "source_baseline": "fcb09dd7d0843fa261ea541e394a7d323f28869d",
+      "scope_files": 62,
+      "full_files_and_zip_contents": true,
+      "custom_env_configs_removed": true,
+      "inline_allow_comments_ignored": true,
+      "scanner_exit_code": 1,
+      "raw_findings": 7,
+      "review": [
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1191,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1203,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1211,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1271,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1319,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1344,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        },
+        {
+          "rule": "generic-api-key",
+          "file": "docs/hackathon-mania/TEST_EVIDENCE.md",
+          "line": 1387,
+          "classification": "PUBLIC_EMPTY_ENVIRONMENT_ASSIGNMENT_IDENTIFIER",
+          "credential_bytes_present": false
+        }
+      ],
+      "unresolved_credential_findings": 0,
+      "independent_review": "All7 prior reported Secret fields independently confirmed public empty-assignment identifiers, no credential bytes. Prior line locations were not immutable; current scan records refreshed offsets and document digest.",
+      "scanned_test_evidence_sha256": "9f3487ea3b8868230a4ccf9e1cb8065e0901003149d29a0ac64d79023416e4dd",
+      "suppressions_added": false
+    },
+    "full_suite_remaining_opt_in_cases": 5
+  },
+  "external_calls": "Official public documentation, package/advisory registries and non-sensitive hosted control-plane/HTTP observations only. No inference, secret access, new user, wallet broadcast, submission, publication or deployment.",
+  "independent_review": {
+    "scope": "Ownership, financial authority, retry/concurrency, UI lifetime and kits; scoped dependency review.",
+    "findings_fixed": [
+      "MerchantSupportUnavailable safe503 fallback",
+      "PaymentUnverified sanitized409",
+      "Exact QDay atomic units and catalog-reference labels"
+    ],
+    "remaining_high_or_critical_in_reviewed_assistant_increment": 0,
+    "concurrency_probe": "16calls/8threads produce one conversation and one message; order unchanged; SQLite fixture, not a live merchant/provider.",
+    "limitations": "Not a whole-platform independent security certification or actual provider settlement."
+  },
+  "limits": [
+    "Identity/model/wallet/RPC boundaries use controlled test doubles. Actual local PostgreSQL/browser execution is distinct from genuine sponsor or production evidence.",
+    "No new commercial listing or real accounts; two service drafts remain non-orderable and four personas are synthetic.",
+    "No current exact-candidate remote CI or hosted rollout. Public payment configuration is unchanged.",
+    "Cortensor/T3 controlling cutoff/eligibility and Algo participant event remain unresolved. Five other published cutoffs have passed.",
+    "Historical credential revocation, hosted restore/restricted roles, monitoring and financial operating approval remain independent gates."
+  ],
+  "hosted_observation": {
+    "recorded_utc": "2026-12-12T17:14:15.791089+00:00",
+    "origin": "https://ifdeal.tech",
+    "authenticated": false,
+    "mutations": false,
+    "results": [
+      {
+        "path": "/health",
+        "error_type": "ReadTimeout"
+      },
+      {
+        "path": "/ready",
+        "error_type": "ReadTimeout"
+      },
+      {
+        "path": "/api/catalog",
+        "error_type": "ReadTimeout"
+      },
+      {
+        "path": "/assistant",
+        "error_type": "ReadTimeout"
+      }
+    ]
+  },
+  "hosted_cloud_run": {
+    "status": {
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-11-30T04:56:39.106601Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-11-30T04:44:36.219973Z",
+          "status": "True",
+          "type": "ConfigurationsReady"
+        },
+        {
+          "lastTransitionTime": "2026-11-30T04:56:39.065309Z",
+          "status": "True",
+          "type": "RoutesReady"
+        }
+      ],
+      "latestCreatedRevisionName": "dealpilotai-staging-00044-ber",
+      "latestReadyRevisionName": "dealpilotai-staging-00044-ber",
+      "traffic": [
+        {
+          "percent": 100,
+          "revisionName": "dealpilotai-staging-00044-ber"
+        }
+      ]
+    }
+  },
+  "hosted_sql_metadata": [
+    {
+      "databaseVersion": "POSTGRES_17",
+      "name": "dealpilot-staging-pg",
+      "settings": {
+        "backupConfiguration": {
+          "backupRetentionSettings": {
+            "retainedBackups": 7,
+            "retentionUnit": "COUNT"
+          },
+          "enabled": true,
+          "pointInTimeRecoveryEnabled": false
+        },
+        "deletionProtectionEnabled": true
+      },
+      "state": "RUNNABLE"
+    }
+  ],
+  "hosted_backup_jobs": [
+    {
+      "endTime": "2026-12-12T04:57:12.450Z",
+      "id": "1797044400000",
+      "startTime": "2026-12-12T04:56:41.939Z",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED"
+    },
+    {
+      "endTime": "2026-12-11T04:24:17.685Z",
+      "id": "1796958000000",
+      "startTime": "2026-12-11T04:23:16.751Z",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED"
+    },
+    {
+      "endTime": "2026-12-10T05:37:23.872Z",
+      "id": "1796871600000",
+      "startTime": "2026-12-10T05:36:22.933Z",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED"
+    }
+  ],
+  "hosted_acceptance": "NOT VERIFIED: anonymous HTTP read timeouts; control-plane/backups metadata alone do not establish target workflow, restore or operational acceptance.",
+  "ecc": {
+    "plugin_version": "2.2.3",
+    "guidance": [
+      "agentic-engineering",
+      "agent-architecture-audit",
+      "orch-add-feature/orch-pipeline",
+      "security-review",
+      "verification-loop"
+    ],
+    "execution": "Available native plugin guidance and actual collaboration/tool interfaces; no imaginary ECC CLI commands or hook activation.",
+    "browser_connector": "Stable Chrome executable missing; installed Chromium fallback read public Cortensor docs and respected DoraHacks human challenge."
+  },
+  "submission_status": {
+    "qday": "SUBMITTED by operator confirmation; receipt/exact submitted source unverified; operator asked to skip further receipt checks.",
+    "flagsmith": "SUBMITTED by prior operator confirmation; frozen results/media untouched.",
+    "cortensor": "BLOCKED for submission; real model evidence retained,18DecemberPacific deadline day primary-verified; exact cutoff/repository/participation/publication unverified.",
+    "terminal3": "BLOCKED for protected execution/adoption and exact controlling cutoff.",
+    "algobharat": "HOLD pending participant event/access and official x402 implementation.",
+    "other_closed_rounds": [
+      "TelegraphSeasonII",
+      "ReactiveOmni",
+      "CMCround2",
+      "BCHBLAZE"
+    ]
+  },
+  "scope_note": "A passing local suite and clean dependency scan do not certify every function, target operations, real payment settlement or whole-entry submission readiness.",
+  "verified_runtime_commit": "79db183051d9e2c57423d97e44b29a4dce1e207c",
+  "updated_at_utc": "2026-12-12T18:12:51.747278+00:00",
+  "source_snapshot_matches_runtime_commit": true
+}

@@ -1,5 +1,21 @@
 # Prior work and new contribution
 
+The subsequent4December increment `9fcea60` integrates existing private history
+with the normal app factory through explicit activation, separate restricted
+DB namespace/role binding, verified schemas and truthful navigation. It adds
+24regressions and safely aliases one identical mapping helper. It starts no
+model/wallet workflow and does not establish actual sponsor execution.
+
+The 4 December increments at `4a5a6b4`, `97422f2`, `cd9d62d`, `164436a` and
+`01845af` correct zero-stock service availability, add explicit source-kit
+evaluation selection and offline plan reproduction, bounded public-chain plan
+inspection and official protocol pricing/reserve views, fix browser-restricted
+ports and service presentation, and patch the reviewed HTML-cleaner vulnerability.
+Their exact scopes/tests are in the status and evidence ledgers. These are
+event-period contributions, not a claim that the entire platform is new or that
+an actual sponsor execution has occurred. The handoff manifest identifies its
+exact candidate; final event eligibility still requires organizer-rule review.
+
 DealPilotAI's existing Flask platform, merchant identity/catalog, AI shopping
 service, payment controls and historical evidence are reused dependencies.
 Historical Reactive contract/simulation/advisor/journal implementations are

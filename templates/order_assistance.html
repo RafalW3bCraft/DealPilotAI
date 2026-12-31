@@ -1,0 +1,44 @@
+{% extends 'commerce_base.html' %}
+{% block title %}Account & order help · DealPilot{% endblock %}
+{% block content %}
+<main class="dp-page oa-page" id="main-content">
+  <p class="dp-eyebrow">PRIVATE ACCOUNT TOOLS</p>
+  <h1>Account & order help</h1>
+  <p>Get verified status for your orders, stock holds and service requests. These deterministic tools use your signed-in account; private account details are never sent to an AI provider.</p>
+  <p>Shopping recommendations still use the <a href="/shop#assistant">shopping assistant</a>. Payment approval and checkout stay on the order's secure page.</p>
+  <noscript><p class="dp-alert">Enable JavaScript to use account assistance, or open your orders from the workspace navigation.</p></noscript>
+  <section id="oa-app" aria-label="Verified account tools" aria-busy="true">
+    <p id="oa-feedback" class="oa-feedback" role="status" aria-live="polite" aria-atomic="true">Loading your records…</p>
+    <button type="button" id="oa-reload" class="dp-btn dp-btn-secondary" hidden>Reload records</button>
+    <div class="oa-controls">
+      <label for="oa-record">Order or request<select id="oa-record" disabled><option value="">Choose an order or request</option></select></label>
+      <label for="oa-topic">Help topic<select id="oa-topic" disabled>
+        <option value="payment">Payment status</option><option value="checkout">Checkout guidance</option>
+        <option value="cancel">Cancellation</option><option value="return">Return request</option>
+        <option value="refund">Refund request</option><option value="services">Service request status</option>
+      </select></label>
+    </div>
+    <section id="oa-details" class="oa-card" aria-labelledby="oa-details-title" hidden>
+      <h2 id="oa-details-title">Verified record</h2>
+      <p id="oa-explanation"></p>
+      <dl id="oa-facts" class="oa-facts"></dl>
+      <a id="oa-record-link" class="dp-btn dp-btn-secondary" hidden>Open secure order page</a>
+      <form id="oa-cancel-form" class="oa-action" hidden>
+        <h3>Cancel order or release hold</h3>
+        <p>This changes the order or hold only when cancellation is allowed. Review the current status above.</p>
+        <label class="oa-consent"><input type="checkbox" id="oa-cancel-consent"> <span>I want to cancel this order or release this hold.</span></label>
+        <button type="submit" class="dp-btn dp-btn-secondary" id="oa-cancel-submit" disabled>Confirm cancellation</button>
+      </form>
+      <form id="oa-support-form" class="oa-action" hidden>
+        <h3>Ask the merchant for a return or refund</h3>
+        <p>This sends a private merchant request. It does not issue a refund, change a payment, or guarantee approval. Do not include payment credentials or sensitive personal information.</p>
+        <label for="oa-request-type">Request type<select id="oa-request-type"><option value="return">Return</option><option value="refund">Refund</option></select></label>
+        <label for="oa-reason">Reason for the merchant<textarea id="oa-reason" required maxlength="1000" rows="4" autocomplete="off"></textarea></label>
+        <label class="oa-consent"><input type="checkbox" id="oa-support-consent"> <span>I want to send this request to the merchant.</span></label>
+        <button type="submit" class="dp-btn dp-btn-primary" id="oa-support-submit" disabled>Send merchant request</button>
+      </form>
+      <a id="oa-conversation-link" class="dp-btn dp-btn-secondary" hidden>Open private merchant conversation</a>
+    </section>
+  </section>
+</main>
+{% endblock %}

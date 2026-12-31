@@ -19,5 +19,6 @@ def test_malformed_or_unexpected_sdk_metadata_cannot_inject_diagnostics():
             'run_state': 'unknown', 'termination_reason': 'unknown', 'finalization_status': 'unknown'}
     for metadata in [None, [], {'adaptive.finalization_status': 'not json'},
                      {'adaptive.finalization_status': 'x' * 8193},
+                     {'adaptive.finalization_status': '[' * 2500 + '0' + ']' * 2500},
                      {'termination_reason': {}, 'adaptive.finalization_status': {'status': []}}]:
         assert safe_sdk_diagnostics(None, metadata)['finalization_status'] == 'unknown'

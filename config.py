@@ -143,6 +143,8 @@ class Config:
         self.ENABLE_MERCHANT_ACCOUNTS = os.getenv("ENABLE_MERCHANT_ACCOUNTS", "false").lower() == "true"
         self.ENABLE_SHOPPER_ACCOUNTS = os.getenv('ENABLE_SHOPPER_ACCOUNTS', 'false').lower() == 'true'
         self.ENABLE_PLATFORM = os.getenv('ENABLE_PLATFORM', 'false').lower() == 'true'
+        self.ENABLE_REACTIVE_WORKSPACE = os.getenv('ENABLE_REACTIVE_WORKSPACE', 'false').lower() == 'true'
+        self.REACTIVE_HISTORY_DATABASE_URL = os.getenv('REACTIVE_HISTORY_DATABASE_URL', '').strip()
         # Deliberately separate from legacy checkout; no tenant payment activation
         # follows merely from enabling accounts or configuring a provider key.
         self.ENABLE_TENANT_PAYPAL_SANDBOX = os.getenv('ENABLE_TENANT_PAYPAL_SANDBOX', 'false').lower() == 'true'
@@ -198,6 +200,11 @@ class Config:
         )
         if self.ENABLE_SHOPPER_ACCOUNTS and not self.DEMO_MODE and not self.COMMERCE_DATABASE_URL.startswith(('postgresql://', 'postgresql+')):
             raise RuntimeError('Hosted accounts require PostgreSQL')
+        if self.ENABLE_REACTIVE_WORKSPACE and (
+                self.DEMO_MODE or not self.ENABLE_PLATFORM or not self.ENABLE_SHOPPER_ACCOUNTS
+                or not self.PLATFORM_SCHEMA_MANAGED
+                or not self.REACTIVE_HISTORY_DATABASE_URL.startswith(('postgresql://', 'postgresql+'))):
+            raise RuntimeError('Reactive workspace requires managed platform accounts and an explicit restricted PostgreSQL history connection.')
         
         self.REGIONAL_AFFILIATE_IDS = {
             'US': self.AMAZON_AFFILIATE_ID,

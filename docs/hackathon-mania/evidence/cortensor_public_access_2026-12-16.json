@@ -1,0 +1,65 @@
+{
+  "scope": "Anonymous source-archive SHA-256 comparison to the existing Cortensor manifest. The single private original recording was deliberately excluded. The two raw public files were separately read and matched.",
+  "public_files_checked": 65,
+  "observations": [
+    {
+      "sha": "1e3124e4ce2718675e810aaf515df3a4370c2a39",
+      "access": "anonymous",
+      "checked": "2026-12-16T06:25:29.653723+00:00",
+      "status": 200,
+      "matching": 65,
+      "missing": [],
+      "different": [],
+      "video": {
+        "status": 200,
+        "sha256_matched": true
+      },
+      "readme": {
+        "status": 200,
+        "sha256_matched": true
+      }
+    },
+    {
+      "sha": "193528b85ec8a2f4a46b6f9c0a11f200d0d6bf25",
+      "access": "anonymous",
+      "checked": "2026-12-16T06:25:29.655921+00:00",
+      "status": 200,
+      "matching": 63,
+      "missing": [],
+      "different": [
+        "ai/agent.py",
+        "ai/tools.py"
+      ],
+      "video": {
+        "status": 200,
+        "sha256_matched": true
+      },
+      "readme": {
+        "status": 200,
+        "sha256_matched": true
+      }
+    }
+  ],
+  "repository_pr": "https://github.com/RafalW3bCraft/DealPilotAI/pull/19",
+  "submission_receipt_verified": false,
+  "public_participation_observations": {
+    "checked": "2026-12-16T06:28:30.324018+00:00",
+    "public_account": "RafalW3bCraft",
+    "following_cortensor": 404,
+    "following_openminion": 404,
+    "direct_fork": {
+      "status": 200,
+      "observed": false,
+      "items": 148,
+      "complete": true
+    },
+    "star": {
+      "status": 200,
+      "observed": false,
+      "items": 60,
+      "complete": true
+    }
+  },
+  "limits": "Public GitHub records only. Other team accounts, X, local clones and signed-in event state cannot be inferred.",
+  "local_cortensor_verification": "python scripts/verify_cortensor_package.py --require-original exited 0. All 66 hashes matched including the private recording."
+}

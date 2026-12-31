@@ -25,7 +25,9 @@ def test_public_library_has_downloads_and_no_purchase_promise(library):
     assert b'Purchase Comparison Workbook' in response.data
     assert b'Merchant Catalog Starter Kit' in response.data
     assert b'Merchant Operations Checklist Kit' in response.data
-    assert response.data.count(b'/download') == 3
+    assert b'Support Request Organizer' in response.data
+    assert b'Service Requirements Workbook' in response.data
+    assert response.data.count(b'/download') == 5
     assert b'No account or payment required' in response.data
     assert b'MIT' in response.data
     assert b'Add to cart' not in response.data
@@ -37,6 +39,8 @@ def test_public_library_has_downloads_and_no_purchase_promise(library):
     ('catalog-starter', 'dealpilot-catalog-starter.zip', '00c67deb17171e200dcce3163ed1714e4388b965498d332603c3b17642225d87'),
     ('purchase-comparison', 'dealpilot-purchase-comparison.zip', 'a2364df8cf6ce22775e54a9a8c5a6a2849385a265d3e41cc7ed284feeffd7e0d'),
     ('merchant-operations', 'dealpilot-merchant-operations.zip', 'e4ca5c5a1ac523116fc601ac132509a3347e3805afb5b8e1cead2194aa2d04c7'),
+    ('support-request-organizer', 'dealpilot-support-request-organizer.zip', 'f42df1a33a54fa4cc0d77a04799bf97cf1bea5a845596221096c4e4ae9e74836'),
+    ('service-requirements', 'dealpilot-service-requirements.zip', '68fd5f49cfc7cd6c8594da3ed9f00f63cade1307fb6460770342c6c8fe4bb026'),
 ])
 def test_public_download_returns_exact_reviewed_zip(library, slug, name, digest):
     response = library.get(f'/tools/{slug}/download')

@@ -1,0 +1,71 @@
+{
+  "recorded_utc": "2026-12-04T09:16:14.976758+00:00",
+  "source_commit": "4e652901bfbafad1beeab79590353e9ca5030a1f",
+  "wallet": "0x8C885F09623149d94771F79a9bc3E316a8b5889C",
+  "scope": "Bounded read-only balance/nonce diagnostic, not deployment, settlement or approval",
+  "networks": {
+    "84532": {
+      "status": "OBSERVED",
+      "chain_id": 84532,
+      "native_wei": "0",
+      "pending_nonce": "0"
+    },
+    "5318007": {
+      "status": "OBSERVED",
+      "chain_id": 5318007,
+      "native_wei": "0",
+      "pending_nonce": "0"
+    },
+    "1301": {
+      "status": "OBSERVED",
+      "chain_id": 1301,
+      "native_wei": "0",
+      "pending_nonce": "0"
+    }
+  },
+  "chain_writes": 0,
+  "model_calls": 0,
+  "submission_ready": false,
+  "decision": "BLOCKED_FOR_SUBMISSION",
+  "track": "Reactive Meets AI",
+  "project": "DealPilotAI Reactive PriceGuard",
+  "deadline_utc": "2026-12-05T20:00:00Z",
+  "official_rules_verified_utc_date": "2026-12-04",
+  "official_sources": [
+    "https://blog.reactive.network/reactive-omni-buildathon-last-push-before-the-finish-line/",
+    "https://blog.reactive.network/reactive-omni-buildathon-thirty-days-to-find-out-what-one-second-buys/"
+  ],
+  "latest_verified_runtime": "01845af83fe5d7465b2bf3eb9d744e6e66eec928",
+  "local_verification_evidence": "docs/hackathon-mania/evidence/reactive_activation_preparation_2026-12-04.json",
+  "test_results_reused_without_unnecessary_rerun": {
+    "full_passed": 2491,
+    "full_live_opt_in_skips": 5,
+    "full_line_coverage_percent": 89.54,
+    "reactive_passed": 568,
+    "reactive_selected_line_branch_coverage_percent": 90.2,
+    "overlap": true
+  },
+  "handoff_entry": "docs/hackathon-mania/submissions/reactive/DELIVERY.md",
+  "planned_local_artifacts": [
+    "source ZIP of exact tracked candidate",
+    "Git bundle requiring the recorded public prerequisite",
+    "manifest and SHA256SUMS",
+    "combined local handoff ZIP"
+  ],
+  "publication_authorized": false,
+  "published": false,
+  "deployed": false,
+  "genuine_application_receipts_present": false,
+  "genuine_linked_model_result_present": false,
+  "video_present": false,
+  "remaining_in_order": [
+    "Correct-network native gas",
+    "Fresh compiler-bound plan/nonces after funding",
+    "Authentic full fees/service-trust review and exact wallet/model approvals",
+    "Actual deployments and correlated origin/reactive/callback receipts",
+    "Useful linked nonfallback model result and genuine replay/restart proof",
+    "Authorized public exact candidate, CI and actual video under3minutes",
+    "Confirmed event access, final form approval and actual submission receipt"
+  ],
+  "archive_scope": "Review handoff only; not a completed submission. No wallet, model, publication or deployment action authorized by packaging."
+}

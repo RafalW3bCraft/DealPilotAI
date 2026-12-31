@@ -1,8 +1,8 @@
-# CoinMarketCap Round 2 post draft
+# X draft
 
-Publish after reviewing the genuine demo and replacing both placeholders.
+**OPERATOR-ONLY.** Replace both placeholders with public links and check the finished post in X’s composer. The submission form needs the published post permalink.
 
-> How much of the crypto market is Bitcoin today? DealPilotAI gives merchants a timestamped view of Bitcoin’s share of the market alongside USD asset quotes from CoinMarketCap. #BuildwithCMC
+> DealPilotAI uses live CoinMarketCap references to find merchant catalog items within a crypto budget. Prices and cart totals come from the merchant catalog. #BuildwithCMC
 >
-> Demo: [video URL]
-> Entry: [DoraHacks URL]
+> DoraHacks [ENTRY_URL]
+> Demo [VIDEO_URL]
