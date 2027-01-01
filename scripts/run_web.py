@@ -18,6 +18,7 @@ def main():
         values = {'PYTHON_DOTENV_DISABLED': '1', 'DEMO_MODE': 'true',
             'DATABASE_URL': '', 'COMMERCE_DATABASE_URL': 'sqlite:///' + str(ROOT / 'commerce-offline.db'),
             'OPENAI_API_KEY': '', 'FEATHERLESS_API_KEY': '', 'AI_PROVIDER': '',
+            'ENABLE_CMC': 'false', 'CMC_API_KEY': '',
             'PAYPAL_CLIENT_ID': '', 'PAYPAL_CLIENT_SECRET': '', 'PAYPAL_WEBHOOK_ID': '',
             'DASHBOARD_TOKEN': '', 'ENABLE_MERCHANT_CHECKOUT': 'true', 'ENABLE_EXTERNAL_AFFILIATE': 'false',
             'DISABLE_UNVERIFIED_AMAZON_SCRAPING': 'true', 'PREFERRED_URL_SCHEME': 'http',

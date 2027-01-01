@@ -43,6 +43,8 @@ def register_market(app,config):
 
     def _render_panel():
         symbol=request.args.get('symbol','BTC')
+        context_requested = request.args.get('view') == 'market-share'
+        share = None
         quote=None
         error=None
         if not getattr(config,'ENABLE_CMC',False):
@@ -50,12 +52,15 @@ def register_market(app,config):
         else:
             try:
                 service=_market_service(current_app._get_current_object())
-                quote=service.latest_usd_quote(symbol)
+                if context_requested:
+                    share = service.bitcoin_market_share()
+                else:
+                    quote = service.latest_usd_quote(symbol)
             except RateLimited:
                 error='CoinMarketCap is temporarily rate limited. Try again later.'
             except (QuoteUnavailable,MissingApiKey):
                 error='A current market reference is unavailable.'
-        response=current_app.make_response(render_template('market_references.html',quote=quote,error=error,symbol=symbol, account_identity=current_identity()))
+        response=current_app.make_response(render_template('market_references.html',quote=quote,share=share,error=error,symbol=symbol, account_identity=current_identity()))
         response.headers['Cache-Control']='no-store'
         return response
     app.register_blueprint(bp)

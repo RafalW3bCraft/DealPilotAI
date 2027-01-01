@@ -7,6 +7,15 @@
 <form method="get"><label for="asset">Reference asset</label>
 <select id="asset" name="symbol">{% for ticker in ['BTC','ETH','SOL','BCH'] %}<option value="{{ ticker }}" {% if ticker == symbol %}selected{% endif %}>{{ ticker }}</option>{% endfor %}</select>
 <button type="submit" class="dp-btn dp-btn-primary">Refresh reference</button></form>
+<p><a href="{{ url_for('market_references.panel', view='market-share') }}">View Bitcoin’s share of the crypto market</a></p>
+{% if share %}
+<section class="dp-panel" aria-label="Bitcoin market share">
+<h2>Bitcoin market share</h2>
+<p><strong>{{ share.btc_dominance }}%</strong> of total cryptocurrency market capitalization</p>
+<meter min="0" max="100" value="{{ share.btc_dominance }}" aria-label="Bitcoin market share">{{ share.btc_dominance }}%</meter>
+<p>Updated <time datetime="{{ share.last_updated }}">{{ share.last_updated }}</time> · Data provided by <a href="https://coinmarketcap.com/" rel="noopener noreferrer">CoinMarketCap</a></p>
+</section>
+{% endif %}
 {% if error %}<p role="status">{{ error }}</p>{% endif %}
 {% if quote %}<section class="dp-panel" aria-label="Current reference">
 <h2>{{ quote.symbol }} / USD</h2><p>{{ quote.price }} USD</p>
